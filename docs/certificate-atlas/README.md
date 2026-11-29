@@ -12,6 +12,12 @@ VOL12-A–E are indexed in all twelve camera views and four overview panels. The
 
 Current inventory: 120 nodes, 558 resources, 107 PR records.
 
+## November 29 — VOL14-D3H charged covariant reconstruction
+
+**Modular directional replay PASS; all 20 hosted GitRAM cells and fan-in PASS ([run 46281706035](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/46281706035)).** Both original D3F rational fixtures are SHA-pinned. At characters 0 and 127, the charged first-jet coefficient and mixed-jet directional reconstructions agree between the connector DAG and direct path enumeration in two prime fields. Eight local residue rows are frozen; the completed 20-cell hosted gate covers 512 directional keys (2 fixtures × 128 characters × 2 primes). This is not full Hermitian matrix assembly or a positivity certificate: all 256 charged inertia tests remain NOT_COMPUTED. From D3G-A's pinned premises the neutral covariant relative floor is at least 1739/1800. For D2, the exact length-one and length-two weight excesses give the conditional criterion m − (16641/34611200) R ≥ 1/220; covariant m and R remain OPEN. The frozen-trial Schur denominator must be a certified positive eliminated-block floor of H_aug − c H_ref, not of H_ref alone. Stationary charged continuity, uniform non-Abelian coercivity and continuum remain OPEN. [Proof and scope](NOTE-YM4-VOL14D3H-COVARIANT-CHARGED-REPLAY-20261129.md) · [local frozen anchors](EXPECTED-YM4-VOL14D3H-CHARGED-REPLAY-20261129.hbp) · [review 17](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/139).
+
+[Independent AI review 18](../../reviews/18-VOL14D3H-REVIEW-2026-11-29.md) reproduces the anchors and previews all 256 charged sectors in floating point. The measured minima are 0.87824 and 0.89740 at tolerances 1/30 and 1/36 respectively; these are exploratory, not certified. D3I signed real-matrix enclosures and inertia remain OPEN. The interactive graph inventory above is unchanged by this textual update.
+
 ## November 22 — VOL11 original SU2 exponential Haar and genuine separated-plaquette joint certificate
 
 [Continuous SU2 mathematical theorem](NOTE-YM4-VOL11-SEPARATED-DEFECTS-20261122.md) · [independent proof audit](../../reviews/YM4-VOL11-HAAR-JOINT-INDEPENDENT-AUDIT-20261122.md) · [original 4D integer source](../../tests/ym4_su2_vol11_separated_defects.py) · [exact frozen HBP](YM4-VOL11-SEPARATED-DEFECTS-20261122.hbp) · [PR #111](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/111).
