@@ -1,0 +1,87 @@
+name: YM4 VOL14 D3H charged reconstruction
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: d3h-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  cell:
+    name: Charged GitRAM cell ${{ matrix.cell }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact rational-source modular directional replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p d3h-cell
+          git rev-parse HEAD > d3h-cell/COMMIT.hbp
+          fixture=docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt
+          sha256sum "$fixture" tests/ym4_vol14d3h_charged_replay.py tests/ym4_vol14d3h_fan_in.py docs/certificate-atlas/EXPECTED-YM4-VOL14D3H-CHARGED-REPLAY-20261129.hbp > d3h-cell/SOURCE.sha256
+          python3 -B tests/ym4_vol14d3h_charged_replay.py "$fixture" "$CELL" 20 | tee d3h-cell/RUN.log
+          grep -Fx "CHARGED_REPLAY_PASS|cell=$CELL|cells=20|scope=MODULAR_DIRECTIONAL_ONLY|positivity=NOT_COMPUTED" d3h-cell/RUN.log
+          grep '^CHARGED|' d3h-cell/RUN.log > d3h-cell/ROWS.hbp
+          test "$(wc -l < d3h-cell/ROWS.hbp)" -eq "$((4*((127-CELL)/20+1)))"
+          python3 -B tests/ym4_vol14d3h_fan_in.py | tee d3h-cell/LOCALITY.hbp
+          (cd d3h-cell && sha256sum COMMIT.hbp SOURCE.sha256 RUN.log ROWS.hbp LOCALITY.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3h-cell-${{ matrix.cell }}
+          path: d3h-cell/
+          if-no-files-found: error
+          retention-days: 30
+  fan-in:
+    name: D3H all-20 source and coverage fan-in
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: d3h-cell-*
+          path: d3h-in
+          merge-multiple: false
+      - name: Verify all source-pinned directional rows and frozen anchors
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          test "$(find d3h-in -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 20
+          mkdir -p d3h-sealed
+          for i in $(seq 0 19); do
+            d="d3h-in/d3h-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCE.sha256"
+            grep -Fx "CHARGED_REPLAY_PASS|cell=$i|cells=20|scope=MODULAR_DIRECTIONAL_ONLY|positivity=NOT_COMPUTED" "$d/RUN.log"
+            cat "$d/ROWS.hbp" >> d3h-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o d3h-sealed/ROWS.hbp d3h-sealed/ROWS.hbp
+          python3 -B tests/ym4_vol14d3h_fan_in.py d3h-sealed/ROWS.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3H-CHARGED-REPLAY-20261129.hbp | tee d3h-sealed/VERDICT.hbp
+          (cd d3h-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3h-sealed
+          path: d3h-sealed/
+          if-no-files-found: error
+          retention-days: 30
