@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## November 29 — VOL14-D3H charged covariant reconstruction
+
+**Local modular directional replay PASS; hosted GitRAM pending.** Both original D3F rational fixtures are SHA-pinned. At characters 0 and 127, the charged first-jet coefficient and mixed-jet directional reconstructions agree between the connector DAG and direct path enumeration in two prime fields. Eight local residue rows are frozen; the 20-cell hosted gate covers 512 directional keys (2 fixtures × 128 characters × 2 primes). This is not full Hermitian matrix assembly or a positivity certificate: all 256 charged inertia tests remain NOT_COMPUTED. From D3G-A's pinned premises the neutral covariant relative floor is at least 1739/1800. For D2, the exact length-one and length-two weight excesses give the conditional criterion m − (16641/34611200) R ≥ 1/220; covariant m and R remain OPEN. The frozen-trial Schur denominator must be a certified positive eliminated-block floor of H_aug − c H_ref, not of H_ref alone. Stationary charged continuity, uniform non-Abelian coercivity and continuum remain OPEN. [Proof and scope](NOTE-YM4-VOL14D3H-COVARIANT-CHARGED-REPLAY-20261129.md) · [local frozen anchors](EXPECTED-YM4-VOL14D3H-CHARGED-REPLAY-20261129.hbp) · [review 17](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/139).
+
+
 ## November 24 — VOL12 unconditional periodic bad-star and island bound
 
 [Proof](NOTE-YM4-VOL12-CHESSBOARD-BAD-STAR-CLUSTERS-20261124.md) · [checker](../../tests/ym4_su2_vol12_chessboard_clusters.py) · [prediction](PREDICT-YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp) · [receipt](YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp) · [merged PR #119](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/119).
