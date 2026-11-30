@@ -1,0 +1,8 @@
+D3M_AREA|axis=0|paths=10473|weight=46656|n2=2556288|s2=496512|t2=496512|json=0
+D3M_AREA|axis=1|paths=10473|weight=46656|n2=2556288|s2=359424|t2=496512|json=0
+D3M_AREA|axis=2|paths=10473|weight=46656|n2=2556288|s2=249984|t2=496512|json=0
+D3M_AREA|axis=3|paths=10473|weight=46656|n2=2556288|s2=168192|t2=496512|json=0
+D3M_FACE|delta=1/30|mean_ge=31/32|raw_face_floor_ge=2303/2592|kappa_le=2592/2303|target_23/20=PASS|json=0
+D3M_LOCALITY|t=201/200|floor_ge=1709929353453169/4320555791811840000|floor_ge_1/3000=PASS|json=0
+D3M_LOCALITY|t=257/256|floor_ge=7730177895964273/4320555791811840000|floor_ge_1/3000=PASS|json=0
+D3M_SCOPE|delta_1/20_fast_test=REJECTED|D2_rate_65/64=OPEN|charged_uniform_floor=OPEN|continuum=OPEN|json=0

@@ -1,0 +1,35 @@
+name: YM4 VOL14 D3M weighted loop-area face factors
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d3m_face_factor.py'
+      - 'docs/certificate-atlas/*VOL14D3M*'
+      - '.github/workflows/ym4-vol14d3m-face-factor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact face-factor geometry and arithmetic
+        run: |
+          set -euo pipefail
+          mkdir -p build/ym4-vol14d3m
+          python3 -I -B tests/ym4_vol14d3m_face_factor.py > build/ym4-vol14d3m/receipt.hbp
+          python3 -O -I -B tests/ym4_vol14d3m_face_factor.py > build/ym4-vol14d3m/replay.hbp
+          cmp build/ym4-vol14d3m/receipt.hbp build/ym4-vol14d3m/replay.hbp
+          cmp build/ym4-vol14d3m/receipt.hbp docs/certificate-atlas/YM4-VOL14D3M-FACE-FACTOR-20261129.hbp
+          cmp build/ym4-vol14d3m/receipt.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3M-FACE-FACTOR-20261129.hbp
+          sha256sum tests/ym4_vol14d3m_face_factor.py build/ym4-vol14d3m/receipt.hbp
+          cat build/ym4-vol14d3m/receipt.hbp
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3m-exact-receipt
+          path: build/ym4-vol14d3m/
+          if-no-files-found: error
