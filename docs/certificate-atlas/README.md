@@ -12,6 +12,10 @@ VOL12-A–E are indexed in all twelve camera views and four overview panels. The
 
 Current inventory: 120 nodes, 558 resources, 107 PR records.
 
+## November 29 — VOL14-D3M: face-factor lemma
+
+**Analytic derivation and local exact replay PASS; hosted and independent mathematical review pending.** On the original b=3 VOL14-C tree-gauge small-plaquette domain (angles ≤ 1/30), weighted loop-area moments of all 10,473 paths per direction give |V| ≥ 31/32 and both raw face inverse norms ≤ 2592/2303 < 23/20. The nonflat crossing projector is controlled by combining its signed face terms before taking norms; the original D3L envelope remains valid. D3L's face-factor hypothesis is supplied on this domain. Weighted accretive floors at t=201/200 and 257/256 are respectively 1709929353453169/4320555791811840000 and 7730177895964273/4320555791811840000, both > 1/3000. The original D2 faster rate, uniform augmented charged positivity, multiscale use, human review and continuum remain OPEN. [Derivation](NOTE-YM4-VOL14D3M-FACE-FACTOR-20261129.md) · [receipt](YM4-VOL14D3M-FACE-FACTOR-20261129.hbp) · [expectations](EXPECTED-YM4-VOL14D3M-FACE-FACTOR-20261129.hbp). Interactive graph inventory unchanged.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
@@ -20,7 +24,7 @@ Current inventory: 120 nodes, 558 resources, 107 PR records.
 - F_pre(257/256) ≤ 9/5000.
 
 Hence Re(W H_ref(U) W⁻¹) ≥ 1/(194κ²) − κ²c(t). At κ = 1 and t = 201/200 this is ≥ 2187/970000. κ ≤ 23/20 suffices (κ ≤ 13/10 at t = 257/256). The flat D1 and D2 values (105 and 23/4620) are reproduced exactly. **Still OPEN:**
-- the face factor κ (floating-point measurements give ≤ 1.0081);
+- the face factor κ (original D3L hypothesis, supplied by D3M on the angle ≤ 1/30 domain, pending independent review);
 - D2's flat rate 65/64, which this sufficient test rejects;
 - the downstream multiscale use of the slower rate, and the continuum.
 
