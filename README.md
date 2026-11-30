@@ -28,6 +28,34 @@ Three different kinds of review are easy to confuse. This page keeps them apart.
 
 Status labels on this page never count AI verification as acceptance.
 
+## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
+
+**VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
+- ‖|S|_pre‖² ≤ 194, verified by an integer positive weight;
+- F_pre(201/200) ≤ 29/10000;
+- F_pre(257/256) ≤ 9/5000.
+
+Hence Re(W H_ref(U) W⁻¹) ≥ 1/(194κ²) − κ²c(t). At κ = 1 and t = 201/200 this is ≥ 2187/970000. κ ≤ 23/20 suffices (κ ≤ 13/10 at t = 257/256). The flat D1 and D2 values (105 and 23/4620) are reproduced exactly. **Still OPEN:**
+- the face factor κ (floating-point measurements give ≤ 1.0081);
+- D2's flat rate 65/64, which this sufficient test rejects;
+- the downstream multiscale use of the slower rate, and the continuum.
+
+[Proof and scope](docs/certificate-atlas/NOTE-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.md) · [frozen receipt](docs/certificate-atlas/YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.hbp) · [expectations](docs/certificate-atlas/EXPECTED-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.hbp) · [integer checker](tests/ym4_vol14d3l_covariant_locality.py).
+
+Independent AI reviews (verified ball arithmetic or floating point; **not certificates**):
+- **[Review 19](reviews/19-VERIFIED-SECTORS-EXACT-STATIONARY-POINT-AND-LEAST-ACTION-JUMP-2026-11-29.md).**
+  - In 128-bit ball arithmetic, all 256 charged sectors at both D3F fixtures satisfy H_aug − c·H_ref ≻ 0, at c = ½ and at 899/1024 (1/30) and 918/1024 (1/36).
+  - A Krawczyk test proves an exact constrained stationary point within 10⁻³⁰ of a refined point, about 3×10⁻¹² from each fixture. All 128 charged and 128 neutral sectors certify there.
+  - A least-action ternary jump (Schur form of the Matrix Laws min-plus law) extends the bound to every temporal length on 12³ × 3L.
+  - D3I integer inertia remains OPEN.
+- **[Review 20](reviews/20-COVARIANT-FLOOR-IS-FLAT-TO-SECOND-ORDER-2026-11-29.md).**
+  - The first-order background shift of the covariant floor vanishes exactly, by colour invariance.
+  - On M = 2, the worst adversarial second-order coefficient found is about −2×10⁻³.
+  - The infinite-volume flat floor is 0.032644, at the Brillouin-zone corner: 3.4× D2's certified 1/105.
+- **[Review 21](reviews/21-UNIFORM-COVARIANT-LOCALITY-FROM-PRE-CANCELLATION-ENVELOPES-2026-11-29.md).** The pre-cancellation lift behind D3L.
+
+The interactive graph inventory above is unchanged by this textual update.
+
 ## November 29 — VOL14-D3H charged covariant reconstruction
 
 **Modular directional replay PASS; all 20 hosted GitRAM cells and fan-in PASS ([run 46281706035](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/46281706035)).** Both original D3F rational fixtures are SHA-pinned. At characters 0 and 127, the charged first-jet coefficient and mixed-jet directional reconstructions agree between the connector DAG and direct path enumeration in two prime fields. Eight local residue rows are frozen; the completed 20-cell hosted gate covers 512 directional keys (2 fixtures × 128 characters × 2 primes). This is not full Hermitian matrix assembly or a positivity certificate: all 256 charged inertia tests remain NOT_COMPUTED. From D3G-A's pinned premises the neutral covariant relative floor is at least 1739/1800. For D2, the exact length-one and length-two weight excesses give the conditional criterion m − (16641/34611200) R ≥ 1/220; covariant m and R remain OPEN. The frozen-trial Schur denominator must be a certified positive eliminated-block floor of H_aug − c H_ref, not of H_ref alone. Stationary charged continuity, uniform non-Abelian coercivity and continuum remain OPEN. [Proof and scope](docs/certificate-atlas/NOTE-YM4-VOL14D3H-COVARIANT-CHARGED-REPLAY-20261129.md) · [local frozen anchors](docs/certificate-atlas/EXPECTED-YM4-VOL14D3H-CHARGED-REPLAY-20261129.hbp) · [review 17](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/139).

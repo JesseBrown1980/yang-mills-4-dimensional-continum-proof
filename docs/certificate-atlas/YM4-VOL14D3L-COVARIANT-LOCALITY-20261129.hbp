@@ -1,0 +1,6 @@
+YM4_VOL14D3L|S_flat_weighted_sequence=291,118,109,107,106,105,105,105|S_flat_norm_sq_le=105|reproduces=VOL14D1|json=0
+YM4_VOL14D3L|S_pre_weighted_final=194,194,194|S_pre_norm_sq_le=194|uniform_covariant_floor_ge=1/(194*kappa^2)|json=0
+YM4_VOL14D3L|H_flat_entries=525780|F_flat_65_64_le=23/4620|reproduces=VOL14D2|H_pre_offsets=33|H_pre_entries=1077036|json=0
+YM4_VOL14D3L|F_pre_65_64_vs_1/194=REJECTED|F_pre_201_200_le=29/10000|F_pre_257_256_le=9/5000|json=0
+YM4_VOL14D3L|accretive_floor_kappa1_t201_200_ge=2187/970000|kappa_le_23/20_suffices_t201_200|kappa_le_13/10_suffices_t257_256|json=0
+YM4_VOL14D3L|face_factor_kappa=OPEN|D2_rate_65_64_covariant=OPEN_needs_sharp_floor|uniform_covariant_locality=CONDITIONAL_ON_KAPPA|continuum=OPEN|json=0
