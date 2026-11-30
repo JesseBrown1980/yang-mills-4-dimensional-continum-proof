@@ -24,6 +24,8 @@ Current inventory: 120 nodes, 558 resources, 107 PR records.
 
 [AI research review 25](../../reviews/25-INTERFACE-LOCALITY-AT-M4-2026-11-30.md) measures interface ("shadow space") locality on the M = 4 torus at the hardest known field. The augmented interface operator H_aug − ½·H_ref decays like the flat one (1.48 / 1.33 e-folds per cell, against flat 1.50 / 1.38). The covariant floor at M = 4 equals the M = 2 value 0.7710, and patch floors of 0.940, 0.822 and 0.795 show the weak modes span several blocks. The decay rate tracks about 6·√(floor − c), and a Combes–Thomas argument makes locality a consequence of a certified floor margin. This is floating-point numerics, not a certificate.
 
+[AI research review 26](../../reviews/26-GLUING-THE-RELATIVE-FLOOR-2026-11-30.md) asks what it costs to glue the relative floor from patches. Scalar (IMS) tents in the natural coordinates fail, losing about 350/(L+1)² relative to the flat Hessian, because H₀ on Z has condition number about 500. In H₀-whitened coordinates the flat loss vanishes exactly. At the hardest known field (tiled M = 4), 2⁴-block patch floors of 0.819 and a gluing term of about −0.148 give a glued bound of about 0.65, against the true floor 0.771 and the target ½. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
