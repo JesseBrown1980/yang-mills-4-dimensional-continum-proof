@@ -36,6 +36,8 @@ Status labels on this page never count AI verification as acceptance.
 
 [AI scoping review 23](reviews/23-UNIFORM-RELATIVE-FLOOR-SCOPING-2026-11-29.md) treats the next D3 obligation, a uniform relative floor H_aug ⪰ ½·H_ref over every admissible background. At the hardest M = 2 fields the colour spin coupling ⟨F,[a,a]⟩ causes the whole drop, while the multiplier term is positive. The crude background-uniform envelope bound closes the floor only for plaquette angles below about 3×10⁻⁶, so a structural argument is needed at δ = 1/30. This is floating-point numerics, not a certificate.
 
+[AI research review 24](reviews/24-LEVY-STRUCTURE-AND-INTERFACE-ROUTE-2026-11-29.md) writes the first-order relative-floor operator exactly as two Lévy-area couplings: colour spin on plaquettes and multipliers on block faces. Their separate drop constants (11.29 and 7.21) cancel globally to 7.53, and the multiplier term alone is indefinite. It proposes an interface-potential ("shadow space") certificate supported by review 19's measured interface decay of about 1.2 e-folds per cell. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
