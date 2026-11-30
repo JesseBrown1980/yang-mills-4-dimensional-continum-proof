@@ -1,0 +1,5 @@
+LOCAL_EXPECTATION|scope=b3_tree_gauge_covariant_pre_cancellation_lift|review=21|not_blind=1|json=0
+EXPECTED|S_flat_norm_sq_le=105|reproduces=VOL14D1|S_pre_norm_sq_le=194|json=0
+EXPECTED|F_flat_65_64_le=23/4620|reproduces=VOL14D2|F_pre_201_200_le=29/10000|F_pre_257_256_le=9/5000|F_pre_65_64_vs_1/194=REJECTED|json=0
+EXPECTED|accretive_floor_kappa1_t201_200_ge=2187/970000|kappa_le_23/20_suffices_t201_200|kappa_le_13/10_suffices_t257_256|json=0
+TARGET_EXPLORATORY|S_pre_perron=193.09|F_pre_65_64=0.02758|F_pre_201_200=0.00285|F_pre_257_256=0.00174|kappa_measured_theta_1_30_le=1.0023|kappa_measured_theta_0p30_le=1.0081|scope=float_review21|json=0
