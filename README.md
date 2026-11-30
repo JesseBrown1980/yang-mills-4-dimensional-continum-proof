@@ -38,6 +38,8 @@ Status labels on this page never count AI verification as acceptance.
 
 [AI research review 24](reviews/24-LEVY-STRUCTURE-AND-INTERFACE-ROUTE-2026-11-29.md) writes the first-order relative-floor operator exactly as two Lévy-area couplings: colour spin on plaquettes and multipliers on block faces. Their separate drop constants (11.29 and 7.21) cancel globally to 7.53, and the multiplier term alone is indefinite. It proposes an interface-potential ("shadow space") certificate supported by review 19's measured interface decay of about 1.2 e-folds per cell. This is floating-point numerics, not a certificate.
 
+[AI research review 25](reviews/25-INTERFACE-LOCALITY-AT-M4-2026-11-30.md) measures interface ("shadow space") locality on the M = 4 torus at the hardest known field. The augmented interface operator H_aug − ½·H_ref decays like the flat one (1.48 / 1.33 e-folds per cell, against flat 1.50 / 1.38). The covariant floor at M = 4 equals the M = 2 value 0.7710, and patch floors of 0.940, 0.822 and 0.795 show the weak modes span several blocks. The decay rate tracks about 6·√(floor − c), and a Combes–Thomas argument makes locality a consequence of a certified floor margin. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
