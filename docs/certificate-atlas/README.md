@@ -26,6 +26,8 @@ Current inventory: 120 nodes, 558 resources, 107 PR records.
 
 [AI research review 26](../../reviews/26-GLUING-THE-RELATIVE-FLOOR-2026-11-30.md) asks what it costs to glue the relative floor from patches. Scalar (IMS) tents in the natural coordinates fail, losing about 350/(L+1)² relative to the flat Hessian, because H₀ on Z has condition number about 500. In H₀-whitened coordinates the flat loss vanishes exactly. At the hardest known field (tiled M = 4), 2⁴-block patch floors of 0.819 and a gluing term of about −0.148 give a glued bound of about 0.65, against the true floor 0.771 and the target ½. This is floating-point numerics, not a certificate.
 
+[AI research review 27](../../reviews/27-GLUING-ROBUSTNESS-2026-11-30.md) tests whether the glued relative floor of review 26 is robust. At the tiled worst field, patch floors at 9 of 16 offsets span only [0.8173, 0.8193]. At a second, non-periodic admissible hard field (θ_max = 0.0333, floor 0.808), the glued bound is about 0.678. At both fields the gluing loss is about 0.64 × the floor drop, which suggests the c = ½ target needs floor ≳ 0.67 (worst known admissible floor: 0.771). This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
