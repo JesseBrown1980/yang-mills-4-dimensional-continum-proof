@@ -48,6 +48,8 @@ Status labels on this page never count AI verification as acceptance.
 
 [AI research review 29](reviews/29-WINDOW-SOS-AT-M6-2026-12-01.md) recomputes the 3⁴-window gluing term on the M = 6 torus, where block pairs are counted as in infinite volume. The result is g_W ≈ 0.249, against 0.233 at M = 4, where wrap-around flattered it by about 6%. The two-level local bound at the hardest known field becomes about 0.55, minus two small terms still to be computed. That clears ½ by only about 0.03–0.05, so wider tents or an optimized pair split are needed. This is floating-point numerics, not a certificate.
 
+[AI research review 30](reviews/30-LONG-RANGE-REMAINDER-AT-M6-2026-12-01.md) measures the long-range remainder of the window split from an exact M = 6 block column: block pairs three or more apart carry a norm envelope of only 0.027. The local bound at the hardest known field becomes about 0.524 − 0.25ε with no cancellation credited, or about 0.54 otherwise. It clears ½ narrowly, and wider tents (L = 3) come next. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
