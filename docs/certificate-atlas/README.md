@@ -30,6 +30,8 @@ Current inventory: 120 nodes, 558 resources, 107 PR records.
 
 [AI research review 28](../../reviews/28-CERTIFYING-THE-GLUING-TERM-2026-11-30.md) asks how the gluing term of the localized relative-floor certificate can be bounded. Block-norm envelopes from exact block columns overshoot by about 7× (1.07 against the true 0.148), so a D3L-style norm bound cannot certify it. A local window-SOS split keeps most of the cancellation: 0.319 with 2⁴ windows and 0.233 with 3⁴ windows. The resulting two-level local bound is about 0.57 at the hardest known field, which clears ½ narrowly. M = 4 wrap-around makes this mildly optimistic, so M ≥ 6 is next. This is floating-point numerics, not a certificate.
 
+[AI research review 29](../../reviews/29-WINDOW-SOS-AT-M6-2026-12-01.md) recomputes the 3⁴-window gluing term on the M = 6 torus, where block pairs are counted as in infinite volume. The result is g_W ≈ 0.249, against 0.233 at M = 4, where wrap-around flattered it by about 6%. The two-level local bound at the hardest known field becomes about 0.55, minus two small terms still to be computed. That clears ½ by only about 0.03–0.05, so wider tents or an optimized pair split are needed. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
