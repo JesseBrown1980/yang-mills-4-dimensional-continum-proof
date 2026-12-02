@@ -34,6 +34,8 @@ Current inventory: 120 nodes, 558 resources, 107 PR records.
 
 [AI research review 30](../../reviews/30-LONG-RANGE-REMAINDER-AT-M6-2026-12-01.md) measures the long-range remainder of the window split from an exact M = 6 block column: block pairs three or more apart carry a norm envelope of only 0.027. The local bound at the hardest known field becomes about 0.524 − 0.25ε with no cancellation credited, or about 0.54 otherwise. It clears ½ narrowly, and wider tents (L = 3) come next. This is floating-point numerics, not a certificate.
 
+[AI research review 31](../../reviews/31-WIDER-TENTS-2026-12-02.md) reruns the localized gluing with wider, three-block sine tents on the M = 6 torus. The gluing term falls from 0.249 to 0.173, while the 3⁴-box patch floor (0.792) costs only 0.025. The local bound at the hardest known field rises from about 0.52 to about 0.58, a margin of about 0.08 over ½ before the ε correction. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
