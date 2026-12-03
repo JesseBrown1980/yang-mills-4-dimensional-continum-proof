@@ -1,0 +1,4 @@
+YM4_VOL14D2S|Z_dim=240|plaquettes_per_plane=81|planes=6|plaquette_split_reproduces_D3L_flat_H=PASS|offsets=33|json=0
+YM4_VOL14D2S|t=1/1|patterns=flat|m=1/40|pieces_psd=6/6|cholesky_shift=1/10000|H_on_Z_ge=1/40|every_periodic_torus_and_infinite_volume|data_sha256=71d42ebe518a19a9b742633b2a6a8bee369c8b65e732e041643830b7bc7b2ac9|json=0
+YM4_VOL14D2S|t=11/10|patterns=torus|m=1/80|pieces_psd=30/30|cholesky_shift=1/50000|Re(W_H_W^-1)_ge=1/80|W=t^dist(.,y)|every_periodic_torus_every_y|weighted_inverse_le=80/1|data_sha256=86e01aeac29561f1fcd2870aec916e725d1f8c0113acffd51092eb0d8341037f|json=0
+YM4_VOL14D2S|flat_only=YES|background=OPEN|D3_relative_floor=OPEN|continuum=OPEN|json=0
