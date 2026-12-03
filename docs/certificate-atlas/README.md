@@ -12,6 +12,15 @@ VOL12-A–E are indexed in all twelve camera views and four overview panels. The
 
 Current inventory: 120 nodes, 558 resources, 107 PR records.
 
+## December 3 — VOL14-D3N: relative-floor transfer (which D3 constant locality needs)
+
+**AI-authored derivation (proof seat) with an exact integer checker. Local replay PASS, plain and `-O` byte-identical; hosted replay and independent review pending.** If H_aug ⪰ ρ·H_ref with some ρ > 0, then D3L and D3M's κ = 2592/2303 give Re(W H_aug W⁻¹) ≥ ρ/(194κ²) − (115κ² + 2β)(t − 1)² for every t > 1, where β bounds the off-diagonal block Schur norm of H_aug − H_ref. The new integer piece is a t-uniform pre-cancellation envelope, F_pre(t) ≤ 115(t − 1)² for all t > 1, with the majorant's Perron root certified in [114, 115]; it reproduces both D3L rates. Findings:
+- at D3M's κ, D3L's rates 201/200 and 257/256 give no floor for ρ ≤ ½, even at β = 0;
+- every ρ > 0 gives a slower rate, scaling like √ρ: at ρ = 2/5 and β ≤ 8, t = 1 + 1/446 with weighted inverse ≤ 1228, which is 2.3 times the original VOL14 rate;
+- **the D3 constant ½ is not required.** ρ = 2/5 matches the localized route's measured margin (review 32).
+
+Still OPEN: the uniform D3 relative floor at any explicit ρ, a certified β (floating-point estimate ≤ 6), the multiscale use of the slower rate, human review and the continuum. [Derivation](NOTE-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.md) · [receipt](YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.hbp) · [expectations](EXPECTED-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.hbp) · [integer checker](../../tests/ym4_vol14d3n_relative_floor_transfer.py). Interactive graph inventory unchanged.
+
 ## November 29 — VOL14-D3M: face-factor lemma
 
 **Analytic derivation and local exact replay PASS; hosted and independent mathematical review pending.** On the original b=3 VOL14-C tree-gauge small-plaquette domain (angles ≤ 1/30), weighted loop-area moments of all 10,473 paths per direction give |V| ≥ 31/32 and both raw face inverse norms ≤ 2592/2303 < 23/20. The nonflat crossing projector is controlled by combining its signed face terms before taking norms; the original D3L envelope remains valid. D3L's face-factor hypothesis is supplied on this domain. Weighted accretive floors at t=201/200 and 257/256 are respectively 1709929353453169/4320555791811840000 and 7730177895964273/4320555791811840000, both > 1/3000. The original D2 faster rate, uniform augmented charged positivity, multiscale use, human review and continuum remain OPEN. [Derivation](NOTE-YM4-VOL14D3M-FACE-FACTOR-20261129.md) · [receipt](YM4-VOL14D3M-FACE-FACTOR-20261129.hbp) · [expectations](EXPECTED-YM4-VOL14D3M-FACE-FACTOR-20261129.hbp). Interactive graph inventory unchanged.
