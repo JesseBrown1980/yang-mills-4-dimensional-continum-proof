@@ -52,6 +52,8 @@ Status labels on this page never count AI verification as acceptance.
 
 [AI research review 31](reviews/31-WIDER-TENTS-2026-12-02.md) reruns the localized gluing with wider, three-block sine tents on the M = 6 torus. The gluing term falls from 0.249 to 0.173, while the 3⁴-box patch floor (0.792) costs only 0.025. The local bound at the hardest known field rises from about 0.52 to about 0.58, a margin of about 0.08 over ½ before the ε correction. This is floating-point numerics, not a certificate.
 
+[AI certificate brief, review 32](reviews/32-CERTIFICATE-BRIEF-LOCALIZED-RELATIVE-FLOOR-2026-12-02.md) sets out, for the proof seat, the localized route to the uniform relative floor as an exact inequality chain: whitening, three-block tents, 3⁴ windows and four local lemmas. It adds measurements at the hardest known field: the window-weighting correction ε ≈ 0.31, an ε-free reformulation with threshold about 0.25, and patch floors that do not depend on position. The localized bound is about 0.47–0.53: marginal at c = ½, viable at c = 0.4. The brief asks which c the downstream argument needs. This is floating-point numerics, not a certificate.
+
 ## November 29 — VOL14-D3L background-uniform covariant locality, and reviews 19–21
 
 **VOL14-D3L exact integer replay PASS.** The local replay passes, and the `-O` run is byte-identical. Rebuilding D1's curvature reconstruction S and D2's stencil K *without cancellation* gives background-independent envelopes for the covariant reference operator H_ref(U) at every tree-gauge background:
