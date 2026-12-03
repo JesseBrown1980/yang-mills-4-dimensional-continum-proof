@@ -1,0 +1,40 @@
+name: YM4 VOL14 D2S signed square certificates
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d2s_signed_square_floor.py'
+      - 'tests/ym4_vol14d3l_covariant_locality.py'
+      - 'docs/certificate-atlas/*VOL14D2S*'
+      - '.github/workflows/ym4-vol14d2s-signed-square-certificates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Plaquette split, flat floor and weighted torus certificates (integers only)
+        run: |
+          set -euo pipefail
+          mkdir -p build/ym4-vol14d2s
+          D=docs/certificate-atlas
+          DATA="$D/DATA-YM4-VOL14D2S-FLAT-FLOOR-20261203.txt.gz $D/DATA-YM4-VOL14D2S-TORUS-T11-10-20261203.txt.gz"
+          # -E -s instead of -I: the checker imports the tracked D3L stencil from tests/, which -I would drop from sys.path.
+          python3 -E -s -B tests/ym4_vol14d2s_signed_square_floor.py $DATA > build/ym4-vol14d2s/receipt.hbp
+          python3 -O -E -s -B tests/ym4_vol14d2s_signed_square_floor.py $DATA > build/ym4-vol14d2s/replay.hbp
+          cmp build/ym4-vol14d2s/receipt.hbp build/ym4-vol14d2s/replay.hbp
+          cmp build/ym4-vol14d2s/receipt.hbp $D/YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp
+          cmp build/ym4-vol14d2s/receipt.hbp $D/EXPECTED-YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp
+          sha256sum tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py $DATA build/ym4-vol14d2s/receipt.hbp
+          cat build/ym4-vol14d2s/receipt.hbp
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d2s-exact-receipt
+          path: build/ym4-vol14d2s/
+          if-no-files-found: error

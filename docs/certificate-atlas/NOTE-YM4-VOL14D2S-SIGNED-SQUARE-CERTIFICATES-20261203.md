@@ -11,7 +11,12 @@ The background (nonflat) operator, the D3 relative floor and all continuum gates
 ## 1. What is certified
 
 1. **Floor.** H|_Z ≥ 1/40 in the Euclidean metric of Z. D1 certified 1/105. The true infinite-volume floor is 0.032644, at the corner of the Brillouin zone.
-2. **Weighted locality.** TORUS_CLAIM
+2. **Weighted locality.** On every periodic torus, for every centre block y, with W = t^dist(·, y) and t = 11/10:
+
+  Re⟨z, W H W⁻¹ z⟩ ≥ (1/80)·‖z‖²  for all z ∈ Z.
+
+   So ‖W H⁻¹ W⁻¹‖ ≤ 80, and every block of H⁻¹ obeys ‖H⁻¹_{XY}‖ ≤ 80·(10/11)^dist(X,Y). For comparison, D2 has rate ln(65/64) ≈ 0.0155 and weighted inverse 220. D2S has rate ln(11/10) ≈ 0.0953, 6.1 times faster, and weighted inverse 80.
+3. **Covariance (corollary).** D2 bounds the weighted norm of T P by t·√13 for any range-one weight ratio t; that is a cancellation-free bound and holds for every weight. With it, ‖W C W⁻¹‖ ≤ 80·13·(11/10)² < 1259 for C = T H⁻¹ T*, so ‖C_{xy}‖ ≤ 1259·(10/11)^dist. D2's bound is 3000·(64/65)^dist.
 
 ## 2. The certificate: plaquettes grouped into squares
 
@@ -42,7 +47,7 @@ and positivity of the 30 pieces (6 planes × 5 patterns) gives Re(W H W⁻¹) �
 |---|---|
 | plaquette split vs D3L's flat H | exact, 33 offsets, 81 plaquettes per plane |
 | floor data (23 × 28920 integers, scale 2¹⁶) | 6/6 pieces PSD, **H on Z ≥ 1/40** |
-| weighted data, t = 11/10 | TORUS_ROW |
+| weighted torus data (t = 11/10, 23 × 28920 integers, scale 2¹⁷) | 30/30 pieces PSD (6 planes × 5 patterns), **Re(W H W⁻¹) ≥ 1/80** |
 | PSD method | fixed-point Cholesky with `isqrt` and floor division, then a diagonally dominant remainder with nonnegative slack |
 
 The data were produced outside the proof tree by floating-point optimization: L-BFGS on the squared negative part over the affine set of corrections. Nothing in the data is trusted beyond the exact checks.
@@ -52,17 +57,21 @@ The data were produced outside the proof tree by floating-point optimization: L-
 | quantity | before | D2S |
 |---|---|---|
 | flat floor on Z | 1/105 (D1) | **1/40** |
-| flat weighted rate per coarse step | ln(65/64) ≈ 0.0155 (D2) | TORUS_RATE |
-| flat weighted inverse bound | 220 at t = 65/64 (D2) | TORUS_INV |
+| flat weighted rate per coarse step | ln(65/64) ≈ 0.0155 (D2) | **ln(11/10) ≈ 0.0953** |
+| flat weighted inverse bound | 220 at t = 65/64 (D2) | **80 at t = 11/10** |
+| flat covariance prefactor | 3000 (D2) | **< 1259** |
 
-Floating-point search at the same square structure (review 35) shows how far it reaches:
+The floating-point search at the same square structure ([review 35](../../reviews/35-SIGNED-SQUARE-CERTIFICATE-SEARCH-2026-12-03.md)) shows how far it reaches:
 - the floor certificate exists up to m = 0.032, essentially the true floor 0.032644;
-- at t = 11/10, each of the 8 directional weight classes separately admits a certificate at m = 0.02.
+- at t = 11/10, each of the 8 directional weight classes separately admits a certificate at m = 0.02, with full split freedom;
+- with shared diagonal corrections across all five patterns, m = 1/80 is reached; m = 1/60 stalls at a smallest eigenvalue of about −2.7·10⁻⁴.
+
+More split freedom would raise the weighted floor, at the cost of more data. One example is redistributing the edge blocks among the six squares that contain them, which is compatible with the patterns because every square containing an edge sees the same weight along it.
 
 ## 5. Scope and what stays open
 
 - **Flat only.** The covariant correction K_U − K₀ is of order cδ·‖K‖, far larger than the floor, so these certificates do not transfer to backgrounds by perturbation. Background-uniform locality still rests on D3L/D3N's cancellation-free envelopes. Review 34 explains why signed treatment is the missing ingredient there.
-- **Data size.** Each data file holds 23 symmetric 240 × 240 integer blocks, about 0.7 MB gzipped.
+- **Data size.** Each data file holds 23 symmetric 240 × 240 integer blocks: 0.70 MB (floor) and 0.80 MB (weighted) gzipped. Replay takes about 15 minutes per run in pure Python.
 - **Still OPEN:** the D3 relative floor, a signed background-uniform locality certificate, the multiscale use, human review and the continuum.
 
-[Integer checker](../../tests/ym4_vol14d2s_signed_square_floor.py) · [frozen receipt](YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp) · [expectations](EXPECTED-YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp) · [D1 note](NOTE-YM4-VOL14D1-TREE-GAUGE-20261124.md) · [D2 note](NOTE-YM4-VOL14D2-WEIGHTED-LOCALITY-20261125.md) · [D3L note](NOTE-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.md) · [review 34](../../reviews/34-WHERE-THE-LOCALITY-RATE-IS-LOST-2026-12-03.md).
+[Integer checker](../../tests/ym4_vol14d2s_signed_square_floor.py) · [frozen receipt](YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp) · [expectations](EXPECTED-YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp) · [D1 note](NOTE-YM4-VOL14D1-TREE-GAUGE-20261124.md) · [D2 note](NOTE-YM4-VOL14D2-WEIGHTED-LOCALITY-20261125.md) · [D3L note](NOTE-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.md) · [review 34](../../reviews/34-WHERE-THE-LOCALITY-RATE-IS-LOST-2026-12-03.md) · [review 35](../../reviews/35-SIGNED-SQUARE-CERTIFICATE-SEARCH-2026-12-03.md).
