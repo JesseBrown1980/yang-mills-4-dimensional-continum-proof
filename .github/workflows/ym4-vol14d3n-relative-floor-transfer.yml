@@ -1,0 +1,37 @@
+name: YM4 VOL14 D3N relative-floor transfer
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d3n_relative_floor_transfer.py'
+      - 'tests/ym4_vol14d3l_covariant_locality.py'
+      - 'docs/certificate-atlas/*VOL14D3N*'
+      - '.github/workflows/ym4-vol14d3n-relative-floor-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: t-uniform envelope and relative-floor transfer arithmetic
+        run: |
+          set -euo pipefail
+          mkdir -p build/ym4-vol14d3n
+          # -E -s instead of -I: the checker imports the tracked D3L stencil from tests/, which -I would drop from sys.path.
+          python3 -E -s -B tests/ym4_vol14d3n_relative_floor_transfer.py > build/ym4-vol14d3n/receipt.hbp
+          python3 -O -E -s -B tests/ym4_vol14d3n_relative_floor_transfer.py > build/ym4-vol14d3n/replay.hbp
+          cmp build/ym4-vol14d3n/receipt.hbp build/ym4-vol14d3n/replay.hbp
+          cmp build/ym4-vol14d3n/receipt.hbp docs/certificate-atlas/YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.hbp
+          cmp build/ym4-vol14d3n/receipt.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.hbp
+          sha256sum tests/ym4_vol14d3n_relative_floor_transfer.py tests/ym4_vol14d3l_covariant_locality.py build/ym4-vol14d3n/receipt.hbp
+          cat build/ym4-vol14d3n/receipt.hbp
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3n-exact-receipt
+          path: build/ym4-vol14d3n/
+          if-no-files-found: error
