@@ -106,6 +106,48 @@ def external_one_cube_exact_rational():
           "|4D_WILSON_WEIGHT=NOT_DERIVED|continuum_mass_gap=OPEN|json=0")
 
 
+VOL14_DRAFT_CHECKED = (
+    "YM4-VOL14-A", "YM4-VOL14-C", "YM4-VOL14-D1", "YM4-VOL14-D2",
+    "YM4-VOL14-D2S", "YM4-VOL14-D3A", "YM4-VOL14-D3B", "YM4-VOL14-D3C",
+    "YM4-VOL14-D3D", "YM4-VOL14-D3E", "YM4-VOL14-D3F", "YM4-VOL14-D3G",
+    "YM4-VOL14-D3H", "YM4-VOL14-D3L", "YM4-VOL14-D3M")
+VOL14_NODES = VOL14_DRAFT_CHECKED + ("YM4-VOL14-D3N",)
+VOL14_SOURCES = (
+    "NOTE-YM4-VOL14-GAUSSIAN-BLOCKING-20261124.md",
+    "NOTE-YM4-VOL14C-SYMMETRIC-PATH-BLOCKING-20261124.md",
+    "NOTE-YM4-VOL14D1-TREE-GAUGE-20261124.md",
+    "NOTE-YM4-VOL14D2-WEIGHTED-LOCALITY-20261125.md",
+    "NOTE-YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.md",
+    "NOTE-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.md",
+    "NOTE-YM4-VOL14D3M-FACE-FACTOR-20261129.md",
+    "NOTE-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.md",
+    "YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.hbp",
+    "YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.hbp",
+    "ym4_vol14d2s_signed_square_floor.py",
+    "ym4_vol14d3n_relative_floor_transfer.py",
+    "38-TRANSPORTED-SQUARE-CORRECTIONS-AND-RESIDUAL-GAUGE-2026-12-03.md",
+)
+
+
+def well_formed_markup(text):
+    # Every '<' opens a tag and every '&' opens an entity; otherwise the
+    # standalone SVG stops parsing as XML (bare '<=' broke it 2026-11-22).
+    i = text.find("<")
+    while i >= 0:
+        require(i + 1 < len(text) and (text[i + 1].isalpha()
+                                       or text[i + 1] in "/!?"),
+                "bare_less_than_in_markup")
+        i = text.find("<", i + 1)
+    i = text.find("&")
+    while i >= 0:
+        j = text.find(";", i)
+        name = text[i + 1:j] if j > i else ""
+        require(name in ("amp", "lt", "gt", "quot", "apos")
+                or (name.startswith("#") and name[1:].isdigit()),
+                "bare_ampersand_in_markup")
+        i = text.find("&", i + 1)
+
+
 def hbp_nodes(text):
     rows = {}
     for line in text.splitlines():
@@ -125,7 +167,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 120, "atlas_expected_nodes")
+    require(len(rows) == 136, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -198,6 +240,11 @@ def hbp_nodes(text):
             "external_fluid_not_original_SU2_proof")
     require(rows["YM4-Q10"]["status"] == "OPEN",
             "continuum_gap_must_remain_open")
+    for uid in VOL14_DRAFT_CHECKED:
+        require(rows[uid]["status"] == "DRAFT_CHECKED",
+                "VOL14_single_scale_result_premature_promotion_" + uid)
+    require(rows["YM4-VOL14-D3N"]["status"] == "CONDITIONAL",
+            "VOL14_D3N_uniform_relative_floor_is_OPEN")
     return rows
 
 
@@ -301,7 +348,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 120,
+    require(page.count('<article class="entry" id="') == 136,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -341,9 +388,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 120' in manifest
-            and '"resource_files": 558' in manifest
-            and '"pr_events": 107' in manifest,
+    require('"curated_records": 136' in manifest
+            and '"resource_files": 708' in manifest
+            and '"pr_events": 152' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -514,6 +561,18 @@ def atlas_provenance():
     require("YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp" in manifest
             and "PREDICT-YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp" in manifest,
             "VOL12_frozen_sources")
+    for uid in VOL14_NODES:
+        require(page.count('href="#' + uid + '"') >= 12, "VOL14_camera_" + uid)
+        require(overview.count('href="index.html#' + uid + '"') == 4,
+                "VOL14_overview_" + uid)
+    for artifact in VOL14_SOURCES:
+        require(artifact in manifest, "VOL14_source_not_pinned_" + artifact)
+    require("|D3N=CONDITIONAL|" in hbp and "|relative_floor_D3=OPEN|" in hbp
+            and "|background_uniform_signed_locality=OPEN|" in hbp
+            and "|kappa_le=2592/2303|" in hbp
+            and "|multiscale=OPEN|external_human_review=OPEN|"
+            "11_original_gates=OPEN|" in hbp, "VOL14_scope_boundary")
+    well_formed_markup(overview)
     require("first_neutral_Wilson_weight_fixed_L2=FINITE_PASS"
             in hbp and "uniform_volume_Wilson_weight=OPEN" in hbp,
             "fixed_volume_vs_continuum_scope_mismatch")
@@ -599,6 +658,12 @@ def atlas_provenance():
                     "id=YM4-VOL11-JOINT|status=FINITE_PASS"),
         hbp.replace("id=YM4-VOL11-AUDIT|status=DRAFT_CHECKED",
                     "id=YM4-VOL11-AUDIT|status=FINITE_PASS"),
+        hbp.replace("id=YM4-VOL14-D3N|status=CONDITIONAL",
+                    "id=YM4-VOL14-D3N|status=FINITE_PASS"),
+        hbp.replace("id=YM4-VOL14-D2S|status=DRAFT_CHECKED",
+                    "id=YM4-VOL14-D2S|status=FINITE_PASS"),
+        hbp.replace("id=YM4-VOL14-D3M|status=DRAFT_CHECKED",
+                    "id=YM4-VOL14-D3M|status=FINITE_PASS"),
     ):
         try:
             hbp_nodes(bad)
@@ -609,12 +674,16 @@ def atlas_provenance():
             verify_no_runtime_code(bad)
         except ValueError:
             failures += 1
-    require(failures == 28, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=120|open_gates=11|external_leads=22"
+    try:
+        well_formed_markup(overview.replace("&lt;=9/500", "<=9/500"))
+    except ValueError:
+        failures += 1
+    require(failures == 32, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=136|open_gates=11|external_leads=22"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=120|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=28_REJECTED"
+          "|script_free=YES|source_cards=136|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=32_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
