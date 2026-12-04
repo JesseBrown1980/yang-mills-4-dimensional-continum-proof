@@ -1,6 +1,10 @@
 # Changelog and archived README
 
-*Moved here from README.md on 24 November 2026. Only the original title line, "Yang–Mills Four-Dimensional Continuum Proof", was replaced by this header; every following line is byte-identical to the README it replaces. Newest entries first. The status tables below are dated snapshots; the current status is in [README.md](README.md) and [PROBLEM.md](PROBLEM.md).*
+*Moved here from README.md on 24 November 2026. Only the original title line, "Yang–Mills Four-Dimensional Continuum Proof", was replaced by this header; apart from the navigation section added on 4 December 2026 directly below, every following line is byte-identical to the README it replaces. Newest entries first. The status tables below are dated snapshots; the current status is in [README.md](README.md) and [PROBLEM.md](PROBLEM.md).*
+
+## After November 24, 2026 — where to find the dated history
+
+Entries after the archive date live in the dated sections of [README.md](README.md) and of the [atlas guide](docs/certificate-atlas/README.md). In order: VOL14-A and VOL14-C (Nov 24); VOL14-D1 and D2 (Nov 24–25); VOL14-D3A–D3H with AI reviews 06–18 (Nov 26–29); VOL14-D3L and D3M with reviews 19–22 (Nov 29–30); reviews 23–32 on the uniform relative floor (Nov 29 – Dec 2); VOL14-D3N and VOL14-D2S with reviews 34–38 (Dec 3–4); atlas registration of the 16 VOL14 nodes (Dec 4, PR #163). The archived README below is unchanged.
 
 ## November 22, 2026 — VOL11 original SU(2) separated Wilson plaquette joint acceptance
 
