@@ -1,3 +1,7 @@
+## December 4 — VOL14 blocking line (16 nodes)
+
+[Open the live 4D atlas](https://raw.githack.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/main/docs/certificate-atlas/index.html). Every camera view now carries a **VOL14** box (blue: draft-checked; amber: conditional) with the sixteen nodes VOL14-A, VOL14-C, D1, D2, D2S, D3A–D3H, D3L, D3M and D3N; each of the four overview panels links to all of them, and each node opens a source card pinned to commit `54a5015`. Inventory: **136 nodes, 708 indexed sources, 152 PR records**. The four-panel [overview](overview.svg) parses as XML again (a bare `<` in a VOL05 tooltip had truncated it since November 22). Multiscale control and all eleven continuum gates remain OPEN.
+
 ## November 24 — VOL12 unconditional periodic bad-star and island bound
 
 [Proof](NOTE-YM4-VOL12-CHESSBOARD-BAD-STAR-CLUSTERS-20261124.md) · [checker](../../tests/ym4_su2_vol12_chessboard_clusters.py) · [prediction](PREDICT-YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp) · [receipt](YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp) · [merged PR #119](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/119).

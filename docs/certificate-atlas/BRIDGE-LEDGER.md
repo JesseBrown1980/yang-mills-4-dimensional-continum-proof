@@ -1,3 +1,19 @@
+## December 4 — VOL14 blocking line registered (16 nodes) · multiscale gates unchanged
+
+Notes: [VOL14-A](NOTE-YM4-VOL14-GAUSSIAN-BLOCKING-20261124.md) · [VOL14-C](NOTE-YM4-VOL14C-SYMMETRIC-PATH-BLOCKING-20261124.md) · [D1](NOTE-YM4-VOL14D1-TREE-GAUGE-20261124.md) · [D2](NOTE-YM4-VOL14D2-WEIGHTED-LOCALITY-20261125.md) · [D2S](NOTE-YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.md) · [D3A](NOTE-YM4-VOL14D3A-COVARIANT-FACE-20261126.md)–[D3H](NOTE-YM4-VOL14D3H-COVARIANT-CHARGED-REPLAY-20261129.md) · [D3L](NOTE-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.md) · [D3M](NOTE-YM4-VOL14D3M-FACE-FACTOR-20261129.md) · [D3N](NOTE-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.md). Merged through PRs #122–#162; reviews 06–38 in [`reviews/`](../../reviews/).
+
+The sixteen nodes YM4-VOL14-A … YM4-VOL14-D3N are indexed in all twelve camera views and the four overview panels. They supply **single-scale ingredients** for one blocking step of the multiscale program behind the OPEN nodes YM4-27 (weak-coupling all-scale RG) and YM4-Q08 (physical-cube RG contraction along the tuning):
+
+| Ingredient | Status in the atlas | What is still missing |
+|---|---|---|
+| Nonlinear blocking map (VOL14-C) with scale-zero VOL12 calibration | DRAFT_CHECKED (AI review 06) | identification with Bałaban's averaging; site reflection positivity; effective-action recursion |
+| Flat tree-gauge floors and locality: D1 (1/105), D2 (rate ln(65/64)), D2S (1/40; rate ln(11/10)) | DRAFT_CHECKED (D2S: no independent review yet) | these are flat-operator results; the background versions are the D3 rows below |
+| Covariant D3 interface (D3A–D3H) | DRAFT_CHECKED (AI reviews 10–18) | charged-sector inertia; uniform non-Abelian coercivity |
+| Background-uniform covariant locality of H_ref at plaquette angle ≤ 1/30 (D3L + D3M, κ ≤ 2592/2303, weighted floor > 1/3000) | DRAFT_CHECKED (AI reviews 21–22) | external human review |
+| Relative-floor transfer: any uniform ρ > 0 gives locality of H_aug (D3N) | CONDITIONAL | the uniform relative floor H_aug ⪰ ρ·H_ref and the off-block bound β (both OPEN) |
+
+Floating-point research in reviews 23–38 (localized relative floor, square certificates at backgrounds, the residual-gauge-covariant transport rule) is exploratory and is **not** registered as certificates. External human mathematical review of every VOL14 note, the uniform relative floor, a signed background-uniform locality rate, the multiscale RG, and all eleven continuum gates (YM4-Q01–YM4-Q11) remain **OPEN**. Pinned source commit: [`54a5015`](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/54a5015ad005ef841b418a27bb3d58894f660170).
+
 ## November 24 — VOL12 unconditional periodic bad-star and island bound
 
 [Proof](NOTE-YM4-VOL12-CHESSBOARD-BAD-STAR-CLUSTERS-20261124.md) · [checker](../../tests/ym4_su2_vol12_chessboard_clusters.py) · [prediction](PREDICT-YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp) · [receipt](YM4-VOL12-CHESSBOARD-CLUSTERS-20261124.hbp) · [merged PR #119](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/119).
