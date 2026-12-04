@@ -573,6 +573,16 @@ def atlas_provenance():
             and "|multiscale=OPEN|external_human_review=OPEN|"
             "11_original_gates=OPEN|" in hbp, "VOL14_scope_boundary")
     well_formed_markup(overview)
+    # Nodes outside the 3D projection live in one tidy tray per view, never
+    # as loose overlays inside the plot area (fixed 2026-12-04).
+    tray = '<g role="group" aria-label="Certificate tracks outside the 3D projection"'
+    require(page.count(tray) == 12 and overview.count(tray) == 4
+            and 'class="wg09-updates"' not in page, "certificate_tray_layout")
+    for uid in VOL14_NODES + ("YM4-WT01", "YM4-WG09-ORDER", "YM4-VOL01",
+                              "YM4-VOL12-E", "EXT-NS-CELL"):
+        for chunk in page.split(tray)[1:]:
+            require('href="#' + uid + '"' in chunk.split("</g>")[0],
+                    "tray_node_missing_" + uid)
     require("first_neutral_Wilson_weight_fixed_L2=FINITE_PASS"
             in hbp and "uniform_volume_Wilson_weight=OPEN" in hbp,
             "fixed_volume_vs_continuum_scope_mismatch")
@@ -675,7 +685,8 @@ def atlas_provenance():
         except ValueError:
             failures += 1
     try:
-        well_formed_markup(overview.replace("&lt;=9/500", "<=9/500"))
+        well_formed_markup(overview.replace(
+            "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
     require(failures == 32, "negative_scope_controls_not_enforced")
