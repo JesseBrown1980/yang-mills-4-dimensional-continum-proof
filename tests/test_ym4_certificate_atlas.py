@@ -389,7 +389,7 @@ def atlas_provenance():
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
     require('"curated_records": 136' in manifest
-            and '"resource_files": 708' in manifest
+            and '"resource_files": 709' in manifest
             and '"pr_events": 152' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")

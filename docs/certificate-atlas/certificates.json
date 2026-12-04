@@ -82,7 +82,7 @@
   "summary": {
     "curated_records": 136,
     "physical_gap_claims": 0,
-    "resource_files": 708,
+    "resource_files": 709,
     "pr_events": 152,
     "review_receipts": 310,
     "status_counts": {
@@ -95,7 +95,7 @@
       "HOLD": 2,
       "CANDIDATE": 22
     },
-    "linked_resources": 708,
+    "linked_resources": 709,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 32,
@@ -9136,6 +9136,14 @@
       "kind": "audit",
       "origin": "AI_RESEARCH_REVIEWS_06_38",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/54a5015ad005ef841b418a27bb3d58894f660170/reviews/38-TRANSPORTED-SQUARE-CORRECTIONS-AND-RESIDUAL-GAUGE-2026-12-03.md"
+    },
+    {
+      "path": "docs/certificate-atlas/PREDICT-YM4-WILSON-SU2-LOCAL-TRANSFER-20261121.hbp",
+      "blob": "26cfd4a66e41466a94b59867ee3ad87fd906fd75",
+      "ref": "466200be791bcb991bfb6db7021a32d6a769fd21",
+      "kind": "prediction",
+      "origin": "merged_WT_WC_WV_WG01_WG09",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/466200be791bcb991bfb6db7021a32d6a769fd21/docs/certificate-atlas/PREDICT-YM4-WILSON-SU2-LOCAL-TRANSFER-20261121.hbp"
     }
   ],
   "pr_events": [

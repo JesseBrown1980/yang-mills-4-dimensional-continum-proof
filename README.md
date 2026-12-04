@@ -10,7 +10,7 @@ Current status, corrections and the November 2026 external landscape: **[PROBLEM
 
 ![Four-panel 4D certificate atlas](docs/certificate-atlas/overview.svg)
 
-Main inventory: **136 source-linked proof nodes, 708 evidence resources, 152 PR records, 12 camera views**, including the merged VOL14 blocking line (16 nodes, registered December 4). Eleven continuum obligations remain OPEN.
+Main inventory: **136 source-linked proof nodes, 709 evidence resources, 152 PR records, 12 camera views**, including the merged VOL14 blocking line (16 nodes, registered December 4). Eleven continuum obligations remain OPEN.
 
 **[▶ OPEN THE COMPANION FINITE S₃ CERTIFICATE ATLAS](https://raw.githack.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/main/docs/certificate-atlas/atlas-current-20261120.html)** · [Finite Yang–Mills repository](https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C). The finite Wilson acceptance and 4D continuous SU(2) research are separately scoped.
 
