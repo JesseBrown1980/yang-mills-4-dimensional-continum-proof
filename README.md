@@ -167,7 +167,7 @@ python3 -I -B scripts/check_docs_integrity.py       # Markdown control character
 python3 -B tests/test_exact_su2_4d.py               # one check, about 0.1 s
 ```
 
-On two cores the full run takes about 30 minutes (55 runs): about 14 minutes for the 39 test and VOL03–VOL12 runs (24 November 2026) plus about 16 minutes for the 16 VOL14 receipt replays (4 December 2026), 13.5 of them for D2S; `test_k_step_locality.py` alone takes about 6–10 minutes. CI runs the same suite unfiltered on every push to `main` and nightly (`.github/workflows/ym4-run-all-nightly.yml`). The other workflows are path-filtered per track.
+The full run has 56 runs, including the 16 VOL14 receipt replays added on 4 December 2026; it took 28 minutes in the hosted nightly that day (11 of them for the D2S replay) and about 30 minutes on two local cores; `test_k_step_locality.py` alone takes about 6–10 minutes. CI runs the same suite unfiltered on every push to `main` and nightly (`.github/workflows/ym4-run-all-nightly.yml`). The other workflows are path-filtered per track.
 
 ## Repository map
 
