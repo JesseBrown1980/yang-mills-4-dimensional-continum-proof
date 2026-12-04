@@ -1,8 +1,24 @@
 # Yang–Mills in four dimensions: problem, scope, and proof status
 
-**Updated November 24, 2026: a status block for November 11–22 and corrections to two rows of the November 11 table. The rest of the November 11 text is unchanged. Official continuum existence and mass-gap claim: OPEN.**
+**Updated December 4, 2026: a status block for the VOL14 blocking line (November 24 – December 3), above the November 24 block. The rest of the text is unchanged. Official continuum existence and mass-gap claim: OPEN.**
 
 This repository contains derived finite-lattice results, exact computational controls and a one-scale blocking construction. None of these alone constructs an interacting continuum four-dimensional quantum Yang–Mills theory or proves a positive *physical* mass gap. Read every claim under the hypotheses in its linked note.
+
+## Status update, December 4, 2026
+
+**Added since November 24: the VOL14 blocking line.** These are ingredients of *one* blocking step at small field (every relevant plaquette angle ≤ 1/30, block side b = 3). None controls more than one scale, so none bears on the uniform multiscale problem (YM4-04) beyond supplying single-step estimates. All eleven continuum obligations remain OPEN. Details and source cards: [atlas ledger entry](docs/certificate-atlas/BRIDGE-LEDGER.md).
+
+| Track | Result | Regime | Status |
+|---|---|---|---|
+| VOL14-A, VOL14-C | Gaussian screening of blocking maps; a symmetric nonlinear SU(2) path-average map with link-reflection pullback and small-field derivative bounds | Linearized (A); small field, b = 3 (C) | Derivations with exact checkers; AI review of VOL14-C. Not identified with Bałaban's averaging operation; site reflection positivity OPEN |
+| VOL14-D1, D2, D2S | Flat tree-gauge Hessian on the constrained slice: floor 1/105 (D1) and 1/40 (D2S); weighted locality at rate ln(65/64) (D2) and ln(11/10) (D2S) | Identity background | Exact integer certificates with frozen receipts. D2S has no independent review yet |
+| VOL14-D3A–D3H | Covariant face coordinates, uniform constraint right inverse, signed curvature and face cancellation, exact face chart, rational stationary witnesses, neutral-sector floor, charged first-jet replay | Small field | Derivations and exact checkers, AI reviews 10–18. Charged-sector inertia and uniform non-Abelian coercivity OPEN |
+| VOL14-D3L, D3M | Covariance decay of the covariant reference Hessian, uniform over backgrounds: weighted floor > 1/3000 at t = 201/200 and 257/256, with face factor κ ≤ 2592/2303 | Small field | AI-written proof candidate with exact checkers; AI reviews 21–22; no human review |
+| VOL14-D3N | If H_aug ⪰ ρ·H_ref uniformly for some ρ > 0, the background Hessian has background-uniform covariance decay at a rate of order √ρ (any ρ > 0 suffices; ½ is not needed) | Small field | CONDITIONAL. The uniform relative floor and the off-block bound are OPEN |
+
+**Not certificates.** Reviews 23–38 are floating-point research toward the uniform relative floor and a signed background-uniform locality rate (localized floor viable at c = 0.4; square certificates at backgrounds; a residual-gauge-covariant transport rule). They are not proofs.
+
+**Review status.** All VOL14 notes are AI-written. Independent reviews are by AI assistants, not human referees (YM4-08: OPEN).
 
 ## Status update, November 24, 2026
 

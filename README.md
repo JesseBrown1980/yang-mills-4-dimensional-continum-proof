@@ -151,22 +151,23 @@ Notes elsewhere in the repository use older labels: DERIVED, MEASURED, PASS, ACC
 | VOL07 | A uniform block covariance rate implies a uniform transfer gap | — | CONDITIONAL; the hypothesis is the open mass-gap rate (MG) | standard clustering ⇔ gap | [note](docs/certificate-atlas/NOTE-YM4-VOL07-PHYSICAL-BLOCK-GAP-CRITERION-20261122.md) |
 | VOL08–VOL11 | Plaquette deficit ≤ R(β) = 1/β + (4/(3β)) log(1536 β^{3/2}) uniformly in volume; good- and bad-star bounds; factorization on plaquette-disjoint links | **weak coupling, one lattice scale** | PROOF-WRITTEN, COMPUTED arithmetic; joint bad-island bound OPEN | Bałaban (large fields), Chatterjee 2016 | [VOL09](docs/certificate-atlas/NOTE-YM4-VOL09-PERIODIC-GOOD-STAR-FREQUENCY-20261122.md), [VOL11](docs/certificate-atlas/NOTE-YM4-VOL11-SEPARATED-DEFECTS-20261122.md) |
 | **VOL12** | Unconditional bounds for **every** set: μ(S ⊆ bad stars) ≤ ρ⋆^\|S\|, with ρ⋆ = 6·1536·e^{3/4}β^{3/2}e^{−βε/64}; island tail ≤ 72^{m−1}ρ⋆^m; ρ⋆ ≤ 18⁻³ gives 18^{−m−2} | **weak coupling, one lattice scale; even L ≥ 4** | PROOF-WRITTEN (AI-written, awaiting human review), COMPUTED geometry and fixtures | chessboard estimates (Fröhlich–Lieb 1978; Fröhlich–Israel–Lieb–Simon 1978) | [note](docs/certificate-atlas/NOTE-YM4-VOL12-CHESSBOARD-BAD-STAR-CLUSTERS-20261124.md) · `tests/ym4_su2_vol12_chessboard_clusters.py` |
+| **VOL14** | One blocking step at small field: the VOL14-C nonlinear SU(2) path-average map; exact flat tree-gauge floors 1/105 (D1) and 1/40 (D2S) and flat weighted locality (D2; D2S at rate ln(11/10)); background-uniform covariant locality of the reference Hessian (D3L with D3M's κ ≤ 2592/2303); D3N: any uniform relative floor ρ > 0 would give locality of the background Hessian | **small field (plaquette angle ≤ 1/30), b = 3, one blocking step** | PROOF-WRITTEN (AI-written; AI-reviewed except VOL14-A, D2S, D3N), COMPUTED (exact checkers, frozen receipts); D3N CONDITIONAL; the uniform relative floor is OPEN | Bałaban (propagators 1984; averaging operations 1985); Combes–Thomas (1973) | [D3L](docs/certificate-atlas/NOTE-YM4-VOL14D3L-COVARIANT-LOCALITY-20261129.md), [D3M](docs/certificate-atlas/NOTE-YM4-VOL14D3M-FACE-FACTOR-20261129.md), [D2S](docs/certificate-atlas/NOTE-YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203.md), [D3N](docs/certificate-atlas/NOTE-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.md) · [atlas ledger](docs/certificate-atlas/BRIDGE-LEDGER.md) |
 | YM4-06A | S₃ flat sectors on the 3-torus (21 orbits); lock cost min(8, 3L_min) | finite group, structure only | PROOF-WRITTEN, COMPUTED | Burnside counting | [note](docs/NOTE-YM4-06A-GLOBAL-LOCK-20261110.md) |
 | YM4-05B | Cantor-27 surrogate update | **not Yang–Mills** | computational experiment only | — | [note](docs/NOTE-YM4-05B-CANTOR27-20261107.md) |
 | YM4-04 … 08 | Uniform multiscale control as β(a) → ∞; continuum limit and OS reconstruction; physical mass gap; all compact simple groups; external audit | — | **OPEN** | Bałaban 1984–89; Magnen–Rivasseau–Sénéor 1993 | [obligation ledger](docs/PROOF_OBLIGATIONS.md) |
 
-**Where the real difficulty is.** Every volume-uniform estimate above, VOL12 included, holds either at strong coupling or at a single lattice scale. A physical mass gap needs control across the roughly β-many scales between the lattice spacing and the confinement length. That is the open uniform clustering rate (MG), which is also the hypothesis of VOL07.
+**Where the real difficulty is.** Every volume-uniform estimate above, VOL12 and VOL14 included, holds either at strong coupling or at a single lattice scale. A physical mass gap needs control across the roughly β-many scales between the lattice spacing and the confinement length. That is the open uniform clustering rate (MG), which is also the hypothesis of VOL07.
 
 ## Reproduce
 
 ```bash
-bash scripts/run_all_tests.sh                       # every tests/test_*.py, plus every VOL checker against its receipt
+bash scripts/run_all_tests.sh                       # every tests/test_*.py, plus every VOL03–VOL14 checker against its receipt
 python3 -I -B scripts/no_float_gate.py .            # integer-only static gate
 python3 -I -B scripts/check_docs_integrity.py       # Markdown control characters and relative links
 python3 -B tests/test_exact_su2_4d.py               # one check, about 0.1 s
 ```
 
-On two cores the full run took about 14 minutes (39 runs, 24 November 2026); `test_k_step_locality.py` alone takes about 6–10 minutes. CI runs the same suite unfiltered on every push to `main` and nightly (`.github/workflows/ym4-run-all-nightly.yml`). The other workflows are path-filtered per track.
+The full run has 56 runs, including the 16 VOL14 receipt replays added on 4 December 2026; it took 28 minutes in the hosted nightly that day (11 of them for the D2S replay) and about 30 minutes on two local cores; `test_k_step_locality.py` alone takes about 6–10 minutes. CI runs the same suite unfiltered on every push to `main` and nightly (`.github/workflows/ym4-run-all-nightly.yml`). The other workflows are path-filtered per track.
 
 ## Repository map
 

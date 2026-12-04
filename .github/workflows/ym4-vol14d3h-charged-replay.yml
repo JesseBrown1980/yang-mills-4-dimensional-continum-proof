@@ -2,6 +2,8 @@ name: YM4 VOL14 D3H charged reconstruction
 on:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * 1"
 permissions:
   contents: read
 concurrency:
