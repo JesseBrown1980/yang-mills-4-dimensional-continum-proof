@@ -10,7 +10,7 @@ For each D3F fixture and each of the 128 translation characters k of the primiti
 
 **Theorem (checked).** For every k and both fixtures, the Hermitian form of 2·H_aug − H_ref is positive definite on V_k. In the free coordinates of §4 it is at least 2⁻⁷ = 1/128 times the identity. Hence H_aug − ½·H_ref ≻ 0 on every charged tangent space T_k.
 
-Together with D3G's neutral bound H_aug ⪰ (1739/1800)·H_ref, the second variation at both fixtures satisfies H_aug ⪰ ½·H_ref on the whole tangent space of the constrained, gauge-fixed problem. This is D3H's next gate 2: "certify all 256 charged representatives at c = 1/2", here with an exact positive-definite factorization, a certified residual and explicit coefficient enclosures.
+The neutral–charged cross terms vanish identically. The global U(1) conjugation that rotates j and k by π fixes the Abelian fixture, the coarse target and the neutral multipliers, and reverses the sign of every charged coordinate (D3G §4). So H_aug, H_ref and the constraint set are block diagonal in the neutral/charged split. Together with the neutral bound H_aug ⪰ (1739/1800)·H_ref that D3H derives from D3G-A at the same fixtures, the second variation at both fixtures satisfies H_aug ⪰ ½·H_ref on the whole tangent space of the constrained, gauge-fixed problem. This is D3H's next gate 2: "certify all 256 charged representatives at c = 1/2", here with an exact positive-definite factorization, a certified residual and explicit coefficient enclosures.
 
 ## 2. What is assembled
 
@@ -20,7 +20,7 @@ Everything follows D3H's conventions, which D3H checks modulo two primes against
 - **H_aug.** Each plaquette adds its mixed Wilson Hessian −(c + d)/2.
 - **Multiplier term.** Each of the 8 coarse faces adds −μ·(a·h − b·g)/(2I). The coefficients come from the face's 10,473 ordered path pairs, and μ is the face gradient divided by |V|².
 - **Bloch fold.** Every coefficient is stored with the cell offset d between its two covering links, and M_k = Σ_d T_d·χ_k(d), with χ_k(d) = I^(d₀k₀ + 2d₁k₁ + d₂k₂ + d₃k₃).
-- **Size.** At δ = 1/36 there are 12,312 H_ref and 251,704 H_aug offset coefficients; at δ = 1/30, {ASM30}.
+- **Size.** At δ = 1/36 there are 12,312 H_ref and 251,704 H_aug offset coefficients; at δ = 1/30, the same counts.
 
 ## 3. Arithmetic
 
@@ -31,7 +31,7 @@ Every quantity is a complex ball (x, y, r) of Python integers at scale 2^P, P = 
 - **Inverses (8 face norms, 8 pivots per sector).** With m = ⌊√(x² + y²)⌋ > r, the error is |1/b − 1/b̂| ≤ r·2^{2P}/((m − r)·m) ulps, plus 3.
 - **Exact steps.** Sums and the phases ±1, ±I are exact.
 - **Rounding to the certificate.** The Hermitian part is rounded to scale 2^Q, Q = 48, with the radius rounded up plus one.
-- **Sizes reached.** The largest coefficient radius after assembly is {MAXRAD} ulps at 2⁻⁸⁰, about 1.6·10⁻¹⁹. The largest row radius sum of a certified 960 × 960 matrix is 1920 ulps at 2⁻⁴⁸, about 6.8·10⁻¹².
+- **Sizes reached.** The largest coefficient radius after assembly is 192,142 ulps at 2⁻⁸⁰, about 1.6·10⁻¹⁹. The largest row radius sum of a certified 960 × 960 matrix is 1920 ulps at 2⁻⁴⁸, about 6.8·10⁻¹².
 
 ## 4. Tangent coordinates
 
@@ -62,11 +62,14 @@ The true embedded matrix lies in the enclosure, so 2H_aug − H_ref ⪰ 2⁻⁷ 
 | charged sectors certified | **128 / 128** | **128 / 128** |
 | complex / real dimension | 480 / 960 | 480 / 960 |
 | certified margin of 2H_aug − H_ref | 1/128 | 1/128 |
-| H_ref / H_aug offset coefficients | 12,312 / 251,704 | {ASM30} |
-| largest row radius at 2⁻⁴⁸ | {RAD36} | {RAD30} |
-| least diagonal slack (units of 2⁻⁸⁰) | {SL36} | {SL30} |
+| H_ref / H_aug offset coefficients | 12,312 / 251,704 | 12,312 / 251,704 |
+| largest coefficient radius after assembly (ulps at 2⁻⁸⁰) | 192,096 | 192,142 |
+| largest row radius sum at 2⁻⁴⁸ | 1920 | 1920 |
+| least diagonal slack (units of 2⁻⁸⁰) | 9,444,729,121,873,585,113,677 at k = (2,0,2,2) | 9,444,729,099,522,611,876,243 at k = (2,1,2,2) |
 
-Each sector takes about 35 s in pure Python, almost all of it in the Cholesky. The hosted workflow splits the 256 sectors over 32 cells. Each cell takes 4 sectors from each fixture, re-assembles both fixtures, and checks that its assembly rows equal the frozen expectations. The fan-in requires each of the 256 (fixture, character) keys exactly once, every row PASS, and the frozen matrix digests of {NANCH} anchor sectors.
+Each sector takes about 35 s in pure Python, almost all of it in the Cholesky. The hosted workflow splits the 256 sectors over 32 cells. Each cell takes 4 sectors from each fixture and re-assembles both fixtures. The fan-in requires every cell's assembly rows to equal the frozen expectations, each of the 256 (fixture, character) keys exactly once, every row PASS, and the frozen matrix digest of every one of the 256 sectors (the expectation file pins all 256 SHA-256 digests of the rounded integer matrices A, so the hosted run is an exact reproduction, not a sampled one).
+
+The slack is dominated by the gap between the Cholesky shift and the certified margin: (σ − τ)·S = 2⁷³ = 9,444,732,965,739,290,427,392 in these units. The rounding residual of L·Lᵀ, its off-diagonal sum and the enclosure radii use at most 3.87·10¹⁵ of it, about 4·10⁻⁷ of the gap. So the arithmetic is far from tight. What fixes the margin 1/128 is the choice of σ and τ, not the precision.
 
 **Cross-check (not part of the certificate).** In a floating-point eigensolve of the integer midpoints, λ_min(2H_aug − H_ref) is 0.084105 at k = (0,0,0,0) and 0.106164 at (1,1,0,0) for δ = 1/36. Review 19's ball computation gives 0.084104 and 0.106179 (4× its certified lower bound for H_aug − ½·H_ref, whose shift was half the estimate). The weakest sectors of the generalized pencil, (1,1,0,0) and (3,1,0,0), are review 18's.
 
