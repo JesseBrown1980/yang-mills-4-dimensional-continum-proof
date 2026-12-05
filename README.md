@@ -28,6 +28,15 @@ Three different kinds of review are easy to confuse. This page keeps them apart.
 
 Status labels on this page never count AI verification as acceptance.
 
+## December 5 — VOL14-D3I: charged inertia at the D3F fixtures (H_aug ≻ ½·H_ref on all 256 charged sectors)
+
+**AI-authored integer certificate (proof seat). Local replay of all 256 sectors PASS; hosted 32-cell replay and independent review pending.** At both D3F rational Abelian fixtures (δ = 1/36, 1/30) and for every one of the 128 translation characters, the Hermitian form of 2·H_aug − H_ref is certified ⪰ 1/128 on a 480-dimensional complex superspace of the charged tangent space T_k. So H_aug − ½·H_ref ≻ 0 on every charged sector, which closes D3H's next gate 2. D3H's neutral bound (1739/1800, from D3G-A) and the U(1) block splitting then give H_aug ⪰ ½·H_ref on the whole tangent space at both fixtures. The method:
+- every coefficient (the plaquette jets, and the face multiplier term over 10,473 path pairs per face) is assembled as an integer complex ball at 2⁻⁸⁰ from D3F's stereographic links;
+- the result is Bloch-folded with exact phases and reduced to free coordinates through e₋ face pivots that are structurally zero elsewhere, so no ball-arithmetic implication of the e₊ constraints is used;
+- each 960 × 960 real embedding is proved by a fixed-point Cholesky of A − 2⁻⁶ with a diagonally dominant remainder that absorbs every enclosure radius.
+
+The expectation file pins all 256 matrix digests, so the hosted run is an exact reproduction. **Fixtures only:** the transfer to the exact stationary point (an integer Krawczyk, D3J), the uniform D3 relative floor over backgrounds and the continuum remain OPEN. [Derivation](docs/certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md) · [expectations](docs/certificate-atlas/EXPECTED-YM4-VOL14D3I-CHARGED-INERTIA-20261205.hbp) · [integer checker](tests/ym4_vol14d3i_charged_inertia.py) · [fan-in](tests/ym4_vol14d3i_fan_in.py). Interactive graph inventory unchanged.
+
 ## December 3 — VOL14-D2S: signed square certificates (flat floor 1/40, weighted rate 6× D2)
 
 **AI-authored derivation (proof seat) with an exact integer checker and certificate data. Local replay PASS, plain and `-O` byte-identical; hosted replay and independent review pending.** For the flat b = 3 operator H on Z, the plaquettes of each coordinate plane group into 2 × 2 block squares. This gives an exact split H = Σ τ(Q_p^K) into positive pieces, verified against D3L's flat H at all 33 offsets. Moving positivity between overlapping squares through diagonal-block corrections, with the last correction taken as the exact remainder, yields integer-checked certificates:

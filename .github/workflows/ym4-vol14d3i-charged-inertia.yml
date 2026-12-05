@@ -1,0 +1,99 @@
+name: YM4 VOL14 D3I charged inertia
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d3i_charged_inertia.py'
+      - 'tests/ym4_vol14d3i_fan_in.py'
+      - 'tests/ym4_vol14d3h_charged_replay.py'
+      - 'docs/certificate-atlas/*VOL14D3I*'
+      - 'docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt'
+      - '.github/workflows/ym4-vol14d3i-charged-inertia.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: d3i-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  cell:
+    name: Charged inertia cell ${{ matrix.cell }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer ball assembly and fixed-point Cholesky certificates for this cell's sectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p d3i-cell
+          git rev-parse HEAD > d3i-cell/COMMIT.hbp
+          fixture=docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt
+          sha256sum "$fixture" tests/ym4_vol14d3i_charged_inertia.py tests/ym4_vol14d3h_charged_replay.py tests/ym4_vol14d3i_fan_in.py docs/certificate-atlas/EXPECTED-YM4-VOL14D3I-CHARGED-INERTIA-20261205.hbp > d3i-cell/SOURCE.sha256
+          # -E -s instead of -I: the checker imports D3H's tracked geometry from tests/, which -I would drop from sys.path.
+          python3 -E -s -B tests/ym4_vol14d3i_charged_inertia.py "$fixture" "$CELL" 32 | tee d3i-cell/RUN.log
+          grep -Fx "D3I_CELL_PASS|cell=$CELL|cells=32|c=1/2|scope=CHARGED_SECTORS_AT_D3F_FIXTURES" d3i-cell/RUN.log
+          grep -E '^(D3I|D3I_ASSEMBLED)\|' d3i-cell/RUN.log > d3i-cell/ROWS.hbp
+          test "$(grep -c '^D3I|' d3i-cell/ROWS.hbp)" -eq 8
+          test "$(grep -c '^D3I_ASSEMBLED|' d3i-cell/ROWS.hbp)" -eq 2
+          (cd d3i-cell && sha256sum COMMIT.hbp SOURCE.sha256 RUN.log ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3i-cell-${{ matrix.cell }}
+          path: d3i-cell/
+          if-no-files-found: error
+          retention-days: 30
+  fan-in:
+    name: D3I all-32 source and coverage fan-in
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: d3i-cell-*
+          path: d3i-in
+          merge-multiple: false
+      - name: Verify all 256 sector certificates, assembly rows and frozen digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          test "$(find d3i-in -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 32
+          mkdir -p d3i-sealed
+          for i in $(seq 0 31); do
+            d="d3i-in/d3i-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCE.sha256"
+            grep -Fx "D3I_CELL_PASS|cell=$i|cells=32|c=1/2|scope=CHARGED_SECTORS_AT_D3F_FIXTURES" "$d/RUN.log"
+            cat "$d/ROWS.hbp" >> d3i-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o d3i-sealed/ROWS.hbp d3i-sealed/ROWS.hbp
+          python3 -E -s -B tests/ym4_vol14d3i_fan_in.py d3i-sealed/ROWS.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3I-CHARGED-INERTIA-20261205.hbp | tee d3i-sealed/VERDICT.hbp
+          (cd d3i-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3i-sealed
+          path: d3i-sealed/
+          if-no-files-found: error
+          retention-days: 30
