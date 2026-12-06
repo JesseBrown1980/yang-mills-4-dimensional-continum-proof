@@ -88,6 +88,6 @@ They are then composed with D3K's sparse transported columns plus the four rank-
 - **Checker:** `tests/ym4_vol14d3o_fixture_haug_floor.py`. It uses integers only and imports D2S's basis and plaquette split, D3L's stencil, and D3K's balls, fixtures and rows. Run it as `python3 -E -s -B tests/ym4_vol14d3o_fixture_haug_floor.py CELL 24`; there is one square per cell, and cell 0 also runs the self-tests.
 - **Fan-in:** `tests/ym4_vol14d3o_fan_in.py`.
 - **Workflow:** `.github/workflows/ym4-vol14d3o-fixture-haug-floor.yml`, with 24 cells, a fan-in and a weekly schedule.
-- **Corrections:** `DATA-YM4-VOL14D3O-HAUG-CORRECTIONS-T11-10-20261206.txt.gz`, SHA-256 {DATA_SHA}. It was produced outside the proof tree from review 44's two-class fit, and nothing in it is trusted beyond the exact checks.
+- **Corrections:** `DATA-YM4-VOL14D3O-HAUG-CORRECTIONS-T11-10-20261206.txt.gz`, SHA-256 ae017a8040ce62056dc9b0786e564f22208b9925e0378aaab980e9efbdb874e4. It was produced outside the proof tree from review 44's two-class fit, and nothing in it is trusted beyond the exact checks.
 - **Expected receipt:** `EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp`, which pins all 240 integer matrix digests and least slacks.
 - **Fixtures:** `FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt`, unchanged.

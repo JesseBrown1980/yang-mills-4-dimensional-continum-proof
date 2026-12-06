@@ -47,7 +47,7 @@ jobs:
             tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py > d3o-cell/SOURCE.sha256
           # -E -s instead of -I: the checker imports D2S's basis, D3L's stencil and D3K's balls and rows from tests/, which -I would drop from sys.path.
           python3 -E -s -B tests/ym4_vol14d3o_fixture_haug_floor.py "$CELL" 24 | tee d3o-cell/RUN.log
-          grep -Eq "^D3O_CELL\|cell=$CELL\|cells=24\|squares=24\|patterns=5\|t=11/10\|m=1/150\|classes=2\|cholesky_shift=2\^-15\|data_sha256={DATA_SHA}\|json=0$" d3o-cell/RUN.log
+          grep -Eq "^D3O_CELL\|cell=$CELL\|cells=24\|squares=24\|patterns=5\|t=11/10\|m=1/150\|classes=2\|cholesky_shift=2\^-15\|data_sha256=ae017a8040ce62056dc9b0786e564f22208b9925e0378aaab980e9efbdb874e4\|json=0$" d3o-cell/RUN.log
           grep -E '^(D3O_PIECE|D3O_FLAT_SELFTEST|D3O_REF_SELFTEST)\|' d3o-cell/RUN.log > d3o-cell/ROWS.hbp
           test "$(grep -c '^D3O_PIECE|' d3o-cell/ROWS.hbp)" -eq 10
           (cd d3o-cell && sha256sum COMMIT.hbp SOURCE.sha256 RUN.log ROWS.hbp > SHA256SUMS)

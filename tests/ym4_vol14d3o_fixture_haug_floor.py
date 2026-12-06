@@ -48,7 +48,7 @@ from ym4_vol14d3k_fixture_square_floor import (bmul, badd, bneg, bconj, bint, bf
                                                fixtures, flat_field, digest)
 
 DATA = "DATA-YM4-VOL14D3O-HAUG-CORRECTIONS-T11-10-20261206.txt.gz"
-DATA_SHA = "{DATA_SHA}"   # corrections, produced outside the proof tree from review 44's two-class fit
+DATA_SHA = "ae017a8040ce62056dc9b0786e564f22208b9925e0378aaab980e9efbdb874e4"   # corrections, produced outside the proof tree from review 44's two-class fit
 Q = 48
 CHOL = 32
 SHIFT_BITS = 15
