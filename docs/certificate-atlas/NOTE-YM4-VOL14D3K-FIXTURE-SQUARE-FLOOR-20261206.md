@@ -1,6 +1,6 @@
 # VOL14-D3K — exact weighted square floor of H_ref at the D3F fixtures: Re(W H_ref W⁻¹) ⪰ 1/150 at t = 11/10
 
-**Status:** AI-authored integer certificate (Claude, proof seat, December 6). Local replay of all 240 pieces: {LOCAL}. The hosted replay is this PR's 24-cell workflow plus fan-in. Independent mathematical review is pending.
+**Status:** AI-authored integer certificate (Claude, proof seat, December 6). Local replay of all 240 pieces: PASS, 240/240 pieces in four cells, with the fan-in byte-identical to the expected receipt. The hosted replay is this PR's 24-cell workflow plus fan-in. Independent mathematical review is pending.
 
 **Scope:** the covariant reference operator H_ref at the two D3F rational Abelian fixtures (δ = 1/30 and 1/36). This is the exact fixture check that review 39 (§8.1) and the second cloud seat's track A asked for: it converts the floating-point square certificates of reviews 39 and 42 into an integer certificate at two fields. Nothing here is uniform over backgrounds, and there is no continuum or mass-gap statement.
 
@@ -60,7 +60,17 @@ Every quantity is a complex ball (x, y, r) of Python integers at scale 2^P, P = 
 
 ## 5. Results
 
-{RESULTS}
+**All 240 pieces are certified.** Every integer matrix passes D3I's fixed-point Cholesky of A − 2⁻¹⁴·I with a diagonally dominant remainder. There are 120 neutral 960 × 960 matrices and 120 real 1920 × 1920 embeddings of the charged blocks. Each digest is pinned in the expected receipt. The local fan-in prints
+
+```
+D3K_FAN_IN|pieces=240/240|psd=240/240|fixtures=2|block_classes=2|planes=6|patterns=5|sectors=neutral,charged|flat_selftest=PASS|least_slack_bits=65|json=0
+```
+
+**Slack.** The least diagonal-dominance slack is at least 2⁶⁴ at scale 2⁸⁰, that is ≥ 2⁻¹⁶ in every row of every piece. It is the same for all 240 pieces because the design fixes it: the residual diagonal is about σ·S, and the requirement removes S·(τ + row radius) plus the off-diagonal remainder, with τ = σ/2. So the slack does not measure the margin. The margin is the smallest eigenvalue, about 1.06·10⁻⁴ (see the cross-checks), against the shift σ = 6.1·10⁻⁵.
+
+**Enclosures.** {RADII}
+
+**Cost.** The local replay ran as four cells of six squares, each about 65 minutes on one core, so about 11 minutes per square. The five charged factorizations of size 1920 dominate. The hosted workflow runs one square per cell.
 
 **Cross-checks (floating point, not part of the certificate):**
 - An independent floating-point construction of the same split pieces reproduces review 42's block Gram matrices to 2·10⁻¹⁵.
