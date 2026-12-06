@@ -28,6 +28,19 @@ Three different kinds of review are easy to confuse. This page keeps them apart.
 
 Status labels on this page never count AI verification as acceptance.
 
+## December 6 — VOL14-D3O: exact weighted square floor of H_aug at the D3F fixtures (Re(W H_aug W⁻¹) ⪰ 1/150 at t = 11/10)
+
+**AI-authored integer certificate (proof seat). Local replay of all 240 pieces PASS; hosted 24-cell replay and independent review pending.** At both D3F rational Abelian fixtures (δ = 1/30, 1/36), on every periodic coarse torus the fixture tiles and for every centre y, Re(W H_aug W⁻¹) ⪰ 1/150 on Z with W = (11/10)^dist(·, y). Here H_aug is D3I's augmented Hessian, including the plaquette Wilson Hessians and the face multiplier term. So ‖W H_aug⁻¹ W⁻¹‖ ≤ 150: locality of the augmented Hessian at the fixtures, at D3K's floor and rate. That was the gate D3K's scope line left NOT_CLAIMED. It is the exact version of review 44. The method:
+- **Gradient-attributed multipliers.** Each 2 × 2 block square carries the plaquettes of its plane plus the share of each of its four faces' multipliers that its own plaquettes generate. This split is exact.
+- **Closed forms at an Abelian background, one coefficient per plaquette or path pair.** Neutral: Re(α)(Σσa)². Charged: Re(α)Σ|w|² + 2 Re Σ_{k<k′} α w̄_k w_{k′}. Here α = conj(U_p) for a plaquette (cos θ·|curl|² plus the magnetic moment), and α = i·λ·conj(V̄P)/(den·|V|²) for each of the 10,473 path pairs of a face. Everything is assembled in complex balls at 2⁻⁸⁰ and composed with D3K's transported columns.
+- **Corrections indexed by block class (the fixture's flux sign).** Neutral corrections are real; charged corrections are Hermitian D_c + i·D_s, with the 24th corner the exact remainder. All 240 pieces (2 fixtures × 2 block classes × 6 planes × 5 patterns × 2 sectors) are proved by D3K's fixed-point Cholesky of A − 2⁻¹⁵.
+
+**Self-tests.**
+- At the flat field the H_aug form equals the Gram of D2S's integer plaquette rows on all six planes.
+- At the δ = 1/30 fixture the link-space route reproduces D3K's row Gram of H_ref.
+
+The expectation file pins all 240 matrix digests. **Fixtures only:** the exact stationary point (D3J), a floor uniform over admissible backgrounds, which needs flux-odd corrections (review 44), YM4-27S/27 and the continuum remain OPEN. [Derivation](docs/certificate-atlas/NOTE-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.md) · [expectations](docs/certificate-atlas/EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp) · [integer checker](tests/ym4_vol14d3o_fixture_haug_floor.py) · [fan-in](tests/ym4_vol14d3o_fan_in.py). Interactive graph inventory unchanged.
+
 ## December 6 — VOL14-D3K: exact weighted square floor of H_ref at the D3F fixtures (Re(W H_ref W⁻¹) ⪰ 1/150 at t = 11/10)
 
 **AI-authored integer certificate (proof seat). Local replay of all 240 pieces PASS (diagonal-dominance slack ≥ 2⁻¹⁶ in every row); hosted 24-cell replay and independent review pending.** At both D3F rational Abelian fixtures (δ = 1/30, 1/36), on every periodic coarse torus the fixture tiles and for every centre y, Re(W H_ref W⁻¹) ⪰ 1/150 on the block space Z with W = (11/10)^dist(·, y). So H_ref⁻¹ decays at rate ln(11/10) ≈ 0.095 per coarse step with weighted inverse ≤ 150: the same rate as the flat certificate D2S, about 19× faster than the uniform D3L + D3M bound. This converts the floating-point square certificates of reviews 39 and 42 into an exact check at two fields (the "review 39 fixture check"). The method:

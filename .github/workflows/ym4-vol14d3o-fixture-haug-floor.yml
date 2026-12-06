@@ -1,0 +1,102 @@
+name: YM4 VOL14 D3O fixture H_aug square floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d3o_fixture_haug_floor.py'
+      - 'tests/ym4_vol14d3o_fan_in.py'
+      - 'tests/ym4_vol14d3k_fixture_square_floor.py'
+      - 'tests/ym4_vol14d2s_signed_square_floor.py'
+      - 'tests/ym4_vol14d3l_covariant_locality.py'
+      - 'docs/certificate-atlas/*VOL14D3O*'
+      - 'docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt'
+      - '.github/workflows/ym4-vol14d3o-fixture-haug-floor.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: "47 9 * * 3"
+permissions:
+  contents: read
+concurrency:
+  group: d3o-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  cell:
+    name: H_aug square-floor cell ${{ matrix.cell }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer ball construction and fixed-point Cholesky certificates for this cell's square
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p d3o-cell
+          git rev-parse HEAD > d3o-cell/COMMIT.hbp
+          sha256sum docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt \
+            docs/certificate-atlas/DATA-YM4-VOL14D3O-HAUG-CORRECTIONS-T11-10-20261206.txt.gz \
+            docs/certificate-atlas/EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp \
+            tests/ym4_vol14d3o_fixture_haug_floor.py tests/ym4_vol14d3o_fan_in.py tests/ym4_vol14d3k_fixture_square_floor.py \
+            tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py > d3o-cell/SOURCE.sha256
+          # -E -s instead of -I: the checker imports D2S's basis, D3L's stencil and D3K's balls and rows from tests/, which -I would drop from sys.path.
+          python3 -E -s -B tests/ym4_vol14d3o_fixture_haug_floor.py "$CELL" 24 | tee d3o-cell/RUN.log
+          grep -Eq "^D3O_CELL\|cell=$CELL\|cells=24\|squares=24\|patterns=5\|t=11/10\|m=1/150\|classes=2\|cholesky_shift=2\^-15\|data_sha256=ae017a8040ce62056dc9b0786e564f22208b9925e0378aaab980e9efbdb874e4\|json=0$" d3o-cell/RUN.log
+          grep -E '^(D3O_PIECE|D3O_FLAT_SELFTEST|D3O_REF_SELFTEST)\|' d3o-cell/RUN.log > d3o-cell/ROWS.hbp
+          test "$(grep -c '^D3O_PIECE|' d3o-cell/ROWS.hbp)" -eq 10
+          (cd d3o-cell && sha256sum COMMIT.hbp SOURCE.sha256 RUN.log ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3o-cell-${{ matrix.cell }}
+          path: d3o-cell/
+          if-no-files-found: error
+          retention-days: 30
+  fan-in:
+    name: D3O all-24 source and coverage fan-in
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: d3o-cell-*
+          path: d3o-in
+          merge-multiple: false
+      - name: Verify all 240 piece certificates against the frozen digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          test "$(find d3o-in -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 24
+          mkdir -p d3o-sealed
+          for i in $(seq 0 23); do
+            d="d3o-in/d3o-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCE.sha256"
+            cat "$d/ROWS.hbp" >> d3o-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o d3o-sealed/ROWS.hbp d3o-sealed/ROWS.hbp
+          python3 -E -s -B tests/ym4_vol14d3o_fan_in.py d3o-sealed/ROWS.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp | tee d3o-sealed/VERDICT.hbp
+          (cd d3o-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3o-sealed
+          path: d3o-sealed/
+          if-no-files-found: error
+          retention-days: 30
