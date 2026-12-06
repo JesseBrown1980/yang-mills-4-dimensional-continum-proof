@@ -383,15 +383,14 @@ def piece(Gm, pi, sg, base, corr, dden, charged, cnum, cden):
     Are = [[0] * n for unused in range(n)]
     Aim = [[0] * n for unused in range(n)]
     rad = [[0] * n for unused in range(n)]
-    members = [(p, u) for p in range(6) for u in range(4)]
     for u in range(4):
         cl = (base + loc[u][1]) % 2
         for v in range(4):
             k = abs(sg[0] * (loc[v][i] - loc[u][i]) + sg[1] * (loc[v][j] - loc[u][j]))
             w = cnum[k]
             if u == v:
-                Dr = corr[cl, "Dc" if charged else "Dn", members.index((pi, u))]
-                Di = corr[cl, "Ds", members.index((pi, u))] if charged else None
+                Dr = corr[cl, "Dc" if charged else "Dn", (pi, u)]
+                Di = corr[cl, "Ds", (pi, u)] if charged else None
             for r in range(N_Z):
                 a = u * N_Z + r
                 Ga = Gm[a]
