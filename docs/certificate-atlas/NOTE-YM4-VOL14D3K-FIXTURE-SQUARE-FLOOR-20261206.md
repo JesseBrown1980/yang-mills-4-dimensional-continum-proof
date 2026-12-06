@@ -68,7 +68,7 @@ D3K_FAN_IN|pieces=240/240|psd=240/240|fixtures=2|block_classes=2|planes=6|patter
 
 **Slack.** The least diagonal-dominance slack is at least 2⁶⁴ at scale 2⁸⁰, that is ≥ 2⁻¹⁶ in every row of every piece. It is the same for all 240 pieces because the design fixes it: the residual diagonal is about σ·S, and the requirement removes S·(τ + row radius) plus the off-diagonal remainder, with τ = σ/2. So the slack does not measure the margin. The margin is the smallest eigenvalue, about 1.06·10⁻⁴ (see the cross-checks), against the shift σ = 6.1·10⁻⁵.
 
-**Enclosures.** {RADII}
+**Enclosures.** The largest radius of a constrained plaquette-row coefficient is 37,763 ulps of 2⁻⁸⁰ (≈ 3.1·10⁻²⁰) at δ = 1/30 and 36,081 ulps (≈ 3.0·10⁻²⁰) at δ = 1/36. After the Gram and the rounding to 2⁻⁴⁸, the largest row radius of a piece is 2880 ulps of 2⁻⁴⁸ (≈ 1.0·10⁻¹¹) in the neutral sector and 5760 ulps (≈ 2.0·10⁻¹¹) in the charged real embedding, at both fixtures. These were measured on the (1,1) pattern, which carries the largest weights. All of them are negligible against τ = 2⁻¹⁵ ≈ 3.1·10⁻⁵.
 
 **Cost.** The local replay ran as four cells of six squares, each about 65 minutes on one core, so about 11 minutes per square. The five charged factorizations of size 1920 dominate. The hosted workflow runs one square per cell.
 
