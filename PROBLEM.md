@@ -1,8 +1,16 @@
 # Yang–Mills in four dimensions: problem, scope, and proof status
 
-**Updated December 4, 2026: a status block for the VOL14 blocking line (November 24 – December 3), above the November 24 block. The rest of the text is unchanged. Official continuum existence and mass-gap claim: OPEN.**
+**Updated December 5, 2026: a rebaseline block above the December 4 block. The rest of the text is unchanged. Mass gap: OPEN. Continuum existence: reported externally (not proved or reviewed in this repository).**
 
 This repository contains derived finite-lattice results, exact computational controls and a one-scale blocking construction. None of these alone constructs an interacting continuum four-dimensional quantum Yang–Mills theory or proves a positive *physical* mass gap. Read every claim under the hypotheses in its linked note.
+
+## Status update, December 5, 2026 — rebaseline
+
+**Existence is imported.** The Yang–Mills working group's [assessment](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/README.md) (10 November 2026) states that OpenAI's Lean submission proves that a relativistic QFT satisfying the Wightman axioms can be constructed as a scaling limit of 4D Wilson lattice gauge theory for any simple compact gauge group, and that it does not prove uniqueness of the infinite-volume limit or a mass gap. The atlas records this as an external import (YM4-29, YM4-Q09 EXTERNAL). This repository has not replayed the Lean package or matched its statements to its own SU(2) Wilson target.
+
+**The target is the mass gap (MG).** YM4-Q10 now states it as uniform exponential clustering of gauge-invariant local observables along the tuned Wilson sequence, uniform in spacing and volume. Critical OPEN inputs: YM4-Q07 (volume-uniform mixing), YM4-Q08 (RG contraction along the tuning), YM4-27S (one background-uniform blocking step: the uniform relative floor) and YM4-27 (the multiscale iteration). YM4-Q01–Q06 are now an optional finite-volume route, and YM4-Q11 is retired. [Ledger entry](docs/certificate-atlas/BRIDGE-LEDGER.md).
+
+**New since December 4.** VOL14-D3I: an exact integer certificate of H_aug ⪰ ½·H_ref at the two D3F fixtures, all 256 charged sectors (one fixture-level step toward YM4-27S, not a uniform floor). Reviews 39, 41 and 42 (floating point, not certificates) test shared square corrections for the uniform floor: smooth fields are covered once the training spans the curvature range; rough fields are not.
 
 ## Status update, December 4, 2026
 
