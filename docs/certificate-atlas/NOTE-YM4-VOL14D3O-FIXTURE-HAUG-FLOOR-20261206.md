@@ -77,7 +77,7 @@ D3O_FAN_IN|pieces=240/240|psd=240/240|fixtures=2|block_classes=2|planes=6|patter
 
 **Multiplier shares.** In the flux plane (0,1) every face share has magnitude 0.29980 (329632493867·2⁻⁴⁰ in the reference self-test). The shares of a face's two plane (0,1) squares carry equal signs for the direction-0 faces and opposite signs for the direction-1 faces, whose total multiplier is zero.
 
-**Enclosures.** {RADII}
+**Enclosures.** The largest ball radius of an assembled square form is 67,883 ulps of 2⁻⁸⁰ (≈ 5.6·10⁻²⁰) in the charged sector and 30,091 ulps (≈ 2.5·10⁻²⁰) in the neutral sector at δ = 1/30, and 64,220 and 29,291 ulps at δ = 1/36. After rounding to 2⁻⁴⁸, the largest row radius of a piece is 2880 ulps (≈ 1.0·10⁻¹¹) neutral and 5760 ulps (≈ 2.0·10⁻¹¹) charged, the same as in D3K. These were measured on the (1,1) pattern, which carries the largest weights. All of them are negligible against τ = 2⁻¹⁶ ≈ 1.5·10⁻⁵.
 
 **Cost.** The local replay ran as four cells of six squares, about 15 minutes per square on one core. The ten Cholesky factorizations dominate; the link-space assembly of a square takes about 14 seconds. The hosted workflow runs one square per cell.
 
