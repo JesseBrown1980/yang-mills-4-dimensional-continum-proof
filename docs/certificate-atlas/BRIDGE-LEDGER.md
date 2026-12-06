@@ -1,3 +1,16 @@
+## December 6 — VOL14-D3K and VOL14-D3O registered (140 nodes)
+
+Two fixture-level integer certificates join the VOL14 line, both DRAFT_CHECKED, hosted replay PASS, independent review pending:
+
+| Node | Statement (both D3F fixtures, t = 11/10, every torus the fixture tiles, every centre) | Inputs | PR |
+|---|---|---|---|
+| YM4-VOL14-D3K | Re(W H_ref W⁻¹) ⪰ 1/150, so ‖W H_ref⁻¹ W⁻¹‖ ≤ 150 | D2S, D3L, D3F | #172 |
+| YM4-VOL14-D3O | Re(W H_aug W⁻¹) ⪰ 1/150 for D3I's augmented Hessian, so ‖W H_aug⁻¹ W⁻¹‖ ≤ 150 | D3K, D3I, D3F | #174 |
+
+D3O is the exact version of AI research review 44, which is indexed too. It rests on two ingredients. First, each square carries the face-multiplier share its own plaquettes generate. Second, the charged corrections include a Hermitian part that is odd in the flux, indexed by block class. YM4-27S, the single background-uniform step, is unchanged in status (OPEN). Its text now records the fixture-level floors and review 44's finding that a uniform statement needs corrections whose odd part follows the flux.
+
+**Not claimed:** anything uniform over backgrounds, the exact stationary point (D3J), the multiscale step or the mass gap. The gate counts are unchanged: 3 critical OPEN, 6 optional OPEN, 1 external import, 1 retired.
+
 ## December 5 — gate rebaseline after the external existence assessment · VOL14-D3I registered (138 nodes)
 
 **Existence is an external import, not a result of this repository.** The Yang–Mills working group's [assessment of OpenAI's 27 October submission](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/README.md) (dated 10 November 2026, pinned at `319ecd5`) states: "this submission proves that a relativistic quantum field theory satisfying the Wightman axioms can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group. It does not prove that the infinite-volume limit is unique or that there is a mass gap." The committee was chosen by OpenAI, the 1,147-page informal manuscript is unpublished, and nothing here has replayed the Lean package or matched its theorem statements to this repository's SU(2) Wilson target. The atlas records the import and keeps that check visible.
