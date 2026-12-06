@@ -1,0 +1,101 @@
+name: YM4 VOL14 D3K fixture square floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d3k_fixture_square_floor.py'
+      - 'tests/ym4_vol14d3k_fan_in.py'
+      - 'tests/ym4_vol14d2s_signed_square_floor.py'
+      - 'tests/ym4_vol14d3l_covariant_locality.py'
+      - 'docs/certificate-atlas/*VOL14D3K*'
+      - 'docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt'
+      - '.github/workflows/ym4-vol14d3k-fixture-square-floor.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 2"
+permissions:
+  contents: read
+concurrency:
+  group: d3k-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  cell:
+    name: Square-floor cell ${{ matrix.cell }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer ball construction and fixed-point Cholesky certificates for this cell's square
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p d3k-cell
+          git rev-parse HEAD > d3k-cell/COMMIT.hbp
+          sha256sum docs/certificate-atlas/FIXTURE-YM4-VOL14D3F-RATIONAL-STAGGERED-20261126.txt \
+            docs/certificate-atlas/DATA-YM4-VOL14D3K-CORRECTIONS-T11-10-20261206.txt.gz \
+            docs/certificate-atlas/EXPECTED-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.hbp \
+            tests/ym4_vol14d3k_fixture_square_floor.py tests/ym4_vol14d3k_fan_in.py \
+            tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py > d3k-cell/SOURCE.sha256
+          # -E -s instead of -I: the checker imports D2S's basis and D3L's stencil from tests/, which -I would drop from sys.path.
+          python3 -E -s -B tests/ym4_vol14d3k_fixture_square_floor.py "$CELL" 24 | tee d3k-cell/RUN.log
+          grep -Eq "^D3K_CELL\|cell=$CELL\|cells=24\|squares=24\|patterns=5\|t=11/10\|m=1/150\|cholesky_shift=2\^-14\|data_sha256=459231003fbc2a71a0842fd2a4275a9d25b8981c1d2cfc2000877db5ca89c5c6\|json=0$" d3k-cell/RUN.log
+          grep -E '^(D3K_PIECE|D3K_FLAT_SELFTEST)\|' d3k-cell/RUN.log > d3k-cell/ROWS.hbp
+          test "$(grep -c '^D3K_PIECE|' d3k-cell/ROWS.hbp)" -eq 10
+          (cd d3k-cell && sha256sum COMMIT.hbp SOURCE.sha256 RUN.log ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3k-cell-${{ matrix.cell }}
+          path: d3k-cell/
+          if-no-files-found: error
+          retention-days: 30
+  fan-in:
+    name: D3K all-24 source and coverage fan-in
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: d3k-cell-*
+          path: d3k-in
+          merge-multiple: false
+      - name: Verify all 240 piece certificates against the frozen digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          test "$(find d3k-in -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 24
+          mkdir -p d3k-sealed
+          for i in $(seq 0 23); do
+            d="d3k-in/d3k-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCE.sha256"
+            cat "$d/ROWS.hbp" >> d3k-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o d3k-sealed/ROWS.hbp d3k-sealed/ROWS.hbp
+          python3 -E -s -B tests/ym4_vol14d3k_fan_in.py d3k-sealed/ROWS.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.hbp | tee d3k-sealed/VERDICT.hbp
+          (cd d3k-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3k-sealed
+          path: d3k-sealed/
+          if-no-files-found: error
+          retention-days: 30
