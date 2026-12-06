@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "2026-12-04",
+    "version": "2026-12-05",
     "title": "Four-dimensional continuous-SU(2) Yang–Mills certificate atlas",
     "graph_coordinates": "Ordinal navigation only; x,y,z are NOT physical measurements",
     "main_4d_commit": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
@@ -10,17 +10,17 @@
     "source_scope": "4D main + stacked PR #75-#80; finite S3 source atlas; Anaxia-research public reference",
     "live_preview": "https://raw.githack.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/main/docs/certificate-atlas/index.html",
     "finite_viewer": "https://raw.githack.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/main/docs/certificate-atlas/atlas-current-20261120.html",
-    "continuum_mass_gap": "OPEN",
+    "continuum_mass_gap": "OPEN (YM4-Q10, MG target); existence imported externally (YM4-29), not proved in this repository",
     "source_immutable": true,
     "search_date": "2026-11-21",
     "open_certificates": 11,
     "external_candidates": 22,
     "crossrepo_claim_status": "Finite and conditional certificates found; full continuum mass gap remains open",
-    "sources_last_checked": "2026-12-04",
+    "sources_last_checked": "2026-12-05",
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "54a5015ad005ef841b418a27bb3d58894f660170",
+    "latest_reconciled_main_commit": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -76,30 +76,53 @@
     "VOL12_odd_L": "OPEN",
     "VOL12_multiscale": "OPEN",
     "VOL12_external_human_review": "OPEN",
-    "vol14_blocking_line": "16 nodes YM4-VOL14-A..D3N: exact flat floors (D1 1/105, D2S 1/40), flat weighted locality (D2, D2S), covariant background-uniform locality of H_ref at plaquette angle <= 1/30 (D3L+D3M, AI-reviewed proof candidate), relative-floor transfer D3N CONDITIONAL; uniform relative floor, signed background-uniform locality, multiscale RG and all eleven continuum gates OPEN",
-    "overview_svg_xml_escape_fixed": "2026-12-04: four bare '<' in VOL05 titles escaped; the SVG had not parsed as XML since 2026-11-22"
+    "vol14_blocking_line": "17 nodes YM4-VOL14-A..D3N and D3I: exact flat floors (D1 1/105, D2S 1/40), flat weighted locality (D2, D2S), covariant background-uniform locality of H_ref at plaquette angle <= 1/30 (D3L+D3M, AI-reviewed proof candidate), relative-floor transfer D3N CONDITIONAL, fixture charged inertia D3I (H_aug >= H_ref/2 at the two D3F fixtures); uniform relative floor (YM4-27S), multiscale RG (YM4-27) and the MG target OPEN",
+    "overview_svg_xml_escape_fixed": "2026-12-04: four bare '<' in VOL05 titles escaped; the SVG had not parsed as XML since 2026-11-22",
+    "rebaseline_2026_12_05": "Existence imported: YM4-29 and YM4-Q09 EXTERNAL after the Yang-Mills working group's assessment of OpenAI's Lean construction (yang-mills-group/YM 319ecd5; not reviewed here; uniqueness and mass gap not proved there). YM4-Q10 restated as the MG target (uniform exponential clustering), OPEN. Critical OPEN gates: YM4-Q07, YM4-Q08, YM4-Q10. YM4-Q01..Q06 downgraded to an optional finite-volume route (still OPEN). YM4-Q11 RETIRED. YM4-27 split into the single step YM4-27S and the multiscale iteration YM4-27. EXT-OPENAI-LEAN CANDIDATE -> EXTERNAL."
   },
   "summary": {
-    "curated_records": 136,
+    "curated_records": 138,
     "physical_gap_claims": 0,
-    "resource_files": 709,
-    "pr_events": 152,
+    "resource_files": 720,
+    "pr_events": 160,
     "review_receipts": 310,
     "status_counts": {
       "FINITE_PASS": 30,
       "CONDITIONAL": 8,
-      "DRAFT_CHECKED": 50,
-      "OPEN": 16,
+      "DRAFT_CHECKED": 51,
+      "OPEN": 14,
+      "EXTERNAL": 9,
       "FINITE_S3": 2,
-      "EXTERNAL": 6,
       "HOLD": 2,
-      "CANDIDATE": 22
+      "RETIRED": 1,
+      "CANDIDATE": 21
     },
-    "linked_resources": 709,
+    "linked_resources": 720,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
-    "ai_research_reviews_indexed": 32,
-    "vol14_nodes": 16
+    "ai_research_reviews_indexed": 35,
+    "vol14_nodes": 17,
+    "gates": {
+      "critical_open": [
+        "YM4-Q07",
+        "YM4-Q08",
+        "YM4-Q10"
+      ],
+      "optional_open": [
+        "YM4-Q01",
+        "YM4-Q02",
+        "YM4-Q03",
+        "YM4-Q04",
+        "YM4-Q05",
+        "YM4-Q06"
+      ],
+      "external_import": [
+        "YM4-Q09"
+      ],
+      "retired": [
+        "YM4-Q11"
+      ]
+    }
   },
   "records": [
     {
@@ -708,17 +731,16 @@
     },
     {
       "id": "YM4-27",
-      "title": "Weak-coupling all-scale RG",
+      "title": "Weak-coupling all-scale RG: multiscale iteration",
       "status": "OPEN",
       "category": "continuum",
       "scope": "a->0, beta(a)->infinity",
-      "result": "Summable cross-cutoff errors and UV tuning",
+      "result": "Iterate the single-step contraction (YM4-27S) over all scales with summable cross-cutoff errors and UV tuning",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
       "ref": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
       "dependencies": [
-        "YM4-14",
-        "YM4-22"
+        "YM4-27S"
       ],
       "point": [
         9,
@@ -756,17 +778,16 @@
     },
     {
       "id": "YM4-29",
-      "title": "Nontrivial OS continuum construction",
-      "status": "OPEN",
-      "category": "continuum",
-      "scope": "4D interacting continuum",
-      "result": "OS/Wightman reconstruction with nontrivial fields",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
-      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
+      "title": "Nontrivial OS continuum construction (external import)",
+      "status": "EXTERNAL",
+      "category": "external",
+      "scope": "4D interacting continuum; imported from the Yang-Mills working group's assessment (10 November 2026) of OpenAI's Lean construction",
+      "result": "Reported, not reviewed here: a relativistic quantum field theory satisfying the Wightman axioms is constructed as a scaling limit of 4D Wilson lattice gauge theory for every simple compact gauge group (infinite volume through subsequential limits). The assessment states that uniqueness of the infinite-volume limit and the mass gap are not proved. The theorem-specification match to this repository's SU(2) Wilson target (EXT-OPENAI-VERIFY) is still to be done.",
+      "source": "https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/README.md",
+      "repository": "yang-mills-group/YM",
+      "ref": "319ecd5274241200b27bb5b143a59133fd670ea6",
       "dependencies": [
-        "YM4-27",
-        "YM4-28"
+        "EXT-OPENAI-LEAN"
       ],
       "point": [
         9,
@@ -1069,8 +1090,8 @@
       "id": "YM4-Q01",
       "title": "Sparse gauge-invariant character evaluator",
       "status": "OPEN",
-      "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "category": "optional_route",
+      "scope": "Optional finite-volume transfer/spectral route; not required by the MG target (YM4-Q10); downgraded 2026-12-05",
       "result": "Gauge-invariant spin-network basis, exact sparse Wilson action and Gauss-law tests",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1094,8 +1115,8 @@
       "id": "YM4-Q02",
       "title": "Exact SU(2) recoupling and Haar coefficients",
       "status": "OPEN",
-      "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "category": "optional_route",
+      "scope": "Optional finite-volume transfer/spectral route; not required by the MG target (YM4-Q10); downgraded 2026-12-05",
       "result": "General exact positive representation coefficient and Wilson network moment proof",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1119,8 +1140,8 @@
       "id": "YM4-Q03",
       "title": "Forest-gauge to physical-sector equivalence",
       "status": "OPEN",
-      "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "category": "optional_route",
+      "scope": "Optional finite-volume transfer/spectral route; not required by the MG target (YM4-Q10); downgraded 2026-12-05",
       "result": "Certified external forest-gauge-to-periodic physical OS map",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1143,8 +1164,8 @@
       "id": "YM4-Q04",
       "title": "Computed original 4D Wilson transfer moments",
       "status": "OPEN",
-      "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "category": "optional_route",
+      "scope": "Optional finite-volume transfer/spectral route; not required by the MG target (YM4-Q10); downgraded 2026-12-05",
       "result": "Enclosed normalized physical Wilson Gram, T^2/T^4 moments and vacuum level",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1167,8 +1188,8 @@
       "id": "YM4-Q05",
       "title": "Original first excited SU(2) Wilson weight",
       "status": "OPEN",
-      "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "category": "optional_route",
+      "scope": "Optional finite-volume transfer/spectral route; not required by the MG target (YM4-Q10); downgraded 2026-12-05",
       "result": "Certified first physical excited overlap, not a vacuum projector bound",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1192,8 +1213,8 @@
       "id": "YM4-Q06",
       "title": "Efficient relative Fourier-tail certificate",
       "status": "OPEN",
-      "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "category": "optional_route",
+      "scope": "Optional finite-volume transfer/spectral route; not required by the MG target (YM4-Q10); downgraded 2026-12-05",
       "result": "Character-sparse relative truncation with usable rank and vacuum control",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1217,7 +1238,7 @@
       "title": "Weak-coupling volume-uniform mixing",
       "status": "OPEN",
       "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "scope": "Critical continuum gate for the MG target; original continuous SU(2) Wilson scaling limit at weak coupling",
       "result": "Exponential correlation decay uniform in growing physical volume",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1241,7 +1262,7 @@
       "title": "Physical-cube RG contraction along tuning",
       "status": "OPEN",
       "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
+      "scope": "Critical continuum gate for the MG target; original continuous SU(2) Wilson scaling limit at weak coupling",
       "result": "Uniform physical-size one-cube estimate for all weak-coupling scales",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -1262,14 +1283,14 @@
     },
     {
       "id": "YM4-Q09",
-      "title": "Nontrivial ultraviolet OS continuum",
-      "status": "OPEN",
+      "title": "Nontrivial ultraviolet OS continuum (external import)",
+      "status": "EXTERNAL",
       "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
-      "result": "Verify RG and field reconstruction conditions for the actual Wilson sequence",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
-      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
+      "scope": "Continuum existence obligation; reported resolved externally (YM4-29), not by this repository",
+      "result": "Existence is imported from the externally assessed construction (YM4-29). This repository's remaining check is the theorem-specification match for the original SU(2) Wilson sequence and its conventions (EXT-OPENAI-VERIFY).",
+      "source": "https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/README.md",
+      "repository": "yang-mills-group/YM",
+      "ref": "319ecd5274241200b27bb5b143a59133fd670ea6",
       "dependencies": [
         "YM4-29"
       ],
@@ -1286,16 +1307,18 @@
     },
     {
       "id": "YM4-Q10",
-      "title": "Full physical continuum mass-gap certificate",
+      "title": "Mass gap (MG): uniform exponential clustering",
       "status": "OPEN",
       "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
-      "result": "Positive physical-energy gap uniform in continuum and infinite-volume limits",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
+      "scope": "Critical continuum gate for the MG target; original continuous SU(2) Wilson scaling limit at weak coupling; the open half of the problem after the existence import",
+      "result": "Target: along the tuned Wilson sequence, connected correlations of gauge-invariant local observables decay like C exp(-m |x - y|) with m > 0 in physical units, uniformly in the lattice spacing and the volume. Passed to every subsequential limit, this gives a spectral gap >= m in the reconstructed theory (cf. the (MG) reduction of hexagonmath 2611.00492). OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/PROBLEM.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
       "dependencies": [
-        "YM4-29"
+        "YM4-29",
+        "YM4-28",
+        "YM4-Q07"
       ],
       "point": [
         10,
@@ -1311,14 +1334,14 @@
     },
     {
       "id": "YM4-Q11",
-      "title": "Finite-S3 to continuous-SU2 certificate map",
-      "status": "OPEN",
+      "title": "Finite-S3 to continuous-SU2 certificate map (retired)",
+      "status": "RETIRED",
       "category": "open_gate",
-      "scope": "Original continuous SU(2) 4D Wilson transfer / continuum acceptance obligation",
-      "result": "Source/projector intertwiner with quantitative compatible action and group errors",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/PROOF_OBLIGATIONS.md",
+      "scope": "Retired 2026-12-05; kept for history, not a gate",
+      "result": "Even with an explicit isometry, the YM4-07C transfer gives only conditional spectral visibility of one finite source, and a low spectral weight at an isolated source implies no continuum gap (07C note); no cross-group isometry is known. The MG target does not use this map.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/NOTE-YM4-07C-WILSON-SOURCE-PROJECTION-BRIDGE-20261120.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
       "dependencies": [
         "YM4-15"
       ],
@@ -1383,16 +1406,14 @@
     {
       "id": "EXT-OPENAI-LEAN",
       "title": "October Lean Wilson-scaling construction",
-      "status": "CANDIDATE",
-      "category": "external_candidate",
-      "scope": "External original reference; model/axiom map still required for 4D continuous SU2",
-      "result": "Yang–Mills Wilson scaling limit and Wightman hierarchy; theorem-specific assumptions/limits must match original SU2 target",
+      "status": "EXTERNAL",
+      "category": "external",
+      "scope": "External construction assessed by the Yang-Mills working group (assessment 1, 10 November 2026); imported for existence (YM4-29)",
+      "result": "Lean construction of a Wightman QFT as a scaling limit of 4D Wilson lattice gauge theory for every simple compact gauge group, assessed as proving existence; uniqueness of the infinite-volume limit and the mass gap not proved. Committee chosen by OpenAI; 1,147-page informal manuscript unpublished. Not replayed in this repository (EXT-OPENAI-VERIFY).",
       "source": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/README.md",
       "repository": "yang-mills-group/OpenAI-YM-20261028",
       "ref": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
-      "dependencies": [
-        "YM4-Q09"
-      ],
+      "dependencies": [],
       "point": [
         6,
         6,
@@ -3467,6 +3488,58 @@
       "views": [
         "proof",
         "wilson",
+        "cutoff",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-VOL14-D3I",
+      "title": "Charged inertia at the D3F fixtures (integer certificate)",
+      "status": "DRAFT_CHECKED",
+      "category": "blocking",
+      "scope": "D3F rational fixtures delta = 1/30 and 1/36; all 128 Bloch characters (256 charged sectors); augmented Hessian H_aug against the covariant reference H_ref on the constrained tree-gauge slice",
+      "result": "Exact integer certificate (complex balls at 2^-80, Bloch fold, face pivots, fixed-point Cholesky with diagonal dominance): 2 H_aug - H_ref >= 1/128 on every charged sector at both fixtures. With the U(1) neutral/charged block orthogonality and D3H's neutral bound (1739/1800) H_ref, the second variation satisfies H_aug >= (1/2) H_ref on the whole tangent space at both fixtures (D3H next gate 2). Hosted replay PASS (32 cells); no independent review yet. Transfer to the exact stationary point (D3J) and a relative floor uniform over backgrounds remain OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "dependencies": [
+        "YM4-VOL14-D3H",
+        "YM4-VOL14-D3G",
+        "YM4-VOL14-D3F"
+      ],
+      "point": [
+        17,
+        7,
+        9
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "cutoff",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-27S",
+      "title": "Single-step background-uniform RG contraction",
+      "status": "OPEN",
+      "category": "continuum",
+      "scope": "One b = 3 blocking step at weak coupling; every admissible background (fine plaquette angle <= 1/30); split from YM4-27 on 2026-12-05",
+      "result": "A relative floor H_aug >= rho H_ref with explicit rho > 0 uniform over admissible backgrounds, hence background-uniform signed locality through D3N, and the one-step effective-action bound. The VOL14 line supplies the flat floors (D1, D2S), covariant locality of H_ref (D3L + D3M), the conditional transfer D3N and fixture-level charged inertia (D3I); the uniform floor itself is OPEN. (In this graph the VOL14 nodes point toward the gates they serve, so they are not listed as inputs here.) Floating-point reviews 23-42 are exploratory and not part of this node.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/PROOF_OBLIGATIONS.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "dependencies": [
+        "YM4-14",
+        "YM4-22"
+      ],
+      "point": [
+        17,
+        6,
+        9
+      ],
+      "views": [
+        "proof",
         "cutoff",
         "bridges"
       ]
@@ -9144,6 +9217,94 @@
       "kind": "prediction",
       "origin": "merged_WT_WC_WV_WG01_WG09",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/466200be791bcb991bfb6db7021a32d6a769fd21/docs/certificate-atlas/PREDICT-YM4-WILSON-SU2-LOCAL-TRANSFER-20261121.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md",
+      "blob": "f2f3469697483ea96e47b8a52bb3db02896263b0",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "note",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-VOL14D3I-CHARGED-INERTIA-20261205.hbp",
+      "blob": "f61c6f9a6b42f0bd90fd34e92e3318090f9f2ed8",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "prediction_or_receipt",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/certificate-atlas/EXPECTED-YM4-VOL14D3I-CHARGED-INERTIA-20261205.hbp"
+    },
+    {
+      "path": "tests/ym4_vol14d3i_charged_inertia.py",
+      "blob": "5ffd1faf1cb44c4eb4fac9696d60affa66a3ad39",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "checker",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/tests/ym4_vol14d3i_charged_inertia.py"
+    },
+    {
+      "path": "tests/ym4_vol14d3i_fan_in.py",
+      "blob": "e5543efdd0f255a96cb2794ac07ca97f8462dee8",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "checker",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/tests/ym4_vol14d3i_fan_in.py"
+    },
+    {
+      "path": ".github/workflows/ym4-vol14d3i-charged-inertia.yml",
+      "blob": "56cf9298c396399d6bb8cf3bc950cb7ab85c74a9",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "workflow",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/.github/workflows/ym4-vol14d3i-charged-inertia.yml"
+    },
+    {
+      "path": "reviews/39-TORUS-MODE-TRANSPORTED-CORRECTIONS-2026-12-05.md",
+      "blob": "9dc237bcd9fdca4fc562a1e6381ae6bca42ce622",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "audit",
+      "origin": "AI_RESEARCH_REVIEWS_39_42",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/39-TORUS-MODE-TRANSPORTED-CORRECTIONS-2026-12-05.md"
+    },
+    {
+      "path": "reviews/39-SOURCE-INVENTORY-20261205.md",
+      "blob": "adaf507bdf2db8c6b441a718cfa01b37219ba120",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "audit_receipt",
+      "origin": "AI_RESEARCH_REVIEWS_39_42",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/39-SOURCE-INVENTORY-20261205.md"
+    },
+    {
+      "path": "reviews/41-ADVERSARIAL-TEST-OF-TRANSPORTED-TORUS-CORRECTIONS-2026-12-05.md",
+      "blob": "c2bfe9a3d49c3b93be960a5d713b396155c5ef6f",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "audit",
+      "origin": "AI_RESEARCH_REVIEWS_39_42",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/41-ADVERSARIAL-TEST-OF-TRANSPORTED-TORUS-CORRECTIONS-2026-12-05.md"
+    },
+    {
+      "path": "reviews/41-SOURCE-INVENTORY-20261205.md",
+      "blob": "3707aa4505b51a1a4834b2f038fd470c8a85474c",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "audit_receipt",
+      "origin": "AI_RESEARCH_REVIEWS_39_42",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/41-SOURCE-INVENTORY-20261205.md"
+    },
+    {
+      "path": "reviews/42-REFITTING-SHARED-CORRECTIONS-WITH-SMOOTH-FIELDS-2026-12-05.md",
+      "blob": "77fd2534ecf38d3629c96af5bf4e65488f78ed07",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "audit",
+      "origin": "AI_RESEARCH_REVIEWS_39_42",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/42-REFITTING-SHARED-CORRECTIONS-WITH-SMOOTH-FIELDS-2026-12-05.md"
+    },
+    {
+      "path": "reviews/42-SOURCE-INVENTORY-20261205.md",
+      "blob": "1fab378114f41410d1f1a65ad04374c09d28195e",
+      "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+      "kind": "audit_receipt",
+      "origin": "AI_RESEARCH_REVIEWS_39_42",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/42-SOURCE-INVENTORY-20261205.md"
     }
   ],
   "pr_events": [
@@ -10555,6 +10716,94 @@
       "merged_at": "2026-12-04T03:46:25Z",
       "origin": "live_GitHub_2026_12_04",
       "merge_sha": "54a5015ad005ef841b418a27bb3d58894f660170"
+    },
+    {
+      "number": 163,
+      "title": "Atlas: register the VOL14 blocking line (16 nodes) and fix overview.svg",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/163",
+      "base": "main",
+      "head_sha": "f6bbb984cd07120b20bb9a47a00c5ae1234fb991",
+      "merged_at": "2026-12-04T12:18:43Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "b437188cfbbb85fd9ae22f46431b8292753e05bf"
+    },
+    {
+      "number": 164,
+      "title": "Nightly VOL14 receipt replays and VOL14 status in the status documents",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/164",
+      "base": "main",
+      "head_sha": "1b45b9e2cae691790b27a2d063588a17d7fe3346",
+      "merged_at": "2026-12-04T13:09:16Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "466200be791bcb991bfb6db7021a32d6a769fd21"
+    },
+    {
+      "number": 165,
+      "title": "Atlas: index the WT01 prediction receipt missed on November 21",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/165",
+      "base": "main",
+      "head_sha": "8d77d809dc62d0bffdcfea46596c4b680fbd0955",
+      "merged_at": "2026-12-04T13:12:42Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "6935f990cc0a0c95d895e40e6189a88d8b817e5f"
+    },
+    {
+      "number": 166,
+      "title": "Atlas viewer: tidy certificate tray and 3D boxes that enclose every node",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/166",
+      "base": "main",
+      "head_sha": "1a7edb829eef3868a97b82d2ff59b553307ec16d",
+      "merged_at": "2026-12-04T13:41:35Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "d5619e460dfa64e9f165aa4b42ec6695a0dcf11c"
+    },
+    {
+      "number": 167,
+      "title": "Review 39 — torus mode of the transported square corrections",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/167",
+      "base": "main",
+      "head_sha": "619ee54119bd6313998e04a4cdb601b15755f7ff",
+      "merged_at": "2026-12-05T11:32:06Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "7d5ac56017a53f44f93ae42b0b0dfd420896859a"
+    },
+    {
+      "number": 168,
+      "title": "VOL14-D3I: charged inertia at the D3F fixtures (H_aug ≻ ½·H_ref on all 256 charged sectors)",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/168",
+      "base": "main",
+      "head_sha": "d854f575a3c4034518108c3aa4f70a6f552fc196",
+      "merged_at": "2026-12-05T17:12:29Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "79c64632d812e6d5d99d7ad133412862eb5172eb"
+    },
+    {
+      "number": 169,
+      "title": "Review 41 — adversarial test of review 39's transported torus corrections",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/169",
+      "base": "main",
+      "head_sha": "f92882b415b94c8c5a1e3eff89ac07a507363640",
+      "merged_at": "2026-12-05T18:46:31Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "da9886804d20729d89e0fcc4ce10db9582411d86"
+    },
+    {
+      "number": 170,
+      "title": "Review 42 — refitting the shared corrections with smooth high-curvature fields",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/170",
+      "base": "main",
+      "head_sha": "abf1bd5ddf77eaeafc191888a3a965732de375aa",
+      "merged_at": "2026-12-06T00:05:50Z",
+      "origin": "live_GitHub_2026_12_05",
+      "merge_sha": "75d83edf275de52b64a1a6b39d9370b58df4c1f8"
     }
   ],
   "cross_repository": [

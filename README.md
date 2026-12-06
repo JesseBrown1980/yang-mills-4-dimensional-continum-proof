@@ -10,7 +10,7 @@ Current status, corrections and the November 2026 external landscape: **[PROBLEM
 
 ![Four-panel 4D certificate atlas](docs/certificate-atlas/overview.svg)
 
-Main inventory: **136 source-linked proof nodes, 709 evidence resources, 152 PR records, 12 camera views**, including the merged VOL14 blocking line (16 nodes, registered December 4). Eleven continuum obligations remain OPEN.
+Main inventory: **138 source-linked proof nodes, 720 evidence resources, 160 PR records, 12 camera views**, including the VOL14 blocking line (17 nodes with D3I). Rebaselined December 5: existence is an external import (not reviewed here); the mass gap (YM4-Q10) and its critical inputs remain OPEN.
 
 **[▶ OPEN THE COMPANION FINITE S₃ CERTIFICATE ATLAS](https://raw.githack.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/main/docs/certificate-atlas/atlas-current-20261120.html)** · [Finite Yang–Mills repository](https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C). The finite Wilson acceptance and 4D continuous SU(2) research are separately scoped.
 
@@ -27,6 +27,15 @@ Three different kinds of review are easy to confuse. This page keeps them apart.
 | **Formal peer review** | Refereeing by a journal or conference | **None.** |
 
 Status labels on this page never count AI verification as acceptance.
+
+## December 5 — atlas rebaseline: existence imported, mass gap is the target
+
+The atlas now has **138 nodes** (VOL14-D3I and the split-off single-step node YM4-27S). The eleven continuum subgates were rebaselined after the Yang–Mills working group's [assessment](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/README.md) of OpenAI's Lean construction, which states existence of a Wightman QFT as a scaling limit of 4D Wilson lattice gauge theory for every simple compact group, without uniqueness of the infinite-volume limit or a mass gap.
+- **Imported, not proved here:** YM4-29 and YM4-Q09 are EXTERNAL. Nothing in this repository has replayed that Lean package or matched its statements to the SU(2) Wilson target (EXT-OPENAI-VERIFY stays a candidate).
+- **The open target:** YM4-Q10 is the MG statement, uniform exponential clustering along the tuned Wilson sequence. Its critical inputs YM4-Q07, YM4-Q08, YM4-27S (the uniform relative floor for one blocking step) and YM4-27 (the multiscale iteration) are OPEN.
+- **Downgraded / retired:** YM4-Q01–Q06 are an optional finite-volume route (still OPEN). YM4-Q11, the finite-S₃ to SU(2) map, is retired.
+
+Details: [December 5 ledger entry](docs/certificate-atlas/BRIDGE-LEDGER.md). Reviews 39, 41 and 42 are indexed as floating-point research, not certificates.
 
 ## December 5 — VOL14-D3I: charged inertia at the D3F fixtures (H_aug ≻ ½·H_ref on all 256 charged sectors)
 
