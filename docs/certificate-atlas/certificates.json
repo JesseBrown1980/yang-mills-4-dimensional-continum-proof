@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "2026-12-05",
+    "version": "2026-12-06",
     "title": "Four-dimensional continuous-SU(2) Yang–Mills certificate atlas",
     "graph_coordinates": "Ordinal navigation only; x,y,z are NOT physical measurements",
     "main_4d_commit": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
@@ -16,11 +16,11 @@
     "open_certificates": 11,
     "external_candidates": 22,
     "crossrepo_claim_status": "Finite and conditional certificates found; full continuum mass gap remains open",
-    "sources_last_checked": "2026-12-05",
+    "sources_last_checked": "2026-12-06",
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
+    "latest_reconciled_main_commit": "dbff13a536334b653e67216c3450b4e840ab8982",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -76,20 +76,20 @@
     "VOL12_odd_L": "OPEN",
     "VOL12_multiscale": "OPEN",
     "VOL12_external_human_review": "OPEN",
-    "vol14_blocking_line": "17 nodes YM4-VOL14-A..D3N and D3I: exact flat floors (D1 1/105, D2S 1/40), flat weighted locality (D2, D2S), covariant background-uniform locality of H_ref at plaquette angle <= 1/30 (D3L+D3M, AI-reviewed proof candidate), relative-floor transfer D3N CONDITIONAL, fixture charged inertia D3I (H_aug >= H_ref/2 at the two D3F fixtures); uniform relative floor (YM4-27S), multiscale RG (YM4-27) and the MG target OPEN",
+    "vol14_blocking_line": "19 nodes YM4-VOL14-A..D3O: exact flat floors (D1 1/105, D2S 1/40), flat weighted locality (D2, D2S), covariant background-uniform locality of H_ref at plaquette angle <= 1/30 (D3L+D3M, AI-reviewed proof candidate), relative-floor transfer D3N CONDITIONAL, fixture charged inertia D3I (H_aug >= H_ref/2 at the two D3F fixtures), fixture weighted floors Re(W H W^-1) >= 1/150 at t = 11/10 for H_ref (D3K) and H_aug (D3O); uniform floor over backgrounds (YM4-27S), multiscale RG (YM4-27) and the MG target OPEN",
     "overview_svg_xml_escape_fixed": "2026-12-04: four bare '<' in VOL05 titles escaped; the SVG had not parsed as XML since 2026-11-22",
     "rebaseline_2026_12_05": "Existence imported: YM4-29 and YM4-Q09 EXTERNAL after the Yang-Mills working group's assessment of OpenAI's Lean construction (yang-mills-group/YM 319ecd5; not reviewed here; uniqueness and mass gap not proved there). YM4-Q10 restated as the MG target (uniform exponential clustering), OPEN. Critical OPEN gates: YM4-Q07, YM4-Q08, YM4-Q10. YM4-Q01..Q06 downgraded to an optional finite-volume route (still OPEN). YM4-Q11 RETIRED. YM4-27 split into the single step YM4-27S and the multiscale iteration YM4-27. EXT-OPENAI-LEAN CANDIDATE -> EXTERNAL."
   },
   "summary": {
-    "curated_records": 138,
+    "curated_records": 140,
     "physical_gap_claims": 0,
-    "resource_files": 720,
-    "pr_events": 160,
+    "resource_files": 734,
+    "pr_events": 164,
     "review_receipts": 310,
     "status_counts": {
       "FINITE_PASS": 30,
       "CONDITIONAL": 8,
-      "DRAFT_CHECKED": 51,
+      "DRAFT_CHECKED": 53,
       "OPEN": 14,
       "EXTERNAL": 9,
       "FINITE_S3": 2,
@@ -97,11 +97,11 @@
       "RETIRED": 1,
       "CANDIDATE": 21
     },
-    "linked_resources": 720,
+    "linked_resources": 734,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
-    "ai_research_reviews_indexed": 35,
-    "vol14_nodes": 17,
+    "ai_research_reviews_indexed": 36,
+    "vol14_nodes": 19,
     "gates": {
       "critical_open": [
         "YM4-Q07",
@@ -3525,7 +3525,7 @@
       "status": "OPEN",
       "category": "continuum",
       "scope": "One b = 3 blocking step at weak coupling; every admissible background (fine plaquette angle <= 1/30); split from YM4-27 on 2026-12-05",
-      "result": "A relative floor H_aug >= rho H_ref with explicit rho > 0 uniform over admissible backgrounds, hence background-uniform signed locality through D3N, and the one-step effective-action bound. The VOL14 line supplies the flat floors (D1, D2S), covariant locality of H_ref (D3L + D3M), the conditional transfer D3N and fixture-level charged inertia (D3I); the uniform floor itself is OPEN. (In this graph the VOL14 nodes point toward the gates they serve, so they are not listed as inputs here.) Floating-point reviews 23-42 are exploratory and not part of this node.",
+      "result": "A relative floor H_aug >= rho H_ref with explicit rho > 0, or directly a weighted floor of H_aug, uniform over admissible backgrounds; hence background-uniform signed locality and the one-step effective-action bound. The VOL14 line supplies the flat floors (D1, D2S), covariant locality of H_ref (D3L + D3M), the conditional transfer D3N, fixture-level charged inertia (D3I) and fixture-level weighted floors of H_ref and H_aug at t = 11/10 (D3K, D3O); the uniform statement is OPEN and, by review 44, needs corrections whose odd part follows the flux. (In this graph the VOL14 nodes point toward the gates they serve, so they are not listed as inputs here.) Floating-point reviews 23-44 are exploratory and not part of this node.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
       "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
@@ -3540,6 +3540,60 @@
       ],
       "views": [
         "proof",
+        "cutoff",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-VOL14-D3K",
+      "title": "Weighted square floor of H_ref at the D3F fixtures (integer certificate)",
+      "status": "DRAFT_CHECKED",
+      "category": "blocking",
+      "scope": "D3F rational fixtures delta = 1/30 and 1/36; covariant reference operator H_ref on the block space Z; weight W = (11/10)^dist, every torus the fixture tiles (sides >= 2, even in direction 1) and every centre",
+      "result": "Exact integer certificate (complex balls at 2^-80; transported square split of D2S with review 42's corrections in D2S's integer basis; neutral/charged U(1) split; 240 fixed-point Cholesky pieces): Re(W H_ref W^-1) >= 1/150 at t = 11/10, so ||W H_ref^-1 W^-1|| <= 150 at both fixtures. Flat self-test reproduces D2S's plaquette rows. Hosted replay PASS (24 cells, PR #172); no independent review yet. A floor uniform over admissible backgrounds remains OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/NOTE-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "dependencies": [
+        "YM4-VOL14-D2S",
+        "YM4-VOL14-D3L",
+        "YM4-VOL14-D3F"
+      ],
+      "point": [
+        17,
+        7,
+        10
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "cutoff",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-VOL14-D3O",
+      "title": "Weighted square floor of H_aug at the D3F fixtures (integer certificate)",
+      "status": "DRAFT_CHECKED",
+      "category": "blocking",
+      "scope": "D3F rational fixtures delta = 1/30 and 1/36; D3I's augmented Hessian H_aug (plaquette Wilson Hessians and the face multiplier term) on the block space Z; W = (11/10)^dist, every torus the fixture tiles and every centre",
+      "result": "Exact integer certificate: gradient-attributed multiplier split (each square carries the face-multiplier share its own plaquettes generate), closed-form plaquette and face Hessians at the Abelian fixture (cos(theta) curl Gram plus the magnetic moment), two-class corrections with a Hermitian charged part, 240 fixed-point Cholesky pieces. Re(W H_aug W^-1) >= 1/150 at t = 11/10, so ||W H_aug^-1 W^-1|| <= 150 at both fixtures (exact version of review 44). Self-tests: flat field = D2S plaquette Gram; H_ref route = D3K's row Gram. Hosted replay PASS (24 cells, PR #174); no independent review yet. The exact stationary point (D3J) and a uniform floor (which needs flux-odd corrections) remain OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/NOTE-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "dependencies": [
+        "YM4-VOL14-D3K",
+        "YM4-VOL14-D3I",
+        "YM4-VOL14-D3F"
+      ],
+      "point": [
+        17,
+        7,
+        11
+      ],
+      "views": [
+        "proof",
+        "wilson",
         "cutoff",
         "bridges"
       ]
@@ -9305,6 +9359,118 @@
       "kind": "audit_receipt",
       "origin": "AI_RESEARCH_REVIEWS_39_42",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/reviews/42-SOURCE-INVENTORY-20261205.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.md",
+      "blob": "81da1cc045dead56ec902edb133bb34fa45a2b43",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "note",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/NOTE-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.md"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.hbp",
+      "blob": "0752f36a82d1522ee62056b59eed0368defc95e4",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "prediction_or_receipt",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/EXPECTED-YM4-VOL14D3K-FIXTURE-SQUARE-FLOOR-20261206.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/DATA-YM4-VOL14D3K-CORRECTIONS-T11-10-20261206.txt.gz",
+      "blob": "80ffe7cf22998cd657749411587a4b94a47a0908",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "receipt",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/DATA-YM4-VOL14D3K-CORRECTIONS-T11-10-20261206.txt.gz"
+    },
+    {
+      "path": "tests/ym4_vol14d3k_fixture_square_floor.py",
+      "blob": "2c97233d15ef90a9223b6e7d49aaae19f180e2f7",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "checker",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/tests/ym4_vol14d3k_fixture_square_floor.py"
+    },
+    {
+      "path": "tests/ym4_vol14d3k_fan_in.py",
+      "blob": "57d6f575870d5410be0ffe7334ad047bb743ffdf",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "checker",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/tests/ym4_vol14d3k_fan_in.py"
+    },
+    {
+      "path": ".github/workflows/ym4-vol14d3k-fixture-square-floor.yml",
+      "blob": "83be72e0cd7faeb54c9fa6de1eac9cc8b154c52c",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "workflow",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/.github/workflows/ym4-vol14d3k-fixture-square-floor.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.md",
+      "blob": "51db78819763f35549ba2a570fa48386c6e115d2",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "note",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/NOTE-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.md"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp",
+      "blob": "d0ddfa56365664531a345ed6ba26225b21477887",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "prediction_or_receipt",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/DATA-YM4-VOL14D3O-HAUG-CORRECTIONS-T11-10-20261206.txt.gz",
+      "blob": "26752cb07bd0fd7958f30c3bb59315205ad812b1",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "receipt",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/docs/certificate-atlas/DATA-YM4-VOL14D3O-HAUG-CORRECTIONS-T11-10-20261206.txt.gz"
+    },
+    {
+      "path": "tests/ym4_vol14d3o_fixture_haug_floor.py",
+      "blob": "1bbcf2a8dfd1c098aaae1f836f20876a1b69fe1e",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "checker",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/tests/ym4_vol14d3o_fixture_haug_floor.py"
+    },
+    {
+      "path": "tests/ym4_vol14d3o_fan_in.py",
+      "blob": "8a5cf5e4e0956f822d798ae2417bffe8539732ff",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "checker",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/tests/ym4_vol14d3o_fan_in.py"
+    },
+    {
+      "path": ".github/workflows/ym4-vol14d3o-fixture-haug-floor.yml",
+      "blob": "b31b612d76e8b5dbc01392e0e45b101dc33bbd21",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "workflow",
+      "origin": "VOL14_BLOCKING_LINE",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/.github/workflows/ym4-vol14d3o-fixture-haug-floor.yml"
+    },
+    {
+      "path": "reviews/44-H-AUG-SQUARE-PIECES-AT-THE-D3F-FIXTURES-2026-12-06.md",
+      "blob": "ea096cfc169e4add732132b8dacdb57730cf459d",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "audit",
+      "origin": "AI_RESEARCH_REVIEW_44",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/reviews/44-H-AUG-SQUARE-PIECES-AT-THE-D3F-FIXTURES-2026-12-06.md"
+    },
+    {
+      "path": "reviews/44-SOURCE-INVENTORY-20261206.md",
+      "blob": "d6a988ddf44ca90a681beeb13333a4c617f3dfa0",
+      "ref": "dbff13a536334b653e67216c3450b4e840ab8982",
+      "kind": "audit_receipt",
+      "origin": "AI_RESEARCH_REVIEW_44",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/dbff13a536334b653e67216c3450b4e840ab8982/reviews/44-SOURCE-INVENTORY-20261206.md"
     }
   ],
   "pr_events": [
@@ -10804,6 +10970,50 @@
       "merged_at": "2026-12-06T00:05:50Z",
       "origin": "live_GitHub_2026_12_05",
       "merge_sha": "75d83edf275de52b64a1a6b39d9370b58df4c1f8"
+    },
+    {
+      "number": 171,
+      "title": "Atlas: rebaseline the continuum gates (existence imported, MG target) and register VOL14-D3I",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/171",
+      "base": "main",
+      "head_sha": "076546159c5563e54931d40e31b25b9c056503a6",
+      "merged_at": "2026-12-06T02:00:55Z",
+      "origin": "live_GitHub_2026_12_06",
+      "merge_sha": "5c44e35400b50e3ba9f8d7358022b36fa28b9ac3"
+    },
+    {
+      "number": 172,
+      "title": "VOL14-D3K: exact weighted square floor of H_ref at the D3F fixtures (Re(W H_ref W⁻¹) ⪰ 1/150 at t = 11/10)",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/172",
+      "base": "main",
+      "head_sha": "1e2b0f71a69caca99386aa32e3f0493124467254",
+      "merged_at": "2026-12-06T07:04:10Z",
+      "origin": "live_GitHub_2026_12_06",
+      "merge_sha": "f2de656f97b74fc2763a6b5f1b7c5d95f62e8666"
+    },
+    {
+      "number": 173,
+      "title": "Review 44: H_aug square pieces at the D3F fixtures (float; Re(W H_aug W⁻¹) ⪰ 1/150 with flux-odd corrections)",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/173",
+      "base": "main",
+      "head_sha": "2f76ada24b899ea5eb239a3d1725a1237022058e",
+      "merged_at": "2026-12-06T15:12:11Z",
+      "origin": "live_GitHub_2026_12_06",
+      "merge_sha": "4d1d0931f4a8e93438dc77778e1edadaf3cf5784"
+    },
+    {
+      "number": 174,
+      "title": "VOL14-D3O: exact weighted square floor of H_aug at the D3F fixtures (Re(W H_aug W⁻¹) ⪰ 1/150 at t = 11/10)",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/174",
+      "base": "main",
+      "head_sha": "bcb71c22d6aba0b821a290c005a84b6168306764",
+      "merged_at": "2026-12-06T20:15:48Z",
+      "origin": "live_GitHub_2026_12_06",
+      "merge_sha": "dbff13a536334b653e67216c3450b4e840ab8982"
     }
   ],
   "cross_repository": [
