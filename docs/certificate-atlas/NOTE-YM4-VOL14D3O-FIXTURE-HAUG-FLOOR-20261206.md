@@ -1,6 +1,6 @@
 # VOL14-D3O — exact weighted square floor of H_aug at the D3F fixtures: Re(W H_aug W⁻¹) ⪰ 1/150 at t = 11/10
 
-**Status:** AI-authored integer certificate (Claude, proof seat, December 6). Local replay of all 240 pieces: {LOCAL}. The hosted replay is this PR's 24-cell workflow plus its fan-in. Independent mathematical review is pending.
+**Status:** AI-authored integer certificate (Claude, proof seat, December 6). Local replay of all 240 pieces: PASS, 240/240 pieces in four cells, with both self-tests and the fan-in byte-identical to the expected receipt. The hosted replay is this PR's 24-cell workflow plus its fan-in. Independent mathematical review is pending.
 
 **Scope.** This is D3I's augmented Hessian H_aug at the two D3F rational Abelian fixtures (δ = 1/30 and 1/36). It is the exact version of review 44's floating-point result. It closes D3K's open item "H_aug locality at the fixtures". Nothing here is uniform over backgrounds or uses the exact stationary point (D3J). There is no continuum or mass-gap statement.
 
@@ -67,7 +67,19 @@ They are then composed with D3K's sparse transported columns plus the four rank-
 
 ## 4. Results
 
-{RESULTS}
+**All 240 pieces are certified.** Every integer matrix passes the fixed-point Cholesky of A − 2⁻¹⁵·I with a diagonally dominant remainder. There are 120 neutral 960 × 960 matrices and 120 real 1920 × 1920 embeddings of the charged Hermitian blocks. Each digest is pinned in the expected receipt. The local fan-in prints
+
+```
+D3O_FAN_IN|pieces=240/240|psd=240/240|fixtures=2|block_classes=2|planes=6|patterns=5|sectors=neutral,charged|flat_selftest=PASS|ref_selftest=PASS|least_slack_bits=64|json=0
+```
+
+**Slack.** The least diagonal-dominance slack is at least 2⁶³ at scale 2⁸⁰, that is ≥ 2⁻¹⁷ in every row of every piece. As in D3K, the design fixes it: the residual diagonal is about σ·S, and the requirement removes S·(τ + row radius) with τ = σ/2. The margin is the smallest eigenvalue: in floating point, with the rounded corrections, it is at least 9.68·10⁻⁵ (neutral) and 8.57·10⁻⁵ (charged) over all 240 pieces, against σ = 3.05·10⁻⁵.
+
+**Multiplier shares.** In the flux plane (0,1) every face share has magnitude 0.29980 (329632493867·2⁻⁴⁰ in the reference self-test). The shares of a face's two plane (0,1) squares carry equal signs for the direction-0 faces and opposite signs for the direction-1 faces, whose total multiplier is zero.
+
+**Enclosures.** {RADII}
+
+**Cost.** The local replay ran as four cells of six squares, about 15 minutes per square on one core. The ten Cholesky factorizations dominate; the link-space assembly of a square takes about 14 seconds. The hosted workflow runs one square per cell.
 
 **Cross-checks (floating point, not part of the certificate):**
 - The closed forms reproduce review 44's independent assembly to 6·10⁻¹⁴.
