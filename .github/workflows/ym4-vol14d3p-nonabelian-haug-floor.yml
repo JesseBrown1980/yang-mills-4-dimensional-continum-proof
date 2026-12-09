@@ -1,0 +1,110 @@
+name: YM4 VOL14 D3P non-Abelian H_aug square floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_vol14d3p_nonabelian_haug_floor.py'
+      - 'tests/ym4_vol14d3p_exact.py'
+      - 'tests/ym4_vol14d3p_fan_in.py'
+      - 'tests/ym4_vol14d3p_cholesky.rs'
+      - 'tests/ym4_vol14d2s_signed_square_floor.py'
+      - 'tests/ym4_vol14d3l_covariant_locality.py'
+      - 'docs/certificate-atlas/*VOL14D3P*'
+      - '.github/workflows/ym4-vol14d3p-nonabelian-haug-floor.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: "17 10 * * 4"
+permissions:
+  contents: read
+concurrency:
+  group: d3p-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  cell:
+    name: H_aug square-floor cell ${{ matrix.cell }} (base block)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rust 1.81 and the integer Cholesky certifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on -o d3p-chol tests/ym4_vol14d3p_cholesky.rs
+      - name: Exact square forms, integer corrections and Cholesky certificates for this base block's six squares
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p d3p-cell
+          git rev-parse HEAD > d3p-cell/COMMIT.hbp
+          sha256sum docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt \
+            docs/certificate-atlas/DATA-YM4-VOL14D3P-RULE-T21-20-20261208.txt.gz \
+            docs/certificate-atlas/EXPECTED-YM4-VOL14D3P-NONABELIAN-HAUG-FLOOR-20261208.hbp \
+            tests/ym4_vol14d3p_nonabelian_haug_floor.py tests/ym4_vol14d3p_exact.py tests/ym4_vol14d3p_fan_in.py \
+            tests/ym4_vol14d3p_cholesky.rs tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py \
+            > d3p-cell/SOURCE.sha256
+          # -E -s instead of -I: the checker imports D2S's basis, D3L's link types and the D3P helpers from tests/.
+          python3 -E -s -B tests/ym4_vol14d3p_nonabelian_haug_floor.py ./d3p-chol "$CELL" 16 | tee d3p-cell/RUN.log
+          grep -Eq "^D3P_CELL\|cell=$CELL\|cells=16\|t=21/20\|m=1/300\|patterns=5\|cholesky_shift=2\^-17\|field_sha256=[0-9a-f]{64}\|data_sha256=[0-9a-f]{64}\|json=0$" d3p-cell/RUN.log
+          grep -E '^(D3P_PIECE|D3P_SQUARE|D3P_FLAT_SELFTEST)\|' d3p-cell/RUN.log > d3p-cell/ROWS.hbp
+          test "$(grep -c '^D3P_PIECE|' d3p-cell/ROWS.hbp)" -eq 30
+          test "$(grep -c '^D3P_SQUARE|' d3p-cell/ROWS.hbp)" -eq 6
+          (cd d3p-cell && sha256sum COMMIT.hbp SOURCE.sha256 RUN.log ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3p-cell-${{ matrix.cell }}
+          path: d3p-cell/
+          if-no-files-found: error
+          retention-days: 30
+  fan-in:
+    name: D3P all-16 source and coverage fan-in
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: d3p-cell-*
+          path: d3p-in
+          merge-multiple: false
+      - name: Verify all 480 piece certificates against the frozen digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          test "$(find d3p-in -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 16
+          mkdir -p d3p-sealed
+          for i in $(seq 0 15); do
+            d="d3p-in/d3p-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCE.sha256"
+            cat "$d/ROWS.hbp" >> d3p-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o d3p-sealed/ROWS.hbp d3p-sealed/ROWS.hbp
+          python3 -E -s -B tests/ym4_vol14d3p_fan_in.py d3p-sealed/ROWS.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3P-NONABELIAN-HAUG-FLOOR-20261208.hbp | tee d3p-sealed/VERDICT.hbp
+          (cd d3p-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: No-float gate
+        run: python3 -I -B scripts/no_float_gate.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3p-sealed
+          path: d3p-sealed/
+          if-no-files-found: error
+          retention-days: 30
