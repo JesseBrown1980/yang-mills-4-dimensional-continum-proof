@@ -1,3 +1,15 @@
+## December 9 — VOL14-D3P registered (141 nodes)
+
+The first non-Abelian member of the weighted-floor family joins the VOL14 line: DRAFT_CHECKED, hosted replay PASS, independent review pending.
+
+| Node | Statement | Inputs | PR |
+|---|---|---|---|
+| YM4-VOL14-D3P | At the rational, exactly unitary gopt_v4 field (review 46's minimizer, 6⁴ torus) and every centre: Re(W H W⁻¹) ⪰ 1/300 at t = 21/20 for the augmented Hessian in D3K's transported coordinates, so ‖W H⁻¹ W⁻¹‖ ≤ 300 | D3O, D3K, D2S | #179 |
+
+D3P is the integer version of AI research review 48, which is indexed together with reviews 46 and 47. It uses exact non-Abelian square forms with gradient-attributed shares. Its corrections come from review 48's share-driven rule, fitted to this field's 16 blocks, and its Cholesky step runs in a Rust integer certifier. YM4-27S, the single background-uniform step, stays OPEN. Its text now records D3P as one background at a slower rate, with corrections fitted to that field.
+
+**Not claimed:** other backgrounds (the rule does not yet transfer to nl_covrand7), the rate t = 11/10 at non-Abelian fields, anything uniform over backgrounds, the exact stationary point, the multiscale step or the mass gap. The gate counts are unchanged: 3 critical OPEN, 6 optional OPEN, 1 external import, 1 retired.
+
 ## December 6 — VOL14-D3K and VOL14-D3O registered (140 nodes)
 
 Two fixture-level integer certificates join the VOL14 line, both DRAFT_CHECKED, hosted replay PASS, independent review pending:
