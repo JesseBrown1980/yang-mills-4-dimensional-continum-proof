@@ -1,6 +1,6 @@
 # VOL14-D3P — exact weighted square floor of H_aug at the non-Abelian minimizer gopt_v4: Re(W H W⁻¹) ⪰ 1/300 at t = 21/20
 
-**Status:** AI-authored integer certificate (Claude, proof seat, December 8). Work in progress: the hosted replay of all 480 pieces (16 cells, one base block each) produces the expected receipt; this note is completed when the receipt is frozen. Independent mathematical review is pending.
+**Status:** AI-authored integer certificate (Claude, proof seat, December 8). Hosted replay of all 480 pieces: PASS, 480/480 in 16 cells (one base block each), with the flat self-test, 96/96 six-share checks and the fan-in matching the expected receipt. A local run of one square (block 9, plane (0,1)) gives byte-identical digests. Independent mathematical review is pending.
 
 **Scope.** This is the augmented Hessian H_aug (plaquette Wilson Hessians plus the face multiplier term) at one non-Abelian background: the review 46 minimizer gopt_v4 on its 6⁴ torus (coarse torus 2⁴, 16 blocks), rounded to exactly unitary stereographic rationals. It is the exact version of reviews 46–48's floating-point pieces at that field. Nothing here is uniform over backgrounds, uses an exact stationary point, or concerns the continuum or the mass gap.
 
@@ -46,7 +46,34 @@ Each piece is rounded to 2^Q (Q = 48) with row radii and handed to `tests/ym4_vo
 
 ## 4. Results
 
-Pending the hosted replay.
+**All 480 pieces are certified.** Every integer matrix passes the fixed-point Cholesky of A − 2⁻¹⁷·I with a diagonally dominant remainder: 16 blocks × 6 planes × 5 patterns, each 2880 × 2880. Each digest of the integer input handed to the certifier is pinned in the expected receipt. The fan-in prints
+
+```
+D3P_FAN_IN|pieces=480/480|psd=480/480|squares=96/96|six_share_sums=96/96|blocks=16|planes=6|patterns=5|flat_selftest=PASS|least_slack_bits=62|json=0
+```
+
+**Slack.** The least diagonal-dominance slack is at least 2⁶¹ at scale 2⁸⁰, that is at least 2⁻¹⁹ in every row of every piece. As in D3K and D3O the design fixes it: the residual diagonal is about σ·S, and the test removes S·(τ + row radius) with τ = σ/2. The margin is the smallest eigenvalue. In floating point, in the orthonormal basis Zb, the frozen rule leaves every piece of the 16 blocks at least 3.55·10⁻⁵ above zero (block 9), against σ + τ = 1.14·10⁻⁵. The integer basis only enlarges this, since N = Zbᵀ B has singular values in [1, 5.2].
+
+**Six-share sums.** For all 64 faces, the sum of the six squares' exact shares agrees with the independently assembled multiplier to within the ball radii, a few times 10⁻²¹.
+
+**Reproducibility.** A local run of block 9, plane (0,1), with the final data gives the same five digests as the hosted cell. An earlier local run of all of cell 0 with interim rule data certified all 30 pieces.
+
+**Cost.** The hosted cells took 37–75 minutes each (cell 0, with the flat self-test, 41 minutes). Per square, the pure-Python assembly takes about 8.5 minutes on one core: Wilson Gram 4.8, face Hessians 2.7 (cached across the base block's six squares), face terms 2.3. Building a weighted piece takes about 10 seconds and the Rust certificate about 4 seconds. The same certificate in pure Python takes about 19 minutes per piece.
+
+**Cross-checks (floating point, not part of the certificate):**
+- The exact shares agree with review 47's floating-point shares to the printed precision (`48-cmp_sh.py`).
+- The first exact piece (block 0, plane (1,2), pattern (1,1)) was certified earlier with a numpy residue-arithmetic Cholesky outside the tree, with the same least slack (62 bits) as the Rust certifier on the same input.
+
+## 5. What this closes and what stays open
+
+**Closed.** A weighted floor of H_aug at one non-Abelian background close to a minimizer: the first non-Abelian member of the D3K/D3O family.
+
+**Open:**
+- **The rate t = 11/10 and the floor 1/150 at non-Abelian backgrounds.** The rule family has not closed there (review 48).
+- **Other backgrounds.** The rule was fitted to this field's 16 blocks and does not yet transfer to nl_covrand7 (review 48).
+- **Uniformity over admissible backgrounds (YM4-27S).** This needs one rule that closes everywhere, with a continuity lemma.
+- **The exact stationary point.** The fixture is a rounded numerical minimizer. H_aug uses its actual gradient multipliers.
+- **The multiscale step (YM4-27) and the continuum.**
 
 ## Files and replay
 
