@@ -111,7 +111,7 @@ VOL14_DRAFT_CHECKED = (
     "YM4-VOL14-D2S", "YM4-VOL14-D3A", "YM4-VOL14-D3B", "YM4-VOL14-D3C",
     "YM4-VOL14-D3D", "YM4-VOL14-D3E", "YM4-VOL14-D3F", "YM4-VOL14-D3G",
     "YM4-VOL14-D3H", "YM4-VOL14-D3I", "YM4-VOL14-D3K", "YM4-VOL14-D3O",
-    "YM4-VOL14-D3L", "YM4-VOL14-D3M")
+    "YM4-VOL14-D3P", "YM4-VOL14-D3L", "YM4-VOL14-D3M")
 VOL14_NODES = VOL14_DRAFT_CHECKED + ("YM4-VOL14-D3N",)
 VOL14_SOURCES = (
     "NOTE-YM4-VOL14-GAUSSIAN-BLOCKING-20261124.md",
@@ -141,6 +141,15 @@ VOL14_SOURCES = (
     "EXPECTED-YM4-VOL14D3O-FIXTURE-HAUG-FLOOR-20261206.hbp",
     "ym4_vol14d3o_fixture_haug_floor.py",
     "44-H-AUG-SQUARE-PIECES-AT-THE-D3F-FIXTURES-2026-12-06.md",
+    "NOTE-YM4-VOL14D3P-NONABELIAN-HAUG-FLOOR-20261208.md",
+    "EXPECTED-YM4-VOL14D3P-NONABELIAN-HAUG-FLOOR-20261208.hbp",
+    "DATA-YM4-VOL14D3P-RULE-T21-20-20261208.txt.gz",
+    "FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt",
+    "ym4_vol14d3p_nonabelian_haug_floor.py",
+    "ym4_vol14d3p_cholesky.rs",
+    "46-H-AUG-AT-NON-ABELIAN-MINIMIZERS-2026-12-07.md",
+    "47-SHARE-DRIVEN-CORRECTION-RULE-2026-12-08.md",
+    "48-SHARE-RULE-CLOSES-AT-GOPT-V4-AND-D3P-2026-12-08.md",
 )
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -189,7 +198,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 140, "atlas_expected_nodes")
+    require(len(rows) == 141, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -384,7 +393,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 140,
+    require(page.count('<article class="entry" id="') == 141,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -424,9 +433,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 140' in manifest
-            and '"resource_files": 734' in manifest
-            and '"pr_events": 164' in manifest,
+    require('"curated_records": 141' in manifest
+            and '"resource_files": 749' in manifest
+            and '"pr_events": 169' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -615,6 +624,9 @@ def atlas_provenance():
             and "ATLAS4D|VOL14_D3O|fixtures=delta_1/30,1/36|operator=H_aug|t=11/10|Re(W_H_W^-1)_ge=1/150|" in hbp
             and "|exact_stationary_transfer_D3J=OPEN|uniform_background_floor=OPEN|" in hbp,
             "VOL14_D3K_D3O_scope_boundary")
+    require("ATLAS4D|VOL14_D3P|field=gopt_v4_rational_D=2^40|operator=H_aug|t=21/20|Re(W_H_W^-1)_ge=1/300|" in hbp
+            and "|other_backgrounds=OPEN|rate_t11/10=OPEN|exact_stationary_point=OPEN|uniform_background_floor=OPEN|" in hbp,
+            "VOL14_D3P_scope_boundary")
     require("ATLAS4D|REBASELINE|date=2026-12-05|" in hbp
             and "|existence_reviewed_here=NO|" in hbp
             and "|mass_gap_target=YM4-Q10=OPEN|" in hbp
@@ -681,6 +693,8 @@ def atlas_provenance():
                     "id=YM4-VOL14-D3I|status=FINITE_PASS"),
         hbp.replace("id=YM4-VOL14-D3O|status=DRAFT_CHECKED",
                     "id=YM4-VOL14-D3O|status=FINITE_PASS"),
+        hbp.replace("id=YM4-VOL14-D3P|status=DRAFT_CHECKED",
+                    "id=YM4-VOL14-D3P|status=FINITE_PASS"),
         hbp.replace("id=YM4-WG09-ORDER|status=FINITE_PASS",
                     "id=YM4-WG09-ORDER|status=CONDITIONAL"),
         hbp.replace("id=YM4-VOL01|status=DRAFT_CHECKED",
@@ -750,13 +764,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 37, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=140|subgates=11|critical_open=3"
+    require(failures == 38, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=141|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=21"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=140|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=37_REJECTED"
+          "|script_free=YES|source_cards=141|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=38_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
