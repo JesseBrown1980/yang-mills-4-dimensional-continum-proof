@@ -21,7 +21,7 @@ jobs:
           rustup toolchain install 1.81.0 --profile minimal --component clippy
           rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/cipc141-tests
           /tmp/cipc141-tests
-          rustup run 1.81.0 clippy-driver --edition 2021 -W clippy::all -C overflow-checks=on -o /tmp/cipc141-clippy tests/cipc141_chq_independent.rs
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on -o /tmp/cipc141-clippy tests/cipc141_chq_independent.rs
           rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/cipc141
       - name: Original source readback and five digest checks
         run: |
