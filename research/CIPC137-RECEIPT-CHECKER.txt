@@ -1,0 +1,13 @@
+// Connector diagnostic text, not native acceptance.
+function verify(mod,real,square){
+ let p=BigInt(mod.prime),S=BigInt(real.scale),K=1000000n,seen=new Set(),maxU=0n,minG=S*10n,checks=0,wrong=0;
+ const min=x=>x.reduce((a,b)=>a<b?a:b),max=x=>x.reduce((a,b)=>a>b?a:b),abs=x=>x<0n?-x:x,fl=(x,y)=>{let a=x/y;return x<0n&&x%y?a-1n:a},ce=(x,y)=>-fl(-x,y);
+ for(let r of real.faces){let k=r.b+":"+r.mu;if(seen.has(k))throw Error("duplicate");seen.add(k);let v=mod.faces.find(x=>x.b===r.b&&x.mu===r.mu);if(!v||v.origin.some((x,i)=>x!==r.origin[i]))throw Error("matching face");let L=v.L.map(r=>r.map(BigInt)),[u,w,z]=L;let det=u[0]*(w[1]*z[2]-w[2]*z[1])-u[1]*(w[0]*z[2]-w[2]*z[0])+u[2]*(w[0]*z[1]-w[1]*z[0]);if((det%p+p)%p!==BigInt(v.det)||!v.det)throw Error("determinant");
+  let T=r.L.map(row=>row.map(t=>t.map(BigInt))),G=r.gram.map(row=>row.map(t=>t.map(BigInt)));
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){let lower=0n,upper=0n;for(let k=0;k<3;k++){let x=T[k][i],y=T[k][j],v=x.flatMap(a=>y.map(b=>a*b));let lo=i===j&&x[0]<=0n&&x[1]>=0n?0n:i===j?min(x.map(a=>a*a)):min(v),hi=i===j?max(x.map(a=>a*a)):max(v);lower+=fl(lo,S);upper+=ce(hi,S)}if(lower!==G[i][j][0]||upper!==G[i][j][1])throw Error("gram enclosure");checks++}
+  let g=min(G.map((r,i)=>r[i][0]-r.reduce((s,v,j)=>s+(i===j?0n:max(v.map(abs))),0n)));if(g!==BigInt(r.gershgorin)||g<=0n)throw Error("gershgorin");
+  let h=BigInt(r.inverseUpperMillionths);if(h*h*g<K*K*S)throw Error("inverse bound");if((h-1n)*(h-1n)*g<K*K*S)wrong++;else throw Error("nonminimal upward grid");maxU=max([h,maxU]);minG=min([g,minG]);checks+=3;
+ }
+ if(seen.size!==64||maxU!==BigInt(real.max_inverse_upper_millionths)||minG!==BigInt(real.min_gram_gershgorin_scaled)||square.rank_U!==24||square.action_checks!==36)throw Error("summary");
+ return {faces:seen.size,independent_determinants:64,gram_entries:64*9,gershgorin_checks:64,inverse_checks:64,too_small_bound_rejected:wrong,max_inverse_upper_millionths:String(maxU),min_gram_gershgorin_scaled:String(minG),total_checks:checks,scope:"Independent algebraic receipt verification, not independent path reconstruction"};
+}
