@@ -1,0 +1,39 @@
+{
+  "source": {
+    "repo": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+    "ref": "345692617afd06ce856dfc96dc8d6d3f3c812e8f",
+    "path": "docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt",
+    "blob": "48305c52ae29cc67603afef266f463178c42f724"
+  },
+  "prime": 65521,
+  "scope": "Original square origin plane(0,1); raw Wilson plaquette Hessian in ambient support coordinates, not full D3P H_aug or final transported basis",
+  "faces": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "plaquettes": 81,
+  "ambient_links": 972,
+  "ambient_coordinates": 2916,
+  "source_H_symmetry_checks": 11664,
+  "AC_identity_entries": 144,
+  "rank_U": 24,
+  "rank_update": 24,
+  "action_checks": 36,
+  "action_entry_checks": 104976,
+  "wrong_sign_rejected": 36,
+  "prior_crossing_matrices_matched": 4
+}
