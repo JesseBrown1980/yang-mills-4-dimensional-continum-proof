@@ -21,9 +21,9 @@ def ordered_hessian(links):
     gaps=(1,2,2,3)
     signs=(1,1,-1,-1)
     h=[[Z for _ in range(12)] for _ in range(12)]
-    q=prod(links)
+    base=prod(links)
     for a in range(12):
-        h[a][a]=(q[0],q[4])
+        h[a][a]=(base[0],base[4])
         for b in range(a+1,12):
             u,c=divmod(a,3)
             v,d=divmod(b,3)
