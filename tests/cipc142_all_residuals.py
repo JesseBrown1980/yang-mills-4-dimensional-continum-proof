@@ -63,11 +63,67 @@ def fan_in(rows, expected):
     print("CIPC142|pieces=480/480|matrix_assembly=SHARED|integer_residual=INDEPENDENT|minimum_slack=%d|PASS" % min(seen.values()))
 
 
+def replay(binary, cell, cells):
+    # Explicit orchestration: no mutation of the source module or its functions.
+    require(0 <= cell < cells <= 16, "cell")
+    X, L, SQ = A.X, A.L, A.SQ
+    atlas = Path(__file__).resolve().parent.parent / "docs/certificate-atlas"
+    nv = A.read_field(atlas / A.FIELD)
+    cache = {}
+    def qf(li):
+        if li not in cache:
+            cache[li] = X.qrat(nv[li])
+        return cache[li]
+    cols = SQ.z_basis()
+    geo = dict(LINKS=L.LINKS, cols=cols, LOC=X.LOC, path_of=X.path_of,
+               sidx=X.sidx, unit=X.unit, side=X.SIDE, Mc=X.MC, planes=X.PLANES)
+    gint = [sum(ci.get(k,0)*v for k,v in cj.items()) for ci in cols for cj in cols]
+    rule, dsha = A.read_rule(atlas/A.DATA, gint)
+    require(dsha == A.DATA_SHA, "rule pin")
+    weights = {0:(1,1), 1:(841,840), 2:(354481,352800)}
+    if cell == 0:
+        A.flat_selftest(geo)
+    sh = A.Shares(qf,geo)
+    for base in range(cell,16,cells):
+        center = X.COARSE[base]
+        uses = {}
+        for pi in range(6):
+            sq, faces = sh.square(center,pi)
+            for fu,mu,cl,rows,lri,bq,nv_ in faces:
+                key = (sq.Xc[fu],mu)
+                uses[key] = uses.get(key,0)+1
+        hc = {}
+        for pi in range(6):
+            sq,faces = sh.square(center,pi)
+            own,six,lam = [],[],[]
+            for k,(u,w,ax) in enumerate(A.EDGES):
+                mu = X.PLANES[pi][ax]
+                sx = sh.six(sq.Xc[u],mu)
+                require(sum(1 for slot,v in sx if slot == pi*4+k)==1,"own slot")
+                lk = [A.ball_sum([v[e] for slot,v in sx]) for e in range(3)]
+                tot = A.face_total(qf,geo,faces[A.FACE_OF_EDGE[k]])
+                require(all(abs(lk[e][0]-tot[e][0]) <= lk[e][1]+tot[e][1] for e in range(3)),"share sum")
+                own.append(sh.share(center,pi,k))
+                six.append(sx)
+                lam.append(lk)
+            o,d,den = A.corrections(rule,pi,own,six,lam)
+            sq,faces,g,gr = A.square_form(qf,geo,center,pi,sh,hc,uses)
+            b = ",".join(map(str,center))
+            p = ",".join(map(str,X.PLANES[pi]))
+            for sg in A.PATTERNS:
+                blob,ck = A.piece_chq(g,gr,o,d,den,pi,sg,weights)
+                bits = independent_certify(binary,blob,ck)
+                print("D3P_PIECE|block=%s|plane=%s|pattern=%d,%d|n=2880|chq_sha256=%s|least_slack_bits=%d|json=0" %
+                      (b,p,sg[0],sg[1],sha256(blob).hexdigest(),bits),flush=True)
+                del blob
+            print("D3P_SQUARE|block=%s|plane=%s|faces=4|six_share_sums=PASS|json=0"%(b,p),flush=True)
+            del g,gr,o,d
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "fan-in":
         fan_in(sys.argv[2], sys.argv[3])
     elif len(sys.argv) == 4:
-        A.certify = independent_certify
-        A.main()
+        replay(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))
     else:
         raise ValueError("usage: binary cell cells OR fan-in rows expected")
