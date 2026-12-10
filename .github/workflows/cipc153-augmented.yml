@@ -1,0 +1,41 @@
+name: CIPC153 combined augmented Hessian
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc153_augmented.py'
+      - '.github/workflows/cipc153-augmented.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  augmented:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Strict native residual verifier
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c153-tests
+          /tmp/c153-tests
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on -o /tmp/c153-clippy tests/cipc141_chq_independent.rs
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c153
+      - name: Alternative augmented intervals and five new positivity checks
+        run: |
+          set -euo pipefail
+          mkdir -p c153
+          git rev-parse HEAD > c153/COMMIT.hbp
+          sha256sum tests/cipc141_chq_independent.rs tests/cipc143_ordered_wilson.py tests/cipc144_face_ordered.py tests/cipc148_projected_face.py tests/cipc153_augmented.py tests/ym4_vol14d3p_* docs/certificate-atlas/*VOL14D3P* > c153/SOURCES.sha256
+          python3 -E -s -B tests/cipc153_augmented.py /tmp/c153 | tee c153/ROWS.hbp
+          test "$(grep -c '^CIPC153_PIECE|' c153/ROWS.hbp)" -eq 5
+          grep -Fx 'CIPC153|entries=4148640|pieces=5|corrections_and_basis=SHARED|PASS' c153/ROWS.hbp
+          (cd c153 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c153-augmented
+          path: c153/
+          if-no-files-found: warn
