@@ -1,0 +1,187 @@
+{
+  "sourceBlobs": [
+    "48305c52ae29cc67603afef266f463178c42f724",
+    "290b8dfa7eb56fcb19e60c7b9ee7f43afee8266a",
+    "0a68513d6f9cd39452814d71eb4faab97342825a"
+  ],
+  "prime": 65521,
+  "basis": {
+    "tree": 80,
+    "interior": 136,
+    "crossing_differences": 104,
+    "per_colour": 240,
+    "columns": 2880,
+    "ordering": "source lexicographic LOC, colour-major within each corner"
+  },
+  "rotations": 16,
+  "rotation_orthogonality_entries": 144,
+  "tangency_entries": 34560,
+  "preprojection_left_inverse_checks": 2880,
+  "tree_zero_checks": 921600,
+  "total_sparse_link_vectors": 100056,
+  "unprojected_nontangent_controls": 1944,
+  "prior_face_matrix_checks": 4,
+  "selected_augmented_entries": [
+    {
+      "i": 0,
+      "j": 0,
+      "W": 35457,
+      "F": 52848,
+      "aug": 48130,
+      "parts": [
+        43411,
+        9437,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 136,
+      "j": 136,
+      "W": 38340,
+      "F": 22072,
+      "aug": 16268,
+      "parts": [
+        22072,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 136,
+      "j": 376,
+      "W": 49821,
+      "F": 21464,
+      "aug": 28357,
+      "parts": [
+        21464,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 136,
+      "j": 856,
+      "W": 0,
+      "F": 0,
+      "aug": 0,
+      "parts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 856,
+      "j": 1576,
+      "W": 0,
+      "F": 0,
+      "aug": 0,
+      "parts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 1602,
+      "j": 2322,
+      "W": 0,
+      "F": 0,
+      "aug": 0,
+      "parts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 239,
+      "j": 959,
+      "W": 0,
+      "F": 0,
+      "aug": 0,
+      "parts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 616,
+      "j": 616,
+      "W": 4814,
+      "F": 58408,
+      "aug": 11927,
+      "parts": [
+        58408,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 2296,
+      "j": 2536,
+      "W": 0,
+      "F": 0,
+      "aug": 0,
+      "parts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 10,
+      "j": 10,
+      "W": 27194,
+      "F": 18271,
+      "aug": 8923,
+      "parts": [
+        25803,
+        57989,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 135,
+      "j": 136,
+      "W": 1071,
+      "F": 64217,
+      "aug": 2375,
+      "parts": [
+        64217,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 136,
+      "j": 162,
+      "W": 26239,
+      "F": 0,
+      "aug": 26239,
+      "parts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "expanded_vs_factorized_entry_checks": 12,
+  "symmetric_entry_checks": 12,
+  "nonzero_face_corrections": 6,
+  "wrong_sign_controls_detected": 6,
+  "scope": "One original square; all transported basis columns, selected exact augmented entries modulo p. No full dense matrix or positivity proof."
+}
