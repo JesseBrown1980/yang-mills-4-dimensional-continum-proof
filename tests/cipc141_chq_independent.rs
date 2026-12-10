@@ -65,7 +65,8 @@ fn verify(a: &[i64], rr: &[i64], n: usize, sigma: i64, tau: i64, cb: u64)
         (3*acc + v as i128).rem_euclid(P));
     Ok((ck, least))
 }
-fn read_input(buf: &[u8]) -> Result<(usize,i64,i64,u64,Vec<i64>,Vec<i64>), &'static str> {
+type ChqInput = (usize, i64, i64, u64, Vec<i64>, Vec<i64>);
+fn read_input(buf: &[u8]) -> Result<ChqInput, &'static str> {
     if buf.len() < 36 || &buf[..4] != b"CHQ1" { return Err("header"); }
     let word = |p: usize| i64::from_le_bytes(buf[p..p+8].try_into().unwrap());
     let n = usize::try_from(word(4)).map_err(|_| "size")?;
