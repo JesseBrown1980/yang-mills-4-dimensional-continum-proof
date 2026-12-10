@@ -1,0 +1,17 @@
+{
+  "faces": 64,
+  "independent_determinants": 64,
+  "gram_entries": 576,
+  "gershgorin_checks": 64,
+  "inverse_checks": 64,
+  "too_small_bound_rejected": 64,
+  "max_inverse_upper_millionths": "1001538",
+  "min_gram_gershgorin_scaled": "280611492911869",
+  "total_checks": 768,
+  "scope": "Independent algebraic receipt verification, not independent path reconstruction",
+  "sourceBlobs": [
+    "290b8dfa7eb56fcb19e60c7b9ee7f43afee8266a",
+    "2d9093d4a704bac4be410ea1e89adc4446dd9149",
+    "98975834c6de0394fdb2990c1b431ebcd7de7676"
+  ]
+}
