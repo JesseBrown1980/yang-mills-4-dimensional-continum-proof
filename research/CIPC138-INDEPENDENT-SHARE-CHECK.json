@@ -1,0 +1,12 @@
+{
+  "sourceBlobs": [
+    "48305c52ae29cc67603afef266f463178c42f724",
+    "290b8dfa7eb56fcb19e60c7b9ee7f43afee8266a",
+    "0a68513d6f9cd39452814d71eb4faab97342825a"
+  ],
+  "gradient_components_checked": 1152,
+  "lambda_residual_components": 1152,
+  "mutated_share_rejected": 384,
+  "squares": 96,
+  "scope": "Separate BigInt cyclic-product gradient and L^T lambda residual comparison; L inherited from CIPC137."
+}
