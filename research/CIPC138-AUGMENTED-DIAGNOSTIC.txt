@@ -1,0 +1,46 @@
+// Exact connector modular diagnostic; input pinned BigInt rows and CIPC137 modular receipt. Not native acceptance.
+function diagnostic(raw,prior){
+const p=65521,B=BigInt(p),D=1n<<40n,m=x=>(x%p+p)%p,red=x=>Number((x%B+B)%B);
+const inv=x=>{let a=m(x),b=p,u=1,v=0;while(b){let k=Math.floor(a/b);[a,b]=[b,a-k*b];[u,v]=[v,u-k*v]}if(a!==1)throw Error("nonunit");return m(u)};
+const O=[0,0,0,0],I=[1,0,0,0],E=[[0,1,0,0],[0,0,1,0],[0,0,0,1]],add=(a,b)=>a.map((x,i)=>m(x+b[i])),sc=(a,s)=>a.map(x=>m(x*s)),conj=a=>[a[0],m(-a[1]),m(-a[2]),m(-a[3])],mul=(a,b)=>{let [w,x,y,z]=a,[v,i,j,k]=b;return [m(w*v-x*i-y*j-z*k),m(w*i+x*v+y*k-z*j),m(w*j-x*k+y*v+z*i),m(w*k+x*j-y*i+z*v)]},eq=(a,b)=>a.every((x,i)=>x===b[i]),dot=(a,b)=>m(a.reduce((s,x,i)=>s+x*b[i],0));
+if(raw.length!==5184||raw.some((r,i)=>r[0]!==BigInt(i)))throw Error("source rows");
+const q=raw.map(r=>{let n=r.slice(1).reduce((a,x)=>a+x*x,0n);return sc([red(D*D-n),...r.slice(1).map(x=>red(2n*D*x))],inv(red(D*D+n)))});
+const idx=(s,j)=>4*s.reduce((a,x)=>6*a+((x%6+6)%6),0)+j,plus=(s,t)=>s.map((x,i)=>x+t[i]),unit=j=>[0,1,2,3].map(i=>+(i===j)),origin=b=>Array.from({length:4},(_,j)=>3*((b>>j)&1)),val=(l,t)=>t>0?q[l]:conj(q[l]);
+function path(s,steps){s=s.slice();let a=[];for(let [j,t] of steps){if(t<0)s[j]--;a.push([idx(s,j),t]);if(t>0)s[j]++}return a}
+const perms=a=>a.length?a.flatMap((x,i)=>perms(a.filter((_,j)=>j!==i).map(z=>z)).map(y=>[x,...y])):[[]],zs=Array.from({length:81},(_,i)=>Array.from({length:4},(_,j)=>Math.floor(i/3**j)%3-1)),zp=zs.map(z=>[z,perms(z.flatMap((v,j)=>v?[[j,v]]:[]))]);
+function inverse(a){let n=a.length,M=a.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]);for(let j=0;j<n;j++){let i=M.findIndex((r,k)=>k>=j&&r[j]);if(i<0)throw Error("singular");[M[i],M[j]]=[M[j],M[i]];let u=inv(M[j][j]);M[j]=M[j].map(x=>m(x*u));for(let k=0;k<n;k++)if(k!==j){let v=M[k][j];M[k]=M[k].map((x,l)=>m(x-v*M[j][l]))}}return M.map(r=>r.slice(n))}
+const faces=prior.faces.map(f=>({...f,cross:new Set(zs.filter(z=>z[f.mu]===1).map(z=>idx(plus(f.origin,z),f.mu))),Li:inverse(f.L),normInv:inv(f.norm),shares:[]}));
+const find=(b,mu)=>faces.find(f=>f.b===b&&f.mu===mu);
+const crossOwner=new Map();for(let f of faces)for(let l of f.cross){if(crossOwner.has(l))throw Error("cross collision");crossOwner.set(l,f)}
+const prod=a=>a.reduce(mul,I);
+const gradient=ids=>{let fs=ids.map((l,i)=>val(l,i<2?1:-1));return fs.map((u,k)=>E.map(e=>{let a=fs.slice();a[k]=k<2?mul(u,e):sc(mul(e,u),-1);return m(-prod(a)[0])}))};
+const addMap=(g,l,v)=>g.set(l,add(g.get(l)||[0,0,0],v)),global=new Map();let squares=[],nonmember=0;
+for(let b=0;b<16;b++)for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+ let y=origin(b),g=new Map(),pls=[];for(let z of zs){let s=plus(y,z),ids=[idx(s,i),idx(plus(s,unit(i)),j),idx(plus(s,unit(j)),i),idx(s,j)];pls.push(ids);gradient(ids).forEach((v,k)=>{addMap(g,ids[k],v);addMap(global,ids[k],v)})}
+ let ff=[find(b,i),find(b,j),find(b^(1<<i),j),find(b^(1<<j),i)];for(let [l,v] of g){let owner=crossOwner.get(l);if(owner&&!ff.includes(owner)&&v.some(Boolean))nonmember++}
+ let shares=ff.map(f=>{let gs=[...f.cross].reduce((s,l)=>add(s,g.get(l)||[0,0,0]),[0,0,0]);let lam=E.map((_,c)=>dot(f.Li.map(r=>r[c]),gs));let v={b,i,j,gs,lambda:lam};f.shares.push(v);return v});squares.push({b,i,j,ff,shares,pls})
+}
+if(nonmember)throw Error("other crossing gradient");
+let shareChecks=0,wrongShare=0;
+for(let f of faces){if(f.shares.length!==6)throw Error("share multiplicity");let gs=[...f.cross].reduce((s,l)=>add(s,global.get(l)||[0,0,0]),[0,0,0]),lam=E.map((_,c)=>dot(f.Li.map(r=>r[c]),gs)),sum=f.shares.reduce((s,r)=>add(s,r.lambda),[0,0,0]);if(!eq(lam,sum))throw Error("six-share sum");let back=E.map((_,c)=>dot(f.L.map(r=>r[c]),lam));if(!eq(back,gs))throw Error("lambda residual");shareChecks+=6;if(!eq(add(sum,f.shares[0].lambda),lam))wrongShare++}
+const J0=[I,O,O],ja=(a,b)=>a.map((x,i)=>add(x,b[i])),js=(a,s)=>a.map(x=>sc(x,s)),jm=(a,b)=>[mul(a[0],b[0]),add(mul(a[1],b[0]),mul(a[0],b[1])),add(add(mul(a[2],b[0]),sc(mul(a[1],b[1]),2)),mul(a[0],b[2]))];
+function pathJet(a,d){return a.reduce((u,[l,t])=>{let x=val(l,t),g=[0,...d(l)],dx=t>0?mul(x,g):sc(mul(g,x),-1);return jm(u,[x,dx,sc(x,m(-dot(g,g)))])},J0)}
+const zeroJ=[O,O,O];
+function faceJet(f,d,expanded){let y=f.origin,res=zeroJ;for(let [z,ps] of zp){let s=plus(y,z),end=plus(s,unit(f.mu).map(x=>3*x)),A=ps.map(a=>path(y,a)),C=ps.map(a=>path(end,[...a].reverse().map(([j,t])=>[j,-t]))),M=path(s,[[f.mu,1],[f.mu,1],[f.mu,1]]);
+ if(expanded){let wt=inv(81*A.length*C.length);for(let a of A)for(let c of C)res=ja(res,js(pathJet([...a,...M,...c],d),wt))}
+ else {let avg=x=>js(x.reduce((u,a)=>ja(u,pathJet(a,d)),zeroJ),inv(x.length));res=ja(res,js(jm(jm(avg(A),pathJet(M,d)),avg(C)),inv(81)))}
+}if(!eq(res[0],f.V))throw Error("V mismatch");return res}
+let sq=squares[0],tests=[],tangencies=0,comparisons=0,negative=0;
+for(let seed of [1,2,3]){
+ let d0=l=>[m((l+1)*(seed+2)),m((l+3)*(seed+7)),m((l+5)*(seed+11))],shifts=new Map();
+ for(let f of sq.ff){let jet=faceJet(f,d0,false),t=sc(mul(conj(f.V),jet[1]),f.normInv).slice(1),shift=f.Li.map(r=>dot(r,t));for(let l of f.cross)shifts.set(l,shift)}
+ let d=l=>add(d0(l),sc(shifts.get(l)||[0,0,0],-1)),wilson=0,faceCorrection=0,details=[];
+ for(let ids of sq.pls)wilson=m(wilson-pathJet(ids.map((l,i)=>[l,i<2?1:-1]),d)[2][0]);
+ for(let k=0;k<4;k++){let f=sq.ff[k],a=faceJet(f,d,false),b=faceJet(f,d,true);if(a.some((x,i)=>!eq(x,b[i])))throw Error("second derivative path mismatch");comparisons+=12;
+ let first=sc(mul(conj(f.V),a[1]),f.normInv).slice(1);if(first.some(Boolean))throw Error("tangency");tangencies+=3;
+ let second=sc(mul(conj(f.V),a[2]),f.normInv).slice(1),lambda=sq.shares[k].lambda,corr=dot(lambda,second);faceCorrection=m(faceCorrection+corr);details.push({face:[f.b,f.mu],lambda,second,correction:corr})}
+ let aug=m(wilson-faceCorrection),bad=m(wilson+faceCorrection);if(bad!==aug)negative++;
+ tests.push({seed,wilson,faceCorrection,augmented:aug,wrongSign:bad,details})
+}
+return {prime:p,face_count:64,square_count:squares.length,plaquette_count:squares.length*81,gradient_link_count:global.size,shares:faces.map(f=>({b:f.b,mu:f.mu,shares:f.shares})),share_count:faces.reduce((s,f)=>s+f.shares.length,0),share_identity_entries:shareChecks,duplicate_share_detected:wrongShare,nonmember_crossing_gradient:nonmember,selected_square:{b:sq.b,i:sq.i,j:sq.j},directional_tests:tests,second_jet_component_comparisons:comparisons,tangency_entries:tangencies,wrong_correction_sign_detected:negative};
+}
