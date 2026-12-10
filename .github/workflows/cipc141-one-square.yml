@@ -1,0 +1,41 @@
+name: CIPC141 one-square CHQ1 independent residual
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc141_*'
+      - '.github/workflows/cipc141-one-square.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rust 1.81 integer verifier and controls
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/cipc141-tests
+          /tmp/cipc141-tests
+          rustup run 1.81.0 clippy-driver --edition 2021 -W clippy::all -C overflow-checks=on -o /tmp/cipc141-clippy tests/cipc141_chq_independent.rs
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/cipc141
+      - name: Original source readback and five digest checks
+        run: |
+          set -euo pipefail
+          mkdir -p c141
+          git rev-parse HEAD > c141/COMMIT.hbp
+          sha256sum tests/cipc141_* tests/ym4_vol14d3p_* docs/certificate-atlas/*VOL14D3P* > c141/SOURCES.sha256
+          python3 -E -s -B tests/cipc141_one_square_replay.py /tmp/cipc141 | tee c141/ROWS.hbp
+          test "$(grep -c '^CIPC141_PIECE|' c141/ROWS.hbp)" -eq 5
+          grep -Fx 'CIPC141|pieces=5|matrix_assembly=SHARED|integer_residual=INDEPENDENT|PASS' c141/ROWS.hbp
+          (cd c141 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cipc141-one-square
+          path: c141/
+          if-no-files-found: warn
