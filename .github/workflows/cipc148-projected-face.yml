@@ -1,0 +1,31 @@
+name: CIPC148 projected face Hessian
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc144_face_ordered.py'
+      - 'tests/cipc148_projected_face.py'
+      - '.github/workflows/cipc148-projected-face.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projected-face:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Full projected face contribution
+        run: |
+          set -euo pipefail
+          mkdir -p c148
+          git rev-parse HEAD > c148/COMMIT.hbp
+          sha256sum tests/cipc144_face_ordered.py tests/cipc148_projected_face.py tests/ym4_vol14d3p_* > c148/SOURCE.sha256
+          python3 -E -s -B tests/cipc148_projected_face.py | tee c148/ROWS.hbp
+          grep -E '^CIPC148\|projected_face_entries=4148640\|sign_controls=[1-9][0-9]*\|shares_and_basis=SHARED\|PASS$' c148/ROWS.hbp
+          (cd c148 && sha256sum COMMIT.hbp SOURCE.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c148-projected-face
+          path: c148/

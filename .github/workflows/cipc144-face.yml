@@ -1,0 +1,35 @@
+name: CIPC144 direct ordered face Hessian
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc144_face_ordered.py'
+      - '.github/workflows/cipc144-face.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  face:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        face: [0,1,2,3]
+    env:
+      FACE: ${{ matrix.face }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Direct ordered face second derivatives
+        run: |
+          set -euo pipefail
+          mkdir -p c144
+          git rev-parse HEAD > c144/COMMIT.hbp
+          python3 -E -s -B tests/cipc144_face_ordered.py "$FACE" | tee c144/ROWS.hbp
+          grep -E "^CIPC144\|face=$FACE\|support=[1-9][0-9]*\|components=[1-9][0-9]*\|sign_controls=[1-9][0-9]*\|projected_face=OPEN\|PASS$" c144/ROWS.hbp
+          (cd c144 && sha256sum COMMIT.hbp ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c144-face-${{ matrix.face }}
+          path: c144/
