@@ -4,6 +4,10 @@
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
 
+## December 11, 2026 — Related collective function-inheritance research
+
+The companion [P-NP collective checkpoint](https://github.com/JesseBrown1980/P-NP/blob/93c5d225e4b02a3769950bfa77036ddb26162084/README.md) documents source-authenticated Boolean factor-network experiments: shared registered functions, separable boundary representations and conditional inner-graph contraction. The latest FN-046 native gate [passed](https://github.com/JesseBrown1980/P-NP/actions/runs/48781743503); FN-047 incremental dependency-aware PLAY is a candidate. The original SAT network's conditional queries through checkpoint30 and reduced intermediate representation do **not** establish reflection positivity, gauge covariance, a uniform Yang–Mills background bound, the full augmented D3P reconstruction, or a continuum mass gap. A prospective transfer is to study reusable exact local contraction plans with registered geometry, signs, and independent source replay; no new physical result is asserted. The existing scope statement, accepted finite-lattice results, open continuum obligations and original D3P records are unchanged.
+
 ## Certificate atlases — live 3D viewers
 
 **[▶ OPEN THE 4D SU(2) CERTIFICATE ATLAS — LIVE 3D VIEW](https://raw.githack.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/main/docs/certificate-atlas/index.html)** · [Alternative viewer](https://htmlpreview.github.io/?https://raw.githubusercontent.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/main/docs/certificate-atlas/index.html) · [Atlas guide](docs/certificate-atlas/README.md) · [Machine-readable inventory](docs/certificate-atlas/certificates.json) · [Proof obligation ledger](docs/certificate-atlas/BRIDGE-LEDGER.md).
