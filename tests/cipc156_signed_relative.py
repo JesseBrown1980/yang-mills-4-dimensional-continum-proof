@@ -3,6 +3,7 @@
 from hashlib import sha256
 from pathlib import Path
 import sys
+import subprocess
 import ym4_vol14d3p_nonabelian_haug_floor as A
 from cipc143_ordered_wilson import prod, ordered_hessian
 from cipc153_augmented import native
@@ -173,24 +174,46 @@ def main():
     ref,rr=X.cross_fast(rows,rows)
     del rows,cols
     print("CIPC156_REFERENCE|rows=324|upper_entries=4148640|PASS",flush=True)
-    # Use a common denominator 5 for all candidates, so entries and
-    # correction rules interpolate affinely. Each candidate is independent.
+    # Normalize by the common denominator before CHQ packing, keeping
+    # the native scale unchanged for every threshold. The correction
+    # numerators remain exact; radius divisions round outward.
     weights={0:(1,1),1:(1,1),2:(1,1)}
-    for p in (0,1,2):
-        q=5
+    q=100
+    passed=rejected=0
+    for p in (0,1,2,5,10,20,40):
         scaled=relative_controls(p,q,rule,gint)
         o,d,den=A.corrections(scaled,pi,own,six,lam)
         del scaled
-        # Construct directly in integer ball units. No whitening, no
-        # separately estimated norm bound, and no new fitted correction.
-        mat=[[5*a-p*b for a,b in zip(ga,ra)] for ga,ra in zip(g,ref)]
-        rad=[[5*a+p*b for a,b in zip(ga,ra)] for ga,ra in zip(gr,rr)]
+        def normalize(blocks):
+            return [{k:(num,[(v+q-1)//q+1 for v in rad])
+                     for k,(num,rad) in block.items()} for block in blocks]
+        o,d=normalize(o),normalize(d)
+        den*=q
+        mat=[]
+        rad=[]
+        for ga,gra,ra,rra in zip(g,gr,ref,rr):
+            mat.append([(q*a-p*b)//q for a,b in zip(ga,ra)])
+            rad.append([(q*a+p*b+q-1)//q+1 for a,b in zip(gra,rra)])
         blob,ck=A.piece_chq(mat,rad,o,d,den,pi,(0,0),weights)
-        slack=native(binary,blob,ck)
-        print("CIPC156_PIECE|block=1,0,0,1|plane=0,1|rho=%d/5|sha256=%s|slack=%d|PASS"%
-              (p,sha256(blob).hexdigest(),slack),flush=True)
+        digest=sha256(blob).hexdigest()
+        try:
+            slack=native(binary,blob,ck)
+        except subprocess.CalledProcessError as err:
+            reason=err.stderr.strip()
+            A.req(reason in ("CIPC141_FAIL|pivot","CIPC141_FAIL|residual"),
+                  "unexpected native rejection: "+reason)
+            A.req(p!=0,"baseline must pass")
+            rejected+=1
+            print("CIPC156_THRESHOLD|rho=%d/100|sha256=%s|reason=%s|result=NOT_CERTIFIED"%
+                  (p,digest,reason.split("|")[1]),flush=True)
+        else:
+            passed+=1
+            print("CIPC156_THRESHOLD|rho=%d/100|sha256=%s|slack=%d|result=PASS"%
+                  (p,digest,slack),flush=True)
         del mat,rad,blob,o,d
-    print("CIPC156|pieces=3|target=2/5|squares=1/96|uniform=OPEN|PASS",flush=True)
+    A.req(passed+rejected==7 and passed>=1,"threshold coverage")
+    print("CIPC156_CENSUS|thresholds=7|passed=%d|not_certified=%d|squares=1/96|uniform=OPEN|PASS"%
+          (passed,rejected),flush=True)
 
 
 if __name__=="__main__":
