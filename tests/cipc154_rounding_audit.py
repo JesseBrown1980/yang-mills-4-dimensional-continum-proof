@@ -30,7 +30,7 @@ def scalar_census(scale, step):
         e = abs(a)*rb+abs(b)*ra+ra*rb
         old = (n//scale,e//scale+1)
         old_bad += int(not contains(old,corners,scale))
-        req(contains(X.smul((a,ra),(b,rb)),corners,scale),"scalar product")
+        req(contains(X.smul((a,ra),(b,rb),scale.bit_length()-1),corners,scale),"scalar product")
         count += 1
     return count,old_bad
 
@@ -53,7 +53,7 @@ def quaternion_scalar_census(scale):
     count=0
     for a,r,c,t in product(range(-8,9),range(4),range(-8,9),range(4)):
         q=(a,-a,a+1,-a-1,r)
-        z=X.qsmul(q,(c,t))
+        z=X.qsmul(q,(c,t),scale.bit_length()-1)
         for i in range(4):
             corners=[(q[i]+u*r)*(c+v*t) for u,v in product((-1,1),repeat=2)]
             req(contains((z[i],z[4]),corners,scale),"quaternion scalar product")
@@ -62,20 +62,14 @@ def quaternion_scalar_census(scale):
 
 
 def main():
-    saved=(X.P,X.ONE)
-    try:
-        X.P,X.ONE=2,4
-        n,bad=scalar_census(4,1)
-        req(n==22500 and bad==1080,"legacy rejection census")
-        req(not contains((1,2),[0,14],4),"explicit legacy counterexample")
-        req(contains(X.smul((7,0),(1,1)),[0,14],4),"explicit corrected example")
-        scaled=scaling_census()
-        qs=quaternion_scalar_census(4)
-        X.P,X.ONE=saved
-        n80,_=scalar_census(X.ONE,X.ONE//4)
-        req(n80==22500,"production-scale coverage")
-    finally:
-        X.P,X.ONE=saved
+    n,bad=scalar_census(4,1)
+    req(n==22500 and bad==1080,"legacy rejection census")
+    req(not contains((1,2),[0,14],4),"explicit legacy counterexample")
+    req(contains(X.smul((7,0),(1,1),2),[0,14],4),"explicit corrected example")
+    scaled=scaling_census()
+    qs=quaternion_scalar_census(4)
+    n80,_=scalar_census(X.ONE,X.ONE//4)
+    req(n80==22500,"production-scale coverage")
     print("CIPC154|scale4=%d|legacy_rejected=%d|scale80=%d|scaling=%d|quaternion_scalar=%d|PASS"%
           (n,bad,n80,scaled,qs),flush=True)
 
