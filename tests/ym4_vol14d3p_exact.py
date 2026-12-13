@@ -132,8 +132,8 @@ def plaquette_hessian(A0, A1, A2c, A3c):
 
 
 # ---------------------------------------------------------------- scalar ball helpers
-def smul(x, y):
-    return ((x[0] * y[0]) >> P, ((abs(x[0]) * y[1] + abs(y[0]) * x[1] + x[1] * y[1]) >> P) + 2)
+def smul(x, y, shift=P):
+    return ((x[0] * y[0]) >> shift, ((abs(x[0]) * y[1] + abs(y[0]) * x[1] + x[1] * y[1]) >> shift) + 2)
 
 
 def ssub(x, y):
@@ -159,11 +159,11 @@ def sinv(x):
     return ((ONE << P) // c, ((r << (2 * P)) // ((abs(c) - r) * abs(c))) + 2)
 
 
-def qsmul(x, s):
+def qsmul(x, s, shift=P):
     """quaternion ball times scalar ball."""
     c, r = s
     n = max(abs(v) for v in x[:4])
-    return tuple((v * c) >> P for v in x[:4]) + (((n * r + abs(c) * x[4] + x[4] * r) >> P) + 2,)
+    return tuple((v * c) >> shift for v in x[:4]) + (((n * r + abs(c) * x[4] + x[4] * r) >> shift) + 2,)
 
 
 def inv3(M):
