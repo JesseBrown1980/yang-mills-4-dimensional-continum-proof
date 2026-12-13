@@ -56,6 +56,29 @@ def dot(left,right):
     return c>>X.P,(r>>X.P)+1
 
 
+def wilson_dot(left,right,b):
+    # left contains derivative-row indices; right is indexed by derivative
+    # row, then by projected column. It is not a column-major array.
+    c=r=0
+    for row,(x,e) in left:
+        y,t=right[row].get(b,Z)
+        c+=x*y
+        r+=abs(x)*t+abs(y)*e+e*t
+    return c>>X.P,(r>>X.P)+1
+
+
+def indexing_control():
+    s=1<<X.P
+    # Three derivative rows, two projected columns. Column 1 takes the
+    # entries of rows 0 and 2, not a lookup inside row 1.
+    l=[(0,(2*s,0)),(2,(3*s,0))]
+    rr=[{1:(5*s,0)},{0:(7*s,0)},{1:(11*s,0)}]
+    expected=43*s
+    A.req(wilson_dot(l,rr,1)[0]==expected,"Wilson row/column regression")
+    A.req(dot(l,rr[1])[0]!=expected,"legacy indexing negative control")
+    print("CIPC153_INDEX_CONTROL|correct=PASS|legacy=REJECTED",flush=True)
+
+
 def native(binary,blob,ck):
     with tempfile.TemporaryDirectory() as td:
         p=Path(td)/"piece.chq"
@@ -73,6 +96,7 @@ def native(binary,blob,ck):
 
 
 def main():
+    indexing_control()
     binary=str(Path(sys.argv[1]).resolve())
     atlas=Path(__file__).resolve().parent.parent/"docs/certificate-atlas"
     nv=A.read_field(atlas/A.FIELD)
@@ -117,12 +141,14 @@ def main():
     count=0
     for a in range(n):
         for b in range(a,n):
-            v=dot(left[a],right[b])
+            v=wilson_dot(left[a],right,b)
             for l,r in contractions:
                 if a in l and b in r:
                     c,e=dot(l[a].items(),r[b])
                     v=X.sadd(v,(-c,e))
-            A.req(abs(v[0]-g[a][b])<=v[1]+gr[a][b],"augmented interval")
+            A.req(abs(v[0]-g[a][b])<=v[1]+gr[a][b],
+                  "augmented interval a=%d b=%d delta=%d radius=%d" %
+                  (a,b,abs(v[0]-g[a][b]),v[1]+gr[a][b]))
             g[a][b]=g[b][a]=v[0]
             gr[a][b]=gr[b][a]=v[1]
             count+=1
