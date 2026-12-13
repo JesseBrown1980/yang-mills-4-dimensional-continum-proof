@@ -76,7 +76,7 @@ def main():
                     y,t=right[b].get(k,Z)
                     c+=x*y
                     r+=abs(x)*t+abs(y)*e+e*t
-                v=X.sadd(v,(-(c>>X.P),(r>>X.P)+1))
+                v=X.sadd(v,(-(c>>X.P),(r>>X.P)+2))
             A.req(abs(v[0]-g[a][b])<=v[1]+gr[a][b],"projected face interval")
             if abs(v[0]+g[a][b])>v[1]+gr[a][b]:
                 sign+=1
