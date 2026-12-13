@@ -4,6 +4,26 @@
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
 
+## December 13, 2026 — reconciled D3P verification and next mathematical gates
+
+**Continuum mass gap OPEN; continuum existence is an external import awaiting specification matching.** The main atlas inventory remains 141 proof nodes, 749 resources and 169 PR records. The finite companion's internal first-Wilson acceptance is PASS, not an SU(2) continuum premise.
+
+D3P (#179) reports a weighted augmented-Hessian floor 1/300 at t=21/20 on one rational non-Abelian field (gopt_v4), not a uniform theorem. Subsequent research on draft PRs #181–#184 is not yet merged:
+
+| Gate | Observed status | Scope |
+|---|---|---|
+| [CIPC140](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/181) | Draft | Source and weight geometry authentication |
+| [CIPC141](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/48647273051) | PASS | Independent residual on one square |
+| [CIPC142](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/48647273064) | PASS | 480/480 independent integer residuals; shared original assembly |
+| [CIPC143](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/48647273064) | PASS | 11,664 plaquette entries and 4,148,640 projected Wilson entries on one square |
+| [CIPC144](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/48654378330) | PASS | Ordered face Hessian components |
+| [CIPC148](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/48654378277) | PASS | 4,148,640 projected face entries; shared basis and shares |
+| [CIPC153](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/48670284668) | FAIL | Combined augmented interval comparison; no new weighted pieces accepted |
+
+**Audit hold on further promotion:** CIPC153 indexes the derivative-row array by projected column instead of retrieving right[row].get(b, Z), as CIPC143 does. A repair needs executed replay. Separately, fixed-point ball primitives using floor(error/scale)+1 after flooring the center can underestimate the enclosure by one unit. At scale 4, centers 7 and 1, radii 0 and 1, the exact product in scaled units is [0,7/2] but the old formula returns [-1,3]. A conservative radius is ceil((error + abs(numerator - scale*center))/scale). Audit shared arithmetic, preserve historical receipts, regenerate candidate enclosures before asserting rigorous positivity. Green replay of old arithmetic does not prove corrected interval soundness. D3P remains DRAFT_CHECKED.
+
+**Next research:** repair CIPC153, independently test outward rounding, regenerate affected D3P matrices, complete independent augmented assembly, then establish D3N's uniform relative floor (any explicit rho > 0 suffices) and uniform off-block bound. The proposed rho=2/5 budget is 3/4 - (1/5)(1+1/3) - 1/12 = 2/5; its four component bounds are not yet uniform certificates. B<=8 is exploratory. Exact stationary point, transfer to nl_covrand7, YM4-27S, multiscale YM4-27, volume mixing Q07, RG contraction Q08 and physical gap Q10 remain OPEN. See [D3N](docs/certificate-atlas/NOTE-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.md) and [ledger](docs/certificate-atlas/BRIDGE-LEDGER.md). Historical PASS records below remain execution evidence only within their hypotheses.
+
 ## December 11, 2026 — Related collective function-inheritance research
 
 The companion [P-NP collective checkpoint](https://github.com/JesseBrown1980/P-NP/blob/93c5d225e4b02a3769950bfa77036ddb26162084/README.md) documents source-authenticated Boolean factor-network experiments: shared registered functions, separable boundary representations and conditional inner-graph contraction. The latest FN-046 native gate [passed](https://github.com/JesseBrown1980/P-NP/actions/runs/48781743503); FN-047 incremental dependency-aware PLAY is a candidate. The original SAT network's conditional queries through checkpoint30 and reduced intermediate representation do **not** establish reflection positivity, gauge covariance, a uniform Yang–Mills background bound, the full augmented D3P reconstruction, or a continuum mass gap. A prospective transfer is to study reusable exact local contraction plans with registered geometry, signs, and independent source replay; no new physical result is asserted. The existing scope statement, accepted finite-lattice results, open continuum obligations and original D3P records are unchanged.
