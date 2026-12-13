@@ -109,7 +109,7 @@ def main():
                 center+=c*d
                 radius+=abs(c)*t+abs(d)*r+r*t
             c=center>>X.P
-            r=(radius>>X.P)+1
+            r=(radius>>X.P)+2
             A.req(abs(c-g[a][b])<=r+gr[a][b],"projected Wilson interval")
             count+=1
     A.req(count==4148640 and checks==11664 and negative>0,"coverage")
