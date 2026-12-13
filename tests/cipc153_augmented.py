@@ -53,7 +53,7 @@ def dot(left,right):
         y,t=right.get(k,Z)
         c+=x*y
         r+=abs(x)*t+abs(y)*e+e*t
-    return c>>X.P,(r>>X.P)+1
+    return c>>X.P,(r>>X.P)+2
 
 
 def wilson_dot(left,right,b):
@@ -64,7 +64,7 @@ def wilson_dot(left,right,b):
         y,t=right[row].get(b,Z)
         c+=x*y
         r+=abs(x)*t+abs(y)*e+e*t
-    return c>>X.P,(r>>X.P)+1
+    return c>>X.P,(r>>X.P)+2
 
 
 def indexing_control():
