@@ -1,0 +1,28 @@
+name: CIPC155 uniform off-block envelope
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc155_uniform_offblock.rs'
+      - 'reviews/CIPC155-UNIFORM-OFFBLOCK-ENVELOPE-2026-12-13.md'
+      - '.github/workflows/cipc155-uniform-offblock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  incidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native integer geometry and rational bounds
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc155_uniform_offblock.rs -o /tmp/c155-test
+          /tmp/c155-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc155_uniform_offblock.rs -o /tmp/c155-clippy
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc155_uniform_offblock.rs -o /tmp/c155
+          /tmp/c155 | tee CIPC155.hbp
+          grep -Fx 'CIPC155|paths=41892|weight=186624|types=324|max_length=11|weighted_incidence=394560/46656|raw_incidence=47808/46656|beta_ceiling=484785|beta_budget=485000|rho=2/5|N=34526|inverse=1229|CONDITIONAL_PASS' CIPC155.hbp
