@@ -1,0 +1,59 @@
+name: CIPC160 independent action and Krylov
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc160_action_krylov.py'
+      - '.github/workflows/cipc160-action-krylov.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Ordered mixed-derivative comparison
+        run: |
+          set -euo pipefail
+          mkdir -p c160-audit
+          git rev-parse HEAD > c160-audit/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc160_action_krylov.py tests/ym4_vol14d3p_*.py > c160-audit/SOURCES.sha256
+          python3 -E -s -B tests/cipc160_action_krylov.py audit | tee c160-audit/ROWS.hbp
+          test "$(grep -c '^CIPC160_FACE|' c160-audit/ROWS.hbp)" -eq 4
+          grep -F 'CIPC160_AUDIT|faces=4/64|ordered_pairs=41892|' c160-audit/ROWS.hbp
+          (cd c160-audit && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c160-audit
+          path: c160-audit/
+          if-no-files-found: warn
+  krylov:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Four dyadic Krylov steps with fresh final residual
+        run: |
+          set -euo pipefail
+          mkdir -p c160-krylov
+          git rev-parse HEAD > c160-krylov/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc160_action_krylov.py tests/ym4_vol14d3p_*.py > c160-krylov/SOURCES.sha256
+          python3 -E -s -B tests/cipc160_action_krylov.py krylov | tee c160-krylov/ROWS.hbp
+          test "$(grep -c '^CIPC160_ITER|' c160-krylov/ROWS.hbp)" -eq 4
+          test "$(grep -c '^CIPC159_FACE_ACTION|' c160-krylov/ROWS.hbp)" -eq 320
+          grep -F 'CIPC160_FINAL|steps=4|' c160-krylov/ROWS.hbp
+          grep -F 'CIPC159_CLEARANCE|plaquettes=7776|' c160-krylov/ROWS.hbp
+          (cd c160-krylov && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c160-krylov
+          path: c160-krylov/
+          if-no-files-found: warn
