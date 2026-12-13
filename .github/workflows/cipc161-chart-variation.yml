@@ -1,0 +1,32 @@
+name: CIPC161 chart Hessian variation
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc161_chart_variation.rs'
+      - 'reviews/CIPC161-CHART-HESSIAN-VARIATION-2026-12-13.md'
+      - '.github/workflows/cipc161-chart-variation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  constants:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rust 1.81 exact inequalities and strict gate controls
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc161_chart_variation.rs -o /tmp/c161-test
+          /tmp/c161-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc161_chart_variation.rs -o /tmp/c161-debug
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc161_chart_variation.rs -o /tmp/c161-release
+          /tmp/c161-debug > c161.hbp
+          /tmp/c161-release > c161-opt.hbp
+          cmp c161.hbp c161-opt.hbp
+          cat c161.hbp
+          grep -Fx 'CIPC161_VARIATION|analytic_L=4400000|admissible_L=2700000|conditional=YES|PASS' c161.hbp
+          grep -Fx 'CIPC161_GATE|radius=1/1728000000|residual_strict_upper=1/1105920000000|original_gate=OPEN|controls=9|PASS' c161.hbp
