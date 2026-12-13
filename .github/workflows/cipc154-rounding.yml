@@ -1,0 +1,25 @@
+name: CIPC154 outward rounding candidate
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc154_rounding_audit.py'
+      - 'tests/ym4_vol14d3p_exact.py'
+      - '.github/workflows/cipc154-rounding.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rounding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer endpoint census and legacy rejection
+        run: |
+          set -euo pipefail
+          python3 -E -s -B tests/cipc154_rounding_audit.py | tee c154.hbp
+          python3 -E -s -B -O tests/cipc154_rounding_audit.py > c154-opt.hbp
+          cmp c154.hbp c154-opt.hbp
+          grep -Fx 'CIPC154|scale4=22500|legacy_rejected=1080|scale80=22500|scaling=6545|quaternion_scalar=4624|PASS' c154.hbp
