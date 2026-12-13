@@ -21,30 +21,34 @@ fn gate(d: i128, a: i128, r: i128, e: i128, l: i128) -> Option<bool> {
     Some(160_i128.checked_mul(g)? < r.checked_mul(m)?)
 }
 
+fn require(ok: bool) {
+    assert!(ok);
+}
+
 fn constants() {
     // CIPC155, CIPC158.
     let (kn, kd) = (2592_i128, 2303_i128);
-    assert!(685 < 9 * 81);
-    assert!(5 * 100 * kn < 6 * (100 * kd - 3 * kn));
-    assert!(9 * 25 < 250);
+    require(685 < 9 * 81);
+    require(5 * 100 * kn < 6 * (100 * kd - 3 * kn));
+    require(9 * 25 < 250);
     // Stereographic second and third derivative bounds, with |d'|<=1/200.
     let d = 200_i128;
-    assert!(2 * (2 + d * d / 2) + 2 * d < 2 * d * d);
-    assert!(2 * (6 + 3 * d * d) + 3 * (2 * d + d * d * d / 2) < 6 * d * d * d);
+    require(2 * (2 + d * d / 2) + 2 * d < 2 * d * d);
+    require(2 * (6 + 3 * d * d) + 3 * (2 * d + d * d * d / 2) < 6 * d * d * d);
     // x derivative constants: common denominator 625.
-    assert!(4 * 777 < 5 * 625);
-    assert!(3429 < 6 * 625);
-    assert!(23787 < 39 * 625);
+    require(4 * 777 < 5 * 625);
+    require(3429 < 6 * 625);
+    require(23787 < 39 * 625);
     // normalization derivative bounds.
-    assert!(625 + 3 + 50 < 2 * 625);
-    assert!(3 * (15625 + 75) + 9 * 625 + 15 < 4 * 15625);
-    assert!(6 * 16 + 2 * 25 < 10 * 16);
-    assert!(39 * 64 + 6 * 5 * 6 * 16 + 4 * 125 < 92 * 64);
+    require(625 + 3 + 50 < 2 * 625);
+    require(3 * (15625 + 75) + 9 * 625 + 15 < 4 * 15625);
+    require(6 * 16 + 2 * 25 < 10 * 16);
+    require(39 * 64 + 6 * 5 * 6 * 16 + 4 * 125 < 92 * 64);
     // Link moments and plaquette aggregates.
-    assert!(27 * 9 < 16 * 16);
-    assert!(27 * 81 < 47 * 47);
+    require(27 * 9 < 16 * 16);
+    require(27 * 81 < 47 * 47);
     // (1+sqrt(27)*15/4)^2<21^2 follows from sqrt(27)*15/4<20.
-    assert!(27 * 225 < 400 * 16);
+    require(27 * 225 < 400 * 16);
     let b = 2 + 5 * 16 / 2 + 10 * 27 * 9;
     let c = 6 + 23 + 30 * 47 + 92 * 27 * 99;
     assert_eq!((b, c), (2472, 247355));
@@ -53,10 +57,10 @@ fn constants() {
     let cs = 6 * c;
     let diag = cs + 3 * ab + aaa;
     assert_eq!((ab, aaa, cs, diag), (296640, 211680, 1484130, 2585730));
-    assert!(5 * diag < 3 * 4_400_000);
+    require(5 * diag < 3 * 4_400_000);
     let small_num = 90 * (ab + aaa) + diag;
     assert_eq!(small_num, 30 * 1_611_151);
-    assert!(5 * small_num < 90 * L);
+    require(5 * small_num < 90 * L);
 }
 
 fn controls() {
