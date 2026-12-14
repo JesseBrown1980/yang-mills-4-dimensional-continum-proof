@@ -1,0 +1,7 @@
+# CIPC170–171: orthogonal residual search and signed pilot
+
+CIPC169 passed all eight strict linear improvements and three actual nonlinear trials, selecting [670349,670350]/2^40. Its field digest is 0def38062459cf4a9b897c4fd71a12f4f8b84854c28d799c98cfa197ae19da9a, artifact 16766609651. Both new experiments authenticate that exact enclosure.
+
+CIPC170 orthogonalizes the Hessian image of the negative residual against earlier accepted search images, using dyadic projected proposals. This is a finite precision residual-minimizing search, not a claim of exact Krylov orthogonality. Every proposed direction has its actual Hessian reapplied after projection; each full candidate has a freshly computed residual enclosure. Up to 12 steps are accepted only on strict improvement, with a signed dyadic line minimizer and separate full, half, quarter nonlinear trials. The current field is retained on failure.
+
+CIPC171 rechecks raw inverse, fixed-field curvature and residual, then independently checks two signed squares (base 9 plane 0, base 0 plane 5), using the existing rule with no refitting. All ten pieces must pass. If a complete recentered 1/300 proxy floor is subsequently certified, the chart correction is bounded by 7*670350/2^40, giving a conditional chart floor greater than 1/301. The pilot itself proves neither that complete floor nor a neighborhood floor. The current exact stationary point, background-uniform coercivity and continuum remain OPEN.
