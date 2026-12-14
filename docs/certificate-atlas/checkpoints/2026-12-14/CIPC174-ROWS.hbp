@@ -1,0 +1,25 @@
+CIPC173_LOCAL|arithmetic=PASS|strict_margin_num=304654646061056|radius=1/12000|L_le=19|conditional=YES|rust=NOT_RUN|json=0
+CIPC174_FIELD|links=5184|internal_hashes=7|archive_and_field=PASS|residual=SOURCE_BOUND_NOT_RECOMPUTED|json=0
+CIPC174_PLAQUETTE|count=7776|admissible=7776|chord_margin_lower=6480434291/281474976710656|worst=((0, 1, 4, 3), 1, 2, [253, 398, 277, 254], 4)|PASS|json=0
+CIPC174_CROSSING_CENSUS|0:3456,2:3456,4:864|json=0
+CIPC174_CLASS|crossings=0|min_chord_margin=6182377422294/281474976710656|json=0
+CIPC174_CLASS|crossings=2|min_chord_margin=77542522010/281474976710656|json=0
+CIPC174_CLASS|crossings=4|min_chord_margin=6480434291/281474976710656|json=0
+CIPC174_FACE|faces=64|crossings=1728|ordered_pairs=670272|inverse_upper=75557863725914323419136/75212757212161182458861|path_l2_upper=7495/11664|inverse_le_2592_2303=True|PASS|json=0
+CIPC174_BALL|radius=1/1000000|plaquettes_certified=7776/7776|min_margin_scaled_2p48_floor=5192490828|domain=PASS|json=0
+CIPC174_BALL|radius=1/500000|plaquettes_certified=7776/7776|min_margin_scaled_2p48_floor=3904546431|domain=PASS|json=0
+CIPC174_BALL|radius=1/250000|plaquettes_certified=7776/7776|min_margin_scaled_2p48_floor=1328654838|domain=PASS|json=0
+CIPC174_BALL|radius=1/200000|plaquettes_certified=7776/7776|min_margin_scaled_2p48_floor=40707640|domain=PASS|json=0
+CIPC174_BALL|radius=1/160000|plaquettes_certified=7775/7776|min_margin_scaled_2p48_floor=-1569227670|domain=HOLD|json=0
+CIPC174_BALL|radius=1/120000|plaquettes_certified=7774/7776|min_margin_scaled_2p48_floor=-4252456428|domain=HOLD|json=0
+CIPC174_BALL|radius=1/100000|plaquettes_certified=7774/7776|min_margin_scaled_2p48_floor=-6399042352|domain=HOLD|json=0
+CIPC174_BALL|radius=1/24000|plaquettes_certified=7755/7776|min_margin_scaled_2p48_floor=-47184667711|domain=HOLD|json=0
+CIPC174_BALL|radius=1/12000|plaquettes_certified=7566/7776|min_margin_scaled_2p48_floor=-100851390817|domain=HOLD|json=0
+CIPC174_RADIUS|denominator=198744|all_plaquettes=7776|previous_denominator_pass=7775|radial_at_L0=False|scope=conservative_chart_ball|json=0
+CIPC174_ELLIPSOID|large_axis=1/12000|small_axis=1/200000|large_links=162|small_links=5022|initial_hold=210|plaquettes=7776/7776|positive_faces=64/64|min_chord_margin_2p48_floor=40746390|min_face_real_2p48_floor=280187541940897|scope=admissibility_not_stationarity|PASS|json=0
+CIPC174_AXIS_HASH|sha256=57978052459c17338fea500f08c0e5a475ca60f52f691bc3a3fa398b321daa79|faces_sha256=9904eea6533dbb988ccc07c0dcaa671eb39aa9da239984e23d8ef28b9e36cf73|json=0
+CIPC174_NEXT|residual_goal_strict_lt=1/59821944|current_upper=76151/549755813888|required_reduction_gt=569437607193/68719476736|L_bound=OPEN|stationarity=OPEN|json=0
+CIPC174_GRADED|axis_scale=281474976710656|smallest_axis=1410014691|largest_axis=23456248059|axes_ge_1_24000=1080|axes_ge_1_50000=3132|plaquettes=7776/7776|faces=64/64|min_chord_margin_2p48_floor=28667469|sha256=889ac1f54654295df2235eaeb1160da766812de2b6f29fc97ff822466b351eb9|PASS|json=0
+CIPC174_VARIATION_GEOMETRY|sum_m2_le=685/81|face_m2_le=92/81|path_occurrence_l2_squared=13|inverse_le=101/100|x_le=1/10000|json=0
+CIPC174_VARIATION|L_admissible_le=365341|old_L=2700000|source_derivative_envelopes=CONDITIONAL|scope=admissible_convex_chart_region|radial_gate_at_current_residual=False|stationarity=OPEN|json=0
+CIPC174_VARIATION_BUDGET|residual_needed_strict_lt=1/132401039764|optimal_radius=1/219935282|conditional_floor=1/301|json=0
