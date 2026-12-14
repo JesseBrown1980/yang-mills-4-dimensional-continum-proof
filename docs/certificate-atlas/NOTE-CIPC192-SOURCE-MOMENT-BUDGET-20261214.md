@@ -1,0 +1,21 @@
+# WILSON-SHELL:CIPC192 — physical source variance and paired-evaluation tail budget
+
+2026-12-14. Inherit the exact source-attested historical VOL12 chessboard bridge at 672ce2ba84806029143368460423266ff9806568 (FoldMix.rarity_orient, independent Lean rebuild run 45174162871), original VOL26 central plaquette, CIPC191 direct dual. This is a new consequence of the imported rarity theorem under its original even untwisted periodic Gibbs hypotheses, not an independent re-proof or a numerical value of the source overlap. No tuning trajectory or continuum promotion.
+
+Let X=1-W_p in [0,2] at any genuine original plaquette, F=(1+W_p)/2, Y=beta(1-F)=beta X/2. For beta=9^k, n=3^k, choose chordal cap radius a=1/(3n). VOL09's geodesic-cap comparison h(a)>=a^3/24 and the VOL12 one-plaquette case of CB-ORIENT yield P(X>y)<=A exp(-beta*y+16/3) for 48a^2<y<=2, where A=(24*(3n)^3)^4. Let B=bit_length(A), s=ceil(7B/10), C=ceil(16/3+s). The cubic Taylor sum for exp(7/10) equals 12013/6000>2, hence A<2^B<exp(s). For C<2beta and t>=0,
+    P(beta X>C+t)<=exp(-t),
+including thresholds beyond 2beta where the probability is zero.
+
+The second moment tail integral gives E[(beta X)^2]<=C^2+2C+2, by integrating 2u over [0,C] and 2(C+t)exp(-t) over t>=0. Conditional projection and variance minimization yield
+    G_r(F)=Var(E[F|E_r])<=Var(F)<=E[(1-F)^2]<=(C^2+2C+2)/(4beta^2).
+For beta=9^12, B=266, s=187, C=193:
+    G_r(F)<=37637/319065772307490039453444 < 1/(8*10^18).
+This improves the conservative sufficient absolute dual acceptance threshold kappa/4 from CIPC191 to kappa times this bound, by a factor >2.119e18 in the original F units. It is an upper bound, not a measured variance or improvement in physical correlation rate. The bound is uniform in original periodic volume and r, conditional on CB-ORIENT. Normalizing the source does not change the relative shell loss.
+
+For the scaled source Y, G_r(Y)<=37637/4. Use CIPC191 paired Gibbs draws with a common outer boundary and the outer boundary distributed according to the genuine Gibbs marginal. Each replica's unconditional law is the original measure. Replace Y by Y_T=min(Y,T) only in the source term of the dual integrand; use any fixed E_r-measurable bounded witness g with range width R. For 2T>=C, E[(Y-T)_+]<=exp(-(2T-C))/2, so
+    |E[delta Y delta g - (delta g)^2/2]-E[delta Y_T delta g - (delta g)^2/2]| <= R exp(-(2T-C)).
+Choose T=128, g any fixed linear combination of clipped scaled shell plaquette deficits with sum of absolute coefficients <=1, hence R<=128. Error <=2^-56, since e>2. The same conclusion holds for arbitrary fixed g of range <=128. Sufficient acceptance in the scaled units: a rigorous lower enclosure of the clipped paired dual minus 2^-56 >= kappa*37637/4. Additional integration/sampling errors must be subtracted. This budget does not certify that a suitable witness achieves the threshold. The equilibrium tail estimate is unconditional and cannot be reused for fixed arbitrary exterior values or a blocked action. If the imported theorem is not accepted, fall back on VOL09's weaker G<=251/(6beta) at production.
+
+Exact integer-rational local arithmetic executed at k=3,6,9,12,15,18. [Replay](checkpoints/2026-12-14/cipc192_rarity_moment_budget.py), SHA256 766aa134c34f5a7cf74701186227ad42c74b17c9b33937bb02184e8b0dced129; [rows](checkpoints/2026-12-14/CIPC192-ROWS.hbp), SHA256 565abe8160179f62ec45b773313d38adaf8d2032cdcdbfe8de8f9e9c90628c50. Native Rust and independent review pending. Positive-beta paired integral not evaluated. Existing VOL32 exploratory heat-bath samples lack a certified mixing/equilibration error; do not promote them to acceptance.
+
+Lane A: corrected D3Q hardest-cell bootstrap [run 49413817347](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49413817347), source 9f9d40e9fc383a7b615c80f955188e8ebbcd0dda. Uses cell 27/32 (nl_covrand7 block 11), original full rounding audit, Rust 1.81 checked integer Cholesky, 30 unique pieces and six squares, new candidate receipts only. Queued at submission; no accepted positivity result. Two existing regression workflows also triggered by the push. No full corrected 32-cell dispatch. Existing legacy run remains arithmetic-hold diagnostic, and its empty frozen expectations cannot establish acceptance.
