@@ -1,0 +1,6 @@
+CIPC193_TV|rational_cases=2040|sharp_binary_controls=5|PASS
+CIPC193_CUT|r=1|shell=648|touching=1944|pure_shell=288|mixed_shell=1656|mixed_outer=2400|old_exponent=2196172075676256|new_exponent=935406624825072|hist=1008,216,432,288|PASS
+CIPC193_CUT|r=2|shell=3400|touching=9240|pure_shell=1920|mixed_shell=7320|mixed_outer=7056|old_exponent=7971291237639744|new_exponent=3985645618819872|hist=4320,600,2400,1920|PASS
+CIPC193_CUT|r=3|shell=9800|touching=25368|pure_shell=6048|mixed_shell=19320|mixed_outer=15552|old_exponent=17569376605410048|new_exponent=8784688302705024|hist=11088,1176,7056,6048|PASS
+CIPC193_CUT|r=4|shell=21384|touching=53784|pure_shell=13824|mixed_shell=39960|mixed_outer=29040|old_exponent=32807014957632960|new_exponent=16403507478816480|hist=22464,1944,15552,13824|PASS
+CIPC193_SCOPE|original_Wilson_cross_ratio=ANALYTIC|geometry_and_constants=PASS|positive_beta_source_overlap=NOT_EVALUATED|physical_scaling=OPEN
