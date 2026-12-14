@@ -1,0 +1,8 @@
+CIPC191_GEOMETRY|r=1|source_links=4|shell_plaquettes=24|support_checks=96|PASS
+CIPC191_GEOMETRY|r=2|source_links=4|shell_plaquettes=24|support_checks=96|PASS
+CIPC191_GEOMETRY|r=3|source_links=4|shell_plaquettes=24|support_checks=96|PASS
+CIPC191_GEOMETRY|r=4|source_links=4|shell_plaquettes=24|support_checks=96|PASS
+CIPC191_DUAL_CONTROL|atoms=12|paired_atoms=72|D=21101/9009000|dual=534359/233896000|G=5611/2342340|source_var=984/4225|coeff_checks=81|PASS
+CIPC191_CONCENTRATION|beta=282429536481|threshold=1024|markov=251/847288608931|chessboard_power2_exponent=252830920956|scope=conditional_import|PASS
+CIPC191_METRIC|low_k_upper=7/4|high_k_upper=8|global_upper=8|scope=piecewise_feature_basis|PASS
+CIPC191_SCOPE|original_geometry=PASS|dual=algebra_control|positive_beta_source_overlap=NOT_EVALUATED|continuum=OPEN
