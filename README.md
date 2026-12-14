@@ -1,5 +1,7 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+> **December 14 external mathematics intake (candidate):** [External geometry: uniform gap and statement-matching obligations](docs/certificate-atlas/EXTERNAL-GEOMETRY-20261214.md). Source-pinned transfer plan only; current acceptance and open obligations unchanged.
+
 > **Scope.** This repository studies the four-dimensional Euclidean **SU(2) Wilson lattice gauge theory**. Its results hold on fixed finite lattices, at strong coupling, or at one lattice scale. Some are conditional implications. **The Clay Yang–Mills existence and mass-gap problem is OPEN here.** No continuum theory is constructed and no physical mass gap is proved; the repository name predates this scope statement. See [Review status](#review-status) for what has and has not been checked, and by whom.
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
