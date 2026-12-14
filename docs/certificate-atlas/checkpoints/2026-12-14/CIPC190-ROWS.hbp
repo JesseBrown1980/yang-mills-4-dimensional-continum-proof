@@ -1,0 +1,10 @@
+CIPC190_CROSSCHECK|kappa=32|moments=5|independent_haar_series=ENCLOSED|PASS
+CIPC190_CROSSCHECK|kappa=64|moments=5|independent_haar_series=ENCLOSED|PASS
+CIPC190_UNIFORM|kappa_min=64|gershgorin_lower_2p20=893869|upper_2p20=12572845|positive=True
+CIPC190_CERTIFIED_METRIC|kappa_min=64|lower=4/5|upper=12|PASS
+CIPC190_UNIFORM|kappa_min=256|gershgorin_lower_2p20=1010107|upper_2p20=9034442|positive=True
+CIPC190_UNIFORM|kappa_min=1024|gershgorin_lower_2p20=1038971|upper_2p20=8156422|positive=True
+CIPC190_CERTIFIED_METRIC|kappa_min=1024|lower=99/100|upper=8|PASS
+CIPC190_PRODUCTION|kappa=282429536481|moments=5|width_lt_2m320=YES|lower_2p40=1099511627760|upper_2p40=8246337208299|PASS
+CIPC190_PRODUCTION|kappa=1694577218886|moments=5|width_lt_2m320=YES|lower_2p40=1099511627773|upper_2p40=8246337208317|PASS
+CIPC190_SCOPE|local_heatbath_metric=PASS|physical_source_overlaps=OPEN|native=NOT_RUN|continuum=OPEN
