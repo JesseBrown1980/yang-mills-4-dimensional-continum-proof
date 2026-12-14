@@ -1,0 +1,5 @@
+# CIPC173 — exact recentered existence budget (conditional)
+At the CIPC170 field the gradient norm is enclosed by 152301/2^40 and 152302/2^40. CIPC172 must first establish the chart floor greater than 1/301; neither that floor nor neighborhood admissibility is assumed to have passed.
+For a ball of radius r, the sufficient strict radial criterion is ||h|| < r/301 - L r^2, with L a certified chart-Hessian Lipschitz bound on that entire ball. It implies positive Hessian there and an interior minimizer, hence local stationarity. The old radius 1/1000000 cannot close even at L=0. The old L=2700000 also cannot close: the maximum radial margin over all radii is 1/(4*301^2*L).
+A new sufficient target is r=1/12000 and L<=19. These are arithmetic targets only. The full ball admissibility, inverse chart, and directional or signed neighborhood variation bound must be proved at this field. With the selected lower residual endpoint and floor used for this test, L>=20 cannot close this particular criterion even with optimized radius; this does not exclude alternative proofs or a stronger floor.
+No claim of exact stationarity, uniform-volume existence, or continuum gap.
