@@ -3395,6 +3395,12 @@
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3ec127f2595675c0bfddad37ec38a27cf743f83e/docs/certificate-atlas/NOTE-CIPC189-SHELL-PRODUCT-GRAM-20261214.md",
       "status": "ANALYTIC_CANDIDATE_LOCAL_INTEGER_GEOMETRY_HAAR_PASS",
       "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC190",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a79b208a9fb42d13069868ee540c64148a57dc0f/docs/certificate-atlas/NOTE-CIPC190-HEATBATH-METRIC-20261214.md",
+      "status": "LOCAL_RATIONAL_INTERVAL_PASS_SOURCE_OVERLAP_OPEN",
+      "target": "YM4-Q08"
     }
   ],
   "proof_promotion": "NONE"
