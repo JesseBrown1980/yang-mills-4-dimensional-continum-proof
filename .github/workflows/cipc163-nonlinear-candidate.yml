@@ -1,0 +1,38 @@
+name: CIPC163 nonlinear trial reconstruction
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc163_nonlinear_candidate.py'
+      - '.github/workflows/cipc163-nonlinear-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nonlinear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact trial and nonlinear face corrections
+        run: |
+          set -euo pipefail
+          mkdir -p c163
+          git rev-parse HEAD > c163/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc162_local_schur.py tests/cipc163_nonlinear_candidate.py tests/ym4_vol14d3p_*.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt > c163/SOURCES.sha256
+          python3 -m py_compile tests/cipc163_nonlinear_candidate.py
+          python3 -E -s -B tests/cipc163_nonlinear_candidate.py c163 | tee c163/ROWS.hbp
+          test "$(grep -c '^CIPC163_FACE|' c163/ROWS.hbp)" -eq 64
+          test "$(wc -l < c163/CANDIDATE.hbp)" -eq 5185
+          test "$(wc -l < c163/MAGNITUDES.hbp)" -eq 5185
+          grep -F 'CIPC163_CURVATURE|plaquettes=7776|admissible=7776|' c163/ROWS.hbp
+          grep -F 'CIPC163_NONLINEAR|faces=64|' c163/ROWS.hbp
+          grep -F 'CIPC163_GATE|origin_floor=1/320|' c163/ROWS.hbp
+          (cd c163 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp CANDIDATE.hbp MAGNITUDES.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c163-nonlinear
+          path: c163/
+          if-no-files-found: warn
