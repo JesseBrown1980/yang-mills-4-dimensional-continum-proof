@@ -55,7 +55,7 @@ def signed_square(qf,binary,atlas,base,pi):
     geo=dict(LINKS=A.L.LINKS,cols=cols,LOC=X.LOC,path_of=X.path_of,
              sidx=X.sidx,unit=X.unit,side=X.SIDE,Mc=X.MC,planes=X.PLANES)
     gram=[sum(ci.get(k,0)*v for k,v in cj.items()) for ci in cols for cj in cols]
-    rule,dsha=A.read_rule(atlas/A.DATA,gram)
+    rule,dsha=A.read_rule(atlas.joinpath(A.DATA),gram)
     req(dsha==A.DATA_SHA,"unchanged rule pin")
     center=X.COARSE[base]
     sh=A.Shares(qf,geo)
@@ -91,8 +91,8 @@ def main():
     path.mkdir(parents=True,exist_ok=True)
     base,pi=int(sys.argv[4]),int(sys.argv[5])
     req(0<=base<16 and 0<=pi<6,"square index")
-    atlas=Path(__file__).resolve().parent.parent/"docs/certificate-atlas"
-    nv=A.read_field(atlas/A.FIELD)
+    atlas=Path(__file__).resolve().parent.parent.joinpath("docs/certificate-atlas")
+    nv=A.read_field(atlas.joinpath(A.FIELD))
     tree=domain(nv)
     old=[X.qrat(t) for t in nv]
     def qf(li):
@@ -116,7 +116,7 @@ def main():
     print("CIPC164_NONLINEAR|faces=64|lower_2p40=%d|upper_2p40=%d|linearized_upper_2p40=1586809|improved=%s|stationarity=%s|PASS"%
           (lo,hi,"YES" if hi<5490539 else "NOT_CERTIFIED","EXCLUDED" if lo>0 else "OPEN"),flush=True)
     raw=(str(S)+"\n"+"\n".join(str(i)+" "+" ".join(str(t) for t in q) for i,q in enumerate(links))+"\n").encode("ascii")
-    (path/"FIELD-BALLS.hbp").write_bytes(raw)
+    (path.joinpath("FIELD-BALLS.hbp")).write_bytes(raw)
     print("CIPC164_FIELD|links=5184|sha256=%s|PASS"%sha256(raw).hexdigest(),flush=True)
     v=[N.norm_upper([u]) for u in dx]
     a,b=L.row_bound(L.geometry(),v)
