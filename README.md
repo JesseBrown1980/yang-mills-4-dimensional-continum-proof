@@ -4,12 +4,42 @@
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
 
+## December 14, 2026 — integrated CIPC170–177 research and acceptance
+
+The source-bound CIPC172 final fan-in [passed](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49338949560): 16 cells, 96 squares, 480 pieces; least slack 4609073299118410812. Weighted proxy floor 1/300 at t=21/20, field 47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1. Chart floor greater than 1/301 is conditional on chart transfer. CIPC173 [passed native Rust 1.81 and strict Clippy](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49376891596); target radius 1/12000 and L at most 19 is a sufficient conditional budget, not a proved full-neighborhood bound.
+
+CIPC174/175 preservation [merged in PR #212](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/212), with all 19 regression checks passing; dedicated integer replay is local. CIPC176/177 have 16/16 and 14/14 existing hosted regression passes respectively; their dedicated mathematical replays are local, not hosted. The [spherical reconstruction](docs/certificate-atlas/checkpoints/2026-12-14/CIPC176-SPHERICAL.md) and [coupled atlas](docs/certificate-atlas/checkpoints/2026-12-14/CIPC177-COUPLED-ATLAS.md) retain the 3D and 6D signed restricted results and structural zeros for the complete chart. Neither establishes full-field stationarity. No continuum or atlas-node promotion.
+
+[Integration scope and provenance](docs/INTEGRATION-CIPC170-177-20261214.md).
+
+## December 14, 2026 — consolidated certificate and acceptance position
+
+**The continuum existence and mass-gap problem remains OPEN here.** The results below are fixed-field, finite-lattice or conditional research results, not an accepted Clay proof. The companion repository's continuous SU(2) single- and two-plaquette spectral certificates are now merged into its main branch, distinct from its accepted finite S3 result.
+
+| Certificate | Hosted evidence and precise scope |
+|---|---|
+| Original D3P rounding repair | [CIPC154 all 480 pieces](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155440224); corrected outward arithmetic, fixed rational field |
+| Recentered D3P | [Original mathematical fan-in](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49291354669), [source-bound repaired acceptance](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650397): 480/480, 96 squares, five exact pilot digests; 1/300 at t=21/20 on CIPC164 only |
+| Full chart derivatives | [CIPC165](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49287815387): 64 faces, 670272 ordered path pairs; directional comparison, not exhaustive entrywise assembly |
+| Raw inverse and BCH | [CIPC167](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49292297416): 64 inverse checks, omitted correction rejected; its worse residual was NOT selected |
+| Nonlinear descent | [CIPC168](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650783), [CIPC169](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49318067208): norm in [670349,670350]/2^40, 96.15% reduction; stationarity excluded at that field |
+| Continuous Haar integration | [degree-11 600-cell checker](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49302993175): all 1365 moments verified, 84 degree-12 discrepancies; merged #203 |
+
+The CIPC169 background does not automatically inherit the CIPC164 proxy floor. CIPC170–171 were developed in [PR #207](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/207). No neighborhood coercivity, exact stationary point, background-uniform floor or continuum physical gap is established. Atlas node statuses remain unchanged pending schema and scope controls. This entry supersedes the December 13 rounding HOLD for the repaired original and CIPC164 fixture arithmetic only; the historical record below is preserved. See the [consolidation ledger](docs/CONSOLIDATION-20261214.md).
+
+
 ## December 14, 2026 — preserved local CIPC174/175 certificates
 
-[Permanent local checkpoints and replay instructions](docs/certificate-atlas/checkpoints/2026-12-14/README.md) · [SHA-256 manifest](docs/certificate-atlas/checkpoints/2026-12-14/SHA256SUMS). CIPC174 independently audits the CIPC170 field, conservative admissible neighborhood, graded axes and conditional derivative envelope. CIPC175 gives an integer-interval signed Hessian and mixed third-derivative certificate on a three-dimensional crossing-pair chart block, with a unique restricted minimum. These archived local checks are not native hosted acceptance or full-field stationarity. The original CIPC172 full floor, cross-block couplings, uniformity and continuum gap remain OPEN.
+[Permanent local checkpoints and replay instructions](docs/certificate-atlas/checkpoints/2026-12-14/README.md) · [SHA-256 manifest](docs/certificate-atlas/checkpoints/2026-12-14/SHA256SUMS). CIPC174 independently audits the CIPC170 field, conservative admissible neighborhood, graded axes and conditional derivative envelope. CIPC175 gives an integer-interval signed Hessian and mixed third-derivative certificate on a three-dimensional crossing-pair chart block, with a unique restricted minimum. These archived local checks are not native hosted acceptance or full-field stationarity. The CIPC172 fixed-field proxy floor has since passed; full chart transfer, full cross-block control, uniformity and continuum gap remain OPEN.
 
 
-Original ZIPs are pinned to the [evidence commit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/f66344613bd0b7d740273f09c050c79da4b75603/docs/certificate-atlas/checkpoints/2026-12-14); readable integer-only replay sources and locally byte-matched receipts are in the checkpoint directory. Hosted acceptance is pending; no source-gate exception is used.
+Original ZIPs are pinned to the [evidence commit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/f66344613bd0b7d740273f09c050c79da4b75603/docs/certificate-atlas/checkpoints/2026-12-14); readable integer-only replay sources and locally byte-matched receipts are in the checkpoint directory. The archive PR passed all 19 hosted regression checks; dedicated replay remains local. No source-gate exception is used.
+
+
+[CIPC176 spherical directional reconstruction](docs/certificate-atlas/checkpoints/2026-12-14/CIPC176-SPHERICAL.md): local exact 27-state stencil, 3/6/10 derivative coefficients, 121 interval comparisons and restricted physical variation bound 73/1000. Existing hosted regressions passed; dedicated replay remains local; full-field cross-block couplings OPEN.
+
+
+[CIPC177 coupled spherical atlas](docs/certificate-atlas/checkpoints/2026-12-14/CIPC177-COUPLED-ATLAS.md): local structural certificate of 3588608 zero group-pairs and signed six-coordinate coupled Hessian pilot; full-field positivity and stationarity OPEN.
 
 ## December 13, 2026 — reconciled D3P verification and next mathematical gates
 

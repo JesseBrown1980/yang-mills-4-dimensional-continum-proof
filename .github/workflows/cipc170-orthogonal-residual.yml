@@ -1,0 +1,48 @@
+name: CIPC170 orthogonal residual descent
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc170_orthogonal_residual.py'
+      - '.github/workflows/cipc170-orthogonal-residual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  descent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate CIPC169 field enclosure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p c170 input169
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16766609651/zip" -o input169.zip
+          echo '553b759c73c93acf39eb4cb55327d65b1835a94b92dfa644c82130d4644248e8  input169.zip' | sha256sum -c
+          unzip -q input169.zip -d input169
+          (cd input169 && sha256sum -c SHA256SUMS)
+          grep -Fx 'c73fa8a1da1f6b1b8281d493f65e7902d359cb8f' input169/COMMIT.hbp
+          grep -Fx 'CIPC169_SELECTED|fraction=1/1|lower_2p40=670349|upper_2p40=670350|linear_full_upper_2p40=670350|sha256=0def38062459cf4a9b897c4fd71a12f4f8b84854c28d799c98cfa197ae19da9a|PASS' input169/ROWS.hbp
+          echo '0def38062459cf4a9b897c4fd71a12f4f8b84854c28d799c98cfa197ae19da9a  input169/FIELD-BALLS.hbp' | sha256sum -c
+          sha256sum input169.zip input169/FIELD-BALLS.hbp > c170/INPUT.sha256
+      - name: Recentered nonlinear residual acceptance
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c170/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc16[2346789]*.py tests/cipc170_orthogonal_residual.py tests/ym4_vol14d3p_*.py > c170/SOURCES.sha256
+          python3 -m py_compile tests/cipc170_orthogonal_residual.py
+          python3 -E -s -B tests/cipc170_orthogonal_residual.py input169/FIELD-BALLS.hbp c170 | tee c170/ROWS.hbp
+          grep -Fx 'CIPC170|strict_nonlinear_improvement=YES|stationarity=OPEN|uniform=OPEN|continuum=OPEN|PASS' c170/ROWS.hbp
+          python3 -I -B scripts/no_float_gate.py .
+          (cd c170 && sha256sum COMMIT.hbp SOURCES.sha256 INPUT.sha256 ROWS.hbp CANDIDATE.hbp MAGNITUDES.hbp FIELD-BALLS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c170-monotone
+          path: c170/
+          if-no-files-found: error

@@ -1,0 +1,35 @@
+name: CIPC157 original field stationarity audit
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc157_stationarity.py'
+      - '.github/workflows/cipc157-stationarity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact rational domain and constrained residual
+        run: |
+          set -euo pipefail
+          mkdir -p c157
+          git rev-parse HEAD > c157/COMMIT.hbp
+          sha256sum tests/cipc157_stationarity.py tests/cipc156_signed_relative.py tests/cipc143_ordered_wilson.py tests/ym4_vol14d3p_exact.py tests/ym4_vol14d3p_nonabelian_haug_floor.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt > c157/SOURCES.sha256
+          python3 -E -s -B tests/cipc157_stationarity.py | tee c157/ROWS.hbp
+          grep -Fx 'CIPC157_DOMAIN|unit_links=5184|tree_links=1280|plaquettes=7776|worst=0,1,4,3,1,2|PASS' c157/ROWS.hbp
+          grep -Fx 'CIPC157_GRADIENT|ordered_entries=93312|links=5184|PASS' c157/ROWS.hbp
+          test "$(grep -c '^CIPC157_FACE|' c157/ROWS.hbp)" -eq 64
+          grep -E '^CIPC157_RESIDUAL\|faces=64\|components=11712\|zero_crossing_sums=192\|norm_lower_2p40=[0-9]+\|norm_upper_2p40=[0-9]+\|max_component_upper_2p40=[0-9]+\|stationarity=(EXCLUDED|UNRESOLVED)\|PASS$' c157/ROWS.hbp
+          (cd c157 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c157-stationarity
+          path: c157/
+          if-no-files-found: warn

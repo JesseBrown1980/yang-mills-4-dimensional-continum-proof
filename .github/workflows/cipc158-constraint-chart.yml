@@ -1,0 +1,26 @@
+name: CIPC158 exact constraint chart
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc158_constraint_chart.py'
+      - 'reviews/CIPC158-EXACT-CONSTRAINT-CHART-2026-12-13.md'
+      - '.github/workflows/cipc158-constraint-chart.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact rational fixture clearance and chart constants
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/cipc158_constraint_chart.py | tee c158.hbp
+          python3 -I -B -O tests/cipc158_constraint_chart.py > c158-opt.hbp
+          cmp c158.hbp c158-opt.hbp
+          grep -Fx 'CIPC158_CLEARANCE|links=5184|plaquettes=7776|margin=1/50000|stronger_control=REJECTED|PASS' c158.hbp
+          grep -Fx 'CIPC158_CHART|radius=1/1000000|face_inverse_le=6/5|curvature_change_le=20r|hessian_floor=1/320|newton_radius_gate=OPEN|CONDITIONAL_PASS' c158.hbp

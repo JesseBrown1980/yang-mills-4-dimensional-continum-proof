@@ -1,0 +1,9 @@
+# CIPC166 — full recentered signed floor replay
+
+CIPC164 passed all five signed pilot pieces with unchanged correction data. Its exact algebraic field enclosure is pinned to artifact 16750359692, ZIP SHA-256 85fbc43054aac0745c80c9c959d082adb2cb11e14c053699fa448910bdc7f622, field SHA-256 efbe90f6397096ee0d04aa4845eb44f1209d917e27325d617c1c8f85d09f5fb2. The actual constrained residual lies in [1586808,1586809]/2^40; all 7776 plaquettes pass. This run does not use a rounded replacement field.
+
+Replay all 16 blocks, 96 squares, 480 signed pieces with the original authenticated rule and t=21/20, m=1/300. Each 2880-dimensional piece is checked with the independent native Rust integer residual verifier. Reuse the original face Hessian cache within a block. Fan-in requires all 480 unique keys, all 96 share-enclosure checks, all 16 source-bound cells, positive certified slack and exact reproduction of the five pilot matrix digests. The original D3P fixture and certificate digests are not modified.
+
+If accepted, the result extends the original signed proxy floor to this one reconstructed background under the existing D3P cancellation, transport and metric assumptions. It does not establish neighborhood positivity or a uniform floor for all backgrounds. The chart-Hessian transfer requires its geometric inverse assumptions and BCH bound; CIPC165 verified directional reciprocity and all 64 face comparisons, but its omitted-BCH negative control was inconclusive. The actual reconstructed field is not stationary. The next target is the recentered chart floor and another certified nonlinear Newton displacement, followed by a neighborhood existence certificate. Continuum remains OPEN.
+
+[CIPC164](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49286676798) · [CIPC165](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49287815387).

@@ -1,0 +1,45 @@
+name: CIPC168 strict nonlinear residual descent
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc168_residual_descent.py'
+      - '.github/workflows/cipc168-residual-descent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  descent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate CIPC164 field
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p c168 input164
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16750359692/zip" -o input164.zip
+          echo '85fbc43054aac0745c80c9c959d082adb2cb11e14c053699fa448910bdc7f622  input164.zip' | sha256sum -c
+          unzip -q input164.zip -d input164
+          (cd input164 && sha256sum -c SHA256SUMS)
+          echo 'efbe90f6397096ee0d04aa4845eb44f1209d917e27325d617c1c8f85d09f5fb2  input164/FIELD-BALLS.hbp' | sha256sum -c
+          sha256sum input164.zip input164/FIELD-BALLS.hbp > c168/INPUT.sha256
+      - name: Strict residual descent and candidate selection
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c168/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc16[234678]*.py tests/ym4_vol14d3p_*.py > c168/SOURCES.sha256
+          python3 -m py_compile tests/cipc168_residual_descent.py
+          python3 -E -s -B tests/cipc168_residual_descent.py input164/FIELD-BALLS.hbp c168 | tee c168/ROWS.hbp
+          grep -Fx 'CIPC168|strict_nonlinear_improvement=YES|stationarity=OPEN|uniform=OPEN|continuum=OPEN|PASS' c168/ROWS.hbp
+          (cd c168 && sha256sum COMMIT.hbp SOURCES.sha256 INPUT.sha256 ROWS.hbp CANDIDATE.hbp MAGNITUDES.hbp FIELD-BALLS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c168-residual-descent
+          path: c168/
+          if-no-files-found: error

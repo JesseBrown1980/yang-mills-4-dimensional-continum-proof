@@ -1,0 +1,34 @@
+name: CIPC159 matrix-free Newton trial
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc159_newton_action.py'
+      - '.github/workflows/cipc159-newton-action.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Original source signed chart action
+        run: |
+          set -euo pipefail
+          mkdir -p c159
+          git rev-parse HEAD > c159/COMMIT.hbp
+          sha256sum tests/cipc159_newton_action.py tests/cipc157_stationarity.py tests/cipc156_signed_relative.py tests/ym4_vol14d3p_exact.py tests/ym4_vol14d3p_nonabelian_haug_floor.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt > c159/SOURCES.sha256
+          python3 -E -s -B tests/cipc159_newton_action.py | tee c159/ROWS.hbp
+          test "$(grep -c '^CIPC159_FACE_ACTION|' c159/ROWS.hbp)" -eq 64
+          grep -F 'CIPC159_TRIAL|iterations=1|' c159/ROWS.hbp
+          grep -F 'CIPC159_CLEARANCE|plaquettes=7776|' c159/ROWS.hbp
+          (cd c159 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c159-newton-trial
+          path: c159/
+          if-no-files-found: warn
