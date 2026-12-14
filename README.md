@@ -4,6 +4,14 @@
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
 
+## December 14, 2026 — acceptance reconciliation checkpoint
+
+The original CIPC153 failure below remains historical. The corrected CIPC153 combined augmented Hessian and CIPC154 outward-rounding gates on [#189](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/189) passed at a9da1a5 ([combined replay](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155440248), [rounding](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155440240)). The original CIPC166 #201 run failed source-bound/no-float checks; corrected #205 at 91f30ba passed [source-bound repair](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650397) and [CIPC168 residual descent](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650783). These are candidate exact-head results, not a main-branch acceptance of every historical draft.
+
+Integrated [#206](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/206) at ba2457b has active full acceptance; [#207](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/207) reports CIPC170 execution PASS and CIPC171 pending at the checkpoint. Exact stationarity, background-uniform coercivity, off-block bound and continuum mass gap remain OPEN. Preserve original frozen receipts and avoid merging overlapping historical stacks before reviewing the integrated result.
+
+The [P-NP collective](https://github.com/JesseBrown1980/P-NP#readme) now has four exact source-weighted branch integers and independent semantic verification; no general SAT or gauge-theory consequence follows. [Cross-repository reconciliation ledger](https://github.com/JesseBrown1980/P-NP/blob/main/docs/RECONCILIATION_20261214.md).
+
 ## December 13, 2026 — reconciled D3P verification and next mathematical gates
 
 **Continuum mass gap OPEN; continuum existence is an external import awaiting specification matching.** The main atlas inventory remains 141 proof nodes, 749 resources and 169 PR records. The finite companion's internal first-Wilson acceptance is PASS, not an SU(2) continuum premise.
