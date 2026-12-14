@@ -1,5 +1,9 @@
 ## December 14 — CIPC174/175 local checkpoint archive (no graph promotion)
 
+## December 14 — federated research index and corrected frontier
+
+[Atlas-wide review](ATLAS-WIDE-FRONTIER-AUDIT-20261214.md) · [Machine-readable federated research index](FEDERATED-RESEARCH-INDEX.json) · [Formula codebook](COLLECTIVE-FORMULA-CODEBOOK.md). The federation indexes 36 historical VOL12–35 notes and 169 related source files by immutable blob and commit, with 38 entries in their original candidate map. The historical WILSON-SHELL namespace is distinct from BLOCKING:VOL14. PR113 and PR121 are closed unmerged, not rejected mathematically. Current proof atlas stays 141 nodes, with all statuses unchanged. CIPC155 conditional off-block envelope and CIPC156 one-square limits are recovered. D3Q original queued bootstrap uses legacy rounding; [corrected source branch](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/622cfc5b65887e4ee211893ac36956694aeefc3b) inherits CIPC154 and has a mandatory arithmetic preflight. No corrected run yet. The merged 600-cell degree-11 Haar coefficient certificate and historical full excited transfer complement lemma are indexed. Critical missing results: uniform background floor, genuine physical Gibbs shell loss, scale iteration and full excited-space control. No continuum promotion.
+
 [Source bundles and exact replay](checkpoints/2026-12-14/README.md). CIPC174: independent field geometry and conditional L<=365341. CIPC175: restricted three-dimensional signed block, uniform lower Hessian bound 7696048720723/2^40, mixed variation <=1, unique restricted minimum. Status LOCAL_REPLAY / RESTRICTED; native acceptance, full-field stationarity, cross-block Hessian control, uniformity and continuum gap OPEN. These archive records do not increment the accepted atlas node count.
 
 
