@@ -2,8 +2,8 @@ name: CIPC172 recentered full signed floor
 on:
   pull_request:
     paths:
-      - 'tests/cipc172_recentered_full_floor.py'
-      - '.github/workflows/cipc172-recentered-full-floor.yml'
+      - 'tests/cipc172_latest_full_floor.py'
+      - '.github/workflows/cipc172-latest-full-floor.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
           echo 'bb9af6c67220f3758377e43d4d6d3a9f215ab69e096e06cb07959d5a83d99e7f  input170.zip' | sha256sum -c
           unzip -q input170.zip -d input170
           (cd input170 && sha256sum -c SHA256SUMS)
-          grep -Fx 'ae74e468b19fb0ae67499de287d1f8660d099def' input170/COMMIT.hbp
+          grep -Fx 'fa47bd51b383ce263e3d9b10ce950a242c590b01' input170/COMMIT.hbp
           grep -Fx 'CIPC170_SELECTED|fraction=1/1|lower_2p40=152301|upper_2p40=152302|linear_full_upper_2p40=152301|sha256=47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1|PASS' input170/ROWS.hbp
           grep -Fx 'CIPC170|strict_nonlinear_improvement=YES|stationarity=OPEN|uniform=OPEN|continuum=OPEN|PASS' input170/ROWS.hbp
           echo '47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1  input170/FIELD-BALLS.hbp' | sha256sum -c
@@ -52,8 +52,8 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD > c172/COMMIT.hbp
           sha256sum tests/cipc141_chq_independent.rs tests/cipc15[3679]*.py tests/cipc16[2346789]*.py tests/cipc17[02]*.py tests/ym4_vol14d3p_*.py tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py docs/certificate-atlas/DATA-YM4-VOL14D3P-RULE-T21-20-20261208.txt.gz > c172/SOURCES.sha256
-          python3 -m py_compile tests/cipc172_recentered_full_floor.py
-          python3 -E -s -B tests/cipc172_recentered_full_floor.py cell input170/FIELD-BALLS.hbp /tmp/c172 "$CELL" | tee c172/RUN.log
+          python3 -m py_compile tests/cipc172_latest_full_floor.py
+          python3 -E -s -B tests/cipc172_latest_full_floor.py cell input170/FIELD-BALLS.hbp /tmp/c172 "$CELL" | tee c172/RUN.log
           grep -E '^CIPC172_(PIECE|SQUARE|CELL)\|' c172/RUN.log > c172/ROWS.hbp
           test "$(grep -c '^CIPC172_PIECE|' c172/ROWS.hbp)" -eq 30
           test "$(grep -c '^CIPC172_SQUARE|' c172/ROWS.hbp)" -eq 6
@@ -94,7 +94,7 @@ jobs:
             cat "$d/ROWS.hbp" >> c172-sealed/ROWS.hbp
           done
           LC_ALL=C sort -o c172-sealed/ROWS.hbp c172-sealed/ROWS.hbp
-          python3 -E -s -B tests/cipc172_recentered_full_floor.py fan-in c172-sealed/ROWS.hbp | tee c172-sealed/VERDICT.hbp
+          python3 -E -s -B tests/cipc172_latest_full_floor.py fan-in c172-sealed/ROWS.hbp | tee c172-sealed/VERDICT.hbp
           python3 -I -B scripts/no_float_gate.py .
           (cd c172-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS)
       - uses: actions/upload-artifact@v4
