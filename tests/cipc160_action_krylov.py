@@ -171,7 +171,7 @@ def face_reference(f,fac):
 def audit(qf,tree,faces,h):
     z=N.exact_negative_midpoint(h,tree,faces)
     # Deterministic independent test direction, distinct from h.
-    v=[[( (((li+7)*(c+11)*37)%29)-14 )*(S>>24),0)
+    v=[[((((li+7)*(c+11)*37)%29-14)*(S>>24),0)
         for c in range(3)] for li in range(N.NV)]
     v=exact_mid(v,tree,faces)
     a,_=N.tangent(z,faces)
@@ -251,6 +251,13 @@ def krylov(qf,tree,faces,h):
     print("CIPC160_FINAL|steps=4|initial_upper_2p40=%d|recomputed_upper_2p40=%d|conditional_linear_error_upper_2p40=%d|improved=%s|PASS"%
           (initial,bound,320*bound,"YES" if bound<17408967 else "NOT_CERTIFIED"),flush=True)
     N.clearance(x,(S,0),faces)
+    # Freeze the exact dyadic candidate; downstream checks bind this file.
+    if len(sys.argv)==3:
+        rows=[str(S)]
+        for li,u in enumerate(x):
+            req(all(t[1]==0 for t in u),"exact candidate")
+            rows.append(str(li)+" "+" ".join(str(t[0]) for t in u))
+        Path(sys.argv[2]).write_text("\n".join(rows)+"\n",encoding="ascii")
 
 
 def main():
