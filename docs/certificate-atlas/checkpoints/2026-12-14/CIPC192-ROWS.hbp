@@ -1,0 +1,9 @@
+CIPC192_EXP|taylor_cubic=12013/6000|greater_than_2=YES|PASS
+CIPC192_MOMENT|k=3|beta=729|cap_den=81|prefactor_bits=95|shift=67|C=73|source_variance_upper=5477/2125764|gain_floor=97|PASS
+CIPC192_MOMENT|k=6|beta=531441|cap_den=2187|prefactor_bits=152|shift=107|C=113|source_variance_upper=12997/1129718145924|gain_floor=21730363|PASS
+CIPC192_MOMENT|k=9|beta=387420489|cap_den=59049|prefactor_bits=209|shift=147|C=153|source_variance_upper=23717/600378541187996484|gain_floor=6328567495762|PASS
+CIPC192_MOMENT|k=12|beta=282429536481|cap_den=1594323|prefactor_bits=266|shift=187|C=193|source_variance_upper=37637/319065772307490039453444|gain_floor=2119362411373714957|PASS
+CIPC192_CLIP|beta=282429536481|C=193|T=128|witness_range=128|scaled_variance_upper=37637/4|dual_error_upper=1/72057594037927936|PASS
+CIPC192_MOMENT|k=15|beta=205891132094649|cap_den=43046721|prefactor_bits=323|shift=227|C=233|source_variance_upper=54757/169564633100864814057177732804|gain_floor=774168750574651706892167|PASS
+CIPC192_MOMENT|k=18|beta=150094635296999121|cap_den=1162261467|prefactor_bits=380|shift=266|C=272|source_variance_upper=37265/45056799089878348823680295749545282|gain_floor=302272904131747945952504332145|PASS
+CIPC192_SCOPE|arithmetic=EXACT|rarity_theorem=IMPORTED|source_variance=ANALYTIC_UPPER|positive_beta_overlap=NOT_EVALUATED|uniform_mass_gap=OPEN
