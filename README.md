@@ -14,6 +14,9 @@ Original ZIPs are pinned to the [evidence commit](https://github.com/JesseBrown1
 
 [CIPC176 spherical directional reconstruction](docs/certificate-atlas/checkpoints/2026-12-14/CIPC176-SPHERICAL.md): local exact 27-state stencil, 3/6/10 derivative coefficients, 121 interval comparisons and restricted physical variation bound 73/1000. Hosted acceptance pending; full-field cross-block couplings OPEN.
 
+
+[CIPC177 coupled spherical atlas](docs/certificate-atlas/checkpoints/2026-12-14/CIPC177-COUPLED-ATLAS.md): local structural certificate of 3588608 zero group-pairs and signed six-coordinate coupled Hessian pilot; full-field positivity and stationarity OPEN.
+
 ## December 13, 2026 — reconciled D3P verification and next mathematical gates
 
 **Continuum mass gap OPEN; continuum existence is an external import awaiting specification matching.** The main atlas inventory remains 141 proof nodes, 749 resources and 169 PR records. The finite companion's internal first-Wilson acceptance is PASS, not an SU(2) continuum premise.

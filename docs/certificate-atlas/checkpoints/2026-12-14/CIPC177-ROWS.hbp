@@ -1,0 +1,9 @@
+CIPC177_GEOMETRY|tree=1280|faces=64|crossings=1728|path_pairs=670272|plaquettes=7776|PASS|json=0
+CIPC177_GRAM|groups=3840|dimensions=11520|crossing_groups=1664|internal_groups=2176|orthogonal_pair_checks=20800|metric_min=1|metric_max=702|PASS|json=0
+CIPC177_HYPER|distinct_supports=3616|min_groups=1|max_groups=648|face_min=298|face_max=298|PASS|json=0
+CIPC177_EDGES|all_pairs=7370880|direct_pairs=350599|corrected_pairs=3782272|structural_zero_pairs=3588608|max_neighbors=2327|PASS|json=0
+CIPC177_SELECTED|group=338|possible_neighbors=1503|zero_neighbors=2336|first_zero=0|PASS|json=0
+CIPC177_SCOPE|nonzero_edges=UPPER_SUPPORT_ONLY|cross_block_values=OPEN|full_positivity=OPEN|stationarity=OPEN|PASS|json=0
+CIPC177_DIGEST|file=GROUPS.hbp|sha256=33c43894dee5174e8114ca113aead9352e3cbe74a4da6a30647e1d78a44084a7|PASS|json=0
+CIPC177_DIGEST|file=SUPPORTS.hbp|sha256=a4561f0c49c5d309bc34c2fa06ecf6c77705b0f6789616aa049a8f9a3589f4d1|PASS|json=0
+CIPC177_DIGEST|file=ADJACENCY.hbp|sha256=a4fd73b9e2f69dab250a9e9e632d3442cba723eaffe7292d7239c41c77c3cb68|PASS|json=0
