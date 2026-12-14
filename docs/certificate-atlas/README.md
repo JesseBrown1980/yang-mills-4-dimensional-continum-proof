@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## WILSON-SHELL:CIPC192–194 — physical source evaluation gates
+
+[CIPC192 source moment budget](NOTE-CIPC192-SOURCE-MOMENT-BUDGET-20261214.md) · [CIPC193 finite-coupling cross-ratio bound](NOTE-CIPC193-WILSON-CROSS-RATIO-20261214.md) · [CIPC194 exact source-link integration](NOTE-CIPC194-SOURCE-LINK-INTEGRATION-20261214.md). The last evaluates 64 continuous original one-link conditional mean/variance enclosures at the authenticated CIPC170 reference field, and supplies a Rao–Blackwell paired witness. The fixed reference is not an equilibrium sample; conditional on the inherited chessboard theorem the measured source condition is extremely rare at beta=9^12. No quantitative physical-scale shell overlap or continuum promotion. Corrected D3Q separately queued.
+
+
 ## WILSON-SHELL:CIPC191 — direct physical source dual
 
 [Certificate and replay](NOTE-CIPC191-DIRECT-SOURCE-DUAL-20261214.md). Use two actual Wilson Gibbs draws sharing an outer exterior to evaluate a lower witness directly on the interior source and shell features, avoiding nested predictor evaluation. Original 24-plaquette bank at radii 1–4 and exact rational algebra controls PASS. CIPC190 upper covariance comparison extended to every concentration by a piecewise basis. Actual positive-beta dual expectation, scale uniformity and continuum remain OPEN.
