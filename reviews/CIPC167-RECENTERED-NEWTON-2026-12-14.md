@@ -1,0 +1,17 @@
+# CIPC167 — recentered Newton iteration and targeted nonlinear chart control
+
+The authenticated CIPC164 field enclosure is the input, not an approximate decimal field. Its exact underlying SU(2) field is defined by the prior stereographic and face correction chart. The source ZIP, internal hashes, checkout commit and field digest are checked against the successful run. The CIPC166 full signed replay is still in progress. This experiment does not assume its result or claim a recentered Hessian floor has been accepted.
+
+The first task verifies all raw crossing inverse norms directly: if the normalized derivative crossing inverse is M and the mean length is n, then the raw derivative inverse is M/n. For the enclosed matrix A=M/n, ||A||_2^2 <= ||A||_1 ||A||_infty. This gives a sufficient exact integer test against (2592/2303)^2. Require mean lengths >=31/32 and the exact crossing support partition, as well as the reproduced CIPC164 nonlinear residual enclosure.
+
+If CIPC166 certifies the 1/300 proxy floor, and the above checks and CIPC158 chart premises are valid, the recentered chart origin has
+    H_chart(0) >= (1/300 - 7*1586809/2^40) I > (1/301) I.
+The last strict inequality is equivalent to 2^40 - 7*1586809*300*301 = 96489658876 > 0. It establishes an origin-only conditional bound, not a bound on a ball or an assertion of stationarity.
+
+CIPC165 compared both complete mixed directional actions but its omitted-BCH control was inconclusive. To isolate this correction, take a deterministic test vector v supported on internal non-tree links. On each crossing face choose z as an exact dyadic projection of w_f(v) cross h_l, then scale up to a safe test norm. Since v vanishes on crossing links, the independent determinant sum h dot (z cross w(v)) targets the remaining term. Require a strictly positive interval lower endpoint and compare it with the difference of full and zero-h proxy mixed actions, using the same lift and multipliers. Report whether omission is conclusively rejected. This is a targeted directional test, not an entrywise or blind independent audit.
+
+Eight integer Krylov search steps follow; each requires positive signed directional curvature. At steps four and eight independently recompute the actual enclosed linearized residual from the exact projected vector, and retain the better verified upper bound. This avoids assuming Euclidean residual monotonicity or exact CG recurrences. The conditional linearized solution error bound is 301 times that residual; it is not a nonlinear Newton convergence theorem.
+
+For the chosen vector, bound the entire chart line segment's plaquette angle changes, reconstruct all 64 face corrections, verify 7776 corrected plaquettes and recompute the actual nonlinear constrained gradient. Freeze the exact displacement, magnitudes and new field enclosure with source and input hashes. A failed or inconclusive test is not evidence of negative curvature, and a small residual does not certify an exact stationary point. Neighborhood positivity and the continuum remain OPEN.
+
+[CIPC164 successful reconstruction](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49286676798) · [CIPC166 full replay](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49291354669) · [CIPC165 full directional audit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49287815387).
