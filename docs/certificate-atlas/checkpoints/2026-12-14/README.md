@@ -1,37 +1,47 @@
-# CIPC174 and CIPC175 local exact checkpoints — December 14, 2026
+# CIPC174/175 — original archive and readable exact replay (December 14, 2026)
 
-Status: **LOCAL_REPLAY / RESTRICTED / ARCHIVED**. This commit preserves byte-identical executable research bundles. It does not promote native Rust acceptance, the pending CIPC172 floor, full-field stationarity, a background-uniform estimate, or the continuum gap. The main-branch graph's previous accepted-node census is unchanged.
+**Scope: LOCAL_REPLAY / RESTRICTED / HOSTED ACCEPTANCE PENDING.** No promotion of full-field stationarity, CIPC172, background uniformity or continuum mass gap. The original complete archives are retained at the immutable [preservation commit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/f66344613bd0b7d740273f09c050c79da4b75603/docs/certificate-atlas/checkpoints/2026-12-14) and on [evidence/cipc174-175-original-zips-20261214](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/evidence/cipc174-175-original-zips-20261214/docs/certificate-atlas/checkpoints/2026-12-14). Do not import archived Python into the current tracked tree: the existing source gate correctly rejects it. No gate or allowlist is modified.
 
-## Permanent archives
+The readable replacement checkers below use signed integer interval arithmetic and explicit reduced integer pairs. The original CIPC174 rational-library operations were replaced by integer-pair operations, and both checkers now read externally extracted input members, authenticate the original input ZIP as bytes, verify the pinned manifest digest and all seven named member hashes, and bind the CIPC170 source receipt. No nested ZIP is tracked on this branch. The checkers are independent Python controls, not a native Rust port. Local normal-mode runs reproduced both original ROWS.hbp files and all three CIPC174 generated outputs byte-for-byte. This is not a hosted gate result.
 
-| Archive | SHA-256 |
-| --- | --- |
-| [CIPC174](CIPC174-local-checkpoint.zip) | `8e253733d2547dbbca542298c5c2570112ad8a3cba102281b2c30e66dbca69ee` |
-| [CIPC175](CIPC175-signed-block-checkpoint.zip) | `8e1fc228170ed4f4a0e6447a36bc1104b32a00c4376e9ae807abbee8a97ef16f` |
+## Source and output
 
-The binary Git blob identities are respectively `07366435806cda7cf7adff42eb4e61a6bac8b269` and `4efb332934d51d0e200f9d672b31e2af04a0d6b8`, matched independently to the local archive bytes before creating the commit. Both ZIPs include the original CIPC170 field archive, source code, explanatory README, exact output rows, graded axes and internal SHA256SUMS. CIPC174 also contains FACE-BOUNDS and AXES. Original CIPC170 artifact 16772602096, original checkout fa47bd51b383ce263e3d9b10ce950a242c590b01, field SHA-256 47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1. Source chart and derivative contracts are pinned to [d4424bb0db7973661eeb2e56f0a6b93a861ffc75](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/d4424bb0db7973661eeb2e56f0a6b93a861ffc75), which is a separate research lineage, not incorporated by this archive commit.
+- [audit.py](audit.py) — CIPC174 field, geometry, admissibility and conditional variation calculation.
+- [signed_slice.py](signed_slice.py) — CIPC175 signed directional and mixed derivatives on the restricted crossing-pair block.
+- [CIPC174-ROWS.hbp](CIPC174-ROWS.hbp), [CIPC175-ROWS.hbp](CIPC175-ROWS.hbp), [FACE-BOUNDS.hbp](FACE-BOUNDS.hbp), [replay digests](REPLAY-SHA256SUMS), [original archive digests](SHA256SUMS).
+- [Scope record](LOCAL-CERTIFICATES.hbp). Original CIPC170 field SHA-256 47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1; checkout fa47bd51b383ce263e3d9b10ce950a242c590b01; source chart [d4424bb0db7973661eeb2e56f0a6b93a861ffc75](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/d4424bb0db7973661eeb2e56f0a6b93a861ffc75).
 
-## Replay in a temporary directory
+## Reproduce outside the tracked tree
 
-From this directory (requires Python 3, unzip and sha256sum; exact legacy Python integer/rational verification, not a Rust port):
+Run from the repository root, with the preservation commit available (fetch its evidence branch if needed). Extract only after checking the original archive hashes.
+
 ```sh
 set -eu
-sha256sum -c SHA256SUMS
-archive="$PWD"
+repo="$PWD"
+src="$repo/docs/certificate-atlas/checkpoints/2026-12-14"
 work="$(mktemp -d)"
-mkdir "$work/174" "$work/175"
-unzip -q "$archive/CIPC174-local-checkpoint.zip" -d "$work/174"
-unzip -q "$archive/CIPC175-signed-block-checkpoint.zip" -d "$work/175"
-(cd "$work/174" && sha256sum -c SHA256SUMS && python3 -B audit.py INPUT-CIPC170.zip > replay.hbp && cmp ROWS.hbp replay.hbp && sha256sum -c SHA256SUMS)
-(cd "$work/175" && sha256sum -c SHA256SUMS && python3 -B signed_slice.py INPUT-CIPC170.zip GRADED-AXES.hbp > replay.hbp && cmp ROWS.hbp replay.hbp)
-cmp "$work/174/GRADED-AXES.hbp" "$work/175/GRADED-AXES.hbp"
+git show f66344613bd0b7d740273f09c050c79da4b75603:docs/certificate-atlas/checkpoints/2026-12-14/CIPC174-local-checkpoint.zip > "$work/CIPC174-local-checkpoint.zip"
+git show f66344613bd0b7d740273f09c050c79da4b75603:docs/certificate-atlas/checkpoints/2026-12-14/CIPC175-signed-block-checkpoint.zip > "$work/CIPC175-signed-block-checkpoint.zip"
+(cd "$work" && sha256sum -c "$src/SHA256SUMS")
+mkdir "$work/input" "$work/replay" "$work/original174" "$work/original175"
+unzip -q "$work/CIPC174-local-checkpoint.zip" -d "$work/original174"
+unzip -q "$work/CIPC175-signed-block-checkpoint.zip" -d "$work/original175"
+(cd "$work/original174" && sha256sum -c SHA256SUMS)
+(cd "$work/original175" && sha256sum -c SHA256SUMS)
+unzip -q "$work/original174/INPUT-CIPC170.zip" -d "$work/input"
+python3 -E -s -B "$src/audit.py" "$work/input" "$work/original174/INPUT-CIPC170.zip" "$work/replay" > "$work/replay/174.hbp"
+cmp "$src/CIPC174-ROWS.hbp" "$work/replay/174.hbp"
+cmp "$work/original174/ROWS.hbp" "$work/replay/174.hbp"
+for f in AXES.hbp GRADED-AXES.hbp FACE-BOUNDS.hbp; do
+  cmp "$work/original174/$f" "$work/replay/$f"
+done
+cmp "$src/FACE-BOUNDS.hbp" "$work/replay/FACE-BOUNDS.hbp"
+python3 -E -s -B "$src/signed_slice.py" "$work/input" "$work/original174/INPUT-CIPC170.zip" "$work/replay/GRADED-AXES.hbp" > "$work/replay/175.hbp"
+cmp "$src/CIPC175-ROWS.hbp" "$work/replay/175.hbp"
+cmp "$work/original175/ROWS.hbp" "$work/replay/175.hbp"
+(cd "$src" && sha256sum -c REPLAY-SHA256SUMS)
 ```
 
-## Mathematical scope
+## Mathematical limitations
 
-- CIPC174: 5184 links, 7776 plaquettes and 64 face correction matrices. Conservative admissible chart radius 1/198744; refined graded ellipsoid passes all plaquette and positive-face checks. Conditional analytic variation bound 365341 (old 2700000); not enough for CIPC173 at the inherited residual.
-- CIPC175: pair 253,257 in one crossing face, opposite coordinate displacement, physical chart metric 2I. Signed second and third derivatives enclosed over the three-dimensional box with axes 1/600000. Six symmetric Hessian entries and ten third-derivative entries. Restricted Hessian floor 7696048720723/2^40, restricted normalized mixed variation at most 1. Strict radial gate yields a unique restricted block minimum with physical chart-coordinate distance at most 35470388/2^60. Not the distance of actual corrected gauge links and not full-field stationarity.
-- The 64-face isolation test and 108 affected plaquettes support this block only. The full 11520-dimensional tree-zero, zero-crossing-mean chart requires control of mixed off-block couplings and the correct Gram metric. No extrapolation from this block to the complete constrained Hessian.
-- Native Rust port and hosted independent replay remain pending. Archived exact source is intentionally unchanged; preserve the original evidence even if later review finds a gap.
-
-See [scope ledger](LOCAL-CERTIFICATES.hbp) and each archive's internal README for the complete original assumptions and replay details.
+CIPC174 independently audits 5,184 links, 7,776 plaquettes and 64 crossing face matrices. Conservative radius 1/198744; graded region certified for the original fixture; conditional variation envelope 365341. CIPC175 certifies a three-dimensional block, crossing pair 253 and 257, with metric 2I, box coordinate bound 1/600000, Hessian lower bound 7696048720723/2^40 and normalized mixed variation bound at most 1. Its unique restricted minimum has physical chart-coordinate distance at most 35470388/2^60. The remaining 11,517 directions and off-block couplings are not certified by this result. Native Rust, full local existence and continuum obligations remain open.

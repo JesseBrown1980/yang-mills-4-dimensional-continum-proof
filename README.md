@@ -8,6 +8,9 @@ Current status, corrections and the November 2026 external landscape: **[PROBLEM
 
 [Permanent local checkpoints and replay instructions](docs/certificate-atlas/checkpoints/2026-12-14/README.md) · [SHA-256 manifest](docs/certificate-atlas/checkpoints/2026-12-14/SHA256SUMS). CIPC174 independently audits the CIPC170 field, conservative admissible neighborhood, graded axes and conditional derivative envelope. CIPC175 gives an integer-interval signed Hessian and mixed third-derivative certificate on a three-dimensional crossing-pair chart block, with a unique restricted minimum. These archived local checks are not native hosted acceptance or full-field stationarity. The original CIPC172 full floor, cross-block couplings, uniformity and continuum gap remain OPEN.
 
+
+Original ZIPs are pinned to the [evidence commit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/f66344613bd0b7d740273f09c050c79da4b75603/docs/certificate-atlas/checkpoints/2026-12-14); readable integer-only replay sources and locally byte-matched receipts are in the checkpoint directory. Hosted acceptance is pending; no source-gate exception is used.
+
 ## December 13, 2026 — reconciled D3P verification and next mathematical gates
 
 **Continuum mass gap OPEN; continuum existence is an external import awaiting specification matching.** The main atlas inventory remains 141 proof nodes, 749 resources and 169 PR records. The finite companion's internal first-Wilson acceptance is PASS, not an SU(2) continuum premise.

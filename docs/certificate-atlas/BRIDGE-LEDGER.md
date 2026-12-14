@@ -2,6 +2,9 @@
 
 [Source bundles and exact replay](checkpoints/2026-12-14/README.md). CIPC174: independent field geometry and conditional L<=365341. CIPC175: restricted three-dimensional signed block, uniform lower Hessian bound 7696048720723/2^40, mixed variation <=1, unique restricted minimum. Status LOCAL_REPLAY / RESTRICTED; native acceptance, full-field stationarity, cross-block Hessian control, uniformity and continuum gap OPEN. These archive records do not increment the accepted atlas node count.
 
+
+Original ZIPs are pinned to the [evidence commit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/f66344613bd0b7d740273f09c050c79da4b75603/docs/certificate-atlas/checkpoints/2026-12-14); readable integer-only replay sources and locally byte-matched receipts are in the checkpoint directory. Hosted acceptance is pending; no source-gate exception is used.
+
 ## December 9 — VOL14-D3P registered (141 nodes)
 
 The first non-Abelian member of the weighted-floor family joins the VOL14 line: DRAFT_CHECKED, hosted replay PASS, independent review pending.
