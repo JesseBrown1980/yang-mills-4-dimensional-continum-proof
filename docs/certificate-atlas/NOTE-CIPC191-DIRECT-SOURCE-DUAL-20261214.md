@@ -1,0 +1,27 @@
+# WILSON-SHELL:CIPC191 — direct source dual and unconditional metric coverage
+
+2026-12-14. Inherits historical VOL09, VOL12 chessboard bridge, VOL20–29 at 672ce2ba84806029143368460423266ff9806568 and CIPC189–190. No new physical positive-beta predictor value, proof status promotion or hosted replay.
+
+## Direct witness on actual Wilson Gibbs configurations
+
+Let E=E_r, A=E_(r+1) subset E. F is the VOL26 bounded original central plaquette, f=E[F|E], f0=E[F|A]. D=E[(f-f0)^2]. For any square-integrable E-measurable g, h=g-E[g|A] lies in the orthogonal difference of the two conditional subspaces. Expanding E[(f-f0-h)^2]>=0 and using conditional projection gives D>=2 E Cov(F,g|A)-E Var(g|A). Draw two independent complete original Gibbs interiors conditional on the same actual Gibbs outer exterior A; their respective near-shell g and actual F values yield D>= E[delta F delta g-(delta g)^2/2]. No need to compute f or a nested interior replica for this witness. For a feature column H with E-measurable gauge-invariant entries, B=E Cov(H,F|A), K=E Cov(H,H|A). For fixed coefficient c, g=c^T H, the bound is 2c^T B-c^T Kc; optimize by projection, K pseudoinverse where appropriate. For multiple sources with B of shape features by sources and coefficient C of shape features by sources, D>=B^T C+C^T B-C^T K C. These are lower bounds, not evaluations of D. The outer conditioning is essential: conditioning on all other links including the source interior makes F measurable and invalidates replacement of the predictor by F in CIPC189.
+
+For F in [0,1], G=Var(f)<=Var(F)<=1/4. Hence a certified scalar dual lower bound >=kappa/4 suffices for D>=kappa G (conservative; use better certified upper G when available). If g range width R, paired integrand has absolute bound R+R^2/2. Approximate paired law with total variation distance <=delta introduces at most 2 delta(R+R^2/2) expectation error. Fix candidate coefficients independently of the acceptance data; exact conditional draws or a proved sampling error bound are still required. Statistical training alone is not a proof.
+
+## Original source bank
+
+At r=1,2,3,4, use the original central 0-1 plaquette plus 24 elementary shell plaquettes: eight outer faces, three tangential planes each, anchored at x_n=+/- (r+1), other coordinates zero. Each support lies in T_(r+1) minus T_r, hence E-measurable. Original near-source supports pass 384 checks. Four of these use the original parallel 0-1 plane, including the VOL27 witness. No assumption that this finite bank spans all sources. Can extend with VOL23/24 original six-link loops, higher characters and registered products. This is not a replacement for the CIPC189 complement-conditioned harmonic witness.
+
+## All-concentration covariance metric
+
+For k<1024 use the original raw 13-dimensional feature map (u, uu^T-I/4) with an orthonormal Frobenius basis of symmetric traceless 4x4 matrices. Its squared norm is 7/4 pointwise since ||u||=1. Thus its centered covariance K<=7/4 I under ANY probability measure on S^3. For k>=1024 inherit CIPC190 scaled coordinates and K<=8I. Piecewise basis selected from the true conditioning complement, so K<=8I globally; positivity at each finite k follows from full-support density and independent harmonic features modulo constants. No uniform lower floor for this combined basis is asserted. CIPC189 lower witness 8^(-|S|) V_S^T V_S now applies at all concentrations using the corresponding piecewise coordinates, with no low-concentration discard.
+
+## Original periodic concentration budget (optional, not conditional on arbitrary exteriors)
+
+For six preferred staples, u dot H=sum_i W_i, so 6-||H||<=sum_i(1-W_i). Inherit VOL09 R(beta) bound: P(beta||H||<1024)<=6R(beta)/(6-1024/beta) when beta>1024/6. At beta=9^12, R<=251/(3 beta); probability <=251/847288608931<3e-10, uniformly in original isotropic periodic volume.
+
+Conditional on the exact imported VOL12 CB-ORIENT theorem (even untwisted periodic original Gibbs law), take y=9/10, cap a=1/100, y-48a^2=1119/1250. At beta=9^12 the low-concentration event forces some incident W_i<1-y. Union over six plaquettes and h(a)>=a^3/24 gives probability <=6(24*100^3)^4 exp(-beta*1119/1250)<2^(-252830920956) (use e>2). This is an unconditional single-link event, not an arbitrary-boundary bound, and cannot by itself bound a relative error divided by the extremely small VOL29 lower bound on G. The global piecewise metric avoids this discard. The imported theorem and its scope are inherited, not re-proved.
+
+## Local exact controls
+
+Replay: checkpoints/2026-12-14/cipc191_dual_witness.py SHA256 1abdbeea51ff6dce6f71e800c094659cc43e4f06f33d468d370ed54623e31cfd. Rows SHA256 9af244b21420827496a2d836a9cff7bfc3b68b0531199ab1b1ae7ed1dff84c9f. Actual original geometry 96 shell plaquettes across four radii, 384 support checks; separately declared 12-atom rational abstract control gives D=21101/9009000, dual=534359/233896000, G=5611/2342340, Var(F)=984/4225; all 72 paired atoms and 81 coefficient controls checked. This checks probability algebra only, not a native Gibbs measurement. Exact Python integer-rational diagnostics; no float, native Rust or hosted execution. Next task is source-specific B,K or direct paired integrand evaluation with certified errors under actual positive-beta Wilson law, using already recovered original simulation/integration sources; no further toy-only or representation-only experiments. D3Q corrected branch still unlaunched. Continuum OPEN.
