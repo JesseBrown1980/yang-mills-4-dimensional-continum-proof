@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## WILSON-SHELL:CIPC190 — uniform rescaled heat-bath covariance
+
+[Certificate and integer interval replay](NOTE-CIPC190-HEATBATH-METRIC-20261214.md). For the original VOL25 thirteen-feature basis after explicit invertible rescaling, `(4/5) I <= K <= 12 I` at concentration >=64, `(99/100) I <= K <= 8 I` at concentration >=1024. Local continuous-Haar moment enclosures and independent series comparison PASS; actual centered physical source overlap and continuum contraction remain OPEN. D3Q extracted arithmetic controls passed locally, full corrected source replay pending.
+
+
 ## WILSON-SHELL:CIPC189 — joint product heat-bath Gram
 
 [Source-specific joint shell witness and interaction-order control](NOTE-CIPC189-SHELL-PRODUCT-GRAM-20261214.md). Inherits VOL21–26. Eight independent conditional link colors, 35,232 shell-link and 90,336 touching-plaquette entries checked across radii 1–4. Exact Haar interaction control rejects unweighted summing of one-link losses. Local integer replay; positive-beta centered-source evaluation and uniform physical bounds OPEN. No proof-status promotion.
