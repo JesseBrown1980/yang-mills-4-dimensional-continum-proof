@@ -6,6 +6,7 @@ on:
       - 'tests/ym4_vol14d3q_fan_in.py'
       - 'tests/ym4_vol14d3p_nonabelian_haug_floor.py'
       - 'tests/ym4_vol14d3p_exact.py'
+      - 'tests/cipc154_rounding_audit.py'
       - 'tests/ym4_vol14d3p_cholesky.rs'
       - 'tests/ym4_vol14d2s_signed_square_floor.py'
       - 'tests/ym4_vol14d3l_covariant_locality.py'
@@ -21,7 +22,19 @@ concurrency:
   group: d3q-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
+  rounding-preflight:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate corrected arithmetic and replay original enclosure controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tests/ym4_vol14d3p_exact.py)" = e7504e649a6e3c484727cc266ee952858cea7044
+          python3 -E -s -B tests/cipc154_rounding_audit.py
   cell:
+    needs: rounding-preflight
     name: H_aug square-floor cell ${{ matrix.cell }} (field, base block)
     runs-on: ubuntu-24.04
     timeout-minutes: 300
