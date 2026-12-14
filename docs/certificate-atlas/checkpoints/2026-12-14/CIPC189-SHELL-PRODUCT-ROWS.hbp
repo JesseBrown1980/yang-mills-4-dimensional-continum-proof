@@ -1,0 +1,6 @@
+CIPC189_HAAR|interaction_variance=1/16|additive_witness=0|pair_witness=1/16|single_loss_sum=1/8|mixed_source_variance=77/16|PASS
+CIPC189_GEOMETRY|r=1|shell=648|mixed=432|touching=1944|colors=8|sizes=86,76,86,76,86,76,86,76|witness_same_color=4|PASS
+CIPC189_GEOMETRY|r=2|shell=3400|mixed=2400|touching=9240|colors=8|sizes=414,436,414,436,414,436,414,436|witness_same_color=4|PASS
+CIPC189_GEOMETRY|r=3|shell=9800|mixed=7056|touching=25368|colors=8|sizes=1242,1208,1242,1208,1242,1208,1242,1208|witness_same_color=4|PASS
+CIPC189_GEOMETRY|r=4|shell=21384|mixed=15552|touching=53784|colors=8|sizes=2650,2696,2650,2696,2650,2696,2650,2696|witness_same_color=4|PASS
+CIPC189_SCOPE|geometry=original_4d|haar=continuous_exact_moments|beta_positive_predictor=NOT_EVALUATED|uniform_mass_rate=OPEN|PASS
