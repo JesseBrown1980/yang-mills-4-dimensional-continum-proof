@@ -4,6 +4,21 @@
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
 
+## December 14, 2026 — consolidated certificate and acceptance position
+
+**The continuum existence and mass-gap problem remains OPEN here.** The results below are fixed-field, finite-lattice or conditional research results, not an accepted Clay proof. The companion repository's continuous SU(2) single- and two-plaquette spectral certificates are now merged into its main branch, distinct from its accepted finite S3 result.
+
+| Certificate | Hosted evidence and precise scope |
+|---|---|
+| Original D3P rounding repair | [CIPC154 all 480 pieces](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155440224); corrected outward arithmetic, fixed rational field |
+| Recentered D3P | [Original mathematical fan-in](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49291354669), [source-bound repaired acceptance](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650397): 480/480, 96 squares, five exact pilot digests; 1/300 at t=21/20 on CIPC164 only |
+| Full chart derivatives | [CIPC165](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49287815387): 64 faces, 670272 ordered path pairs; directional comparison, not exhaustive entrywise assembly |
+| Raw inverse and BCH | [CIPC167](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49292297416): 64 inverse checks, omitted correction rejected; its worse residual was NOT selected |
+| Nonlinear descent | [CIPC168](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650783), [CIPC169](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49318067208): norm in [670349,670350]/2^40, 96.15% reduction; stationarity excluded at that field |
+| Continuous Haar integration | [degree-11 600-cell checker](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49302993175): all 1365 moments verified, 84 degree-12 discrepancies; merged #203 |
+
+The CIPC169 background does not automatically inherit the CIPC164 proxy floor. CIPC170–171 remain separate research in [PR #207](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/207). No neighborhood coercivity, exact stationary point, background-uniform floor or continuum physical gap is established. Atlas node statuses remain unchanged pending schema and scope controls. This entry supersedes the December 13 rounding HOLD for the repaired original and CIPC164 fixture arithmetic only; the historical record below is preserved. See the [consolidation ledger](docs/CONSOLIDATION-20261214.md).
+
 ## December 13, 2026 — reconciled D3P verification and next mathematical gates
 
 **Continuum mass gap OPEN; continuum existence is an external import awaiting specification matching.** The main atlas inventory remains 141 proof nodes, 749 resources and 169 PR records. The finite companion's internal first-Wilson acceptance is PASS, not an SU(2) continuum premise.
