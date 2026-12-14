@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## WILSON-SHELL:CIPC189 — joint product heat-bath Gram
+
+[Source-specific joint shell witness and interaction-order control](NOTE-CIPC189-SHELL-PRODUCT-GRAM-20261214.md). Inherits VOL21–26. Eight independent conditional link colors, 35,232 shell-link and 90,336 touching-plaquette entries checked across radii 1–4. Exact Haar interaction control rejects unweighted summing of one-link losses. Local integer replay; positive-beta centered-source evaluation and uniform physical bounds OPEN. No proof-status promotion.
+
+
 ## December 14 — federated research index and corrected frontier
 
 [Atlas-wide review](ATLAS-WIDE-FRONTIER-AUDIT-20261214.md) · [Machine-readable federated research index](FEDERATED-RESEARCH-INDEX.json) · [Formula codebook](COLLECTIVE-FORMULA-CODEBOOK.md). The federation indexes 36 historical VOL12–35 notes and 169 related source files by immutable blob and commit, with 38 entries in their original candidate map. The historical WILSON-SHELL namespace is distinct from BLOCKING:VOL14. PR113 and PR121 are closed unmerged, not rejected mathematically. Current proof atlas stays 141 nodes, with all statuses unchanged. CIPC155 conditional off-block envelope and CIPC156 one-square limits are recovered. D3Q original queued bootstrap uses legacy rounding; [corrected source branch](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/622cfc5b65887e4ee211893ac36956694aeefc3b) inherits CIPC154 and has a mandatory arithmetic preflight. No corrected run yet. The merged 600-cell degree-11 Haar coefficient certificate and historical full excited transfer complement lemma are indexed. Critical missing results: uniform background floor, genuine physical Gibbs shell loss, scale iteration and full excited-space control. No continuum promotion.
