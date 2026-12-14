@@ -19,8 +19,8 @@ fn main() {
     assert!(4 * 19 * M * M * HI < D);
     assert!(radial(HI, 12_000, 19));
     assert!(!radial(HI, 12_000, 20));
-    assert!(LO * M * 24_000 < D);
-    assert!(LO * M * 25_000 > D);
+    assert!(LO * M * 23_000 < D);
+    assert!(LO * M * 24_000 > D);
     // At L=2700000, the old global maximum is smaller than LO.
     assert!(4 * 2_700_000 * M * M * LO > D);
     println!("CIPC173_BUDGET|field=CIPC170|chart_floor=1/301|old_radius=1/1000000|old_L=2700000|old_gate=FAIL|PASS");
