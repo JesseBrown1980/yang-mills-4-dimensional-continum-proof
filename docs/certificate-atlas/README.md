@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## WILSON-SHELL:CIPC191 — direct physical source dual
+
+[Certificate and replay](NOTE-CIPC191-DIRECT-SOURCE-DUAL-20261214.md). Use two actual Wilson Gibbs draws sharing an outer exterior to evaluate a lower witness directly on the interior source and shell features, avoiding nested predictor evaluation. Original 24-plaquette bank at radii 1–4 and exact rational algebra controls PASS. CIPC190 upper covariance comparison extended to every concentration by a piecewise basis. Actual positive-beta dual expectation, scale uniformity and continuum remain OPEN.
+
+
 ## WILSON-SHELL:CIPC190 — uniform rescaled heat-bath covariance
 
 [Certificate and integer interval replay](NOTE-CIPC190-HEATBATH-METRIC-20261214.md). For the original VOL25 thirteen-feature basis after explicit invertible rescaling, `(4/5) I <= K <= 12 I` at concentration >=64, `(99/100) I <= K <= 8 I` at concentration >=1024. Local continuous-Haar moment enclosures and independent series comparison PASS; actual centered physical source overlap and continuum contraction remain OPEN. D3Q extracted arithmetic controls passed locally, full corrected source replay pending.
