@@ -1,0 +1,4 @@
+CIPC193_INDEPENDENT|r=1|L=10|plaquettes=60000|shell=648|mixed_shell=1656|mixed_outer=2400|pure_shell=288|PASS
+CIPC193_INDEPENDENT|r=2|L=14|plaquettes=230496|shell=3400|mixed_shell=7320|mixed_outer=7056|pure_shell=1920|PASS
+CIPC193_INDEPENDENT|r=3|L=18|plaquettes=629856|shell=9800|mixed_shell=19320|mixed_outer=15552|pure_shell=6048|PASS
+CIPC193_INDEPENDENT|r=4|L=22|plaquettes=1405536|shell=21384|mixed_shell=39960|mixed_outer=29040|pure_shell=13824|PASS
