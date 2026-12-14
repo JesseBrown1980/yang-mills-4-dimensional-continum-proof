@@ -1,0 +1,88 @@
+name: Corrected D3Q hardest cell bootstrap
+on:
+  push:
+    branches: [research/d3q-corrected-rounding]
+    paths: [.github/workflows/d3q-corrected-hardest-cell.yml]
+permissions:
+  contents: read
+concurrency:
+  group: d3q-corrected-hardest-cell
+  cancel-in-progress: false
+jobs:
+  corrected-cell27:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate arithmetic and replay the original rounding audit
+        run: |
+          set -euo pipefail
+          mkdir -p corrected-cell27
+          git rev-parse HEAD > corrected-cell27/COMMIT.hbp
+          test "$(git hash-object tests/ym4_vol14d3p_exact.py)" = e7504e649a6e3c484727cc266ee952858cea7044
+          test "$(git hash-object tests/cipc154_rounding_audit.py)" = ddac919457159c46be93239d3ec034157f4d22e8
+          test "$(git hash-object tests/ym4_vol14d3p_nonabelian_haug_floor.py)" = 4922fb022cb571324453217776664094577c6b27
+          test "$(git hash-object tests/ym4_vol14d3q_two_background_haug_floor.py)" = de7fedeb2b22bce717ee2089cc14208abdfa5832
+          python3 -E -s -B tests/cipc154_rounding_audit.py | tee corrected-cell27/ROUNDING.hbp
+          sha256sum tests/cipc154_rounding_audit.py tests/ym4_vol14d3p_exact.py tests/ym4_vol14d3p_nonabelian_haug_floor.py tests/ym4_vol14d3q_two_background_haug_floor.py tests/ym4_vol14d3p_cholesky.rs tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3Q-NL-COVRAND7-RATIONAL-20261211.txt docs/certificate-atlas/DATA-YM4-VOL14D3Q-RULE-T21-20-20261211.txt.gz > corrected-cell27/SOURCE.sha256
+      - name: Compile inherited exact integer certifier
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal
+          rustc +1.81.0 --edition 2021 -D warnings -O -C overflow-checks=on -o d3q-chol tests/ym4_vol14d3p_cholesky.rs
+          sha256sum d3q-chol > corrected-cell27/BINARY.sha256
+      - name: Reconstruct hardest original cell with corrected interval arithmetic
+        run: |
+          set -euo pipefail
+          python3 -E -s -B tests/ym4_vol14d3q_two_background_haug_floor.py ./d3q-chol 27 32 | tee corrected-cell27/RUN.log
+          grep '^D3Q_PIECE|' corrected-cell27/RUN.log > corrected-cell27/CANDIDATE-PIECES.hbp
+          grep '^D3Q_SQUARE|' corrected-cell27/RUN.log > corrected-cell27/SQUARES.hbp
+          python3 -E -s -B - <<'PY'
+          from pathlib import Path
+          from itertools import product
+          p=Path("corrected-cell27")
+          planes=("0,1","0,2","0,3","1,2","1,3","2,3")
+          patterns=("1,1","1,-1","1,0","0,1","0,0")
+          keys=set()
+          least=None
+          for l in (p/"CANDIDATE-PIECES.hbp").read_text().splitlines():
+              tag,*fields=l.split("|")
+              f=dict(v.split("=",1) for v in fields)
+              assert tag=="D3Q_PIECE" and len(f)==8 and len(fields)==8
+              assert f["field"]=="nl_covrand7" and f["block"]=="1,0,1,1"
+              assert f["n"]=="2880" and f["json"]=="0"
+              digest=f["chq_sha256"]
+              assert len(digest)==64 and set(digest)<=set("0123456789abcdef")
+              k=(f["plane"],f["pattern"])
+              assert k not in keys
+              keys.add(k)
+              slack=int(f["least_slack_bits"])
+              assert slack>0
+              least=slack if least is None else min(least,slack)
+          assert keys==set(product(planes,patterns))
+          sq=set()
+          for l in (p/"SQUARES.hbp").read_text().splitlines():
+              tag,*fields=l.split("|")
+              f=dict(v.split("=",1) for v in fields)
+              assert tag=="D3Q_SQUARE" and len(f)==6 and len(fields)==6
+              assert f["field"]=="nl_covrand7" and f["block"]=="1,0,1,1"
+              assert f["faces"]=="4" and f["six_share_sums"]=="PASS" and f["json"]=="0"
+              assert f["plane"] not in sq
+              sq.add(f["plane"])
+          assert sq==set(planes)
+          marker=[l for l in (p/"RUN.log").read_text().splitlines() if l.startswith("D3Q_CELL|")]
+          assert len(marker)==1 and marker[0].startswith("D3Q_CELL|cell=27|cells=32|t=21/20|m=1/300|")
+          row=f"D3Q_CORRECTED_BOOTSTRAP|cell=27|pieces=30/30|squares=6/6|least_slack_bits={least}|scope=CANDIDATE_ONLY|json=0"
+          (p/"VERDICT.hbp").write_text(row+"\n")
+          print(row)
+          PY
+          (cd corrected-cell27 && sha256sum COMMIT.hbp ROUNDING.hbp SOURCE.sha256 BINARY.sha256 RUN.log CANDIDATE-PIECES.hbp SQUARES.hbp VERDICT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3q-corrected-cell27
+          path: corrected-cell27/
+          if-no-files-found: error
+          retention-days: 30
