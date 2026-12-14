@@ -50,3 +50,7 @@ Pending the hosted replay. A local run of the hardest cell certified all 30 of i
 - **Fields:** `FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt` (D3P's, unchanged) and `FIXTURE-YM4-VOL14D3Q-NL-COVRAND7-RATIONAL-20261211.txt`.
 - **Rule data:** `DATA-YM4-VOL14D3Q-RULE-T21-20-20261211.txt.gz`, SHA-256 30e2066b2329cf7d6fb8a04fef7ffe7a57dc0c13fb32d33560c09aaf0a2278f0.
 - **Expected receipt:** `EXPECTED-YM4-VOL14D3Q-TWO-BACKGROUND-HAUG-FLOOR-20261211.hbp`.
+
+## December 14 arithmetic hold and repair
+
+The original PR #213 head imports legacy arithmetic blob 4616046ba6f2558ce72fb90776e39e3f49db70d6. At scale S=2^80, scalar balls (1,1) and (S-1,0) give center 0 and legacy radius 1, but the upper endpoint is 2(S-1)/S>1 in scaled units. CIPC154 already repairs this class of error. This separate branch inherits corrected blob e7504e649a6e3c484727cc266ee952858cea7044 and original CIPC154 controls from PR214 head. A mandatory preflight precedes any new matrix cells. Preserve the old queued bootstrap as diagnostic, not accepted evidence; do not reuse its digests as corrected predictions. This branch is not dispatched; all 960 corrected pieces, frozen-receipt replay, and independent review are still required. The theorem and Closed wording above describe the proposed target, not an accepted two-background proof.
