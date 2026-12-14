@@ -1,0 +1,20 @@
+# CIPC162 — localized positive cubic and exact Schur row evaluation
+
+Status: implementation candidate on CIPC161. No Newton vector is available yet from the queued CIPC160 computation. This checker does not assert improved positivity or stationarity on the original field.
+
+Let a be the nonnegative link-wise magnitudes of a unit test direction, v the nonnegative link-wise magnitudes of an actual displacement. CIPC161's coefficientwise chart majorants give a nonnegative homogeneous cubic F. The quadratic form Q_v(a)=2 [t^2 s]F(t a+s v)=2 DF(a)[v] dominates the mixed third derivative. Its symmetric coefficient matrix has nonnegative entries. Its maximum row sum is max_i (Hess F(1) v)_i, since grad Q_v(1)=2 Hess F(1)v. This remains an upper bound on the constrained coordinate subspace by restriction. Integrating along an admissible line segment bounds the Hessian variation by this directional row maximum, not by a volume-wide constant times the Euclidean norm.
+
+For each face, use the unscaled moment polynomials m_j(a)=E(sum_occ a_l)^j. Every path has its original positive weight and every repeated occurrence is retained. Since W=46656 clears all 81*nc^2 denominators, use M_j=W m_j. D=625 W clears the coefficientwise inverse recurrence. In degree n store X'_n=D^n X_n. Then the integer recurrence is
+
+    X'_n = (777 D^n/(625 W)) M_n
+           + sum_{k=1}^{n-1} (6 D^k/(5 W)) M_k X'_{n-k}.
+
+Both displayed multipliers are integers; the checker tests exact divisibility. The normalized face correction coefficients are X1, X2+X1^2, X3+2X1X2+X1^3 in graded integer units. Multiply the per-link tentative series and its face series, then multiply the four link series for each original plaquette. If its degree-j coefficient is P_j, F_analytic=sum P3. Inside the small-curvature domain the mixed derivative of unit norm gives F_admissible=sum(P1 P2+P3/30): the three terms <DP,D2P> correspond to 2[t^2s]P1P2, with all multiplicities, and the remaining term is bounded using ||P-1||<=1/30. Thus the analytic roots have denominator D^3, the admissible roots 30D^3. The improvement is conditional on the chart derivative bounds and on the line segment staying within the stated admissible domain.
+
+The implementation uses forward directional derivatives and differentiated reverse adjoints of a scalar integer arithmetic graph. For a moment with path length ell and directional sum u, its gradient contribution to occurrence i is w j ell^(j-1); the Hessian-vector contribution is w j(j-1) ell^(j-2) u. Contributions are added once per occurrence, not per distinct link. The reverse pass combines these moment derivatives with the graph adjoints; it never allocates a dense Hessian. Exact Euler identity sum_i (Hess F(1)v)_i=2 DF(1)[v] is checked for both polynomials. A synthetic explicit 2x2 Hessian tests mixed adjoint terms. A translated local unit displacement checks all 5184 row values for coarse translation covariance. The original geometry reconstruction covers all 64 faces, 670272 ordered connector pairs and 7776 plaquettes, and rechecks the CIPC155 incidence maximum 685/81.
+
+The optional direction file contains a positive integer denominator on its first line, then 5184 sequential link index and nonnegative numerator rows. Values must be proven upper bounds on actual link norms; this script does not authenticate an external Newton direction or its clearance. All arithmetic, including the outward reporting scale 2^40, is integer. No Fraction/float library or global mutation is used.
+
+The next integration will export the exact CIPC160 candidate link magnitudes with its source and commit receipts, evaluate this bound along the actual displacement, and certify the neighborhood around it. Compare the directional bound with the original 1/320 Hessian floor; a failed row-sum bound is not a proof of negative curvature. Signed matrix-local certificates or weighted Schur estimates may still be required. Uniformity beyond this fixture, nonlinear stationarity, and continuum remain OPEN.
+
+[Source](../tests/cipc162_local_schur.py) · [CIPC161](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/196)
