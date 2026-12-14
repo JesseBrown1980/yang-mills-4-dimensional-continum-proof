@@ -3389,6 +3389,12 @@
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7bbb4a4903992c368eff72c202dd34d60264b24a/docs/NOTE-FULL-TRANSFER-COMPLEMENT-20261214.md",
       "status": "CONDITIONAL_UNMERGED",
       "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC189",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3ec127f2595675c0bfddad37ec38a27cf743f83e/docs/certificate-atlas/NOTE-CIPC189-SHELL-PRODUCT-GRAM-20261214.md",
+      "status": "ANALYTIC_CANDIDATE_LOCAL_INTEGER_GEOMETRY_HAAR_PASS",
+      "target": "YM4-Q08"
     }
   ],
   "proof_promotion": "NONE"
