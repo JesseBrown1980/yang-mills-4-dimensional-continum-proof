@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 14, 2026 — collective Brown sphere formula codebook
+
+[Research formula codebook, CIPC178–184](docs/certificate-atlas/COLLECTIVE-FORMULA-CODEBOOK.md) · [Machine-readable formula registry](docs/certificate-atlas/COLLECTIVE-FORMULA-REGISTRY.hbp). CIPC178/179 native hosted checks passed. CIPC180–184 are scoped local diagnostics and conditional identities; CIPC184 recovered all 192 rational-center adjoint coefficients using the original twenty-lens Vandermonde construction and 143-prime bounded CRT. The modified-core rank-384 identity, metric and conditional bordered inertia criterion are registered with their hypotheses. Native acceptance of CIPC180–184, real interval bounds, uniformity and continuum remain OPEN. The existing proof-node statuses are unchanged.
+
 > **Scope.** This repository studies the four-dimensional Euclidean **SU(2) Wilson lattice gauge theory**. Its results hold on fixed finite lattices, at strong coupling, or at one lattice scale. Some are conditional implications. **The Clay Yang–Mills existence and mass-gap problem is OPEN here.** No continuum theory is constructed and no physical mass gap is proved; the repository name predates this scope statement. See [Review status](#review-status) for what has and has not been checked, and by whom.
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.
