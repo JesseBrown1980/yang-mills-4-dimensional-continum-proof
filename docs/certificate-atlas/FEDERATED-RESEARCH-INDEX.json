@@ -3413,6 +3413,12 @@
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/research/cipc189-shell-product-gram/docs/certificate-atlas/NOTE-CIPC192-SOURCE-MOMENT-BUDGET-20261214.md",
       "status": "CONDITIONAL_ON_IMPORTED_CHESSBOARD_EXACT_ARITHMETIC_PASS_OVERLAP_OPEN",
       "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC193",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/research/cipc189-shell-product-gram/docs/certificate-atlas/NOTE-CIPC193-WILSON-CROSS-RATIO-20261214.md",
+      "status": "ANALYTIC_FINITE_BETA_CANDIDATE_LOCAL_EXACT_GEOMETRY_PASS_PHYSICAL_RATE_OPEN",
+      "target": "YM4-Q08"
     }
   ],
   "proof_promotion": "NONE"
