@@ -23,7 +23,7 @@ jobs:
       - name: Original geometry and integer replay
         run: |
           set -euo pipefail
-          printf '%s\n' '0c285f406b356919923461975f5a766a11c6da9b91141dd884811dd810fac04c  tests/wilson_pair_center.py' '9e0a4ee10c2dfab72ea31f0a6c2b46dd528bca5df301c4e8c0bba837e35f7c97  tests/wilson_pair_noncollinear.py' | sha256sum -c -
+          printf '%s\n' '9bf1d020ad913c82510e989d6efe71eb36aa2ec5fa9b3a8ba870ae5e9c143511  tests/wilson_pair_center.py' '9e0a4ee10c2dfab72ea31f0a6c2b46dd528bca5df301c4e8c0bba837e35f7c97  tests/wilson_pair_noncollinear.py' | sha256sum -c -
           (cd tests && python3 -B -c 'import wilson_pair_center as c; from ym4_4d_wilson_cylinder_moments import plaquettes; words=tuple(p[3] for p in plaquettes()); assert words==c.geometry(); c.main(words)') | tee /tmp/center.hbp
           (cd tests && python3 -B -c 'import wilson_pair_noncollinear as n; from ym4_4d_wilson_cylinder_moments import plaquettes; n.main(tuple(p[3] for p in plaquettes()))') | tee /tmp/noncollinear.hbp
-          printf '%s\n' '6929eac2e966cbdc1ef80f381eeba441f1b3b683ed5635113531d0c1e2dcd20c  /tmp/center.hbp' '7ec03dc25bcba97d50c6debc2f480e6d6e727184dcd55e1c85f9bbb08309f5ef  /tmp/noncollinear.hbp' | sha256sum -c -
+          printf '%s\n' '9894108f59ae6b36b774a3043d2085059639a6216418fbe9e184625726d84ff4  /tmp/center.hbp' '7ec03dc25bcba97d50c6debc2f480e6d6e727184dcd55e1c85f9bbb08309f5ef  /tmp/noncollinear.hbp' | sha256sum -c -
