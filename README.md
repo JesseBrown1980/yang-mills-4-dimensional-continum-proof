@@ -1,20 +1,24 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — corrected D3Q census complete; Wilson radial acceptance
+
+[Complete corrected candidate census](docs/certificate-atlas/NOTE-D3Q-CANDIDATE-CENSUS-COMPLETE-20261215.md): remaining 31 cells [hosted PASS](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359), plus corrected cell 27, give **32/32 cells, 960/960 weighted 2880-dimensional pieces**. Named cell 30/31 and aggregate archive digests preserved; independent frozen replay and background-uniform coercivity YM4-27S OPEN. [PR #223](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/223) merged after 20/20 workflows passed; [local radial CRT and reflection](docs/certificate-atlas/NOTE-WILSON-RADIAL-REFLECTION-20261215.md) preserves 960 link controls, 35 coefficient payloads and 140 modular evaluations. Original 141 proof nodes unchanged. Physical shell contraction, multiscale Gibbs, complete excited-space transfer and continuum OPEN. This update supersedes earlier submitted/pending status descriptions for these runs, not their mathematical scope.
+
 ## December 15 — original Wilson radial CRT and microcanonical reflection (candidate)
 
-[Local radial reflection and CRT](docs/certificate-atlas/NOTE-WILSON-RADIAL-REFLECTION-20261215.md): inherited PR #222 merged after 20/20 workflows passed. Original WC01 geometry, 960 rational link-reflection controls pass locally; 35 exact symbolic radial coefficients reconstructed across four primes with 140 residues. Degree-six normalized radial-moment widths <=2^-245 at k=9^12. Conditional identities, not global Gibbs mixing or physical spectral contraction. Hosted source-linked replay pending; continuum OPEN. Companion reflection ring [PR #2](https://github.com/JesseBrown1980/programmable-quantum-reflection-operator/pull/2) merged after all three workflows passed.
+[Local radial reflection and CRT](docs/certificate-atlas/NOTE-WILSON-RADIAL-REFLECTION-20261215.md): inherited PR #222 merged after 20/20 workflows passed. Original WC01 geometry, 960 rational link-reflection controls pass locally; 35 exact symbolic radial coefficients reconstructed across four primes with 140 residues. Degree-six normalized radial-moment widths <=2^-245 at k=9^12. Conditional identities, not global Gibbs mixing or physical spectral contraction. Hosted source-linked replay PASS; PR #223 merged after 20/20 workflows; continuum OPEN. Companion reflection ring [PR #2](https://github.com/JesseBrown1980/programmable-quantum-reflection-operator/pull/2) merged after all three workflows passed.
 
 ## December 15 — inherited source chart and physical-beta CRT capacity (candidate)
 
-[Source chart analyticity and CRT capacity](docs/certificate-atlas/NOTE-SOURCE-CHART-CRT-CAPACITY-20261215.md): PR #221 merged after 20/20 workflows passed. Actual CIPC186 ambient stereographic chart gives radius 1/2 with deficit bound 121, or radius 1/4 with bound 14. Symbolic versus beta-weighted WC01 conservative capacity degree 109 versus 59; integer controls pass locally, hosted pending. Implicit face chart, source-specific rational payload bounds, production integrals and continuum OPEN. No proof-node promotion.
+[Source chart analyticity and CRT capacity](docs/certificate-atlas/NOTE-SOURCE-CHART-CRT-CAPACITY-20261215.md): PR #221 merged after 20/20 workflows passed. Actual CIPC186 ambient stereographic chart gives radius 1/2 with deficit bound 121, or radius 1/4 with bound 14. Symbolic versus beta-weighted WC01 conservative capacity degree 109 versus 59; integer controls and hosted replay PASS (PR #222 merged). Implicit face chart, source-specific rational payload bounds, production integrals and continuum OPEN. No proof-node promotion.
 
 ## December 15 — original Wilson CRT moment lift (candidate)
 
-[Integer Haar moment lift and CRT](docs/certificate-atlas/NOTE-WILSON-CRT-MOMENT-LIFT-20261215.md): exact a priori denominator/payload bounds, original WC01 fourth moment 345405/8 (60 wrapped spatial surfaces), local modular reconstruction of degrees 0–4 PASS. Source-linked hosted replay pending. Low-degree global Taylor reconstruction cannot provide uniform pointwise relative accuracy at production beta; local integration and physical uniformity OPEN. Stacked on PR #220; no proof-node promotion.
+[Integer Haar moment lift and CRT](docs/certificate-atlas/NOTE-WILSON-CRT-MOMENT-LIFT-20261215.md): exact a priori denominator/payload bounds, original WC01 fourth moment 345405/8 (60 wrapped spatial surfaces), local modular reconstruction of degrees 0–4 PASS. Source-linked hosted replay PASS (PR #221 merged). Low-degree global Taylor reconstruction cannot provide uniform pointwise relative accuracy at production beta; local integration and physical uniformity OPEN. Stacked on PR #220; no proof-node promotion.
 
 ## December 15 — powered physical transfer and twisted Wilson trace (candidate)
 
-[Power trace and twisted closure](docs/certificate-atlas/NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md): PR #219 merged after all 20 workflows passed. New full physical slab sufficient gate using original open cylinder and eight twisted partition traces; exact leading strong-coupling charged coefficient and 204 plane checks, integer tensor reference through 4096 factors. Positive-square sector identities and inherited WC01 full physical spectral bounds (beta=1/10000 and 1/100000) added. Integer-only source gate repairs submitted; combined acceptance pending. Production-coupling traces, uniform contraction and continuum OPEN. No proof-node promotion.
+[Power trace and twisted closure](docs/certificate-atlas/NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md): PR #219 merged after all 20 workflows passed. New full physical slab sufficient gate using original open cylinder and eight twisted partition traces; exact leading strong-coupling charged coefficient and 204 plane checks, integer tensor reference through 4096 factors. Positive-square sector identities and inherited WC01 full physical spectral bounds (beta=1/10000 and 1/100000) added. Combined acceptance PASS (PR #220 merged). Production-coupling traces, uniform contraction and continuum OPEN. No proof-node promotion.
 
 ## December 15 — regular-sector transfer research (candidate)
 
@@ -22,7 +26,7 @@
 
 ## December 15 — normalized high-total-action complement CIPC207–209 (candidate)
 
-[Normalized complement and restricted slab](docs/certificate-atlas/NOTE-CIPC207-209-NORMALIZED-COMPLEMENT-20261215.md): analytic norm bound ||Q T^b Q||/lambda0^b < 2^(-N) for beta D_s>=15N, all beta>=1 and slab powers. Original CIPC170 field classification 24/24 high-total-action slices, 15552 exact interval plaquette calculations; local fixed-field replay PASS. Regular-sector contraction and continuum remain OPEN; new hosted acceptance pending. No proof-node promotion.
+[Normalized complement and restricted slab](docs/certificate-atlas/NOTE-CIPC207-209-NORMALIZED-COMPLEMENT-20261215.md): analytic norm bound ||Q T^b Q||/lambda0^b < 2^(-N) for beta D_s>=15N, all beta>=1 and slab powers. Original CIPC170 field classification 24/24 high-total-action slices, 15552 exact interval plaquette calculations; local fixed-field replay PASS; PR #218 merged. Regular-sector contraction and continuum remain OPEN. No proof-node promotion.
 
 ## December 15 — localized full-transfer trial CIPC204–206 (candidate)
 
