@@ -3425,6 +3425,12 @@
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3f3482539fd59be5b1c4abe740ebaa0e941528d6/docs/certificate-atlas/NOTE-CIPC194-SOURCE-LINK-INTEGRATION-20261214.md",
       "status": "LOCAL_INTERVAL_CONDITIONAL_INTEGRALS_PASS_EQUILIBRIUM_OVERLAP_OPEN",
       "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC195",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/research/cipc189-shell-product-gram/docs/certificate-atlas/NOTE-CIPC195-RADIAL-HEATBATH-20261215.md",
+      "status": "ANALYTIC_RADIAL_PROPOSAL_LOCAL_INTEGER_INTERVAL_DIAGNOSTIC_PASS_GLOBAL_EQUILIBRIUM_OPEN",
+      "target": "YM4-Q08"
     }
   ],
   "proof_promotion": "NONE"
