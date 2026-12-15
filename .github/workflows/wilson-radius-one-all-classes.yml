@@ -1,0 +1,28 @@
+name: Wilson radius-one all six classes
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_radius1_all_classes.py'
+      - 'tests/wilson_radius1_gaussian.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-radius-one-all-classes.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_radius1_all_classes.py'
+      - '.github/workflows/wilson-radius-one-all-classes.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay all 96 class-background enclosures
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' 'c0c842ded586a42c54de879762168620d6fb06b0b8a4ff4a715c829a9809cc69  tests/wilson_radius1_gaussian.py' 'e57b76f7caad9c0203b7588b280d0f986bd597fecb28eeeb7e23ed365f825142  tests/wilson_radius1_all_classes.py' | sha256sum -c -
+          python3 -B tests/wilson_radius1_all_classes.py | tee /tmp/all-classes.hbp
+          printf '%s\n' 'ec3cf38a43d219cedb644777a10e7127cabb600c6e544fc89d38468d600435e2  /tmp/all-classes.hbp' | sha256sum -c -
