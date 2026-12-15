@@ -1,0 +1,28 @@
+name: Wilson CRT moment lift
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_crt_moment_lift.py'
+      - '.github/workflows/wilson-crt-moment-lift.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_crt_moment_lift.py'
+      - '.github/workflows/wilson-crt-moment-lift.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Original source and CRT exact replay
+        run: |
+          set -euo pipefail
+          python3 -X utf8 tests/wilson_crt_moment_lift.py | tee /tmp/crt.hbp
+          grep -Fx 'WC01|sites=80|links=320|plaquettes=480|pair_buckets=114780|triples=0|wrapped_quads=60|PASS' /tmp/crt.hbp
+          grep -Fx 'CRT|degree=4|bound_bits=88|primes=6|PASS' /tmp/crt.hbp
+          grep -Fx 'MOMENT4|345405/8|TAYLOR4|115135/64|PASS' /tmp/crt.hbp
+          sha256sum /tmp/crt.hbp
