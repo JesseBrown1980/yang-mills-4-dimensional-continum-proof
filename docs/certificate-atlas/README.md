@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — annealed weighted covariance bracket and initialization obstruction (candidate)
+
+[Weighted Gibbs identity and raw Haar rejection obstruction](NOTE-WILSON-ANNEALED-BRACKET-20261215.md): PR #239 merged after 20/20 checks. Exact annealed weighting transports a Haar start to unnormalized Gibbs expectations without intermediate mixing assumptions; 27 synthetic finite-law covariance brackets and four original disjoint-plaquette geometry controls PASS locally. At beta=9^12 and cubic side 8, raw Haar-normalized partition Z<2^-58368, so raw-weight rejection initialization is impractical regardless of ladder schedule. Relative-weight error control, exact full heat-bath paths, actual Gibbs cross-vector and continuum remain OPEN. Hosted and independent analytic review pending. No proof-node promotion.
+
 ## December 15 — stationary finite-lag source covariance bracket (candidate)
 
-[Stationary covariance sandwich](NOTE-WILSON-STATIONARY-CROSS-BRACKET-20261215.md): PR #238 merged after 20/20 hosted checks. Positive palindromic interior heat-bath kernel yields L_n <= S <= U for an exterior-only trial predictor, removing the requirement of independently equilibrated interior replicas for this certificate. Eighteen exact synthetic finite-law controls at six lags, four original shell geometries and 96 color parity checks PASS locally. Genuine starting Gibbs marginal and bounded-error transition/expectation data are still required; no physical source component evaluated. Hosted and independent analytic review pending. No proof-node promotion.
+[Stationary covariance sandwich](NOTE-WILSON-STATIONARY-CROSS-BRACKET-20261215.md): PR #238 merged after 20/20 hosted checks. Positive palindromic interior heat-bath kernel yields L_n <= S <= U for an exterior-only trial predictor, removing the requirement of independently equilibrated interior replicas for this certificate. Eighteen exact synthetic finite-law controls at six lags, four original shell geometries and 96 color parity checks PASS locally. Genuine starting Gibbs marginal and bounded-error transition/expectation data are still required for the unweighted method; no physical source component evaluated. Hosted PASS; PR #239 merged after 20/20 checks; independent analytic review pending. No proof-node promotion.
 
 ## December 15 — source cross-vector symmetry and acceptance budget (candidate)
 
