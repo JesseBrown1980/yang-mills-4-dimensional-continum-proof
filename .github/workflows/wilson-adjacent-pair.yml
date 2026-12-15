@@ -1,0 +1,29 @@
+name: Wilson adjacent interacting pair
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_pair_center.py'
+      - 'tests/wilson_pair_noncollinear.py'
+      - '.github/workflows/wilson-adjacent-pair.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_pair_center.py'
+      - 'tests/wilson_pair_noncollinear.py'
+      - '.github/workflows/wilson-adjacent-pair.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Original geometry and integer replay
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0c285f406b356919923461975f5a766a11c6da9b91141dd884811dd810fac04c  tests/wilson_pair_center.py' '9e0a4ee10c2dfab72ea31f0a6c2b46dd528bca5df301c4e8c0bba837e35f7c97  tests/wilson_pair_noncollinear.py' | sha256sum -c -
+          (cd tests && python3 -B -c 'import wilson_pair_center as c; from ym4_4d_wilson_cylinder_moments import plaquettes; words=tuple(p[3] for p in plaquettes()); assert words==c.geometry(); c.main(words)') | tee /tmp/center.hbp
+          (cd tests && python3 -B -c 'import wilson_pair_noncollinear as n; from ym4_4d_wilson_cylinder_moments import plaquettes; n.main(tuple(p[3] for p in plaquettes()))') | tee /tmp/noncollinear.hbp
+          printf '%s\n' '6929eac2e966cbdc1ef80f381eeba441f1b3b683ed5635113531d0c1e2dcd20c  /tmp/center.hbp' '7ec03dc25bcba97d50c6debc2f480e6d6e727184dcd55e1c85f9bbb08309f5ef  /tmp/noncollinear.hbp' | sha256sum -c -
