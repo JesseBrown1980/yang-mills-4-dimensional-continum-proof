@@ -2,7 +2,7 @@
 
 ## December 15 — powered physical transfer and twisted Wilson trace (candidate)
 
-[Power trace and twisted closure](docs/certificate-atlas/NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md): PR #219 merged after all 20 workflows passed. New full physical slab sufficient gate using original open cylinder and eight twisted partition traces; exact leading strong-coupling charged coefficient and 204 plane checks, integer tensor reference through 4096 factors. Hosted replay pending; production-coupling traces, uniform contraction and continuum OPEN. No proof-node promotion.
+[Power trace and twisted closure](docs/certificate-atlas/NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md): PR #219 merged after all 20 workflows passed. New full physical slab sufficient gate using original open cylinder and eight twisted partition traces; exact leading strong-coupling charged coefficient and 204 plane checks, integer tensor reference through 4096 factors. Positive-square sector identities and inherited WC01 full physical spectral bounds (beta=1/10000 and 1/100000) added. Integer-only source gate repairs submitted; combined acceptance pending. Production-coupling traces, uniform contraction and continuum OPEN. No proof-node promotion.
 
 ## December 15 — regular-sector transfer research (candidate)
 
