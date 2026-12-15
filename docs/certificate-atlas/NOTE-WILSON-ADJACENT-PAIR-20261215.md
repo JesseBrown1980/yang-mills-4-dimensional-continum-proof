@@ -1,0 +1,31 @@
+# Adjacent interacting Wilson pair — aligned and noncollinear fixed complements
+2026-12-15. Inherits original WC01 geometry, PR223 radial enclosure and merged PR227 paired conditional error budget (21/21 hosted PASS). The two links at the origin in directions 0 and 1 share exactly one ordered plaquette; five other action plaquettes contain each link alone. The remaining 469 plaquettes do not depend on either. Haar-preserving changes of variables absorb the two fixed shared-plaquette factors, giving the conditional action beta(a dot u+b dot v+u dot v) on two unit quaternions. Here a,b are the five-term external staple vectors in the transformed frames, with norms <=5. W=u dot v is the shared half trace. The shell convention is Y=beta(1-W)/2; the prior exploratory flat calculation used z=beta(1-W), twice Y. Do not mix those normalizations.
+
+## Aligned positive staple vectors
+For a=A e0, b=B e0 with A,B positive, put S=A+B and R(w)=sqrt(A^2+B^2+2ABw). Under independent Haar the scalar w=u dot v has density (2/pi)sqrt(1-w^2). Conditional on w the direction of A u+B v is uniform by simultaneous SO(4) invariance, so the exact interacting marginal is proportional to sqrt(1-w^2) exp(beta w) F(beta R(w)), where F(k)=integral exp(k t) dHaar(t). No Gaussian replacement is made.
+
+Use z=beta(1-w), lambda=1+AB/S, x=2AB z/(beta S^2). The scaled radial factor relative to the gamma weight z^(1/2)exp(-lambda z) is
+  f(z)=sqrt(1-z/(2beta)) (1-x)^(-3/4) J0(beta R) exp[-beta S(1-sqrt(1-x)-x/2)]
+where F(k)=exp(k)sqrt(2/pi) k^(-3/2) J0(k). For 0<=z<=512 and beta>=1024, x<=z/(2beta)<=1/4, R>=S/2. PR223 gives 1-3/(4k)<=J0(k)<=1, directly from sqrt(1-y)>=1-y with the truncated factor zero beyond y=1. Use 1-sqrt(1-x)-x/2<=x^2/2, exp(-d)>=1-d for d>=0, and (1-x)^(-3/4)<=(1-x)^(-2)<=1+8x. Thus
+  1-z/(2beta)-3/(2beta S)-S z^2/(8beta) <= f(z) <= 1+4z/beta.
+The lower bound uses the product lower bound for factors in [0,1] and the remaining factor >=1. Globally F(k)<=exp(k) and the concavity tangent R<=S-AB z/(beta S) bound the density relative to gamma by 2(beta S)^2 (also at R=0). Outside the physical interval z<=2beta the density is zero. For G_j=(3/2)_j/lambda^j the gamma moment tail past 512 is <=G_j 2^(j+2) 2^-floor(256 lambda) by halving the exponent and exp(1)>2. Integrating the preceding polynomial bounds and adding the upper tail, subtracting the lower reference tail, yields the explicit rational numerator/denominator enclosures in tests/wilson_pair_center.py. This proof uses conservative intervals; it does not inherit the narrower provisional flat bound reported earlier.
+
+## Source geometry and new results
+The original periodic WC01 2x2x2x10 geometry supplies 480 plaquettes. A fixed link can be chosen in each exclusive plaquette which does not occur in any other of the eleven affected plaquettes. Flipping these fixed links to -I gives nine actual fixed complements with (A,B) in {1,3,5} squared. The shared fixed factors stay identity; eight complements are nonflat. Local geometry is reconstructed independently; hosted replay checks ordered word equality with the original WC01 module. Exact integer rational bounds at beta=1024 and beta=9^12 pass 18 cases. At production beta, scaled Y intervals in units 10^-12:
+- (1,1): [499999999988,500000000015]
+- (1,3) or (3,1): [428571428562,428571428583]
+- (1,5) or (5,1): [409090909081,409090909101]
+- (3,3): [299999999995,300000000006]
+- (3,5) or (5,3): [260869565213,260869565222]
+- (5,5): [214285714283,214285714289].
+The independent flat link approximation at k=6 beta has Y=beta(1-E[t]^2)/2 in [249999999999,250000000000]/10^12, from the PR223 radial bounds. Strict separation is checked. The aligned pair calculation is an actual conditional interacting integral, not a global Wilson mean. The chosen center fields are deliberately constructed and not typical equilibrium fields.
+
+## General noncollinear reduction
+For arbitrary transformed a,b and interaction coefficient c, integrate u first:
+  Z(c)=integral exp(beta b dot v) F(beta ||a+c v||) dHaar(v).
+At c=1, E W=Z'(1)/(beta Z(1)). The integrand of Z'/beta is exp(beta b dot v) F'(beta h)(a dot v+1)/h, h=||a+v||, with continuous value zero at h=0. For a,b spanning a two-plane the two coordinates of v in that plane have uniform disk density; thus this is a two-dimensional continuous integral even for noncollinear staples. No general production evaluation yet.
+
+At weak coupling the entire Taylor series F(k)=sum_{n>=0} (k^2/4)^n/(n!(n+1)!) gives an exact finite total-degree expansion in beta. Mixed Haar moments of (a dot v)^i (b dot v)^j follow by taking coefficients of (A s^2+2C st+B t^2)^m times Catalan(m)/4^m, dividing by binomial(2m,i), where A=||a||^2,B=||b||^2,C=a dot b and 2m=i+j. Odd totals vanish. For degree N, partition and Wilson numerator errors are at most (11 beta)^(N+1)/((N+1)!*(1-11 beta/(N+2))) whenever 11 beta<N+2, since the action magnitude is at most 11 and |W|<=1. The numerator is evaluated by differentiating the partition polynomial through degree N+1 and dividing by beta; this gives the degree-N Wilson numerator polynomial. At beta=1/8 four actual rational complements (three noncollinear using distinct quaternion axes) pass exact swap symmetry and degree 16/18 enclosure overlap; all degree-18 widths below 10^-12. Shared W intervals in units 10^-12: [54782004547,54782004548] (flat), [52944749823,52944749824] (one rotated fixed link, either side), [51250603997,51250603998] (both rotated).
+
+## Reproducibility and scope
+Local integer Python execution, source hashes 9bf1d020ad913c82510e989d6efe71eb36aa2ec5fa9b3a8ba870ae5e9c143511 and 9e0a4ee10c2dfab72ea31f0a6c2b46dd528bca5df301c4e8c0bba837e35f7c97; receipt hashes 9894108f59ae6b36b774a3043d2085059639a6216418fbe9e184625726d84ff4 and 7ec03dc25bcba97d50c6debc2f480e6d6e727184dcd55e1c85f9bbb08309f5ef. Hosted acceptance pending; Rust port and independent mathematical review pending. General noncollinear production integral, actual Gibbs complement expectation, relative shell bound, uniform coercivity and continuum OPEN. No proof-node promotion. Prior exploratory flat script and its narrower interval are superseded as acceptance input by the conservative independently derived enclosure above; no assertion that those earlier bounds were independently proved.
