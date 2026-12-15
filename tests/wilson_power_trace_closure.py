@@ -111,3 +111,18 @@ for seed in range(1, 5):
     checked[3] += 1
 assert checked == [32,4,48,4]
 print("POSITIVE_SQUARE|sector=32|neutral=4|odd=48|exterior=4|PASS|abstract_only=1")
+
+# Original WC01 continuous SU(2) source geometry and moments.
+from ym4_4d_wilson_cylinder_moments import source_haar_data
+data = source_haar_data()
+P = data["plaquettes"]
+assert P == 480 and data["spatial"] == data["timelike"] == 240
+assert data["mean_A"].n == 0
+assert data["A2"].n == 120 * data["A2"].d
+for den_beta, q, expected in [(10000,200,(11877,595000000)), (100000,6000,(3813,155500000000))]:
+    numerator = 6*P*(den_beta-P)+8*P*P*P
+    denominator = 48*den_beta*den_beta*(den_beta-P)
+    divisor = gcd(numerator,denominator)
+    assert (numerator//divisor,denominator//divisor) == expected
+    assert q*q*numerator < denominator
+    print(f"WC01_FULL_SPECTRUM|beta=1/{den_beta}|b=5|ratio_lt=1/{q}|PASS|finite_cutoff=1")
