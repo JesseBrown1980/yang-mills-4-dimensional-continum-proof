@@ -15,7 +15,14 @@ def inv(a):
     assert a[0]>0
     return q(a[1],a[0])
 def le(a,b):return a[0]*b[1]<=b[0]*a[1]
+def ipow(x,n):
+    assert n>=0
+    v=1
+    for _ in range(n):v*=x
+    return v
+
 def power(a,n):
+    assert n>=0
     v=q(1)
     for _ in range(n):v=mul(v,a)
     return v
@@ -40,7 +47,7 @@ def df(n):
     for k in range(1,n+1,2):v*=k
     return v
 
-def haar(r):return q(df(r-1),2**(r//2)*factorial(r//2+1)) if r%2==0 else q(0)
+def haar(r):return q(df(r-1),ipow(2,r//2)*factorial(r//2+1)) if r%2==0 else q(0)
 def low(k):
     # k rational, 0 <= k <= 64. All nonzero terms are nonnegative.
     assert le(q(0),k) and le(k,q(64))
@@ -55,11 +62,11 @@ def low(k):
     return A
 
 def radial(j,k):
-    s=q(df(2*j+1),2**j)
+    s=q(df(2*j+1),ipow(2,j))
     for m in range(1,7):
         c=comb(2*m-2,m-1)//m
-        s=add(s,neg(mul(q(c*df(2*(j+m)+1),2**(j+4*m-1)),power(inv(k),m))))
-    e=mul(q(df(2*(j+7)+1),2**(j+14)),power(inv(k),7))
+        s=add(s,neg(mul(q(c*df(2*(j+m)+1),ipow(2,j+4*m-1)),power(inv(k),m))))
+    e=mul(q(df(2*(j+7)+1),ipow(2,j+14)),power(inv(k),7))
     return add(s,neg(e)),add(s,e)
 
 def normalize(a):
@@ -77,7 +84,7 @@ def moments(kl,kh,branch):
     for j in range(5):
         s=pt(q(0))
         for m in range(j+1):
-            p=pt(q((-1)**m*comb(j,m)))
+            p=pt(q(ipow(-1,m)*comb(j,m)))
             for _ in range(m):p=im(p,r)
             s=ia(s,im(p,z[m]))
         out.append(s)
@@ -89,7 +96,7 @@ def mono(t,p):
     d=(a+b+c)//2
     angular=q(df(a-1)*df(b-1)*df(c-1),df(2*d+1))
     s=pt(q(0))
-    for j in range(d+1):s=ia(s,scale(t[r+2*j],q((-1)**j*comb(d,j))))
+    for j in range(d+1):s=ia(s,scale(t[r+2*j],q(ipow(-1,j)*comb(d,j))))
     return scale(s,angular)
 
 def source(t,a,b):
@@ -109,7 +116,7 @@ def pair(m):
 
 def diff(a,b,r):
     s=pt(q(0))
-    for j in range(r+1):s=ia(s,scale(im(a[r-j],b[j]),q((-1)**j*comb(r,j))))
+    for j in range(r+1):s=ia(s,scale(im(a[r-j],b[j]),q(ipow(-1,j)*comb(r,j))))
     return s
 
 def var(a):return ia(a[2],scale(im(a[1],a[1]),q(-1)))
@@ -118,7 +125,7 @@ def central4(a):
     for j in range(5):
         x=pt(q(1))
         for _ in range(j):x=im(x,a[1])
-        s=ia(s,scale(im(a[4-j],x),q((-1)**j*comb(4,j))))
+        s=ia(s,scale(im(a[4-j],x),q(ipow(-1,j)*comb(4,j))))
     return s
 
 P=[p for p in product(range(5),repeat=4) if sum(p)<=4]
