@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — physical quantum frame bridge (supplement)
+
+[Cross-repository evidence and scope](docs/certificate-atlas/NOTE-PHYSICAL-QUANTUM-FRAME-BRIDGE-20261215.md): accepted Gaussian joint matrix and seven-mode circuit; new full fixed-graph continuous SU(2) real-time replay candidate, with certified Taylor state error <=8271/10^12. No six-class physical embedding or continuum promotion. Hosted replay and independent review pending for physical candidate.
+
 ## December 15 — joint radius-one six-class Gaussian covariance (candidate)
 
 [Joint matrix and indirect contribution of null classes](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-JOINT-MATRIX-20261215.md): PR #244 merged after 20/20 hosted checks. Exact integer local replay on all sixteen discrete flat backgrounds: six-class dual strictly exceeds four-active, two-class and best individual duals. Classes 2 and 4 have exact zero direct Gaussian source covariance yet strictly negative optimal coefficients in every tested background. A single mask-zero rational witness beats the best individual class on all 16, with minimum dual >=336145607/10^15. This is a project-specific Schur-complement/suppression observation, not a claim of first discovery or nonlinear Wilson positivity. Hosted and independent review pending. Continuous holonomies and actual Gibbs covariance OPEN. No proof-node promotion.
