@@ -1,0 +1,30 @@
+name: Wilson radius-one sign twists
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_radius1_sign_twists.py'
+      - 'tests/wilson_radius1_gaussian.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-radius-one-sign-twists.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_radius1_sign_twists.py'
+      - '.github/workflows/wilson-radius-one-sign-twists.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce both classes across sixteen discrete backgrounds
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' 'c0c842ded586a42c54de879762168620d6fb06b0b8a4ff4a715c829a9809cc69  tests/wilson_radius1_gaussian.py' '698161dee0a97eb6547ee0b25547c0e8beb7b7fe4d900fb45cf206d9a4f4bf06  tests/wilson_radius1_sign_twists.py' | sha256sum -c -
+          python3 -B tests/wilson_radius1_sign_twists.py | tee /tmp/sign-twists.hbp
+          printf '%s\n' 'f7d6e47270b10694a7a5909543c8f5e36c1ab7c81b4fe30171c56e6cd0cbee83  /tmp/sign-twists.hbp' | sha256sum -c -
+          grep -Fx 'RANGE|class=3|sectors=16|B_1e12=77880845,78065507|positive=True' /tmp/sign-twists.hbp
+          grep -Fx 'RANGE|class=5|sectors=16|B_1e12=45168647,47275251|positive=True' /tmp/sign-twists.hbp
