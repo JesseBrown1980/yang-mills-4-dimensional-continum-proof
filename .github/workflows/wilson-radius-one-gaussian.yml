@@ -1,0 +1,27 @@
+name: Wilson radius-one Gaussian reference
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_radius1_gaussian.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-radius-one-gaussian.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_radius1_gaussian.py'
+      - '.github/workflows/wilson-radius-one-gaussian.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact Gaussian curl reconstruction and all six covariance reference intervals
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' 'c0c842ded586a42c54de879762168620d6fb06b0b8a4ff4a715c829a9809cc69  tests/wilson_radius1_gaussian.py' | sha256sum -c -
+          python3 -B tests/wilson_radius1_gaussian.py | tee /tmp/radius1.hbp
+          printf '%s\n' '39956e3f8393aad322d9260d1f042acfd667da51d54d7f5875c1df7e43c6822c  /tmp/radius1.hbp' | sha256sum -c -
