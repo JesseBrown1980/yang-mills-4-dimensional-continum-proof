@@ -1,0 +1,5 @@
+CIPC201|trial_comparison_checks=270336|exact_vacuum=10560|missing_residual_rejected=113010|PASS
+CIPC202|L=4|links=192|girth=4|four_cycles=240|physical_Casimir_floor=12|PASS
+CIPC202|L=5|links=375|girth=4|four_cycles=375|physical_Casimir_floor=12|PASS
+CIPC202|L=6|links=648|girth=4|four_cycles=648|physical_Casimir_floor=12|PASS
+CIPC203|beta=1/36|L=4|transfer_ratio_upper=1/6561|fixed_cutoff_only=1|PASS

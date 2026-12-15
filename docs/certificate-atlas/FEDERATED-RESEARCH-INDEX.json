@@ -3443,6 +3443,18 @@
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC195-RADIAL-HEATBATH-20261215.md",
       "status": "ANALYTIC_RADIAL_PROPOSAL_LOCAL_INTEGER_INTERVAL_DIAGNOSTIC_PASS_GLOBAL_EQUILIBRIUM_OPEN",
       "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC196-200",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7b0c273f54baa3dbea2b96a34cbbbe7bd6c06d2b/docs/certificate-atlas/NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md",
+      "status": "DEDICATED_HOSTED_PASS_COMPILED_PACKAGING_REPAIR_PENDING_UNIFORM_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC201-203",
+      "source": "NOTE-CIPC201-203-TRIAL-SLAB-20261215.md",
+      "status": "ANALYTIC_TRIAL_NORMALIZATION_KINETIC_REFERENCE_NATIVE_PENDING_UNIFORM_OPEN",
+      "target": "YM4-Q10"
     }
   ],
   "proof_promotion": "NONE",

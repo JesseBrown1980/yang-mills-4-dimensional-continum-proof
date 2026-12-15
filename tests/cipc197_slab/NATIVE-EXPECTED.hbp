@@ -1,0 +1,3 @@
+CIPC197-198|conditional_variance_checks=1728|wrong_periodic_controls=6|hidden_mode_controls=6|PASS|abstract_only=1
+CIPC199|time_plaquette_force_controls=1296|quaternion_frame_controls=36|PASS|rational_fields_only=1
+CIPC200|threshold_equivalence_checks=8256|rare_hidden_mode_control=1|PASS|uniform_Wilson_estimates=OPEN
