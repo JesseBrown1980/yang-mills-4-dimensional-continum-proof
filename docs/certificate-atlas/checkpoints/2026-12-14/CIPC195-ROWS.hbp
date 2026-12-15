@@ -1,0 +1,6 @@
+CIPC195_LOG|precision=192|series_terms=96|integer_only=YES
+CIPC195_RADIAL|k=64|accepted=256|proposals=297|refinements=0|mean_lo_2p24=25903389|mean_hi_2p24=25903390|seed=259|PASS
+CIPC195_RADIAL|k=1024|accepted=256|proposals=285|refinements=0|mean_lo_2p24=25477116|mean_hi_2p24=25477117|seed=1219|PASS
+CIPC195_RADIAL|k=282429536481|accepted=256|proposals=295|refinements=0|mean_lo_2p24=23456507|mean_hi_2p24=23456508|seed=282429536676|PASS
+CIPC195_RADIAL|k=1694577218886|accepted=256|proposals=288|refinements=0|mean_lo_2p24=25006493|mean_hi_2p24=25006494|seed=1694577219081|PASS
+CIPC195_SCOPE|radial_only=YES|prng=diagnostic|equilibrium=NOT_EVALUATED|unresolved_decisions=0|PASS
