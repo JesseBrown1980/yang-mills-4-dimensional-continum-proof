@@ -1,0 +1,29 @@
+name: Source chart CRT capacity
+on:
+  pull_request:
+    paths:
+      - 'tests/source_chart_crt_capacity.py'
+      - '.github/workflows/source-chart-crt-capacity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/source_chart_crt_capacity.py'
+      - '.github/workflows/source-chart-crt-capacity.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact integer radius and capacity replay
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 tests/source_chart_crt_capacity.py | tee /tmp/chart.hbp
+          grep -Fx 'CHART|radius=1/2|norm_bound=43/13|deficit_bound=121|PASS' /tmp/chart.hbp
+          grep -Fx 'CHART|radius=1/4|norm_bound=115/61|deficit_bound=14|PASS' /tmp/chart.hbp
+          grep -Fx 'CRT|symbolic|degree=109|twice_bound_bits=4390|next_bits=4436|PASS' /tmp/chart.hbp
+          grep -Fx 'CRT|weighted|degree=59|twice_bound_bits=4414|next_bits=4495|PASS' /tmp/chart.hbp
+          sha256sum /tmp/chart.hbp
