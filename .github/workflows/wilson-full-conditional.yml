@@ -21,7 +21,7 @@ jobs:
       - name: Verify exact conditional tensor and pair identities
         run: |
           set -euo pipefail
-          printf '%s\n' '91e40df4a05ad0b1c72e14019be5e8aa7ccdcc6b2d9b76e370b2563ab97da607  tests/wilson_full_conditional.py' | sha256sum -c -
+          printf '%s\n' '7cec0ae772a5af1c6aecda33bd12875e34e886c47f9d0b9ff9b3e3329213b236  tests/wilson_full_conditional.py' | sha256sum -c -
           python3 -B tests/wilson_full_conditional.py | tee /tmp/conditional.hbp
           grep -Fx 'COMPLETE|tensor_rows=560|trace_checks=120|overlap_at_64=70|irrational_staple=PASS|paired_source_controls=24|cross_complement=7|reflection_not_independence=PASS' /tmp/conditional.hbp
           printf '%s\n' '496c2c1cf48c04edf18a9c953b336a56610e793809d18a1867e5d02589954cc1  /tmp/conditional.hbp' | sha256sum -c -
