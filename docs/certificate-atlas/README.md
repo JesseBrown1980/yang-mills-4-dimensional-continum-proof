@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — complete radius-one six-class discrete flat-holonomy census (candidate)
+
+[All six classes across sixteen sign backgrounds](NOTE-WILSON-RADIUS-ONE-ALL-CLASSES-20261215.md): PR #243 merged after 20/20 hosted checks. Four-worker integer local execution: 96 class-background enclosures, 384 shell-member evaluations, four strictly positive Gaussian classes and two exact local-projector null classes. Envelope endpoints in units 10^-12: class 1 [1798342,1867888], 2 [0,0], 3 [77880845,78065507], 4 [0,0], 5 [45168647,47275251], 6 [856215,858981]. All prior class 3/5 envelopes reproduced. Source and receipt pinned. Hosted and independent mathematical review pending. Continuous holonomies, nonlinear Gibbs covariance and continuum remain OPEN; no proof-node promotion.
+
 ## December 15 — parallel radius-one classes 3 and 5 sign-twist reference controls (candidate)
 
-[Sixteen discrete flat-holonomy backgrounds](NOTE-WILSON-RADIUS-ONE-SIGN-TWISTS-20261215.md): PR #242 merged after 20/20 hosted workflows. Four-worker exact integer local replay completes both requested Gaussian reference classes across all 16 adjoint sign masks. Class 3 interval envelope [77880845,78065507]/10^12 and class 5 [45168647,47275251]/10^12; all 32 class enclosures strictly positive. Continuous holonomies, nonlinear conditional comparison and actual Gibbs cross-components remain OPEN. Hosted and independent review pending. No proof-node promotion or literature priority claim.
+[Sixteen discrete flat-holonomy backgrounds](NOTE-WILSON-RADIUS-ONE-SIGN-TWISTS-20261215.md): PR #242 merged after 20/20 hosted workflows. Four-worker exact integer local replay completes both requested Gaussian reference classes across all 16 adjoint sign masks. Class 3 interval envelope [77880845,78065507]/10^12 and class 5 [45168647,47275251]/10^12; all 32 class enclosures strictly positive. Continuous holonomies, nonlinear conditional comparison and actual Gibbs cross-components remain OPEN. Hosted PASS; PR #243 merged after 20/20 checks; independent review pending. No proof-node promotion or literature priority claim.
 
 ## December 15 — radius-one six Gaussian reference cross-components (candidate)
 
