@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — stationary finite-lag source covariance bracket (candidate)
+
+[Stationary covariance sandwich](NOTE-WILSON-STATIONARY-CROSS-BRACKET-20261215.md): PR #238 merged after 20/20 hosted checks. Positive palindromic interior heat-bath kernel yields L_n <= S <= U for an exterior-only trial predictor, removing the requirement of independently equilibrated interior replicas for this certificate. Eighteen exact synthetic finite-law controls at six lags, four original shell geometries and 96 color parity checks PASS locally. Genuine starting Gibbs marginal and bounded-error transition/expectation data are still required; no physical source component evaluated. Hosted and independent analytic review pending. No proof-node promotion.
+
 ## December 15 — source cross-vector symmetry and acceptance budget (candidate)
 
-[Exact symmetry and cross-vector error](NOTE-WILSON-SHELL-SYMMETRY-20261215.md): PR #237 merged after 20/20 hosted checks. For original four radii and matching exchanged periodic axis lengths, 24 source cross-components reduce to six distinct Gibbs expectations; the original bank-preserving subgroup gives exact eight-variable witness optimization and 88 symmetric covariance entry classes. Integer local replay verifies the orbit census, synthetic SPD reduction and inherited rarity-based variance ceiling 38029/16, clipping error <2^-82 and TV span 16384. Actual cross-vector values, complement distribution and continuum OPEN. Hosted acceptance pending. No proof-node promotion.
+[Exact symmetry and cross-vector error](NOTE-WILSON-SHELL-SYMMETRY-20261215.md): PR #237 merged after 20/20 hosted checks. For original four radii and matching exchanged periodic axis lengths, 24 source cross-components reduce to six distinct Gibbs expectations; the original bank-preserving subgroup gives exact eight-variable witness optimization and 88 symmetric covariance entry classes. Integer local replay verifies the orbit census, synthetic SPD reduction and inherited rarity-based variance ceiling 38029/16, clipping error <2^-82 and TV span 16384. Actual cross-vector values, complement distribution and continuum OPEN. Hosted acceptance PASS; PR #238 merged after 20/20 checks. No proof-node promotion.
 
 ## December 15 — full conditional Wilson shell bank and covariance floor (candidate)
 
