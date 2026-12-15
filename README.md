@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — joint radius-one six-class Gaussian covariance (candidate)
+
+[Joint matrix and indirect contribution of null classes](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-JOINT-MATRIX-20261215.md): PR #244 merged after 20/20 hosted checks. Exact integer local replay on all sixteen discrete flat backgrounds: six-class dual strictly exceeds four-active, two-class and best individual duals. Classes 2 and 4 have exact zero direct Gaussian source covariance yet strictly negative optimal coefficients in every tested background. A single mask-zero rational witness beats the best individual class on all 16, with minimum dual >=336145607/10^15. This is a project-specific Schur-complement/suppression observation, not a claim of first discovery or nonlinear Wilson positivity. Hosted and independent review pending. Continuous holonomies and actual Gibbs covariance OPEN. No proof-node promotion.
+
 ## December 15 — complete radius-one six-class discrete flat-holonomy census (candidate)
 
-[All six classes across sixteen sign backgrounds](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-ALL-CLASSES-20261215.md): PR #243 merged after 20/20 hosted checks. Four-worker integer local execution: 96 class-background enclosures, 384 shell-member evaluations, four strictly positive Gaussian classes and two exact local-projector null classes. Envelope endpoints in units 10^-12: class 1 [1798342,1867888], 2 [0,0], 3 [77880845,78065507], 4 [0,0], 5 [45168647,47275251], 6 [856215,858981]. All prior class 3/5 envelopes reproduced. Source and receipt pinned. Hosted and independent mathematical review pending. Continuous holonomies, nonlinear Gibbs covariance and continuum remain OPEN; no proof-node promotion.
+[All six classes across sixteen sign backgrounds](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-ALL-CLASSES-20261215.md): PR #243 merged after 20/20 hosted checks. Four-worker integer local execution: 96 class-background enclosures, 384 shell-member evaluations, four strictly positive Gaussian classes and two exact local-projector null classes. Envelope endpoints in units 10^-12: class 1 [1798342,1867888], 2 [0,0], 3 [77880845,78065507], 4 [0,0], 5 [45168647,47275251], 6 [856215,858981]. All prior class 3/5 envelopes reproduced. Source and receipt pinned. Hosted PASS; PR #244 merged after 20/20 checks. Independent mathematical review pending. Continuous holonomies, nonlinear Gibbs covariance and continuum remain OPEN; no proof-node promotion.
 
 ## December 15 — parallel radius-one classes 3 and 5 sign-twist reference controls (candidate)
 
