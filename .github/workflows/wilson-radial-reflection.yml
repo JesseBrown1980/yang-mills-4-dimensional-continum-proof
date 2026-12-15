@@ -1,0 +1,29 @@
+name: Wilson radial reflection CRT
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_radial_reflection.py'
+      - '.github/workflows/wilson-radial-reflection.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_radial_reflection.py'
+      - '.github/workflows/wilson-radial-reflection.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Source-linked Wilson reflection and exact radial CRT
+        run: |
+          set -euo pipefail
+          python3 -B tests/wilson_radial_reflection.py | tee /tmp/radial.hbp
+          grep -Fx 'CRT|coefficients=35|residues=140|bound_bits=58|modulus_bits=64|PASS' /tmp/radial.hbp
+          grep -Fx 'RADIAL|k=282429536481|ratio_width_bits=255,251,248,245' /tmp/radial.hbp
+          grep -Fx 'RADIAL|k=1694577218886|ratio_width_bits=273,270,266,263' /tmp/radial.hbp
+          grep -Fx 'REFLECTION|fields=3|links_checked=960|action=PASS|norm=PASS|involution=PASS' /tmp/radial.hbp
+          sha256sum /tmp/radial.hbp
