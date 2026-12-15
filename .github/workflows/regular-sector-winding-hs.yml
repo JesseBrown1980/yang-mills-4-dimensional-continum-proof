@@ -1,0 +1,30 @@
+name: Regular sector winding and HS controls
+on:
+  pull_request:
+    paths:
+      - 'tests/regular_sector_winding_hs.rs'
+      - '.github/workflows/regular-sector-winding-hs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/regular_sector_winding_hs.rs'
+      - '.github/workflows/regular-sector-winding-hs.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rust integer controls
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings tests/regular_sector_winding_hs.rs -o /tmp/regular-clippy
+          rustc +1.81.0 --edition=2021 -C opt-level=3 -C overflow-checks=yes tests/regular_sector_winding_hs.rs -o /tmp/regular
+          /tmp/regular | tee /tmp/regular.hbp
+          grep -Fx 'HS|checks=168|accept=165|reject=3|PASS|abstract_only=1' /tmp/regular.hbp
+          grep -Fx 'REGULAR|fields=24|regular=16|excluded=8|plaquettes=15552|winding_checks=72|PASS' /tmp/regular.hbp
+          sha256sum /tmp/regular.hbp

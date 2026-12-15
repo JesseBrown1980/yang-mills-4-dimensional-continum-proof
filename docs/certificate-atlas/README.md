@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — regular-sector transfer research (candidate)
+
+[Residual-free Hilbert–Schmidt criterion and winding probes](NOTE-REGULAR-SECTOR-WINDING-HS-20261215.md): PR #218 merged after all 20 workflows passed. New sector-resolved sufficient contraction gate and exact local rational probes (24 configurations, 15552 plaquettes, 72 winding checks); 168 abstract matrix identities passed locally. Hosted Rust acceptance pending; actual physical Wilson traces, uniform contraction and continuum OPEN. No proof-node promotion.
+
 ## December 15 — normalized high-total-action complement CIPC207–209 (candidate)
 
 [Normalized complement and restricted slab](NOTE-CIPC207-209-NORMALIZED-COMPLEMENT-20261215.md): analytic norm bound ||Q T^b Q||/lambda0^b < 2^(-N) for beta D_s>=15N, all beta>=1 and slab powers. Original CIPC170 field classification 24/24 high-total-action slices, 15552 exact interval plaquette calculations; local fixed-field replay PASS. Regular-sector contraction and continuum remain OPEN; new hosted acceptance pending. No proof-node promotion.
