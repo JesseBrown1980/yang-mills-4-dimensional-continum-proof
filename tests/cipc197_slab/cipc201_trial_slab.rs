@@ -48,7 +48,8 @@ fn neighbors(id:usize,l:usize)->[usize;6] {
     let z=id/(l*l);
     [(x+1)%l+l*y+l*l*z,(x+l-1)%l+l*y+l*l*z,x+l*((y+1)%l)+l*l*z,x+l*((y+l-1)%l)+l*l*z,x+l*y+l*l*((z+1)%l),x+l*y+l*l*((z+l-1)%l)]
 }
-fn geometry(){
+fn geometry()->usize {
+    let mut plaquettes_l4=0;
     for l in [4usize,5,6] {
         let n=l*l*l;
         let mut cycles=0usize;
@@ -70,15 +71,21 @@ fn geometry(){
         assert_eq!(cycles%8,0);
         let expected=3*n+if l==4 {3*l*l} else {0};
         assert_eq!(cycles/8,expected);
+        if l==4 {plaquettes_l4=cycles/8-3*l*l;}
         println!("CIPC202|L={l}|links={}|girth=4|four_cycles={expected}|physical_Casimir_floor=12|PASS",3*n);
     }
+    plaquettes_l4
 }
 fn main() {
     comparison();
-    geometry();
-    assert_eq!(144i128.pow(4),65536*6561);
-    assert_eq!(2*192,36*10+24);
-    assert_eq!(3*384,2*36*16);
+    let ns=i128::try_from(geometry()).expect("spatial plaquette count");
+    let beta_den=36i128;
+    let exponent_n=2*ns;
+    assert_eq!(ns,192);
+    assert_eq!(3*exponent_n%(2*beta_den),0);
+    let exponent=3*exponent_n/(2*beta_den);
+    assert_eq!(exponent,16);
+    assert_eq!((4*beta_den).pow(4),(1i128<<u32::try_from(exponent).expect("positive exponent"))*6561);
     assert!(11i128.pow(2)<8*4i128.pow(2));
     println!("CIPC203|beta=1/36|L=4|transfer_ratio_upper=1/6561|fixed_cutoff_only=1|PASS");
 }
