@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — first-order corrected Wilson conditional mean (candidate)
+
+[First-order density and observable corrections](docs/certificate-atlas/NOTE-WILSON-FIRST-ORDER-20261215.md): PR #233 merged after 20/20 hosted checks. Exact mixed-moment integration and full-domain remainder bounds give production wide-box interval width <=698210113/10^15 (over 3479-fold improvement over the centered PR233 bound), narrow width <=870/10^21, 33 invariant controls. Local executed integer source blob and receipt checksums pinned. Inherited rarity coverage unchanged, conditional on CB-ORIENT. Hosted acceptance and independent mathematical review pending. Gibbs complement expectation, paired overlap and continuum OPEN. No proof-node promotion.
+
 ## December 15 — centered Wilson transverse error (candidate)
 
-[Centered reference moment bounds](docs/certificate-atlas/NOTE-WILSON-CENTERED-TRANSVERSE-20261215.md): PR #232 merged after 20/20 hosted checks. New integer-rational replay gives uniform wide-box interval width <=2429556253/10^12 (>143-fold improvement), narrow width <=1470/10^12, and 33 additional invariant controls. Inherited conditional rarity coverage unchanged (<2^-86 omitted complement probability, <2^-47 shared-plaquette mean omission). Hosted replay pending; actual Gibbs expectation, paired shell witness and continuum OPEN. No proof-node promotion.
+[Centered reference moment bounds](docs/certificate-atlas/NOTE-WILSON-CENTERED-TRANSVERSE-20261215.md): PR #232 merged after 20/20 hosted checks. New integer-rational replay gives uniform wide-box interval width <=2429556253/10^12 (>143-fold improvement), narrow width <=1470/10^12, and 33 additional invariant controls. Inherited conditional rarity coverage unchanged (<2^-86 omitted complement probability, <2^-47 shared-plaquette mean omission). Hosted replay PASS; PR #233 merged after 20/20 checks; actual Gibbs expectation, paired shell witness and continuum OPEN. No proof-node promotion.
 
 ## December 15 — continuous Wilson transverse domains (candidate)
 
