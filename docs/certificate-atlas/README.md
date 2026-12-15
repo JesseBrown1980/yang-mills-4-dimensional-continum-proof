@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — interacting adjacent Wilson pair (candidate)
+
+[Exact adjacent-pair enclosures](NOTE-WILSON-ADJACENT-PAIR-20261215.md): merged PR #227 passed 21/21 hosted checks. New local integer replay covers nine aligned fixed complements at two couplings (18 cases), and four rational weak-coupling complements including three noncollinear. Production flat shared-plaquette shell deficit Y=beta(1-W)/2 lies in [214285714283,214285714289]/10^12 versus independent flat product [249999999999,250000000000]/10^12. Corrects the factor-of-two convention of the earlier exploratory pair report and uses a new conservative independent enclosure. General noncollinear production integral, Gibbs exterior, shell contraction and continuum OPEN. Hosted acceptance pending; no proof promotion.
+
 ## December 15 — paired Gibbs conditional integration and certified error budget (candidate)
 
-[Paired source/shell integration](NOTE-WILSON-PAIRED-COLOR-20261215.md) preserves PR #226's 20/20 hosted PASS source byte-identically on the post-PR225 base. [Clipped conditional error budget](NOTE-WILSON-CLIPPED-RB-BUDGET-20261215.md): local exact 900 paired atom and 144 conditional block controls; inherited rarity theorem gives tail <2^-80 at T=128 while retaining raw analytic conditional integration. TV contribution <=32768 delta. New combined hosted acceptance pending. Actual Gibbs complement expectation, quantitative mixing and uniform physical gap OPEN. No proof promotion.
+[Paired source/shell integration](NOTE-WILSON-PAIRED-COLOR-20261215.md) preserves PR #226's 20/20 hosted PASS source byte-identically on the post-PR225 base. [Clipped conditional error budget](NOTE-WILSON-CLIPPED-RB-BUDGET-20261215.md): local exact 900 paired atom and 144 conditional block controls; inherited rarity theorem gives tail <2^-80 at T=128 while retaining raw analytic conditional integration. TV contribution <=32768 delta. Combined hosted acceptance PASS; PR #227 merged. Actual Gibbs complement expectation, quantitative mixing and uniform physical gap OPEN. No proof promotion.
 
 ## December 15 — full-concentration Wilson conditional tensors (candidate)
 
