@@ -1,0 +1,27 @@
+name: Wilson conditional covariance bank
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_pair_variance.py'
+      - '.github/workflows/wilson-conditional-covariance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_pair_variance.py'
+      - '.github/workflows/wilson-conditional-covariance.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay exact conditional variance and covariance bounds
+        run: |
+          set -euo pipefail
+          printf '%s\n' '3dd88f923bdd22802a445b9694d5d36faae464c637cf946473b59fd6e92571fa  tests/wilson_pair_variance.py' | sha256sum -c -
+          python3 -B tests/wilson_pair_variance.py | tee /tmp/variance.hbp
+          printf '%s\n' 'e4f9119f15db6d9b0634fe9fb4f0fa0bf58be65f6e92c325cac21b9cf9db4666  /tmp/variance.hbp' | sha256sum -c -
+          (cd tests && python3 -B -c 'from ym4_4d_wilson_cylinder_moments import plaquettes; from wilson_pair_center import geometry; words=tuple(p[3] for p in plaquettes()); assert words==geometry(); u=((0,0,0,0),0); v=((0,0,0,0),1); s=[{(x,j) for x,j,k in w} for w in words]; assert sum(u in p and v in p for p in s)==1; assert sum(u in p and v not in p for p in s)==5; assert sum(v in p and u not in p for p in s)==5')
