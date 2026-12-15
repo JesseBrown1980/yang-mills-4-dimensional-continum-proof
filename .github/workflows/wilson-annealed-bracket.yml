@@ -1,0 +1,30 @@
+name: Wilson annealed covariance bracket
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_annealed_bracket.py'
+      - 'tests/wilson_stationary_bracket.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-annealed-bracket.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_annealed_bracket.py'
+      - 'tests/wilson_stationary_bracket.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-annealed-bracket.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact weighted covariance and disjoint-plaquette cost checks
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' '36e719abf334a33ab30874bfa12478e3d34ac3efef009cd20de1bb7391de9d02  tests/wilson_stationary_bracket.py' '22b639fd80405df7b70fc58b11a1e2c5b826441ccedfd5b8699d499a7e415b68  tests/wilson_annealed_bracket.py' | sha256sum -c -
+          python3 -B tests/wilson_annealed_bracket.py | tee /tmp/annealed-bracket.hbp
+          printf '%s\n' '56e763ec83e496939737bcfb04d0a819c22538112c8ecc4c06a23aa1aff85aab  /tmp/annealed-bracket.hbp' | sha256sum -c -
