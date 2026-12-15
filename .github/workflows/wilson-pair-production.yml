@@ -1,0 +1,28 @@
+name: Wilson noncollinear production pair
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_pair_production.py'
+      - '.github/workflows/wilson-pair-production.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_pair_production.py'
+      - '.github/workflows/wilson-pair-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact production pair and inherited original Wilson geometry
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'cfea17f8333e02de627b4ea4ae976911b4a61686b03052f16f13c83cb44be284  tests/wilson_pair_production.py' | sha256sum -c -
+          python3 -B tests/wilson_pair_production.py | tee /tmp/production.hbp
+          printf '%s\n' '15f849156107c30c2c6323fb1339d77bec014021f3a006d174ba48cf94b6b9e5  /tmp/production.hbp' | sha256sum -c -
+          (cd tests && python3 -B -c 'from ym4_4d_wilson_cylinder_moments import plaquettes; from wilson_pair_noncollinear import cases; import wilson_pair_production as p; p.main((i,j,p.R(A.n,A.d),p.R(B.n,B.d),p.R(C.n,C.d)) for i,j,A,B,C in cases(tuple(x[3] for x in plaquettes())))') > /tmp/source.hbp
+          cmp /tmp/production.hbp /tmp/source.hbp
