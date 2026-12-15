@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — paired Gibbs conditional integration and certified error budget (candidate)
+
+[Paired source/shell integration](docs/certificate-atlas/NOTE-WILSON-PAIRED-COLOR-20261215.md) preserves PR #226's 20/20 hosted PASS source byte-identically on the post-PR225 base. [Clipped conditional error budget](docs/certificate-atlas/NOTE-WILSON-CLIPPED-RB-BUDGET-20261215.md): local exact 900 paired atom and 144 conditional block controls; inherited rarity theorem gives tail <2^-80 at T=128 while retaining raw analytic conditional integration. TV contribution <=32768 delta. New combined hosted acceptance pending. Actual Gibbs complement expectation, quantitative mixing and uniform physical gap OPEN. No proof promotion.
+
 ## December 15 — full-concentration Wilson conditional tensors (candidate)
 
-[Full local tensor and independent-pair control](docs/certificate-atlas/NOTE-WILSON-FULL-CONDITIONAL-20261215.md): low/high concentration analytic enclosures for all 70 adapted-frame monomials through degree four. Local integer replay 560 tensor rows, 120 trace controls, 70 low/high consistency checks, 24 same-law and seven cross-complement paired-source controls PASS; reflected copies rejected as independent replicas. Constructed staple inputs only, no actual equilibrium overlap. Hosted source/receipt checksum replay pending. Complete D3Q candidate census documentation #224 merged after 19/19 workflows; frozen independent replay and continuum OPEN.
+[Full local tensor and independent-pair control](docs/certificate-atlas/NOTE-WILSON-FULL-CONDITIONAL-20261215.md): low/high concentration analytic enclosures for all 70 adapted-frame monomials through degree four. Local integer replay 560 tensor rows, 120 trace controls, 70 low/high consistency checks, 24 same-law and seven cross-complement paired-source controls PASS; reflected copies rejected as independent replicas. Constructed staple inputs only, no actual equilibrium overlap. Hosted source/receipt checksum replay PASS; PR #225 merged after 20/20 checks. Complete D3Q candidate census documentation #224 merged after 19/19 workflows; frozen independent replay and continuum OPEN.
 
 ## December 15 — corrected D3Q census complete; Wilson radial acceptance
 
