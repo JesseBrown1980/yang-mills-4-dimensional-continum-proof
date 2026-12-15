@@ -3497,6 +3497,12 @@
       "source": "NOTE-WILSON-RADIAL-REFLECTION-20261215.md",
       "status": "MERGED_HOSTED_PASS_LOCAL_CONDITIONAL_GLOBAL_EQUILIBRIUM_OPEN",
       "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:FULL-CONDITIONAL-TENSOR",
+      "source": "NOTE-WILSON-FULL-CONDITIONAL-20261215.md",
+      "status": "LOCAL_INTEGER_TENSOR_AND_PAIRED_MOMENT_PASS_HOSTED_PENDING_EQUILIBRIUM_OPEN",
+      "target": "YM4-Q08"
     }
   ],
   "proof_promotion": "NONE",
