@@ -1,6 +1,6 @@
 """Exact aligned-staple Wilson pair; original geometry, integer rationals."""
 from itertools import product, combinations
-from math import gcd
+from math import gcd, comb
 
 class R:
     def __init__(self,n,d=1):
@@ -77,6 +77,28 @@ def enclose(a,b,beta):
     assert mean[0]<=G[1]<=mean[1] and second[0]<=G[2]<=second[1]
     return mean,second
 
+def ipow(a,n):
+    assert n>=0
+    v=1
+    for _ in range(n):v*=a
+    return v
+
+def df(n):
+    v=1
+    for j in range(1,n+1,2):v*=j
+    return v
+
+def radial(j,k):
+    s=R(df(2*j+1),ipow(2,j))
+    for m in range(1,7):s-=R((comb(2*m-2,m-1)//m)*df(2*(j+m)+1),ipow(2,j+4*m-1)*ipow(k,m))
+    e=R(df(2*(j+7)+1),ipow(2,j+14)*ipow(k,7))
+    return s-e,s+e
+
+def independent(beta):
+    k=6*beta;d=radial(0,k);n=radial(1,k)
+    a=n[0].div(d[1]);b=n[1].div(d[0])
+    return a.div(6)-(b*b).div(72*beta),b.div(6)-(a*a).div(72*beta)
+
 def floor(x,s):return x.n*s//x.d
 def ceil(x,s):return -floor(-x,s)
 
@@ -88,7 +110,9 @@ def main(words):
             if beta==BETA:assert m[1]-m[0]<R(1,10**9)
             print(f'PAIR|a={a}|b={b}|flips={n}|beta={beta}|z_1e12={floor(m[0],scale)},{ceil(m[1],scale)}|Y_1e12={floor(m[0].div(2),scale)},{ceil(m[1].div(2),scale)}')
     m,_=enclose(5,5,BETA)
-    assert m[1]<R(49,100)
+    a,b=independent(BETA)
+    assert m[1].div(2)<a
+    print(f'INDEPENDENT|beta={BETA}|Y_1e12={floor(a,10**12)},{ceil(b,10**12)}|strict_pair_difference=PASS')
     print('COMPLETE|center_complements=9|coupling_cases=18|shared_plaquette=1|single_link_plaquettes=10|scope=fixed_aligned_staples|PASS')
 
 if __name__=='__main__':main(geometry())
