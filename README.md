@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — physical slab research CIPC196–200 (candidate)
+
+[Physical slab and boundary-score certificate](docs/certificate-atlas/NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md): exact vacuum-induced transfer/conditional-variance equivalence at finite cutoff; conditional weighted Poincare plus endpoint score criterion (target 31n<=225d for q=15/16). Local integer diagnostics: 896 complete quaternion enclosures, 1728 abstract conditional variance checks, 1296 original time-plaquette force identities and 8256 threshold checks. Native Rust 1.81 controls pending hosted replay; complete arbitrary-precision sampler, actual physical Gibbs law, uniform Poincare/score bounds, continuum OPEN. No proof-node promotion.
+
+
 > **Scope.** This repository studies the four-dimensional Euclidean **SU(2) Wilson lattice gauge theory**. Its results hold on fixed finite lattices, at strong coupling, or at one lattice scale. Some are conditional implications. **The Clay Yang–Mills existence and mass-gap problem is OPEN here.** No continuum theory is constructed and no physical mass gap is proved; the repository name predates this scope statement. See [Review status](#review-status) for what has and has not been checked, and by whom.
 
 Current status, corrections and the November 2026 external landscape: **[PROBLEM.md](PROBLEM.md)**. Prior work for every track: **[docs/REFERENCES.md](docs/REFERENCES.md)**. Full dated history and the previous README: **[CHANGELOG.md](CHANGELOG.md)**.

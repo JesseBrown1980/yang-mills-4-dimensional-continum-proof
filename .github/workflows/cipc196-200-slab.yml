@@ -1,0 +1,38 @@
+name: CIPC196–200 physical slab exact controls
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc196_heatbath.py'
+      - 'tests/cipc197_slab/**'
+      - 'docs/certificate-atlas/NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md'
+      - '.github/workflows/cipc196-200-slab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/cipc196_heatbath.py'
+      - 'tests/cipc197_slab/**'
+      - '.github/workflows/cipc196-200-slab.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Source-pinned local interval diagnostic replay
+        run: |
+          set -euo pipefail
+          echo '5bc7d9b1f871f1306736643a99117b1928a007f4aa0273701d9465736c9ad408  tests/cipc196_heatbath.py' | sha256sum -c -
+          python3 -I -X utf8 tests/cipc196_heatbath.py | tee /tmp/radial.hbp
+          cmp /tmp/radial.hbp tests/cipc197_slab/CIPC196-ROWS.hbp
+      - name: Strict native exact acceptance
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          cargo +1.81.0 clippy --locked --offline --manifest-path tests/cipc197_slab/Cargo.toml -- -D warnings
+          cargo +1.81.0 run --locked --offline --release --manifest-path tests/cipc197_slab/Cargo.toml | tee /tmp/native.hbp
+          cmp /tmp/native.hbp tests/cipc197_slab/NATIVE-EXPECTED.hbp
+          sha256sum /tmp/radial.hbp /tmp/native.hbp

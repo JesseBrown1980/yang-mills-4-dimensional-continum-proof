@@ -1,0 +1,7 @@
+CIPC196|k=0/1|accepted=128|proposals=128|direction_trials=457|direction_accepts=128|max_component_width_2^-64=27|PASS|diagnostic_only=1
+CIPC196|k=1/2|accepted=128|proposals=222|direction_trials=679|direction_accepts=222|max_component_width_2^-64=30|PASS|diagnostic_only=1
+CIPC196|k=1/1|accepted=128|proposals=269|direction_trials=164|direction_accepts=128|max_component_width_2^-64=37|PASS|diagnostic_only=1
+CIPC196|k=64/1|accepted=128|proposals=148|direction_trials=175|direction_accepts=128|max_component_width_2^-64=17|PASS|diagnostic_only=1
+CIPC196|k=1024/1|accepted=128|proposals=144|direction_trials=152|direction_accepts=128|max_component_width_2^-64=3|PASS|diagnostic_only=1
+CIPC196|k=282429536481/1|accepted=128|proposals=146|direction_trials=157|direction_accepts=128|max_component_width_2^-64=1|PASS|diagnostic_only=1
+CIPC196|k=1694577218886/1|accepted=128|proposals=142|direction_trials=176|direction_accepts=128|max_component_width_2^-64=1|PASS|diagnostic_only=1

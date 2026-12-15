@@ -1,4 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
+
+## December 15 — physical slab research CIPC196–200 (candidate)
+
+[Physical slab and boundary-score certificate](NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md): exact vacuum-induced transfer/conditional-variance equivalence at finite cutoff; conditional weighted Poincare plus endpoint score criterion (target 31n<=225d for q=15/16). Local integer diagnostics: 896 complete quaternion enclosures, 1728 abstract conditional variance checks, 1296 original time-plaquette force identities and 8256 threshold checks. Native Rust 1.81 controls pending hosted replay; complete arbitrary-precision sampler, actual physical Gibbs law, uniform Poincare/score bounds, continuum OPEN. No proof-node promotion.
+
 ## December 15 — current acceptance and research navigation
 
 [Corrected hardest-cell PASS](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49413817347): 30/30 pieces, 6/6 squares, minimum slack bit length 62. [Remaining cells](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359) submitted; no all-960 frozen acceptance yet. [CIPC189–195 source-specific research](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json) remains separately scoped; actual Gibbs source overlap and equilibrium certification OPEN. CIPC170–177 merged at 3a8bd121fbb2f94c9f09d19609e9a83a3f72c94f; no proof-node promotion.
