@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — parallel radius-one classes 3 and 5 sign-twist reference controls (candidate)
+
+[Sixteen discrete flat-holonomy backgrounds](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-SIGN-TWISTS-20261215.md): PR #242 merged after 20/20 hosted workflows. Four-worker exact integer local replay completes both requested Gaussian reference classes across all 16 adjoint sign masks. Class 3 interval envelope [77880845,78065507]/10^12 and class 5 [45168647,47275251]/10^12; all 32 class enclosures strictly positive. Continuous holonomies, nonlinear conditional comparison and actual Gibbs cross-components remain OPEN. Hosted and independent review pending. No proof-node promotion or literature priority claim.
+
 ## December 15 — radius-one six Gaussian reference cross-components (candidate)
 
-[Exact Gaussian reference and nonlinear comparison target](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-GAUSSIAN-20261215.md): PR #241 merged after 20/20 hosted checks. Actual integer local solve on the original 8^4 periodic radius-one geometry: 1919 free interior links, 4800 nonzero curl rows, verified integer left inverse squared Frobenius norm 3140, curl entry errors <2^-44. Six Gaussian reference components enclosed, four positive and two symmetry-forced zero; class 3 strongest with B_G in [77880845,77880846]/10^12. Nonlinear comparison error <38940/10^9 would preserve a positive sign but is not certified. Flat-holonomy extension incomplete. No claim of novel literature priority; actual SU(2) production Gibbs values 0/6 certified. Hosted and independent review pending. No proof-node promotion.
+[Exact Gaussian reference and nonlinear comparison target](docs/certificate-atlas/NOTE-WILSON-RADIUS-ONE-GAUSSIAN-20261215.md): PR #241 merged after 20/20 hosted checks. Actual integer local solve on the original 8^4 periodic radius-one geometry: 1919 free interior links, 4800 nonzero curl rows, verified integer left inverse squared Frobenius norm 3140, curl entry errors <2^-44. Six Gaussian reference components enclosed, four positive and two symmetry-forced zero; class 3 strongest with B_G in [77880845,77880846]/10^12. Nonlinear comparison error <38940/10^9 would preserve a positive sign but is not certified. Flat-holonomy extension incomplete. No claim of novel literature priority; actual SU(2) production Gibbs values 0/6 certified. Hosted acceptance and independent review pending. No proof-node promotion.
 
 ## December 15 — direct normalization-free source cross certificate (candidate)
 
