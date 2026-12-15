@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — original Wilson radial CRT and microcanonical reflection (candidate)
+
+[Local radial reflection and CRT](docs/certificate-atlas/NOTE-WILSON-RADIAL-REFLECTION-20261215.md): inherited PR #222 merged after 20/20 workflows passed. Original WC01 geometry, 960 rational link-reflection controls pass locally; 35 exact symbolic radial coefficients reconstructed across four primes with 140 residues. Degree-six normalized radial-moment widths <=2^-245 at k=9^12. Conditional identities, not global Gibbs mixing or physical spectral contraction. Hosted source-linked replay pending; continuum OPEN. Companion reflection ring [PR #2](https://github.com/JesseBrown1980/programmable-quantum-reflection-operator/pull/2) merged after all three workflows passed.
+
 ## December 15 — inherited source chart and physical-beta CRT capacity (candidate)
 
 [Source chart analyticity and CRT capacity](docs/certificate-atlas/NOTE-SOURCE-CHART-CRT-CAPACITY-20261215.md): PR #221 merged after 20/20 workflows passed. Actual CIPC186 ambient stereographic chart gives radius 1/2 with deficit bound 121, or radius 1/4 with bound 14. Symbolic versus beta-weighted WC01 conservative capacity degree 109 versus 59; integer controls pass locally, hosted pending. Implicit face chart, source-specific rational payload bounds, production integrals and continuum OPEN. No proof-node promotion.
