@@ -3458,8 +3458,14 @@
     },
     {
       "id": "WILSON-SLAB:CIPC204-206",
-      "source": "NOTE-CIPC204-206-LOCALIZED-TRIAL-20261215.md",
-      "status": "ANALYTIC_LOCALIZED_COMPARISON_AND_POWER_STEP_RESIDUAL_OBSTRUCTION_NATIVE_PENDING_UNIFORM_OPEN",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/63d9298bbdc2bf9607197621a545039fe46d1e28/docs/certificate-atlas/NOTE-CIPC204-206-LOCALIZED-TRIAL-20261215.md",
+      "status": "ALL_20_WORKFLOWS_PASS_MERGED_UNIFORM_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC207-209",
+      "source": "NOTE-CIPC207-209-NORMALIZED-COMPLEMENT-20261215.md",
+      "status": "ANALYTIC_NORMALIZED_HIGH_TOTAL_ACTION_BOUND_FIXED_FIELD_REPLAY_PASS_HOSTED_PENDING_REGULAR_SECTOR_OPEN",
       "target": "YM4-Q10"
     }
   ],

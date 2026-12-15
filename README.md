@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — normalized high-total-action complement CIPC207–209 (candidate)
+
+[Normalized complement and restricted slab](docs/certificate-atlas/NOTE-CIPC207-209-NORMALIZED-COMPLEMENT-20261215.md): analytic norm bound ||Q T^b Q||/lambda0^b < 2^(-N) for beta D_s>=15N, all beta>=1 and slab powers. Original CIPC170 field classification 24/24 high-total-action slices, 15552 exact interval plaquette calculations; local fixed-field replay PASS. Regular-sector contraction and continuum remain OPEN; new hosted acceptance pending. No proof-node promotion.
+
 ## December 15 — localized full-transfer trial CIPC204–206 (candidate)
 
-[Localized trial and complement trace](docs/certificate-atlas/NOTE-CIPC204-206-LOCALIZED-TRIAL-20261215.md): full excited bound q_h M_G+tau_B; original Wilson diagonal controls tau_B without the exact vacuum. Genuine first power-step trial h=A^(1/2) has exponential global residual spread at beta=9^12. Source geometry and localized finite controls submitted for native Rust replay. Uniform regular contraction and normalized complement trace OPEN. No proof-node promotion.
+[Localized trial and complement trace](docs/certificate-atlas/NOTE-CIPC204-206-LOCALIZED-TRIAL-20261215.md): full excited bound q_h M_G+tau_B; original Wilson diagonal controls tau_B without the exact vacuum. Genuine first power-step trial h=A^(1/2) has exponential global residual spread at beta=9^12. [All 20 workflows passed](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49552888803); merged in PR #217. Uniform regular contraction and normalized complement trace OPEN. No proof-node promotion.
 
 ## December 15 — trial-vacuum physical slab CIPC201–203 (candidate)
 
