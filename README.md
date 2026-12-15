@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — paired source and shell color integration (candidate)
+
+[Paired color integration](docs/certificate-atlas/NOTE-WILSON-PAIRED-COLOR-20261215.md) extends the CIPC191 dual and CIPC194 source integration to simultaneous conditionally independent source/shell links, retaining the shell variance penalty. Local integer replay: 7500 Haar covariance entries, 12 grouped variance checks and four production-coupling flat fixed-complement negative controls. True Gibbs complement expectation, positive shell witness, uniformity and continuum OPEN; hosted pending.
+
 ## December 15 — corrected D3Q census complete; Wilson radial acceptance
 
 [Complete corrected candidate census](docs/certificate-atlas/NOTE-D3Q-CANDIDATE-CENSUS-COMPLETE-20261215.md): remaining 31 cells [hosted PASS](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359), plus corrected cell 27, give **32/32 cells, 960/960 weighted 2880-dimensional pieces**. Named cell 30/31 and aggregate archive digests preserved; independent frozen replay and background-uniform coercivity YM4-27S OPEN. [PR #223](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/223) merged after 20/20 workflows passed; [local radial CRT and reflection](docs/certificate-atlas/NOTE-WILSON-RADIAL-REFLECTION-20261215.md) preserves 960 link controls, 35 coefficient payloads and 140 modular evaluations. Original 141 proof nodes unchanged. Physical shell contraction, multiscale Gibbs, complete excited-space transfer and continuum OPEN. This update supersedes earlier submitted/pending status descriptions for these runs, not their mathematical scope.
