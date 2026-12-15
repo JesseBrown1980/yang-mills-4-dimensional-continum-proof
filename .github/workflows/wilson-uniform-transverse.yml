@@ -1,0 +1,26 @@
+name: Wilson uniform transverse domain
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_pair_uniform.py'
+      - '.github/workflows/wilson-uniform-transverse.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_pair_uniform.py'
+      - '.github/workflows/wilson-uniform-transverse.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source-pinned exact continuous-domain budgets
+        run: |
+          set -euo pipefail
+          printf '%s\n' '1e39ebfdd6ed5f8394c9590e349140aada2316c82c12f2de43fecb7a12a051d6  tests/wilson_pair_uniform.py' | sha256sum -c -
+          python3 -B tests/wilson_pair_uniform.py | tee /tmp/uniform.hbp
+          printf '%s\n' '808f527f4cdcd1f74c161502c658e9e236b2ab7790ac410402afbc6295539c59  /tmp/uniform.hbp' | sha256sum -c -
