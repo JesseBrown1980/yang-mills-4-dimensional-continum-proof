@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — full conditional Wilson shell bank and covariance floor (candidate)
+
+[Full shell geometry and Gibbs covariance floor](NOTE-WILSON-FULL-SHELL-BANK-20261215.md): PR #236 merged after 20/20 checks. Four exact original 24-plaquette shell geometries, each with 25 distinct independently conditionable links including source, 150 incident action plaquettes and no multi-selected plaquette. Conditional shell covariance diagonal; all 24 conditional source entries zero. Under inherited periodic CB-ORIENT rarity theorem and even side lengths >=2r+6 at beta=9^12, the genuine Gibbs shell metric K=E Cov(h|outer exterior) satisfies K >= I/100. The source cross-vector is exactly the covariance of conditional means; its value is OPEN. Local integer replay PASS; hosted and independent analytic review pending. No continuum promotion.
+
 ## December 15 — paired Wilson second-moment omission budget (candidate)
 
-[Second-moment tail and local covariance sign obstruction](NOTE-WILSON-PAIRED-SECOND-MOMENT-20261215.md): PR #235 merged after 20/20 hosted checks. Exact local replay of five near-aligned complements and three omission budgets. Under inherited original periodic rarity theorem and genuine Gibbs replica marginals, paired dual omission <2^-68 for one fixed adjacent block per replica and <2^-63 for up to 25. Flat fixed-complement local dual at weight 1/8 is positive; the m=8 rotation gives negative covariance and dual, ruling out pointwise positive dual across both fixtures with one nonzero fixed coefficient on this aggregate. This is not the physical 24-plaquette shell witness. Hosted replay pending. Actual Gibbs expectation, full covariance bank and continuum OPEN. No proof-node promotion.
+[Second-moment tail and local covariance sign obstruction](NOTE-WILSON-PAIRED-SECOND-MOMENT-20261215.md): PR #235 merged after 20/20 hosted checks. Exact local replay of five near-aligned complements and three omission budgets. Under inherited original periodic rarity theorem and genuine Gibbs replica marginals, paired dual omission <2^-68 for one fixed adjacent block per replica and <2^-63 for up to 25. Flat fixed-complement local dual at weight 1/8 is positive; the m=8 rotation gives negative covariance and dual, ruling out pointwise positive dual across both fixtures with one nonzero fixed coefficient on this aggregate. This is not the physical 24-plaquette shell witness. Hosted replay PASS; PR #236 merged after 20/20 checks. Actual Gibbs expectation, full covariance bank and continuum OPEN. No proof-node promotion.
 
 ## December 15 — original Wilson conditional covariance block (candidate)
 
