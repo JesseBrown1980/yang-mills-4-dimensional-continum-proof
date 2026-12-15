@@ -1,0 +1,5 @@
+CIPC205|L=4|links=192|staggered_plaquettes=192|incidence=768|PASS
+CIPC205|L=6|links=648|staggered_plaquettes=648|incidence=2592|PASS
+CIPC205|L=8|links=1536|staggered_plaquettes=1536|incidence=6144|PASS
+CIPC205|quaternion_chord_checks=1296|beta=282429536481|residual_ratio_exponent_per_link>35303691983|PASS|analytic_cap_bound=1
+CIPC204-206|trial_cases=17|global_not_certified=10|localized_bound=11/170|actual_excited_eigenvalue=10|PASS|abstract_only=1

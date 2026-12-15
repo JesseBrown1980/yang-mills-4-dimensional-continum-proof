@@ -1,0 +1,33 @@
+name: CIPC204–206 localized Wilson trial controls
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc204_localized_trial.rs'
+      - 'tests/CIPC204-206-EXPECTED.hbp'
+      - 'docs/certificate-atlas/NOTE-CIPC204-206-LOCALIZED-TRIAL-20261215.md'
+      - '.github/workflows/cipc204-206-trial.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/cipc204_localized_trial.rs'
+      - 'tests/CIPC204-206-EXPECTED.hbp'
+      - '.github/workflows/cipc204-206-trial.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Standalone strict Rust 1.81 integer verification
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings tests/cipc204_localized_trial.rs -o /tmp/cipc204-clippy
+          rustc +1.81.0 --edition=2021 -C opt-level=3 -C overflow-checks=yes tests/cipc204_localized_trial.rs -o /tmp/cipc204
+          /tmp/cipc204 | tee /tmp/localized.hbp
+          cmp /tmp/localized.hbp tests/CIPC204-206-EXPECTED.hbp
+          sha256sum tests/cipc204_localized_trial.rs /tmp/localized.hbp
