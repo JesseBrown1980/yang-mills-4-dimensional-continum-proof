@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — centered Wilson transverse error (candidate)
+
+[Centered reference moment bounds](NOTE-WILSON-CENTERED-TRANSVERSE-20261215.md): PR #232 merged after 20/20 hosted checks. New integer-rational replay gives uniform wide-box interval width <=2429556253/10^12 (>143-fold improvement), narrow width <=1470/10^12, and 33 additional invariant controls. Inherited conditional rarity coverage unchanged (<2^-86 omitted complement probability, <2^-47 shared-plaquette mean omission). Hosted replay pending; actual Gibbs expectation, paired shell witness and continuum OPEN. No proof-node promotion.
+
 ## December 15 — continuous Wilson transverse domains (candidate)
 
-[Uniform near-aligned domains and Gibbs rarity bridge](NOTE-WILSON-UNIFORM-TRANSVERSE-20261215.md): PR #231 merged after 20/20 checks. New local exact rational continuous narrow-box interval width <=3947/10^12 at production beta=9^12; 64 narrow and 18 wide invariant controls. Under the inherited original periodic CB-ORIENT rarity theorem the wide box has omitted complement probability <2^-86 and discarded unconditional shared-plaquette mean <2^-47; its uniform interval width <=349119490/10^9. This is a local conditional mean enclosure, not a certified Gibbs expectation, paired overlap or physical contraction. Hosted replay pending. No proof-node promotion.
+[Uniform near-aligned domains and Gibbs rarity bridge](NOTE-WILSON-UNIFORM-TRANSVERSE-20261215.md): PR #231 merged after 20/20 checks. New local exact rational continuous narrow-box interval width <=3947/10^12 at production beta=9^12; 64 narrow and 18 wide invariant controls. Under the inherited original periodic CB-ORIENT rarity theorem the wide box has omitted complement probability <2^-86 and discarded unconditional shared-plaquette mean <2^-47; its uniform interval width <=349119490/10^9. This is a local conditional mean enclosure, not a certified Gibbs expectation, paired overlap or physical contraction. Hosted replay PASS; PR #232 merged after 20/20 checks. No proof-node promotion.
 
 ## December 15 — near-aligned scaled Wilson observable (candidate)
 
