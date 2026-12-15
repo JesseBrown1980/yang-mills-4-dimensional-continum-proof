@@ -1,0 +1,26 @@
+name: Wilson first-order corrected mean
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_first_order.py'
+      - '.github/workflows/wilson-first-order.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_first_order.py'
+      - '.github/workflows/wilson-first-order.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay exact first-order conditional error
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'eaa8f46d165e5114b1d02ba0f6bdd99d6912b564d7e01cf842eaab1394deb004  tests/wilson_first_order.py' | sha256sum -c -
+          python3 -B tests/wilson_first_order.py | tee /tmp/first-order.hbp
+          printf '%s\n' 'e818b1167425056c0c272eb4e018a830213875af50f7641560eaf84c5f123d40  /tmp/first-order.hbp' | sha256sum -c -
