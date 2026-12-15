@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — trial-vacuum physical slab CIPC201–203 (candidate)
+
+[Trial normalization and kinetic reference](NOTE-CIPC201-203-TRIAL-SLAB-20261215.md): full excited norm bounded by (M/m)q_h for any positive trial h with certified residual range. Exact physical Haar Poincare constant 1/12 and original kinetic norm a_beta^4 on simple cubic tori. The naive kinetic trial has exponentially bad residual range at high beta; no uniform physical Wilson bound. Standalone native controls submitted; original 141 proof nodes unchanged.
+
 ## December 15 — physical slab research CIPC196–200 (candidate)
 
-[Physical slab and boundary-score certificate](NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md): exact vacuum-induced transfer/conditional-variance equivalence at finite cutoff; conditional weighted Poincare plus endpoint score criterion (target 31n<=225d for q=15/16). Local integer diagnostics: 896 complete quaternion enclosures, 1728 abstract conditional variance checks, 1296 original time-plaquette force identities and 8256 threshold checks. Native Rust 1.81 controls pending hosted replay; complete arbitrary-precision sampler, actual physical Gibbs law, uniform Poincare/score bounds, continuum OPEN. No proof-node promotion.
+[Physical slab and boundary-score certificate](NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md): exact vacuum-induced transfer/conditional-variance equivalence at finite cutoff; conditional weighted Poincare plus endpoint score criterion (target 31n<=225d for q=15/16). Local integer diagnostics: 896 complete quaternion enclosures, 1728 abstract conditional variance checks, 1296 original time-plaquette force identities and 8256 threshold checks. [Dedicated native Rust 1.81 controls passed](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49547075006); standalone packaging repair pending compiled gate; complete arbitrary-precision sampler, actual physical Gibbs law, uniform Poincare/score bounds, continuum OPEN. No proof-node promotion.
 
 ## December 15 — current acceptance and research navigation
 

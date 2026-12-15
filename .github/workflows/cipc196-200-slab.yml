@@ -1,4 +1,4 @@
-name: CIPC196–200 physical slab exact controls
+name: CIPC196–203 physical slab exact controls
 on:
   pull_request:
     paths:
@@ -32,7 +32,12 @@ jobs:
         run: |
           set -euo pipefail
           rustup toolchain install 1.81.0 --profile minimal --component clippy
-          cargo +1.81.0 clippy --locked --offline --manifest-path tests/cipc197_slab/Cargo.toml -- -D warnings
-          cargo +1.81.0 run --locked --offline --release --manifest-path tests/cipc197_slab/Cargo.toml | tee /tmp/native.hbp
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings tests/cipc197_slab/src/main.rs -o /tmp/cipc197-clippy
+          rustc +1.81.0 --edition=2021 -C opt-level=3 -C overflow-checks=yes tests/cipc197_slab/src/main.rs -o /tmp/cipc197
+          /tmp/cipc197 | tee /tmp/native.hbp
           cmp /tmp/native.hbp tests/cipc197_slab/NATIVE-EXPECTED.hbp
-          sha256sum /tmp/radial.hbp /tmp/native.hbp
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings tests/cipc197_slab/cipc201_trial_slab.rs -o /tmp/cipc201-clippy
+          rustc +1.81.0 --edition=2021 -C opt-level=3 -C overflow-checks=yes tests/cipc197_slab/cipc201_trial_slab.rs -o /tmp/cipc201
+          /tmp/cipc201 | tee /tmp/trial.hbp
+          cmp /tmp/trial.hbp tests/cipc197_slab/TRIAL-EXPECTED.hbp
+          sha256sum /tmp/radial.hbp /tmp/native.hbp /tmp/trial.hbp
