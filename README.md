@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — powered physical transfer and twisted Wilson trace (candidate)
+
+[Power trace and twisted closure](docs/certificate-atlas/NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md): PR #219 merged after all 20 workflows passed. New full physical slab sufficient gate using original open cylinder and eight twisted partition traces; exact leading strong-coupling charged coefficient and 204 plane checks, integer tensor reference through 4096 factors. Positive-square sector identities and inherited WC01 full physical spectral bounds (beta=1/10000 and 1/100000) added. Integer-only source gate repairs submitted; combined acceptance pending. Production-coupling traces, uniform contraction and continuum OPEN. No proof-node promotion.
+
 ## December 15 — regular-sector transfer research (candidate)
 
-[Residual-free Hilbert–Schmidt criterion and winding probes](docs/certificate-atlas/NOTE-REGULAR-SECTOR-WINDING-HS-20261215.md): PR #218 merged after all 20 workflows passed. New sector-resolved sufficient contraction gate and exact local rational probes (24 configurations, 15552 plaquettes, 72 winding checks); 168 abstract matrix identities passed locally. Hosted Rust acceptance pending; actual physical Wilson traces, uniform contraction and continuum OPEN. No proof-node promotion.
+[Residual-free Hilbert–Schmidt criterion and winding probes](docs/certificate-atlas/NOTE-REGULAR-SECTOR-WINDING-HS-20261215.md): PR #218 merged after all 20 workflows passed. New sector-resolved sufficient contraction gate and exact local rational probes (24 configurations, 15552 plaquettes, 72 winding checks); 168 abstract matrix identities passed locally. All 20 workflows passed and PR #219 merged; actual physical Wilson traces, uniform contraction and continuum OPEN. No proof-node promotion.
 
 ## December 15 — normalized high-total-action complement CIPC207–209 (candidate)
 
