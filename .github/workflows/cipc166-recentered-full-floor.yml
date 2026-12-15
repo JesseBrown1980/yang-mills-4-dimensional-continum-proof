@@ -1,0 +1,104 @@
+name: CIPC166 recentered full signed floor
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc166_recentered_full_floor.py'
+      - '.github/workflows/cipc166-recentered-full-floor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cell:
+    name: Recentered signed block ${{ matrix.cell }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate exact recentered field enclosure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p c166 input164
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16750359692/zip" -o input164.zip
+          echo '85fbc43054aac0745c80c9c959d082adb2cb11e14c053699fa448910bdc7f622  input164.zip' | sha256sum -c
+          unzip -q input164.zip -d input164
+          (cd input164 && sha256sum -c SHA256SUMS)
+          grep -Fx '4e0f30fcc3c9e9a42034c77b03550e86e2767254' input164/COMMIT.hbp
+          grep -Fx 'CIPC164_NONLINEAR|faces=64|lower_2p40=1586808|upper_2p40=1586809|linearized_upper_2p40=1586809|improved=YES|stationarity=EXCLUDED|PASS' input164/ROWS.hbp
+          grep -Fx 'CIPC164|squares=1/96|pieces=5/480|stationarity=OPEN|uniform=OPEN|PASS' input164/ROWS.hbp
+          echo 'efbe90f6397096ee0d04aa4845eb44f1209d917e27325d617c1c8f85d09f5fb2  input164/FIELD-BALLS.hbp' | sha256sum -c
+          sha256sum input164.zip input164/FIELD-BALLS.hbp > c166/INPUT.sha256
+      - name: Native independent exact residual checker
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c166-test
+          /tmp/c166-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c166-debug
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c166
+      - name: Six signed squares with unchanged correction rule
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c166/COMMIT.hbp
+          sha256sum tests/cipc141_chq_independent.rs tests/cipc15[3679]*.py tests/cipc16[2346]*.py tests/ym4_vol14d3p_*.py tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py docs/certificate-atlas/DATA-YM4-VOL14D3P-RULE-T21-20-20261208.txt.gz > c166/SOURCES.sha256
+          python3 -m py_compile tests/cipc166_recentered_full_floor.py
+          python3 -E -s -B tests/cipc166_recentered_full_floor.py cell input164/FIELD-BALLS.hbp /tmp/c166 "$CELL" | tee c166/RUN.log
+          grep -E '^CIPC166_(PIECE|SQUARE|CELL)\|' c166/RUN.log > c166/ROWS.hbp
+          test "$(grep -c '^CIPC166_PIECE|' c166/ROWS.hbp)" -eq 30
+          test "$(grep -c '^CIPC166_SQUARE|' c166/ROWS.hbp)" -eq 6
+          test "$(grep -c '^CIPC166_CELL|' c166/ROWS.hbp)" -eq 1
+          (cd c166 && sha256sum COMMIT.hbp SOURCES.sha256 INPUT.sha256 RUN.log ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c166-cell-${{ matrix.cell }}
+          path: c166/
+          if-no-files-found: error
+  fan-in:
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c166-cell-*
+          path: c166-in
+      - name: Complete signed census and unchanged pilot digests
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          mkdir -p c166-sealed
+          for i in $(seq 0 15); do
+            d="c166-in/c166-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCES.sha256"
+            cmp "$d/INPUT.sha256" c166-in/c166-cell-0/INPUT.sha256
+            cat "$d/ROWS.hbp" >> c166-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o c166-sealed/ROWS.hbp c166-sealed/ROWS.hbp
+          python3 -E -s -B tests/cipc166_recentered_full_floor.py fan-in c166-sealed/ROWS.hbp | tee c166-sealed/VERDICT.hbp
+          python3 -I -B scripts/no_float_gate.py .
+          (cd c166-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c166-sealed
+          path: c166-sealed/
+          if-no-files-found: error

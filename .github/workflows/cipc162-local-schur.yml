@@ -1,0 +1,37 @@
+name: CIPC162 localized Schur majorant
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc162_local_schur.py'
+      - '.github/workflows/cipc162-local-schur.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Original geometry and exact local row envelope
+        run: |
+          set -euo pipefail
+          mkdir -p c162
+          git rev-parse HEAD > c162/COMMIT.hbp
+          sha256sum tests/cipc162_local_schur.py > c162/SOURCES.sha256
+          python3 -I -B tests/cipc162_local_schur.py | tee c162/ROWS.hbp
+          python3 -I -B -O tests/cipc162_local_schur.py > c162/OPT.hbp
+          cmp c162/ROWS.hbp c162/OPT.hbp
+          grep -Fx 'CIPC162_GEOMETRY|faces=64|ordered_pairs=670272|plaquettes=7776|incidence=685/81|PASS' c162/ROWS.hbp
+          grep -F 'CIPC162_LOCAL|link=24|' c162/ROWS.hbp
+          grep -Fx 'CIPC162_TRANSLATION|rows=5184|exact_match=5184|PASS' c162/ROWS.hbp
+          grep -Fx 'CIPC162|controls=PASS|candidate=OPEN|CONDITIONAL_PASS' c162/ROWS.hbp
+          (cd c162 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp OPT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c162-local-schur
+          path: c162/
+          if-no-files-found: warn

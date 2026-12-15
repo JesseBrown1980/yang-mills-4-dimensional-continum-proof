@@ -1,0 +1,54 @@
+name: CIPC167 recentered Newton and targeted chart correction
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc167_recentered_newton.py'
+      - '.github/workflows/cipc167-recentered-newton.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  newton:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate CIPC164 exact field enclosure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p c167 input164
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16750359692/zip" -o input164.zip
+          echo '85fbc43054aac0745c80c9c959d082adb2cb11e14c053699fa448910bdc7f622  input164.zip' | sha256sum -c
+          unzip -q input164.zip -d input164
+          (cd input164 && sha256sum -c SHA256SUMS)
+          grep -Fx '4e0f30fcc3c9e9a42034c77b03550e86e2767254' input164/COMMIT.hbp
+          grep -Fx 'CIPC164_NONLINEAR|faces=64|lower_2p40=1586808|upper_2p40=1586809|linearized_upper_2p40=1586809|improved=YES|stationarity=EXCLUDED|PASS' input164/ROWS.hbp
+          echo 'efbe90f6397096ee0d04aa4845eb44f1209d917e27325d617c1c8f85d09f5fb2  input164/FIELD-BALLS.hbp' | sha256sum -c
+          sha256sum input164.zip input164/FIELD-BALLS.hbp > c167/INPUT.sha256
+      - name: Recentered geometry, BCH, Krylov and nonlinear trial
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c167/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc16[23467]*.py tests/cipc141_chq_independent.rs tests/ym4_vol14d3p_*.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt > c167/SOURCES.sha256
+          python3 -m py_compile tests/cipc167_recentered_newton.py
+          python3 -E -s -B tests/cipc167_recentered_newton.py input164/FIELD-BALLS.hbp c167 | tee c167/ROWS.hbp
+          test "$(grep -c '^CIPC167_ITER|' c167/ROWS.hbp)" -eq 8
+          test "$(grep -c '^CIPC167_FRESH|' c167/ROWS.hbp)" -eq 2
+          test "$(grep -c '^CIPC164_FACE|' c167/ROWS.hbp)" -eq 64
+          grep -F 'CIPC167_GEOMETRY|faces=64|crossings=1728|' c167/ROWS.hbp
+          grep -Fx 'CIPC167_FLOOR|proxy=1/300|chart_gt=1/301|numerator_margin=96489658876|conditional_on_CIPC166=YES|PASS' c167/ROWS.hbp
+          grep -F 'CIPC167_BCH|' c167/ROWS.hbp
+          grep -F 'CIPC167_NONLINEAR|faces=64|' c167/ROWS.hbp
+          grep -Fx 'CIPC167|neighborhood=OPEN|stationarity=OPEN|uniform=OPEN|continuum=OPEN|PASS' c167/ROWS.hbp
+          (cd c167 && sha256sum COMMIT.hbp INPUT.sha256 SOURCES.sha256 ROWS.hbp CANDIDATE.hbp MAGNITUDES.hbp FIELD-BALLS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c167-newton
+          path: c167/
+          if-no-files-found: error

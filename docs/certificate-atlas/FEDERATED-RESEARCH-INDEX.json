@@ -3373,12 +3373,6 @@
       "target": "YM4-27S"
     },
     {
-      "id": "BLOCKING:D3Q",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/213",
-      "status": "BOOTSTRAP_QUEUED_ROUNDING_HOLD",
-      "target": "YM4-27S"
-    },
-    {
       "id": "HAAR:600CELL",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49302993175",
       "status": "HOSTED_COEFFICIENT_PASS_DEGREE_11",
@@ -3389,7 +3383,68 @@
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7bbb4a4903992c368eff72c202dd34d60264b24a/docs/NOTE-FULL-TRANSFER-COMPLEMENT-20261214.md",
       "status": "CONDITIONAL_UNMERGED",
       "target": "YM4-Q10"
+    },
+    {
+      "id": "BLOCKING:D3Q-LEGACY",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/213",
+      "status": "ARITHMETIC_HOLD",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "BLOCKING:D3Q-CORRECTED-CELL27",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49413817347",
+      "status": "HOSTED_30_PIECES_PASS_CANDIDATE_ONLY",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "BLOCKING:D3Q-REMAINING",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359",
+      "status": "SUBMITTED_CANDIDATE_ONLY_FROZEN_REPLAY_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC189",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3ec127f2595675c0bfddad37ec38a27cf743f83e/docs/certificate-atlas/NOTE-CIPC189-SHELL-PRODUCT-GRAM-20261214.md",
+      "status": "ANALYTIC_CANDIDATE_LOCAL_INTEGER_GEOMETRY_HAAR_PASS",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC190",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a79b208a9fb42d13069868ee540c64148a57dc0f/docs/certificate-atlas/NOTE-CIPC190-HEATBATH-METRIC-20261214.md",
+      "status": "LOCAL_RATIONAL_INTERVAL_PASS_SOURCE_OVERLAP_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC191",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/2091a25c54c9c166563bdf6ad35105305b92790c/docs/certificate-atlas/NOTE-CIPC191-DIRECT-SOURCE-DUAL-20261214.md",
+      "status": "ANALYTIC_DUAL_LOCAL_GEOMETRY_ALGEBRA_PASS_POSITIVE_BETA_SOURCE_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC192",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC192-SOURCE-MOMENT-BUDGET-20261214.md",
+      "status": "CONDITIONAL_ON_IMPORTED_CHESSBOARD_EXACT_ARITHMETIC_PASS_OVERLAP_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC193",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC193-WILSON-CROSS-RATIO-20261214.md",
+      "status": "ANALYTIC_FINITE_BETA_CANDIDATE_LOCAL_EXACT_GEOMETRY_PASS_PHYSICAL_RATE_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC194",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3f3482539fd59be5b1c4abe740ebaa0e941528d6/docs/certificate-atlas/NOTE-CIPC194-SOURCE-LINK-INTEGRATION-20261214.md",
+      "status": "LOCAL_INTERVAL_CONDITIONAL_INTEGRALS_PASS_EQUILIBRIUM_OVERLAP_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC195",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC195-RADIAL-HEATBATH-20261215.md",
+      "status": "ANALYTIC_RADIAL_PROPOSAL_LOCAL_INTEGER_INTERVAL_DIAGNOSTIC_PASS_GLOBAL_EQUILIBRIUM_OPEN",
+      "target": "YM4-Q08"
     }
   ],
-  "proof_promotion": "NONE"
+  "proof_promotion": "NONE",
+  "last_reconciled": "2026-12-15"
 }

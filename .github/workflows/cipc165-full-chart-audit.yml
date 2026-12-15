@@ -1,0 +1,48 @@
+name: CIPC165 complete chart mixed-action audit
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc165_full_chart_audit.py'
+      - 'tests/cipc165_crossing_geometry.rs'
+      - '.github/workflows/cipc165-full-chart-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native independent crossing geometry
+        run: |
+          set -euo pipefail
+          mkdir -p c165
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc165_crossing_geometry.rs -o /tmp/c165-test
+          /tmp/c165-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc165_crossing_geometry.rs -o /tmp/c165-debug
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc165_crossing_geometry.rs -o /tmp/c165-release
+          /tmp/c165-debug > c165/NATIVE.hbp
+          /tmp/c165-release > c165/NATIVE-OPT.hbp
+          cmp c165/NATIVE.hbp c165/NATIVE-OPT.hbp
+          grep -Fx 'CIPC165_NATIVE|paths=670272|crossings=1728|tree_links=1280|reverse_crossings=0|PASS' c165/NATIVE.hbp
+      - name: All original face paths and full chart action
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c165/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc160_action_krylov.py tests/cipc165_full_chart_audit.py tests/cipc165_crossing_geometry.rs tests/ym4_vol14d3p_*.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt > c165/SOURCES.sha256
+          python3 -m py_compile tests/cipc165_full_chart_audit.py
+          python3 -E -s -B tests/cipc165_full_chart_audit.py | tee c165/ROWS.hbp
+          test "$(grep -c '^CIPC165_FACE|' c165/ROWS.hbp)" -eq 64
+          grep -Fx 'CIPC165_SUPPORT|faces=64|crossing_links=1728|crossing_entries=15552|off_face_support=0|PASS' c165/ROWS.hbp
+          grep -Fx 'CIPC165|faces=64/64|path_pairs=670272|matrix_entries=NOT_ASSEMBLED|stationarity=OPEN|PASS' c165/ROWS.hbp
+          (cd c165 && sha256sum COMMIT.hbp SOURCES.sha256 NATIVE.hbp NATIVE-OPT.hbp ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c165-full-chart
+          path: c165/
+          if-no-files-found: warn
