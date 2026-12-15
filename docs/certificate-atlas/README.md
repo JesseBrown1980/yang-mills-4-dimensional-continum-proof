@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — source cross-vector symmetry and acceptance budget (candidate)
+
+[Exact symmetry and cross-vector error](NOTE-WILSON-SHELL-SYMMETRY-20261215.md): PR #237 merged after 20/20 hosted checks. For original four radii and matching exchanged periodic axis lengths, 24 source cross-components reduce to six distinct Gibbs expectations; the original bank-preserving subgroup gives exact eight-variable witness optimization and 88 symmetric covariance entry classes. Integer local replay verifies the orbit census, synthetic SPD reduction and inherited rarity-based variance ceiling 38029/16, clipping error <2^-82 and TV span 16384. Actual cross-vector values, complement distribution and continuum OPEN. Hosted acceptance pending. No proof-node promotion.
+
 ## December 15 — full conditional Wilson shell bank and covariance floor (candidate)
 
-[Full shell geometry and Gibbs covariance floor](NOTE-WILSON-FULL-SHELL-BANK-20261215.md): PR #236 merged after 20/20 checks. Four exact original 24-plaquette shell geometries, each with 25 distinct independently conditionable links including source, 150 incident action plaquettes and no multi-selected plaquette. Conditional shell covariance diagonal; all 24 conditional source entries zero. Under inherited periodic CB-ORIENT rarity theorem and even side lengths >=2r+6 at beta=9^12, the genuine Gibbs shell metric K=E Cov(h|outer exterior) satisfies K >= I/100. The source cross-vector is exactly the covariance of conditional means; its value is OPEN. Local integer replay PASS; hosted and independent analytic review pending. No continuum promotion.
+[Full shell geometry and Gibbs covariance floor](NOTE-WILSON-FULL-SHELL-BANK-20261215.md): PR #236 merged after 20/20 checks. Four exact original 24-plaquette shell geometries, each with 25 distinct independently conditionable links including source, 150 incident action plaquettes and no multi-selected plaquette. Conditional shell covariance diagonal; all 24 conditional source entries zero. Under inherited periodic CB-ORIENT rarity theorem and even side lengths >=2r+6 at beta=9^12, the genuine Gibbs shell metric K=E Cov(h|outer exterior) satisfies K >= I/100. The source cross-vector is exactly the covariance of conditional means; its value is OPEN. Local integer replay and hosted PASS; PR #237 merged after 20/20 workflows. Independent analytic review pending. No continuum promotion.
 
 ## December 15 — paired Wilson second-moment omission budget (candidate)
 
