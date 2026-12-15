@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — full-concentration Wilson conditional tensors (candidate)
+
+[Full local tensor and independent-pair control](NOTE-WILSON-FULL-CONDITIONAL-20261215.md): low/high concentration analytic enclosures for all 70 adapted-frame monomials through degree four. Local integer replay 560 tensor rows, 120 trace controls, 70 low/high consistency checks, 24 same-law and seven cross-complement paired-source controls PASS; reflected copies rejected as independent replicas. Constructed staple inputs only, no actual equilibrium overlap. Hosted source/receipt checksum replay pending. Complete D3Q candidate census documentation #224 merged after 19/19 workflows; frozen independent replay and continuum OPEN.
+
 ## December 15 — corrected D3Q census complete; Wilson radial acceptance
 
 [Complete corrected candidate census](NOTE-D3Q-CANDIDATE-CENSUS-COMPLETE-20261215.md): remaining 31 cells [hosted PASS](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359), plus corrected cell 27, give **32/32 cells, 960/960 weighted 2880-dimensional pieces**. Named cell 30/31 and aggregate archive digests preserved; independent frozen replay and background-uniform coercivity YM4-27S OPEN. [PR #223](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/223) merged after 20/20 workflows passed; [local radial CRT and reflection](NOTE-WILSON-RADIAL-REFLECTION-20261215.md) preserves 960 link controls, 35 coefficient payloads and 140 modular evaluations. Original 141 proof nodes unchanged. Physical shell contraction, multiscale Gibbs, complete excited-space transfer and continuum OPEN. This update supersedes earlier submitted/pending status descriptions for these runs, not their mathematical scope.
