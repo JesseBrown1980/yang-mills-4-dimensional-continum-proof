@@ -3479,6 +3479,12 @@
       "source": "NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md",
       "status": "ANALYTIC_CANDIDATE_LOCAL_INTEGER_REFERENCE_PASS_HOSTED_PENDING",
       "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CRT-MOMENT-LIFT",
+      "source": "NOTE-WILSON-CRT-MOMENT-LIFT-20261215.md",
+      "status": "LOCAL_INTEGER_MODULAR_PASS_DEGREE4_HOSTED_PENDING_PRODUCTION_OPEN",
+      "target": "YM4-Q10"
     }
   ],
   "proof_promotion": "NONE",
