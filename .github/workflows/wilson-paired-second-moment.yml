@@ -1,0 +1,28 @@
+name: Wilson paired second-moment budget
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_pair_dual_budget.py'
+      - 'tests/wilson_pair_variance.py'
+      - '.github/workflows/wilson-paired-second-moment.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_pair_dual_budget.py'
+      - 'tests/wilson_pair_variance.py'
+      - '.github/workflows/wilson-paired-second-moment.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact inherited covariance source and paired error budget
+        run: |
+          set -euo pipefail
+          printf '%s\n' '3dd88f923bdd22802a445b9694d5d36faae464c637cf946473b59fd6e92571fa  tests/wilson_pair_variance.py' '56323668a4206c126fe88004d4b534f31f0601e7260cab38af668197ba8b088a  tests/wilson_pair_dual_budget.py' | sha256sum -c -
+          python3 -B tests/wilson_pair_dual_budget.py | tee /tmp/dual.hbp
+          printf '%s\n' '676947f83088e396224c80bbb3df0869b9065cff21db105b806e5b2914c9055c  /tmp/dual.hbp' | sha256sum -c -
