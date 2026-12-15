@@ -2,6 +2,13 @@
 from math import gcd
 from itertools import product
 
+def ipow(base, exponent):
+    assert exponent >= 0
+    result = 1
+    for _ in range(exponent):
+        result *= base
+    return result
+
 table = ((0,1,2,3),(1,0,3,2),(2,3,0,1),(3,2,1,0))
 def mul(a,b):
     s,i=a
@@ -41,7 +48,7 @@ for L,m,expected in [(4,2,(1,4096)),(6,2,(9,4194304)),(4,4,(1,268435456))]:
                     edges[e]=edges.get(e,0)+1
             assert len(edges)==2*L*m and set(edges.values())=={2} and twist==1
             count+=1
-    num,den=L*L,4**(L*m)
+    num,den=L*L,ipow(4,L*m)
     divisor=gcd(num,den)
     coeff=(num//divisor,den//divisor)
     assert coeff==expected
@@ -50,10 +57,57 @@ assert count==204
 print("PLANES|count=204|PASS")
 for n,p_expected in zip([1,2,4,8,16,32,64,128,256,512,1024,4096],[1,1,2,2,3,3,4,5,5,6,6,7]):
     for p in range(1,p_expected+1):
-        d=4**p
-        D=d**n
-        F=(d+1)**n-D
-        passed=16**(2*p)*F<=15**(2*p)*D
+        d=ipow(4,p)
+        D=ipow(d,n)
+        F=ipow(d+1,n)-D
+        passed=ipow(16,2*p)*F<=ipow(15,2*p)*D
         assert passed==(p==p_expected)
     print(f"TENSOR|n={n}|minimum_p={p_expected}|PASS")
 print("POWER_TRACE|local_reference_only=1|PASS")
+
+# Center-symmetric PSD matrix controls. Not a Wilson integral evaluation.
+size = 16
+checked = [0, 0, 0, 0]
+for seed in range(1, 5):
+    def base(i, j):
+        return 1 + ((i*13 + j*7 + i*j*3 + seed*11) % 19)
+    r = [[sum(base(i ^ g, k) * base(j ^ g, k)
+              for k in range(size) for g in range(8))
+          for j in range(size)] for i in range(size)]
+    h = [seed + 1 if i < 8 else seed + 3 for i in range(size)]
+    s = sum(v*v for v in h)
+    v = [sum(r[i][j]*h[j] for j in range(size)) for i in range(size)]
+    a = sum(h[i]*v[i] for i in range(size))
+    for chi in range(8):
+        k = [[sum((-1 if (chi & g).bit_count() % 2 else 1)*r[i ^ g][j]
+                  for g in range(8)) for j in range(size)] for i in range(size)]
+        direct = sum(x*x for row in k for x in row)
+        twisted = 8*sum((-1 if (chi & g).bit_count() % 2 else 1)
+                        *sum(r[i ^ g][j]*r[i][j] for i in range(size) for j in range(size))
+                        for g in range(8))
+        assert direct == twisted
+        assert direct % 64 == 0
+        checked[0] += 1
+        if chi == 0:
+            f = s*s*(direct//64)-2*s*sum(x*x for x in v)+a*a
+            d2 = 0
+            for i, ip, j, jp in product(range(size), repeat=4):
+                d = (h[ip]*h[jp]*k[i][j]-h[i]*h[jp]*k[ip][j]
+                     -h[ip]*h[j]*k[i][jp]+h[i]*h[j]*k[ip][jp])
+                d2 += d*d
+            assert d2 == 256*f
+            checked[1] += 1
+        else:
+            for bit in range(3):
+                if chi & (1 << bit):
+                    odd = sum((r[i][j]-r[i ^ (1 << bit)][j])**2
+                              for i in range(size) for j in range(size))
+                    assert direct <= 16*odd
+                    checked[2] += 1
+    wedge = sum(r[i][i]*r[j][j]-r[i][j]*r[j][i]
+                for i in range(size) for j in range(i+1,size))
+    assert 2*wedge == sum(r[i][i] for i in range(size))**2 - sum(x*x for row in r for x in row)
+    assert wedge >= 0
+    checked[3] += 1
+assert checked == [32,4,48,4]
+print("POSITIVE_SQUARE|sector=32|neutral=4|odd=48|exterior=4|PASS|abstract_only=1")
