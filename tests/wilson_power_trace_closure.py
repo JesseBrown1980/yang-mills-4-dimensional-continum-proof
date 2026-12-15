@@ -1,5 +1,5 @@
 """Integer-only reference checks; no positive-coupling production estimate."""
-from fractions import Fraction
+from math import gcd
 from itertools import product
 
 table = ((0,1,2,3),(1,0,3,2),(2,3,0,1),(3,2,1,0))
@@ -20,7 +20,7 @@ assert sum(real(mul(mul(mul(x,y),inv(x)),inv(y))) for x in group for y in group)
 print("HAAR|convolutions=8|commutator_pairs=64|PASS")
 
 count=0
-for L,m,expected in [(4,2,Fraction(1,4096)),(6,2,Fraction(9,4194304)),(4,4,Fraction(1,268435456))]:
+for L,m,expected in [(4,2,(1,4096)),(6,2,(9,4194304)),(4,4,(1,268435456))]:
     dims=(L,L,L,m)
     def step(x,i):
         return tuple((v+1)%dims[j] if i==j else v for j,v in enumerate(x))
@@ -41,9 +41,11 @@ for L,m,expected in [(4,2,Fraction(1,4096)),(6,2,Fraction(9,4194304)),(4,4,Fract
                     edges[e]=edges.get(e,0)+1
             assert len(edges)==2*L*m and set(edges.values())=={2} and twist==1
             count+=1
-    coeff=Fraction(L*L,4**(L*m))
+    num,den=L*L,4**(L*m)
+    divisor=gcd(num,den)
+    coeff=(num//divisor,den//divisor)
     assert coeff==expected
-    print(f"COEFF|L={L}|m={m}|leading={coeff}|PASS")
+    print(f"COEFF|L={L}|m={m}|leading={coeff[0]}/{coeff[1]}|PASS")
 assert count==204
 print("PLANES|count=204|PASS")
 for n,p_expected in zip([1,2,4,8,16,32,64,128,256,512,1024,4096],[1,1,2,2,3,3,4,5,5,6,6,7]):
