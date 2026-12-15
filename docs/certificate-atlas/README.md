@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — original Wilson CRT moment lift (candidate)
+
+[Integer Haar moment lift and CRT](NOTE-WILSON-CRT-MOMENT-LIFT-20261215.md): exact a priori denominator/payload bounds, original WC01 fourth moment 345405/8 (60 wrapped spatial surfaces), local modular reconstruction of degrees 0–4 PASS. Source-linked hosted replay pending. Low-degree global Taylor reconstruction cannot provide uniform pointwise relative accuracy at production beta; local integration and physical uniformity OPEN. Stacked on PR #220; no proof-node promotion.
+
 ## December 15 — powered physical transfer and twisted Wilson trace (candidate)
 
 [Power trace and twisted closure](NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md): PR #219 merged after all 20 workflows passed. New full physical slab sufficient gate using original open cylinder and eight twisted partition traces; exact leading strong-coupling charged coefficient and 204 plane checks, integer tensor reference through 4096 factors. Positive-square sector identities and inherited WC01 full physical spectral bounds (beta=1/10000 and 1/100000) added. Integer-only source gate repairs submitted; combined acceptance pending. Production-coupling traces, uniform contraction and continuum OPEN. No proof-node promotion.
