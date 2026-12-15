@@ -3399,7 +3399,7 @@
     {
       "id": "BLOCKING:D3Q-REMAINING",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359",
-      "status": "SUBMITTED_CANDIDATE_ONLY_FROZEN_REPLAY_OPEN",
+      "status": "HOSTED_31_CELLS_PASS_COMPLETE_32_CELL_CANDIDATE_FROZEN_REPLAY_OPEN",
       "target": "YM4-27S"
     },
     {
@@ -3477,14 +3477,26 @@
     {
       "id": "WILSON-SLAB:POWER-TRACE-CLOSURE",
       "source": "NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md",
-      "status": "ANALYTIC_CANDIDATE_LOCAL_INTEGER_REFERENCE_PASS_HOSTED_PENDING",
+      "status": "MERGED_HOSTED_PASS_ANALYTIC_CANDIDATE_PRODUCTION_OPEN",
       "target": "YM4-Q10"
     },
     {
       "id": "WILSON-SLAB:CRT-MOMENT-LIFT",
       "source": "NOTE-WILSON-CRT-MOMENT-LIFT-20261215.md",
-      "status": "LOCAL_INTEGER_MODULAR_PASS_DEGREE4_HOSTED_PENDING_PRODUCTION_OPEN",
+      "status": "MERGED_HOSTED_PASS_DEGREE4_PRODUCTION_OPEN",
       "target": "YM4-Q10"
+    },
+    {
+      "id": "BLOCKING:D3Q-CANDIDATE-CENSUS",
+      "source": "NOTE-D3Q-CANDIDATE-CENSUS-COMPLETE-20261215.md",
+      "status": "HOSTED_32_CELLS_960_PIECES_CANDIDATE_PASS_INDEPENDENT_REPLAY_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "WILSON-SHELL:RADIAL-REFLECTION-CRT",
+      "source": "NOTE-WILSON-RADIAL-REFLECTION-20261215.md",
+      "status": "MERGED_HOSTED_PASS_LOCAL_CONDITIONAL_GLOBAL_EQUILIBRIUM_OPEN",
+      "target": "YM4-Q08"
     }
   ],
   "proof_promotion": "NONE",
