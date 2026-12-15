@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — original Wilson conditional covariance block (candidate)
+
+[Shared and exclusive plaquette covariance](NOTE-WILSON-CONDITIONAL-COVARIANCE-20261215.md): PR #234 merged after 20/20 hosted checks. New exact integer local replay: 33 invariant controls; conditional two-observable block for shared plaquette Y and five exclusive plaquette sum X. Flat Cov(Y,X) in [38265306116,38265306129]/10^12; continuous wide-domain variance width <=57973465080/10^12 and cross-covariance width <=718572924667/10^12. Uses PR232/233 conservative error machinery. Angular moment correction is essential. Hosted acceptance pending; full 24-plaquette bank, actual Gibbs expectation and continuum OPEN. No proof-node promotion.
+
 ## December 15 — first-order corrected Wilson conditional mean (candidate)
 
-[First-order density and observable corrections](NOTE-WILSON-FIRST-ORDER-20261215.md): PR #233 merged after 20/20 hosted checks. Exact mixed-moment integration and full-domain remainder bounds give production wide-box interval width <=698210113/10^15 (over 3479-fold improvement over the centered PR233 bound), narrow width <=870/10^21, 33 invariant controls. Local executed integer source blob and receipt checksums pinned. Inherited rarity coverage unchanged, conditional on CB-ORIENT. Hosted acceptance and independent mathematical review pending. Gibbs complement expectation, paired overlap and continuum OPEN. No proof-node promotion.
+[First-order density and observable corrections](NOTE-WILSON-FIRST-ORDER-20261215.md): PR #233 merged after 20/20 hosted checks. Exact mixed-moment integration and full-domain remainder bounds give production wide-box interval width <=698210113/10^15 (over 3479-fold improvement over the centered PR233 bound), narrow width <=870/10^21, 33 invariant controls. Local executed integer source blob and receipt checksums pinned. Inherited rarity coverage unchanged, conditional on CB-ORIENT. Hosted acceptance PASS; PR #234 merged after 20/20 checks; independent mathematical review pending. Gibbs complement expectation, paired overlap and continuum OPEN. No proof-node promotion.
 
 ## December 15 — centered Wilson transverse error (candidate)
 
