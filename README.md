@@ -1,8 +1,12 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 15 — continuous Wilson transverse domains (candidate)
+
+[Uniform near-aligned domains and Gibbs rarity bridge](docs/certificate-atlas/NOTE-WILSON-UNIFORM-TRANSVERSE-20261215.md): PR #231 merged after 20/20 checks. New local exact rational continuous narrow-box interval width <=3947/10^12 at production beta=9^12; 64 narrow and 18 wide invariant controls. Under the inherited original periodic CB-ORIENT rarity theorem the wide box has omitted complement probability <2^-86 and discarded unconditional shared-plaquette mean <2^-47; its uniform interval width <=349119490/10^9. This is a local conditional mean enclosure, not a certified Gibbs expectation, paired overlap or physical contraction. Hosted replay pending. No proof-node promotion.
+
 ## December 15 — near-aligned scaled Wilson observable (candidate)
 
-[Exact Poisson-gamma reference and full-domain error](docs/certificate-atlas/NOTE-WILSON-NEAR-ALIGNED-20261215.md): ten integer-rational local cases, five at production beta=9^12. One exclusive fixed staple rotation of size O(beta^(-1/2)); exact marginal and rational moment bounds include the aligned limit. Certified scaled-deficit interval widths <=104/10^12 at production. Hosted original geometry and checksum replay pending. Fixed complement family only; actual Gibbs expectation and continuum OPEN. No proof promotion.
+[Exact Poisson-gamma reference and full-domain error](docs/certificate-atlas/NOTE-WILSON-NEAR-ALIGNED-20261215.md): ten integer-rational local cases, five at production beta=9^12. One exclusive fixed staple rotation of size O(beta^(-1/2)); exact marginal and rational moment bounds include the aligned limit. Certified scaled-deficit interval widths <=104/10^12 at production. Hosted original geometry and checksum replay PASS; PR #231 merged after 20/20 checks. Fixed complement family only; actual Gibbs expectation and continuum OPEN. No proof promotion.
 
 ## December 15 — noncollinear production Wilson pairs (candidate)
 
