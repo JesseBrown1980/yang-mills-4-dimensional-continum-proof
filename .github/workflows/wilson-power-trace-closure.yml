@@ -21,9 +21,12 @@ jobs:
       - name: Integer and rational reference replay
         run: |
           set -euo pipefail
-          python3 -I -X utf8 tests/wilson_power_trace_closure.py | tee /tmp/power.hbp
+          python3 -B -X utf8 tests/wilson_power_trace_closure.py | tee /tmp/power.hbp
           grep -Fx 'HAAR|convolutions=8|commutator_pairs=64|PASS' /tmp/power.hbp
           grep -Fx 'PLANES|count=204|PASS' /tmp/power.hbp
           grep -Fx 'TENSOR|n=4096|minimum_p=7|PASS' /tmp/power.hbp
           grep -Fx 'POWER_TRACE|local_reference_only=1|PASS' /tmp/power.hbp
+          grep -Fx 'POSITIVE_SQUARE|sector=32|neutral=4|odd=48|exterior=4|PASS|abstract_only=1' /tmp/power.hbp
+          grep -Fx 'WC01_FULL_SPECTRUM|beta=1/10000|b=5|ratio_lt=1/200|PASS|finite_cutoff=1' /tmp/power.hbp
+          grep -Fx 'WC01_FULL_SPECTRUM|beta=1/100000|b=5|ratio_lt=1/6000|PASS|finite_cutoff=1' /tmp/power.hbp
           sha256sum /tmp/power.hbp
