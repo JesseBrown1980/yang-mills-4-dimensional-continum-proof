@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — paired Wilson second-moment omission budget (candidate)
+
+[Second-moment tail and local covariance sign obstruction](NOTE-WILSON-PAIRED-SECOND-MOMENT-20261215.md): PR #235 merged after 20/20 hosted checks. Exact local replay of five near-aligned complements and three omission budgets. Under inherited original periodic rarity theorem and genuine Gibbs replica marginals, paired dual omission <2^-68 for one fixed adjacent block per replica and <2^-63 for up to 25. Flat fixed-complement local dual at weight 1/8 is positive; the m=8 rotation gives negative covariance and dual, ruling out pointwise positive dual across both fixtures with one nonzero fixed coefficient on this aggregate. This is not the physical 24-plaquette shell witness. Hosted replay pending. Actual Gibbs expectation, full covariance bank and continuum OPEN. No proof-node promotion.
+
 ## December 15 — original Wilson conditional covariance block (candidate)
 
-[Shared and exclusive plaquette covariance](NOTE-WILSON-CONDITIONAL-COVARIANCE-20261215.md): PR #234 merged after 20/20 hosted checks. New exact integer local replay: 33 invariant controls; conditional two-observable block for shared plaquette Y and five exclusive plaquette sum X. Flat Cov(Y,X) in [38265306116,38265306129]/10^12; continuous wide-domain variance width <=57973465080/10^12 and cross-covariance width <=718572924667/10^12. Uses PR232/233 conservative error machinery. Angular moment correction is essential. Hosted acceptance pending; full 24-plaquette bank, actual Gibbs expectation and continuum OPEN. No proof-node promotion.
+[Shared and exclusive plaquette covariance](NOTE-WILSON-CONDITIONAL-COVARIANCE-20261215.md): PR #234 merged after 20/20 hosted checks. New exact integer local replay: 33 invariant controls; conditional two-observable block for shared plaquette Y and five exclusive plaquette sum X. Flat Cov(Y,X) in [38265306116,38265306129]/10^12; continuous wide-domain variance width <=57973465080/10^12 and cross-covariance width <=718572924667/10^12. Uses PR232/233 conservative error machinery. Angular moment correction is essential. Hosted acceptance PASS; PR #235 merged after 20/20 checks; full 24-plaquette bank, actual Gibbs expectation and continuum OPEN. No proof-node promotion.
 
 ## December 15 — first-order corrected Wilson conditional mean (candidate)
 
