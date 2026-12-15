@@ -1,8 +1,12 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 15 — near-aligned scaled Wilson observable (candidate)
+
+[Exact Poisson-gamma reference and full-domain error](NOTE-WILSON-NEAR-ALIGNED-20261215.md): ten integer-rational local cases, five at production beta=9^12. One exclusive fixed staple rotation of size O(beta^(-1/2)); exact marginal and rational moment bounds include the aligned limit. Certified scaled-deficit interval widths <=104/10^12 at production. Hosted original geometry and checksum replay pending. Fixed complement family only; actual Gibbs expectation and continuum OPEN. No proof promotion.
+
 ## December 15 — noncollinear production Wilson pairs (candidate)
 
-[Certified one-dimensional marginal](NOTE-WILSON-NONCOLLINEAR-PRODUCTION-20261215.md): atlas PR #229 merged after 19/19 checks; finite atlas #367 merged after 4/4. Exact S2 angular integration reduces the noncollinear disk to a one-dimensional marginal. At beta=9^12, three inherited noncollinear invariant triples pass local integer saddle and conditional-tail enclosures (<2^-259 outside a fixed saddle neighborhood), with swapped shared-W intervals overlapping. Expectation widths are wider than the tail; fixed complements only. Hosted source geometry and checksum replay pending. Actual Gibbs complement expectation, near-aligned uniform scaled-error control and continuum remain OPEN. No proof promotion.
+[Certified one-dimensional marginal](NOTE-WILSON-NONCOLLINEAR-PRODUCTION-20261215.md): atlas PR #229 merged after 19/19 checks; finite atlas #367 merged after 4/4. Exact S2 angular integration reduces the noncollinear disk to a one-dimensional marginal. At beta=9^12, three inherited noncollinear invariant triples pass local integer saddle and conditional-tail enclosures (<2^-259 outside a fixed saddle neighborhood), with swapped shared-W intervals overlapping. Expectation widths are wider than the tail; fixed complements only. Hosted source geometry and checksum replay PASS; PR #230 merged after 20/20 checks. Actual Gibbs complement expectation, near-aligned uniform scaled-error control and continuum remain OPEN. No proof promotion.
 
 ## December 15 — accepted Wilson supplemental certificates
 

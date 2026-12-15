@@ -1,0 +1,61 @@
+name: Wilson near-aligned production
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_pair_near_aligned.py'
+      - '.github/workflows/wilson-near-aligned.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_pair_near_aligned.py'
+      - '.github/workflows/wilson-near-aligned.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay exact rational near-aligned bounds
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'ff9226ae6db00794980998a79f7139b13031b1ed8146845424d32a6c13110c08  tests/wilson_pair_near_aligned.py' | sha256sum -c -
+          python3 -B tests/wilson_pair_near_aligned.py | tee /tmp/near.hbp
+          printf '%s\n' '7bcdf534480ae0717ef5a9db7bcbb06c2e8312bcd5019a240fad331e61bf3b50  /tmp/near.hbp' | sha256sum -c -
+      - name: Verify original geometry realizes near-aligned invariants and flat overlap
+        run: |
+          cd tests
+          python3 -B - <<'PY'
+          from ym4_4d_wilson_cylinder_moments import plaquettes
+          import wilson_pair_center as old
+          import wilson_pair_near_aligned as n
+          words=tuple(p[3] for p in plaquettes())
+          assert words==old.geometry()
+          u=((0,0,0,0),0); v=((0,0,0,0),1)
+          bank=[w for w in words if any((x,j) in (u,v) for x,j,s in w)]
+          support=[{(x,j) for x,j,s in w} for w in bank]
+          assert len(bank)==11
+          exclusive=[(w,S) for w,S in zip(bank,support) if v in S and u not in S]
+          assert len(exclusive)==5
+          w,S=next((w,S) for w,S in exclusive if any(sum(e in P for P in support)==1 for e in S-{v}))
+          e=next(e for e in sorted(S-{v}) if sum(e in P for P in support)==1)
+          sign_v=next(s for x,j,s in w if (x,j)==v)
+          sign_e=next(s for x,j,s in w if (x,j)==e)
+          for N in (3**6,3**12):
+              for m in (0,1,2,4,8):
+                  r=n.R(m,2*N); c=(n.R(1)-r*r).div(1+r*r)
+                  s=(2*r).div(1+r*r)
+                  assert c*c+s*s==1
+                  # Four identity exclusive staples plus the selected signed quaternion.
+                  A=n.R(25); p=4+c; q=-sign_v*sign_e*s
+                  B=p*p+q*q; C=5*p
+                  assert B==17+8*c and C==20+5*c
+                  if m:assert A*B-C*C>n.R(0)
+                  else:
+                      raw,_=old.enclose(5,5,N*N)
+                      lo,hi,_=n.enclose(N,m)
+                      assert lo<=n.R(raw[1].n,2*raw[1].d) and n.R(raw[0].n,2*raw[0].d)<=hi
+          print('ORIGINAL_GEOMETRY|realizable_cases=10|flat_overlap=2|PASS')
+          PY
