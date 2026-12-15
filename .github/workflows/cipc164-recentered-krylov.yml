@@ -1,0 +1,56 @@
+name: CIPC164 recentered Krylov signed pilot
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc164_recentered_krylov.py'
+      - '.github/workflows/cipc164-recentered-krylov.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Authenticate exact CIPC160 candidate artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p c164 input160
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16744506690/zip" -o input160.zip
+          echo 'bef84f7765390e76edc629d5b0a1701865cc45be90a9821ef4ac50ca3b397112  input160.zip' | sha256sum -c
+          unzip -q input160.zip -d input160
+          (cd input160 && sha256sum -c SHA256SUMS)
+          grep -Fx '9f512eaac2d88b48bc23c055cca8fe2fd49f4ee8' input160/COMMIT.hbp
+          grep -Fx 'CIPC160_FINAL|steps=4|initial_upper_2p40=17408968|recomputed_upper_2p40=1586809|conditional_linear_error_upper_2p40=507778880|improved=YES|PASS' input160/ROWS.hbp
+          sha256sum input160.zip input160/CANDIDATE.hbp > c164/INPUT.sha256
+      - name: Rust 1.81 independent integer residual checker
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c164-test
+          /tmp/c164-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c164-clippy
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c164
+      - name: Nonlinear reconstruction and signed square pilot
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c164/COMMIT.hbp
+          sha256sum tests/cipc15[3679]*.py tests/cipc16[234]*.py tests/cipc141_chq_independent.rs tests/ym4_vol14d3p_*.py docs/certificate-atlas/FIXTURE-YM4-VOL14D3P-GOPT-V4-RATIONAL-20261208.txt docs/certificate-atlas/DATA-YM4-VOL14D3P-RULE-T21-20-20261208.txt.gz > c164/SOURCES.sha256
+          python3 -m py_compile tests/cipc164_recentered_krylov.py
+          python3 -E -s -B tests/cipc164_recentered_krylov.py input160/CANDIDATE.hbp /tmp/c164 c164 9 0 | tee c164/ROWS.hbp
+          test "$(grep -c '^CIPC164_FACE|' c164/ROWS.hbp)" -eq 64
+          test "$(grep -c '^CIPC164_SIGNED|' c164/ROWS.hbp)" -eq 5
+          grep -Fx 'CIPC164|squares=1/96|pieces=5/480|stationarity=OPEN|uniform=OPEN|PASS' c164/ROWS.hbp
+          (cd c164 && sha256sum COMMIT.hbp SOURCES.sha256 INPUT.sha256 ROWS.hbp FIELD-BALLS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c164-recentered
+          path: c164/
+          if-no-files-found: warn

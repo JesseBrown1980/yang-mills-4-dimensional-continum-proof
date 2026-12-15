@@ -1,0 +1,42 @@
+name: CIPC156 signed relative pencil pilot
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc156_signed_relative.py'
+      - '.github/workflows/cipc156-signed-relative.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pencil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rust 1.81 independent integer residual checker
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c156-test
+          /tmp/c156-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c156-clippy
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c156
+      - name: Original non-Abelian field signed relative pencil
+        run: |
+          set -euo pipefail
+          mkdir -p c156
+          git rev-parse HEAD > c156/COMMIT.hbp
+          sha256sum tests/cipc156_signed_relative.py tests/cipc153_augmented.py tests/cipc143_ordered_wilson.py tests/cipc141_chq_independent.rs tests/ym4_vol14d3p_*.py > c156/SOURCES.sha256
+          python3 -E -s -B tests/cipc156_signed_relative.py /tmp/c156 | tee c156/ROWS.hbp
+          test "$(grep -c '^CIPC156_THRESHOLD|' c156/ROWS.hbp)" -eq 7
+          grep -E '^CIPC156_CENSUS\|thresholds=7\|passed=[1-7]\|not_certified=[0-6]\|squares=1/96\|uniform=OPEN\|PASS$' c156/ROWS.hbp
+          grep -E '^CIPC156_THRESHOLD\|rho=0/100\|.*\|result=PASS$' c156/ROWS.hbp
+          (cd c156 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c156-signed-relative
+          path: c156/
+          if-no-files-found: warn

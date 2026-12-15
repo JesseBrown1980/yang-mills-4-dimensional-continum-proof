@@ -1,0 +1,25 @@
+name: CIPC173 conditional local existence budget
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc173_local_budget.rs'
+      - '.github/workflows/cipc173-local-budget.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc173_local_budget.rs -o /tmp/c173-test
+          /tmp/c173-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc173_local_budget.rs -o /tmp/c173-debug
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc173_local_budget.rs -o /tmp/c173
+          /tmp/c173 | tee c173.hbp
+          grep -Fx 'CIPC173_TARGET|radius=1/12000|L_le=19|strict_radial=YES|conditional=YES|stationarity=OPEN|PASS' c173.hbp

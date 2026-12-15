@@ -1,0 +1,48 @@
+name: CIPC166 source-bound acceptance repair
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc166_recovery.py'
+      - 'tests/cipc166_artifacts.hbp'
+      - '.github/workflows/cipc166-acceptance-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Authenticate the sixteen successful cell artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p c166-recovered c166-input
+          while read -r cell id digest; do
+            zip="c166-input/cell-$cell.zip"
+            dest="c166-input/cell-$cell"
+            curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$zip"
+            echo "$digest  $zip" | sha256sum -c
+            mkdir "$dest"
+            unzip -q "$zip" -d "$dest"
+            (cd "$dest" && sha256sum -c SHA256SUMS)
+          done < tests/cipc166_artifacts.hbp
+      - name: Prove source equivalence and recheck every receipt
+        run: |
+          set -euo pipefail
+          python3 -E -s -B tests/cipc166_recovery.py c166-input c166-recovered | tee c166-recovered/VERDICT.hbp
+          grep -F 'CIPC166_FAN_IN|cells=16/16|squares=96/96|pieces=480/480|pilot_digests=5/5|least_slack=4609115560470356134|PASS' c166-recovered/VERDICT.hbp
+          python3 -I -B scripts/no_float_gate.py . | tee c166-recovered/NO_FLOAT.hbp
+          git rev-parse HEAD > c166-recovered/COMMIT.hbp
+          (cd c166-recovered && sha256sum COMMIT.hbp ROWS.hbp VERDICT.hbp NO_FLOAT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c166-acceptance-repaired
+          path: c166-recovered/
+          if-no-files-found: error
