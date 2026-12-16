@@ -3708,6 +3708,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ZERO-COVER-20261216.md",
       "status": "GEOMETRY_17_ACCEPTED_311_PENDING_LARGER_SYMMETRIC_20_OF_41_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ZERO-SYMMETRIC-64",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ZERO-SYMMETRIC-64-20261216.md",
+      "status": "LOCAL_41_OF_41_CONJUGATE_CLASSES_81_VERTICES_C11_RADIUS_1_OVER_33_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

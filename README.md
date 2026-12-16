@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 16 — complete zero-centred symmetric harmonic cell (local)
+
+[Review 62](docs/certificate-atlas/NOTE-HARMONIC-ZERO-SYMMETRIC-64-20261216.md). Review 62: all 21 missing exact GMP representatives passed on four local parallel workers; combined with Review 61's 20 pinned receipts, 41/41 conjugation representatives cover 81/81 rational vertices at zero-centred half-angle radius 1/64. All six inverse receipts reproduced identically. All constant-field colours at leading-order C=11; guaranteed angular cube radius 1/33. Sixteen prior small zero-momentum leaves replaced by larger certified containment leaves; one critical vertex leaf and 311 pending leaves remain. Global harmonic bound, nonlinear uniform coercivity and continuum gap OPEN.
+
+
 ## December 16 — second harmonic region and mixed adaptive cover (local)
 
 [Review 61](docs/certificate-atlas/NOTE-HARMONIC-ZERO-COVER-20261216.md). Review 61: new local six-plane matrices at zero momentum, six exact inverse enclosures and four signed derivative bounds; all-colour C=11 leading-order harmonic inequality in angular sup-radius 1/1491. Exact seeded cover now has one vertex-certified leaf, 16 analytic leaves and 311 pending leaves (3619 pending vertex keys). The larger symmetric half-angle 1/64 cell has 20/41 conjugate representatives passed, 21 unchecked after local timeout; not a complete cell. No global or nonlinear proof-node promotion.
