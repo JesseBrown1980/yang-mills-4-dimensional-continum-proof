@@ -1,12 +1,12 @@
 """Original radius-one geometry; exact local SU(2) moments and support obstruction."""
-from ym4_integer_ratio import F, div, ipow
+from ym4_integer_ratio import F, div, integer_power
 from itertools import product, combinations
 from collections import defaultdict, Counter
 from wilson_heatbath_moments import BETA, bracket, sqrt_bounds
 
 AX=range(4); V=list(product(range(-3,5),repeat=4)); I=(1,0,0,0)
 GROUPS=((1,2,7,8),(3,9),(4,5,10,11),(6,12),(13,16,19,22),(14,15,17,18,20,21,23,24))
-C=[F(n,ipow(10, 12)) for n in (73652216,-3423138,3191188493,-148398391,1964354431,-104722240)]
+C=[F(n,integer_power(10, 12)) for n in (73652216,-3423138,3191188493,-148398391,1964354431,-104722240)]
 def shift(x,i):return tuple(((v+int(j==i)+3)%8)-3 for j,v in enumerate(x))
 def word(x,i,j):return ((x,i,1),(shift(x,i),j,1),(shift(x,j),i,-1),(x,j,-1))
 def edges(w):return {(x,i) for x,i,s in w}
@@ -44,7 +44,7 @@ def iscale(a,c):return imul(a,(c,c))
 def covlin(a,b,axis,n2,m):
     # covariance tensor = transverse*I + (longitudinal-transverse)*ee^T.
     if n2==0:return (div(dot(a, b), 4),)*2
-    u,v=m;long=(v[0]-ipow(u[1], 2),v[1]-ipow(u[0], 2));trans=(div(2 * u[0] - v[1], 3),div(2 * u[1] - v[0], 3))
+    u,v=m;long=(v[0]-integer_power(u[1], 2),v[1]-integer_power(u[0], 2));trans=(div(2 * u[0] - v[1], 3),div(2 * u[1] - v[0], 3))
     par=div(dot(a, axis) * dot(b, axis), n2)
     return isum(iscale(long,par),iscale(trans,dot(a,b)-par))
 
@@ -98,6 +98,6 @@ def main():
         elif name=='pure_gauge':assert vals==ref
         s=div(sum((b[0] for a, b in vals), F(0)), len(inner));t=div(sum((b[1] for a, b in vals), F(0)), len(inner))
         assert s>0 and s<=t
-        print(f'FIELD|{name}|local_staples={len(vals)}|orientation_checks={count}|witness_variance_1e12={s*ipow(10, 12)//1},{-(-t*ipow(10, 12)//1)}|PASS')
+        print(f'FIELD|{name}|local_staples={len(vals)}|orientation_checks={count}|witness_variance_1e12={s*integer_power(10, 12)//1},{-(-t*integer_power(10, 12)//1)}|PASS')
     print('SCOPE|fixed_field_local_conditional_moments|global_Gibbs_expectation_OPEN')
 if __name__=='__main__':main()
