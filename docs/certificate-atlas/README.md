@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — circle-preserving harmonic Gram lift (local)
+
+[Review 67](NOTE-HARMONIC-CIRCLE-GRAM-LIFT-20261216.md). Review 67: exact bivariate plaquette Gram lift reproduces all 1,070,640 original folded coefficients; all 128 formerly negative off-circle witness directions have positive lifted Gram form. Global positive reference extension agrees on the unit torus. Exact 4x4 magnetic sign majorants pass, but a zero-momentum integer trial rejects their summed C=11 budget. New circle-preserving coefficient-space Gram feasibility formulation; no global C=11 certificate or continuum promotion.
+
+
 ## December 16 — all-pi polygon and coarse-root obstruction (local)
 
 [Review 66](NOTE-HARMONIC-ALLPI-ROOT-OBSTRUCTION-20261216.md). Review 66: all-pi half-angle radius 1/64 passes all 41 exact local conjugation representatives, all 81 vertices at leading-order all-colour C=11, guaranteed angular radius 1/33. Reuse without partition cuts leaves 4437 pending keys, 359 pending leaves. Exact negative reference Gram witnesses at all 128 conjugacy classes of coarse all-tangent vertices imply all 256 unsplit root arc-product triangles are obstructed for the outer-polygon certificate. This is not a physical torus counterexample. Global harmonic and continuum obligations OPEN.
