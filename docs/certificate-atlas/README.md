@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — joint harmonic Gram factor-margin controls (local)
+
+[Review 71](NOTE-HARMONIC-JOINT-GRAM-MARGIN-20261216.md). Review 71: exact factor-plus-weighted-diagonal-residual acceptance for the joint harmonic Gram system after scale-140 Fourier correction. Sparse synthetic factors at all seven production dimensions pass; deliberate corruption and ordinary dominance negative control behave as required. Exact production source target reconstruction (383056 reference and 640000 magnetic nonzero folded keys). Two executions of the same integer checker match; no production PSD candidate accepted. Numerical relaxed Douglas-Rachford diagnostic remains negative. Global C=11 and continuum obligations OPEN.
+
+
 ## December 16 — joint harmonic Gram affine projection (local)
 
 [Review 70](NOTE-HARMONIC-JOINT-GRAM-AFFINE-20261216.md). Review 70: six 960D plane-local complex Hermitian lifts and a 2640D real residual give a sufficient joint Gram search at C=11. Exact orthogonal affine projection with common scale 140 reconstructs all 430640 source reference and 640000 magnetic entries, checks 63 offsets, repairs off-support zero and rejects one-entry corruption. Two local source-only integer replays match byte-identically. Simultaneous PSD and global harmonic bound OPEN.

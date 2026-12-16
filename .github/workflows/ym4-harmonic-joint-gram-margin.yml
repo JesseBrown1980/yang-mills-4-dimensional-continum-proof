@@ -1,0 +1,29 @@
+name: YM4 harmonic joint Gram factor margin controls
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_joint_gram_margin.py'
+      - 'tests/ym4_joint_gram_affine.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'tests/ym4_circle_gram_lift.py'
+      - 'tests/ym4_harmonic_grid32_counter.py'
+      - 'tests/ym4_packed_stencil_replay.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-JOINT-GRAM-MARGIN-20261216.hbp'
+      - '.github/workflows/ym4-harmonic-joint-gram-margin.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-margin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay integer factor-margin and full source target controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_joint_gram_margin.py | tee R71.hbp
+          cmp R71.hbp docs/certificate-atlas/EXPECTED-HARMONIC-JOINT-GRAM-MARGIN-20261216.hbp
+          grep -Fx 'SCOPE|factor_margin_acceptance_rule_only|global_C11_OPEN' R71.hbp
