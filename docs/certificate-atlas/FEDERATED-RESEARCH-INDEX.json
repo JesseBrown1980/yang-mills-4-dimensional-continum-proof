@@ -3672,6 +3672,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md",
       "status": "EXACT_INHERITED_BUDGET_RADIUS_1_OVER_8267_GLOBAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ARC-CELL-1024",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ARC-CELL-1024-20261216.md",
+      "status": "LOCAL_81_OF_81_ALL_COLOUR_C11_ANGULAR_RADIUS_1_OVER_2312_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
