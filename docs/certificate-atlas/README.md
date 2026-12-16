@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — exact joint harmonic Gram dual controls (local)
+
+[Review 72](NOTE-HARMONIC-JOINT-GRAM-DUAL-20261216.md). Review 72: exact sufficient dual separator test for the restricted joint Gram formulation; production-dimension synthetic strict separator passes, zero pairing and nonpositive adjoint controls reject, exact production-source pairing rejects the synthetic separator. Resumed numerical DR from hash-verified 48-sweep checkpoint to 64 total sweeps; affine minimum eigenvalue -0.00868074499, all seven blocks still indefinite. No production primal or dual certificate; global harmonic C=11 and continuum gap OPEN.
+
+
 ## December 16 — joint harmonic Gram factor-margin controls (local)
 
 [Review 71](NOTE-HARMONIC-JOINT-GRAM-MARGIN-20261216.md). Review 71: exact factor-plus-weighted-diagonal-residual acceptance for the joint harmonic Gram system after scale-140 Fourier correction. Sparse synthetic factors at all seven production dimensions pass; deliberate corruption and ordinary dominance negative control behave as required. Exact production source target reconstruction (383056 reference and 640000 magnetic nonzero folded keys). Two executions of the same integer checker match; no production PSD candidate accepted. Numerical relaxed Douglas-Rachford diagnostic remains negative. Global C=11 and continuum obligations OPEN.

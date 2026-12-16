@@ -1,0 +1,5 @@
+CONTROL|zero_pairing=0|strict_separator=REJECT
+SYNTHETIC|dimensions=960x6,2640|margins=[1, 2, 2, 2, 2, 2, 2]|pairing=-2|strict_separator=PASS
+CONTROL|nonpositive_adjoint=REJECT
+SOURCE|adjoint_PSD=PASS|pairing=100265484828672|separator=REJECT
+SCOPE|dual_acceptance_rule_only|production_separator_OPEN|global_C11_OPEN
