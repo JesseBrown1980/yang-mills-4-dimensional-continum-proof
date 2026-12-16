@@ -3768,6 +3768,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-CIRCLE-GRAM-LIFT-20261216.md",
       "status": "EXACT_GLOBAL_PLANE_SIGNS_SIMPLE_C11_BUDGET_REJECTED_NEW_GRAM_COMPLETION_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-FIXED-LIFT-OBSTRUCTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md",
+      "status": "EXACT_SIX_FIXED_NATURAL_LIFT_KERNEL_MAGNETIC_OBSTRUCTIONS",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-POSITIVE-REFERENCE-COMPLETION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md",
+      "status": "EXACT_240_RECONSTRUCTIONS_2640_REFERENCE_FLOOR_1_OVER_142725_C11_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

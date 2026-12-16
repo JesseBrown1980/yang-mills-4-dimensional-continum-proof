@@ -1,0 +1,11 @@
+FOLD|blocks=11|offsets=63|ordered_pairs=121|kernel_blocks=58|hermitian_real_kernel_dim=3340800|PASS
+NATURAL|plane=01|zero_curl_coordinate=2402|magnetic_row=960|numerator=559872|REJECT_FIXED_LIFT
+NATURAL|plane=02|zero_curl_coordinate=2161|magnetic_row=480|numerator=559872|REJECT_FIXED_LIFT
+NATURAL|plane=03|zero_curl_coordinate=1921|magnetic_row=240|numerator=559872|REJECT_FIXED_LIFT
+NATURAL|plane=12|zero_curl_coordinate=1440|magnetic_row=480|numerator=-186624|REJECT_FIXED_LIFT
+NATURAL|plane=13|zero_curl_coordinate=1200|magnetic_row=240|numerator=-186624|REJECT_FIXED_LIFT
+NATURAL|plane=23|zero_curl_coordinate=720|magnetic_row=240|numerator=-186624|REJECT_FIXED_LIFT
+TRANSLATE|original_rows=486|shifted_rows=3770|rank=2388|constant_coordinates=240|PASS
+RECONSTRUCT|identities=240|max_support=118|common_den=1259712|row_num=39331008|col_num=47589120|PASS
+REFERENCE|constant_floor=1/12975|full_gram_floor=1/142725|fold_unchanged=PASS
+SCOPE|strict_reference_Gram_completion|magnetic_C11_OPEN
