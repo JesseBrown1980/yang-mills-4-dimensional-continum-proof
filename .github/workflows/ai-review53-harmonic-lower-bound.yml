@@ -1,0 +1,25 @@
+name: AI review 53 harmonic lower bound (exact witness for C_h >= 10.310612)
+on:
+  pull_request:
+    paths:
+      - 'tests/ai_review53_harmonic_lower_bound.py'
+      - 'reviews/53-EXPECTED-HARMONIC-LOWER-BOUND-20261216.hbp'
+      - 'reviews/53-HARMONIC-MAGNETIC-SLOPE-2026-12-16.md'
+      - '.github/workflows/ai-review53-harmonic-lower-bound.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lower-bound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer-only Bloch witness for the harmonic magnetic slope
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/ai_review53_harmonic_lower_bound.py | tee R53.hbp
+          cmp R53.hbp reviews/53-EXPECTED-HARMONIC-LOWER-BOUND-20261216.hbp
+          grep -Fx 'VERDICT|PASS' R53.hbp
