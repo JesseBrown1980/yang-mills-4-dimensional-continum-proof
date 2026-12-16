@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 16 — distinct pi000 harmonic momentum region (local)
+
+[Review 64](docs/certificate-atlas/NOTE-HARMONIC-PI000-REGION-20261216.md). Review 64: new local six-plane D/K at momentum (pi,0,0,0), six inverse checks and four exact signed derivative bounds, all-colour C=11 leading-order harmonic inequality on angular sup-radius 1/1687. Sixteen new analytic containment leaves, one critical leaf and 16 zero leaves retained; 359 pending leaves and 4594 distinct pending keys after new cuts. The all-pi numerical candidate did not reach the required budget before timeout and remains unverified. No global harmonic, nonlinear or continuum proof promotion.
+
+
 ## December 16 — harmonic containment reuse and expanded cell (local)
 
 [Review 63](docs/certificate-atlas/NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md). Review 63: all 41 conjugation representatives at zero-centred half-angle radius 1/32 pass exact local GMP replay with four workers; all 81 vertices and every constant-field colour covered at leading-order C=11, guaranteed angular radius 1/17. The attempted 1/16 cell failed shifted factorization; no counterexample to the original bound. Exact homogeneous rational triangle containment reuses 156 previously certified pending vertex classes, reducing the current distinct outstanding keys from 3619 to 3463. One critical and 16 zero-centred leaves accepted, 311 leaves pending. Global harmonic bound, nonlinear uniform coercivity and continuum mass gap OPEN.

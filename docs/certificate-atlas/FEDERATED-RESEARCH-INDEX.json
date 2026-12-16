@@ -3726,6 +3726,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md",
       "status": "EXACT_GEOMETRY_156_REUSED_3463_PENDING_KEYS_311_LEAVES_GLOBAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PI000-REGION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PI000-REGION-20261216.md",
+      "status": "LOCAL_EXACT_C11_PI000_RADIUS_1_OVER_1687_16_NEW_ANALYTIC_LEAVES_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
