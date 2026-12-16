@@ -3798,6 +3798,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-AFFINE-20261216.md",
       "status": "EXACT_SOURCE_ONLY_63_OFFSETS_217_SLOTS_SCALE_140_AFFINE_PASS_PSD_C11_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:JOINT-GRAM-FACTOR-MARGIN",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-MARGIN-20261216.md",
+      "status": "EXACT_SYNTHETIC_7_BLOCK_MARGIN_CONTROLS_AND_SOURCE_TARGETS_PRODUCTION_PSD_C11_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
