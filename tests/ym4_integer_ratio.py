@@ -81,7 +81,7 @@ def div(a,b):
     return a*F(b.denominator,b.numerator)
 
 
-def ipow(a,n):
+def integer_power(a,n):
     assert type(n) is int
     if n<0:
         a=div(1,a);n=-n
