@@ -3678,6 +3678,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ARC-CELL-1024-20261216.md",
       "status": "LOCAL_81_OF_81_ALL_COLOUR_C11_ANGULAR_RADIUS_1_OVER_2312_GLOBAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ARC-CELL-512",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ARC-CELL-512-20261216.md",
+      "status": "LOCAL_81_OF_81_ALL_COLOUR_C11_RADIUS_1_OVER_1156_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

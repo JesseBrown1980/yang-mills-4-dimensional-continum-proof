@@ -1,0 +1,14 @@
+# Review 59 — expanded harmonic arc cell and regional source preservation
+2026-12-16. Review 59: exact local integer replay passed all 81 distinct rational triangle-product vertices at half-angle radius 1/512, with all six inverse enclosures and C=11 for every constant-field colour assignment. The guaranteed angular cube radius is 1/1156 (16 times Review 58's guaranteed cube volume). Global coverage, finite-angle nonlinear transfer, YM4-27S and continuum mass gap remain OPEN. The executable regional checker sources are now tracked; binary inputs remain separately delivered.
+
+## Exact scope and replay
+
+Review 58 was merged at 20b9870eeaa2b42728b90e9d7e99079b965c4c4c after 19/19 hosted workflows. This is a local certificate for the leading-order flat-reference constant-field harmonic symbol, not a global bound or a new physical mass-gap theorem.
+
+Inherit the same six D_p and K_p and exact separately concave Q. Use tangent-half-angle endpoints t_j +/- 1/512 with the same four rational centres. All endpoints satisfy 8(512|a|+b)<=15*512*b, so dk/dt>=128/289 and the included angular sup-radius is 128/(289*512)=1/1156. Each of 81 distinct vertices passed the full integer acceptance checker. Minimum residual slack numerator 590247864997936784099 at scale 2^88; maximum rounding deduction 159751970 at scale 2^44. [Sorted complete receipt](EXPECTED-HARMONIC-ARC-CELL-512-20261216.hbp), SHA256 bee036774a2eb583390f397bbf764da3257ca9e5efbb62ebc5c46a618bb5991c; Git blob 10a8e44daee9473cb4100712c0b2d301b6084df4. Only parallel completion order was normalized. The execution exited zero and full coverage was checked independently of the generator.
+
+[Inverse implementation](../../tests/ym4_region_inverse.py), [exact vertex evaluation](../../tests/ym4_harmonic_region.py), [cell acceptance](../../tests/ym4_region_cell_run.py) are committed, each byte-identical to the previously delivered regional sources. Copy the three pinned gzip inputs into tests/ from the replay bundle, then run python3 tests/ym4_region_cell_run.py 512. See the Review 57 note for the three input hashes. The input archives are not tracked; hosted gate acceptance is not hosted replay of these numerical factors. The existing packed original stencil reconstructor remains available. Do not run Python with assertions disabled.
+
+## Next structural gate
+
+Fixed inverse bounds can be changed by an exact invertible congruence at individual vertices, using the same original D/K inverse certificates in transformed coordinates. For varying congruence across vertices, use multiaffine interpolation of the *auxiliary plane majorants*, not separate concavity of a varying Q. This is a candidate for more economical adaptive coverage; no additional region is claimed from point tests alone. Keep complete coverage accounting and independent source replay. No proof-node promotion or finite-spectrum change.
