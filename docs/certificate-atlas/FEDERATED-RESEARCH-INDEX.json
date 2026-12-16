@@ -31,7 +31,8 @@
     "WILSON-SHELL": "Historical boundary coupling and shell VOL12–35 (PR113 closed unmerged)",
     "BLOCKING": "Current VOL14-A through D3Q, plus standalone geometric VOL13",
     "COLLECTIVE": "CIPC178–188 supplemental local and hosted evidence",
-    "FINITE": "Fixed finite S3 and continuous SU2 fixed graph; separate scope"
+    "FINITE": "Fixed finite S3 and continuous SU2 fixed graph; separate scope",
+    "HARMONIC": "Reviews 52–57: leading-order constant-field coercivity research, no proof-node promotion"
   },
   "historical_notes": [
     {
@@ -3629,8 +3630,50 @@
       "source": "docs/certificate-atlas/NOTE-PHYSICAL-QUANTUM-FRAME-BRIDGE-20261215.md",
       "status": "CROSS_REPO_LOCAL_FULL_FIXED_GRAPH_REAL_TIME_TAYLOR_PASS_HOSTED_PENDING_NO_CONTINUUM_PROMOTION",
       "target": "YM4-Q08"
+    },
+    {
+      "id": "HARMONIC:SIGNED-PATH",
+      "source": "reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md",
+      "status": "HOSTED_REVIEW52_INTEGER_CENSUS_PASS_RESTRICTED_DOMAIN_INHERITED",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:LOWER-WITNESS",
+      "source": "reviews/53-HARMONIC-MAGNETIC-SLOPE-2026-12-16.md",
+      "status": "HOSTED_EXACT_FORMAL_LOWER_BOUND_10_310612_GLOBAL_UPPER_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:POSITIVE-GRID",
+      "source": "reviews/54-POSITIVE-FOURIER-GRID-HARMONIC-20261216.md",
+      "status": "LOCAL_EXACT_INTERPOLATION_IDENTITY_ONLY",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:N32-OBSTRUCTION",
+      "source": "reviews/55-HARMONIC-COMPENSATION-OBSTRUCTION-20261216.md",
+      "status": "LOCAL_EXACT_COUNTERCERTIFICATE_COMPENSATED_GRID_ONLY",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SOURCE-REPLAY",
+      "source": "reviews/56-PACKED-HARMONIC-REPLAY-20261216.md",
+      "status": "LOCAL_FULL_INTEGER_STENCIL_REPLAY_1070640_ENTRIES_ONE_VERTEX_13_PSD",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:REGIONAL",
+      "source": "reviews/57-HARMONIC-REGIONAL-INVERSE-ENVELOPE-20261216.md",
+      "status": "LOCAL_ALL_COLOUR_ANGULAR_CUBE_C11_EXTERNAL_FACTORS_REPLAY_PENDING",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:RADIUS-REFINEMENT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md",
+      "status": "EXACT_INHERITED_BUDGET_RADIUS_1_OVER_8267_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
-  "last_reconciled": "2026-12-15"
+  "last_reconciled": "2026-12-16"
 }

@@ -1,5 +1,10 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 16 — scope of harmonic research
+
+[Harmonic supplemental register](certificate-atlas/NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md). Reviews 52–57 and exact radius-budget refinement: independent signed path census; formal harmonic lower bound C_h >= 10.310612; exact N=32 compensated-grid obstruction; 1,070,640 regenerated integer stencil coefficients; 13/13 local all-colour inequalities at one rational vertex; six reusable inverse enclosures and a continuous angular cube at C_h=11. Inheriting Review 57's local constants, the certified sup-norm angular radius improves from 1/16384 to 1/8267 by exact monotone integer budget search. These are leading-order harmonic and restricted-domain research results, not a background-uniform nonlinear coercivity theorem. Regional binary factors and full regional scripts remain separately supplied, not yet tracked. Full momentum coverage, realizability/finite-angle transfer, non-harmonic control, YM4-27S, YM4-27, Q07/Q08 and Q10 remain OPEN. Original 141 proof nodes unchanged.
+
+
 ## November 20: YM4-07C — exact Wilson source/projection transfer interface
 
 **New mathematical lemma PASS; actual 4D source/continuum application OPEN.** The independently accepted original 3×4 finite S₃ Wilson squared weight > 17,074,763/10¹² provides a mathematically certified **amplitude comparator** > 4,132,162,024/10¹². For an explicitly defined isometry J to the genuine physical 4D continuous-SU(2) Hilbert space, SU2 source x and physical spectral projector Q, the estimates ||x−Jx_F|| ≤ δ and ||QJx_F−JP_Fx_F|| ≤ ε imply ||Qx|| > 0 whenever δ+ε is below that finite amplitude threshold. This is **conditional spectral visibility**, not an SU2 group embedding, not a continuum construction, and not a full-spectrum mass-gap statement. The finite source and the SU2 vacuum/source identification must be compared as actual operators, not by relabeling their spectra.
