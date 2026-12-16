@@ -3780,6 +3780,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md",
       "status": "EXACT_240_RECONSTRUCTIONS_2640_REFERENCE_FLOOR_1_OVER_142725_C11_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-NULLSPACE-COMPATIBILITY",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-NULLSPACE-BUDGET-20261216.md",
+      "status": "EXACT_252_NULL_VECTORS_6_NATURAL_ANNIHILATION_WEIGHTED_FOLD_C11_REJECTED_IN_FIVE_PLANES",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-FIXED-QUOTIENT-BUDGET",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-NULLSPACE-BUDGET-20261216.md",
+      "status": "LOCAL_EXACT_12_FIXED_REPRESENTATIVE_REJECTIONS_GLOBAL_TORUS_C11_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

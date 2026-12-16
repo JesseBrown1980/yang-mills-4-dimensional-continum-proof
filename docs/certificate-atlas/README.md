@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — harmonic Gram nullspace and fixed budget controls (local)
+
+[Review 69](NOTE-HARMONIC-GRAM-NULLSPACE-BUDGET-20261216.md). Review 69: integer capacity-weighted fold preserves all 640000 plane coefficients, 480712 distinct folded keys and 1839490 distinct lifted entries; uniform redistribution violates necessary entrywise C=11 on 5106 folded keys, weighted passes even the combined C=1 entrywise control but fails full quadratic-form necessary tests in five planes. Exact 252-dimensional translated-curl nullspace annihilated by all six natural magnetic matrices, allowing a 2388-dimensional quotient for fixed translated reference. Exact bilinear witnesses reject C=11 for all six natural magnetic planes under both fixed translated and positive-completed reference matrices (strongest lower bounds 57.516 and 57.701 respectively). Joint redistribution required; global torus C=11 and continuum obligations OPEN.
+
+
 ## December 16 — positive harmonic reference Gram completion (local)
 
 [Review 68](NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md). Review 68: six exact zero-reference/nonzero-magnetic coordinate witnesses reject the fixed natural coefficient lifts for any finite budget. Translate 486 curl rows to 3770 rows with exact Fourier fold unchanged, rank 2388; 240/240 independently reconstructed constant-coordinate identities give an explicit strictly positive 2640-dimensional reference Gram representative with floor 1/142725. Fold kernel dimension 3340800 (real Hermitian). Magnetic C=11 coefficient feasibility, nonlinear uniform coercivity and continuum gap OPEN.
