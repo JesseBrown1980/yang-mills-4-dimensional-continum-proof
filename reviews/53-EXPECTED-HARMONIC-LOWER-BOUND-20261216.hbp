@@ -1,0 +1,7 @@
+CHECK|L_ROWS|paths_per_direction=10473|stencil_sizes=459,459,459,459|crossing_sums=46656
+CHECK|WITNESS_IN_Z|links=244|tree_zero=yes|faces_sum_zero=4|inner_types=136|face_links=108|dim_Z_per_colour=240
+CHECK|BLOCH|supp_g=352|faces_hit=8|plaquettes=864|block_shifts_reaching=33|max_shift=2,2,2,2
+CHECK|HERMITIAN|imag_H=0|imag_M=0|curl_energy_positive=yes
+QUOTIENT|R=10.3106124011...|numerator_digits=83|denominator_digits=82
+BOUND|C_h>=10.310612|pattern=all_signs_equal|tan_half_k=5404:3839,-6785:3664,-1123:1805,494:1405
+VERDICT|PASS

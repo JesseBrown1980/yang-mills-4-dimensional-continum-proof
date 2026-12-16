@@ -1,0 +1,13 @@
+INVERSE_REPLAY|plane=0|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=1|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=2|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=3|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=4|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=5|D_floor=1/8192|inverse_error_bounded=PASS
+DERIVATIVE|axis=0|preconditioned_norm_upper=142|PASS
+DERIVATIVE|axis=1|preconditioned_norm_upper=633|PASS
+DERIVATIVE|axis=2|preconditioned_norm_upper=419|PASS
+DERIVATIVE|axis=3|preconditioned_norm_upper=484|PASS
+CENTER|residual_slack=590249434098797095288/309485009821345068724781056|preconditioner_inverse_error=3368557895777732107/309485009821345068724781056|floor_gt=99/100|PASS
+ENVELOPE|V_norm=91|K_norms=[162, 196, 255, 184, 253, 541]|A_norms=[122, 61, 108, 70, 97, 94]|linear=1678|B_norm_sums=[216, 213, 132, 209, 132, 122]|second=[46, 41, 40, 36, 40, 36, 35]|c2=12186356
+REGION|angular_sup_radius=1/16384|relative_loss_bound=21790077246470063/72057594037927936|all_six_planes=PASS|C=11|PASS

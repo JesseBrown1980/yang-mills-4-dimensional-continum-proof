@@ -1,0 +1,25 @@
+name: AI review 52 signed-path census (verifier for 55b01ab)
+on:
+  pull_request:
+    paths:
+      - 'tests/ai_review52_signed_path_census.py'
+      - 'reviews/52-EXPECTED-SIGNED-PATH-CENSUS-20261216.hbp'
+      - 'docs/certificate-atlas/NOTE-YM4-SIGNED-PATH-REVIEW51-20261215.md'
+      - '.github/workflows/ai-review52-signed-path-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer-only signed-path census and floor chain
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/ai_review52_signed_path_census.py | tee R52.hbp
+          cmp R52.hbp reviews/52-EXPECTED-SIGNED-PATH-CENSUS-20261216.hbp
+          grep -Fx 'VERDICT|PASS' R52.hbp

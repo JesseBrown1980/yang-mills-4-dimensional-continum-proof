@@ -1,0 +1,8 @@
+GRID|R=2|N=4|nodes=256|compensation1=3:2|PASS
+GRID|R=4|N=8|nodes=4096|compensation1=11:10|PASS
+GRID|R=8|N=16|nodes=65536|compensation1=43:42|PASS
+GRID|R=16|N=32|nodes=1048576|compensation1=171:170|PASS
+GRID|R=32|N=64|nodes=16777216|compensation1=683:682|PASS
+GRID|R=64|N=128|nodes=268435456|compensation1=2731:2730|PASS
+CONTROL|stencil_checks=216|gaussian_phase_checks=15|matrix_nodes=4|omitted_compensation=REJECT|aliased_grid=REJECT|PASS
+SCOPE|interpolation_identity_only|production_magnetic_upper_bound=OPEN
