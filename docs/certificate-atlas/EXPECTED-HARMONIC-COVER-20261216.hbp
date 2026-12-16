@@ -1,0 +1,6 @@
+COVER|root_cells=256|root_vertex_references=20736|unique_vertices=4096|geometry=PASS
+CONJUGATE|root_fixed=16|root_orbits=2056|PASS
+ADAPTIVE|leaves=257|unique_vertices=4176|missing_child=REJECT|missing_vertex=REJECT|orphan=REJECT|PASS
+SCOPE|synthetic_accepted_vertex_set|no_production_global_PSD_claim
+SEED|half_angle_radius=1/256|certified_leaf=1|pending_leaves=263|accepted_keys=81|pending_vertex_keys=2488|geometry=PASS
+CONTROL|missing_seed_vertex=REJECT|global_PSD=OPEN
