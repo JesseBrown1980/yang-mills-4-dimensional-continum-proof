@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 16 — positive harmonic reference Gram completion (local)
+
+[Review 68](docs/certificate-atlas/NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md). Review 68: six exact zero-reference/nonzero-magnetic coordinate witnesses reject the fixed natural coefficient lifts for any finite budget. Translate 486 curl rows to 3770 rows with exact Fourier fold unchanged, rank 2388; 240/240 independently reconstructed constant-coordinate identities give an explicit strictly positive 2640-dimensional reference Gram representative with floor 1/142725. Fold kernel dimension 3340800 (real Hermitian). Magnetic C=11 coefficient feasibility, nonlinear uniform coercivity and continuum gap OPEN.
+
+
 ## December 16 — circle-preserving harmonic Gram lift (local)
 
 [Review 67](docs/certificate-atlas/NOTE-HARMONIC-CIRCLE-GRAM-LIFT-20261216.md). Review 67: exact bivariate plaquette Gram lift reproduces all 1,070,640 original folded coefficients; all 128 formerly negative off-circle witness directions have positive lifted Gram form. Global positive reference extension agrees on the unit torus. Exact 4x4 magnetic sign majorants pass, but a zero-momentum integer trial rejects their summed C=11 budget. New circle-preserving coefficient-space Gram feasibility formulation; no global C=11 certificate or continuum promotion.
