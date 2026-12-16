@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 16 — complete harmonic rational arc cell (local)
+
+[Review 58](docs/certificate-atlas/NOTE-HARMONIC-ARC-CELL-1024-20261216.md). The original six-plane fixed-inverse envelope now passes all 81 rational triangle-product vertices at tangent-half-angle radius 1/1024 about the Review53 critical momentum. The complete continuous arc product contains an angular sup-norm cube of radius 1/2312 at C_h=11, all colour assignments, leading order only. Exact local Python integer arithmetic; full global harmonic bound and nonlinear uniform coercivity remain OPEN. No proof-node promotion.
+
+
 ## December 16 — harmonic coercivity research and reconciliation
 
 [Scoped harmonic certificate register](docs/certificate-atlas/NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md). Reviews 52–57 and exact radius-budget refinement: independent signed path census; formal harmonic lower bound C_h >= 10.310612; exact N=32 compensated-grid obstruction; 1,070,640 regenerated integer stencil coefficients; 13/13 local all-colour inequalities at one rational vertex; six reusable inverse enclosures and a continuous angular cube at C_h=11. Inheriting Review 57's local constants, the certified sup-norm angular radius improves from 1/16384 to 1/8267 by exact monotone integer budget search. These are leading-order harmonic and restricted-domain research results, not a background-uniform nonlinear coercivity theorem. Regional binary factors and full regional scripts remain separately supplied, not yet tracked. Full momentum coverage, realizability/finite-angle transfer, non-harmonic control, YM4-27S, YM4-27, Q07/Q08 and Q10 remain OPEN. Original 141 proof nodes unchanged. [PR #247](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/247) merged after 9/9 hosted checks, including both no-float gates. [PR #248](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/248) carries the harmonic supplement; prior head 86a4f514 passed 9/9 hosted checks, not a replay of the external regional factors.

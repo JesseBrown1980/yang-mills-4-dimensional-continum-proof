@@ -1,0 +1,14 @@
+# Review 58 — complete rational arc-product cell
+2026-12-16. The original six-plane fixed-inverse envelope now passes all 81 rational triangle-product vertices at tangent-half-angle radius 1/1024 about the Review53 critical momentum. The complete continuous arc product contains an angular sup-norm cube of radius 1/2312 at C_h=11, all colour assignments, leading order only. Exact local Python integer arithmetic; full global harmonic bound and nonlinear uniform coercivity remain OPEN. No proof-node promotion.
+
+## Geometry and acceptance
+
+Use the Review57 fixed D_p and K_p >= D_p^-1. Q=22H0-sum_p(D_p+M_p K_p M_p) is separately matrix concave in each phase pair because H0 and M_p are separately affine and X K_p X is matrix convex for Hermitian X. Therefore all 3^4 rational vertices of the four arc-enclosing triangles suffice. For each coordinate t=tan(k/2), endpoints t_j +/- 1/1024 are rational, the circle phase is ((1-t^2)+2it)/(1+t^2), and the tangent intersection is rational. The exact checker verifies unit endpoints, positive ordered cross product, short arc and both tangent equalities. The concavity argument gives Q>=0 throughout the arc product.
+
+The four centre pairs are (5404,3839),(-6785,3664),(-1123,1805),(494,1405). Both endpoints and the interval satisfy |t|<=15/8, checked by 8(1024|a|+b)<=15*1024*b. Thus dk/dt=2/(1+t^2)>=128/289. Each side includes angular width >=128/(289*1024)=1/2312. This is 16384/2312 times the earlier dyadic angular radius (8267/2312 times the refined radius). No maximal-region claim.
+
+## Execution and scope
+
+Full source/regional bundle SHA256 8c1bebe5e29516b6c3fdbe1a9b27d2f439e64a326cd077832d1fa56e80430775 was manifest-verified locally. Original unchanged ym4_region_cell_run.py SHA256 4c14337f4acf940e17aeb5dc107ab553c9dbc83e8f93ba6a6b1f8f0c2f653780, invoked with argument 1024, exited 0. Six inverse enclosures PASS; 81/81 distinct vertex IDs cover the complete Cartesian product, all positive residuals. Minimum residual numerator 590246168849466305773 at scale 2^88, maximum rounding deduction 159714875 at scale 2^44. Original receipt SHA256 751f2a82d243f00e46a2a0270882e6918f7e16620f3a15cd562651baf904e970; [canonical sorted receipt](EXPECTED-HARMONIC-ARC-CELL-1024-20261216.hbp) SHA256 e4969d18eb032d8875c293eee21ae67bd35556663f9ceb15d5e0c799678e5df9, expected Git blob c7f0aafbafb7888df0245708edbdc9bca4000e5d. Parallel completion order only was normalized. All original sources and binary inputs are supplied in the research conversation bundle, not all tracked; receipt authentication is not a new hosted PSD replay. Native Rust and global region coverage remain open. No finite-spectrum or continuum status changes.
+
+Next: use adaptive larger arc cells and region-dependent inverses with an exact cover ledger, avoiding a globally uniform tiny grid. No assumed worst-colour pattern.
