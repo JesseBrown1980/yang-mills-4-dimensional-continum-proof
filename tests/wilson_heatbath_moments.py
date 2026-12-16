@@ -1,8 +1,8 @@
 """Exact rational enclosures of one-link SU(2) heat-bath moments."""
-from ym4_integer_ratio import F, div, ipow
+from ym4_integer_ratio import F, div, integer_power
 from math import comb, factorial, isqrt
 
-BETA=ipow(9, 12)
+BETA=integer_power(9, 12)
 
 def df(j):
     return 1 if j==0 else (2*j+1)*df(j-1)
@@ -26,11 +26,11 @@ def low(j,k):
 
 def high(j,k):
     # PR223 radial binomial remainder: error <= Gamma(j+17/2)/Gamma(3/2)/(2k)^7.
-    s=F(df(j),ipow(2, j))
+    s=F(df(j),integer_power(2, j))
     for m in range(1,7):
         cat=comb(2*m-2,m-1)//m
-        s-=F(cat*df(j+m),ipow(2, j + 4 * m - 1))*ipow(k, -m)
-    e=F(df(j+7),ipow(2, j + 7))*ipow(2 * k, -7)
+        s-=F(cat*df(j+m),integer_power(2, j + 4 * m - 1))*integer_power(k, -m)
+    e=F(df(j+7),integer_power(2, j + 7))*integer_power(2 * k, -7)
     return s-e,s+e
 
 def moments(k,degree=4):
@@ -39,8 +39,8 @@ def moments(k,degree=4):
     a,b=fn(0,k);assert 0<a<=b
     out=[]
     for j in range(1,degree+1):
-        c,d=fn(j,k);scale=ipow(k, j) if k>=64 else F(1)
-        out.append((max(F(0),div(div(c, b), scale)),min(F(ipow(2, j)),div(div(d, a), scale))))
+        c,d=fn(j,k);scale=integer_power(k, j) if k>=64 else F(1)
+        out.append((max(F(0),div(div(c, b), scale)),min(F(integer_power(2, j)),div(div(d, a), scale))))
     return out
 
 def bracket(klo,khi,degree=4):
@@ -63,7 +63,7 @@ def main():
         for u,v in zip(a,b):assert v[1]<=u[0]
     for j in range(5):
         a,b=low(j,F(64));c,d=high(j,F(64));e,f=high(0,F(64));g,h=low(0,F(64))
-        assert max(div(a, h),div(div(c, f), ipow(F(64), j)))<=min(div(b, g),div(div(d, e), ipow(F(64), j)))
+        assert max(div(a, h),div(div(c, f), integer_power(F(64), j)))<=min(div(b, g),div(div(d, e), integer_power(F(64), j)))
     for k in (F(0),F(1,100),F(1),F(63),F(64),F(BETA),F(6*BETA)):
         a,b=moments(k,2);lo,hi=2*a[0]-b[1],2*a[1]-b[0]
         assert hi>=0 and lo<=1
