@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 16 — joint harmonic Gram affine projection (local)
+
+[Review 70](docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-AFFINE-20261216.md). Review 70: six 960D plane-local complex Hermitian lifts and a 2640D real residual give a sufficient joint Gram search at C=11. Exact orthogonal affine projection with common scale 140 reconstructs all 430640 source reference and 640000 magnetic entries, checks 63 offsets, repairs off-support zero and rejects one-entry corruption. Two local source-only integer replays match byte-identically. Simultaneous PSD and global harmonic bound OPEN.
+
+
 ## December 16 — harmonic Gram nullspace and fixed budget controls (local)
 
 [Review 69](docs/certificate-atlas/NOTE-HARMONIC-GRAM-NULLSPACE-BUDGET-20261216.md). Review 69: integer capacity-weighted fold preserves all 640000 plane coefficients, 480712 distinct folded keys and 1839490 distinct lifted entries; uniform redistribution violates necessary entrywise C=11 on 5106 folded keys, weighted passes even the combined C=1 entrywise control but fails full quadratic-form necessary tests in five planes. Exact 252-dimensional translated-curl nullspace annihilated by all six natural magnetic matrices, allowing a 2388-dimensional quotient for fixed translated reference. Exact bilinear witnesses reject C=11 for all six natural magnetic planes under both fixed translated and positive-completed reference matrices (strongest lower bounds 57.516 and 57.701 respectively). Joint redistribution required; global torus C=11 and continuum obligations OPEN.
