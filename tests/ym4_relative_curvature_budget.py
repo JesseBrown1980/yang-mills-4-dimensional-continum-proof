@@ -1,5 +1,5 @@
 """Integer/rational audit of inherited relative curvature and signed face bounds."""
-from ym4_integer_ratio import F, div, ipow
+from ym4_integer_ratio import F, div, integer_power
 from itertools import product
 Q=F(685,81)
 k0=F(2592,2303)
@@ -41,7 +41,7 @@ def main():
     # D3N weighted transfer using original off-block bound, recomputed at d.
     k=kappa(d); A=(1+27*k*k*Q)*(24*d+Q*k*(54*d+180*d*d)); off=32*A
     N=400
-    weighted=div(F(1, 2), 194 * k * k)-div(115 * k * k + 2 * off, ipow(N, 2))
+    weighted=div(F(1, 2), 194 * k * k)-div(115 * k * k + 2 * off, integer_power(N, 2))
     assert weighted>F(1,800)
     print(f'RELATIVE|old_delta={old}|direct_delta={direct}|new_delta={d}|floor_gt_515over1000|expansion_gt_1175|PASS')
     print(f'WEIGHTED|N={N}|floor_gt_1over800|PASS')
