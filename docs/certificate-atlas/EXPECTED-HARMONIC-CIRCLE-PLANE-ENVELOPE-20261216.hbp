@@ -1,0 +1,5 @@
+PLANE|sign=-1|leading_minors=[5, 21, 65, 41]|positive=PASS
+PLANE|sign=1|leading_minors=[5, 21, 65, 41]|positive=PASS
+ZERO_DIAG|coordinate=0|majorant_numerator=67722117120|reference_denominator=26121388032|budget_C11=PASS
+ZERO_TRIAL|majorant_numerator=126118550461263298560|reference_denominator=516195380305281024|budget_C11=REJECT
+SCOPE|global_plane_sign_domination|simple_sum_budget_rejected|target_C11_OPEN
