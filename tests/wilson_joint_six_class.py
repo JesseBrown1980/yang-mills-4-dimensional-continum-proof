@@ -1,15 +1,16 @@
 """Joint 7x7 raw conditional color covariance, original periodic radius-one SU(2)."""
 from wilson_radius1_local_tensor import *
+from ym4_integer_ratio import F, div, ipow
 from functools import lru_cache
 from hashlib import sha256
 
-SCALE=10**30
+SCALE=ipow(10, 30)
 ZERO=(F(0),F(0))
 ZV=(F(0),)*4
 
 def outward(v):
     return (F(v[0]*SCALE//1,SCALE),F(-(-v[1]*SCALE//1),SCALE))
-def fmt(v,s=10**18):return f'{v[0]*s//1},{-(-v[1]*s//1)}'
+def fmt(v,s=ipow(10, 18)):return f'{v[0]*s//1},{-(-v[1]*s//1)}'
 def color(e):
     x,i=e;return 2*i+sum(x[j] for j in AX if j!=i)%2
 
@@ -88,7 +89,7 @@ def main():
         field={}
         for x,i in inc:
             d=sha256(bytes([seed,i]+[v+3 for v in x])).digest();axis=d[0]%3; t=F((d[1]%5)-2,1<<20)
-            q=[(1-t*t)/(1+t*t),F(0),F(0),F(0)];q[axis+1]=2*t/(1+t*t);assert dot(q,q)==1;field[x,i]=tuple(q)
+            q=[div(1 - t * t, 1 + t * t),F(0),F(0),F(0)];q[axis+1]=div(2 * t, 1 + t * t);assert dot(q,q)==1;field[x,i]=tuple(q)
         fields.append(('near_flat_'+str(seed),field))
     ref=None;total=0
     for name,field in fields:
@@ -98,7 +99,7 @@ def main():
         # Uniform random color: E over conditional variance given complement of color.
         A=[[iscale(sum_intervals(M[k][i][j] for k in range(8)),F(1,8)) for j in range(7)] for i in range(7)]
         c=[F(0)]+C; v=qform(A,c); direct=iscale(sum_intervals(D),F(1,8));assert overlap(v,direct)
-        diag=sum_intervals(iscale(A[i][i],c[i]**2) for i in range(1,7));cross=sum_intervals(iscale(A[i][j],2*c[i]*c[j]) for i in range(1,7) for j in range(i+1,7))
+        diag=sum_intervals(iscale(A[i][i],ipow(c[i], 2)) for i in range(1,7));cross=sum_intervals(iscale(A[i][j],2*c[i]*c[j]) for i in range(1,7) for j in range(i+1,7))
         assert overlap(v,isum(diag,cross)) and v[0]>0
         nz=[(i,j) for i,j in combinations(range(1,7),2) if A[i][j][0]>0 or A[i][j][1]<0]
         print(f'FIELD|{name}|joint_1e18={fmt(v)}|diagonal_1e18={fmt(diag)}|cross_1e18={fmt(cross)}|nonzero_cross={len(nz)}|pairs={nz}|PASS',flush=True)
