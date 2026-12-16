@@ -4,6 +4,7 @@
 - **Exact:** the symbol data (§2) and the lower bound C_h ≥ 10.310612 (§5), which is checked in the repository by an integer-only verifier.
 - **Numerical evidence, not a certificate:** the momentum and colour maps (§3–4).
 - **Not done:** the upper certificate (§6).
+- **Correction (16 Dec, after review):** §6 first said a momentum-box certificate would need about 2.5×10¹⁹ boxes and was infeasible. That estimate was wrong; see §6.
 
 ## 1. The target
 
@@ -52,7 +53,7 @@ and the acceptance inequality is −C_h H₀(k) ⪯ M_f(k) ⪯ C_h H₀(k) for e
 | 6 | +++−−− | 10.12682 | (0.5970, 0.2397, 1.6673, 1.3583) |
 | 7–10 | +−+−++, ++−+−−, +−−−−−, +−−−−+ | 9.99–10.03 | |
 
-- Ranks 2–6 are the top basin moved by axis permutations of k: swapping axes 2 and 3 exchanges planes 02 ↔ 03 and 12 ↔ 13 and reverses the orientation of plane 23, which turns ++++++ into +++++−. The coordinate-ordered tree breaks the permutation symmetry, by at most 1.8% here.
+- Ranks 2–6 are the top basin moved by the five nontrivial permutations of axes 1, 2, 3 (axis 0 fixed). The permuted k* lies within 0.044π of each maximizer, and the permuted signs match every row. For example, swapping axes 2 and 3 exchanges planes 02 ↔ 03 and 12 ↔ 13 and reverses the orientation of plane 23, which turns ++++++ into +++++−. The coordinate-ordered tree breaks the permutation symmetry, by at most 1.8% here.
 - 18 of the 32 classes were refined one by one; the lowest refined class maximum was 9.61. The other classes are covered by refining F(k) = max over all patterns, which has only three local maxima on the 10⁴ grid. All three converge to ranks 1–3.
 - **The global numerical supremum is 10.31061**, at the all-equal-sign class. Every refinement route converges to it.
 - Grid-to-refined gains reached +0.86 for some patterns (basin jumps). That is why F(k) was refined directly.
@@ -114,11 +115,25 @@ and the acceptance inequality is −C_h H₀(k) ⪯ M_f(k) ⪯ C_h H₀(k) for e
 - For any background-uniform relative bound H_aug ⪰ (1 − Cδ)H_ref at leading order, C ≥ 10.31. Bloch waves at k are limits of ℓ² wave packets on large tori.
 - With the floor ½ at δ = 1/30, 15 − 10.31 = 4.69 is left for everything else; with 2/5, 7.69 is left.
 
-## 6. Why the upper certificate must be a real-space sum of squares
+## 6. Routes to the upper certificate
 
-**The direct momentum-box approach is infeasible.** At k* with C = 11, the margin is λ_min(C H₀ − M) = 0.138 in symbol units, while the Lipschitz constants are about 780 per coordinate. That forces box half-widths of about 4.4×10⁻⁵: roughly 3×10¹³ boxes for a neighbourhood of radius 0.1, and 2.5×10¹⁹ for the torus.
+**Momentum boxes: costly, not ruled out (corrected).** The first version said about 2.5×10¹⁹ boxes. That was wrong for two reasons:
+- It used the unwhitened matrix C H₀ − M. Its smallest eigenvalue (0.138 at k*) is small because H₀ is poorly conditioned, not because the bound is tight.
+- It applied that worst margin across the whole torus.
 
-**The workable route is a real-space sum of squares,** of the kind the project already builds (D2S signed squares; D3K and D3O square pieces with corrections and exact integer Cholesky):
+Redone with a fixed congruence H₀(k₀)^{−½} on each box (`53-recheck_box.py`; first-order, floating point, C = 11):
+
+| Momentum | Whitened margin | Box half-width |
+|---|---:|---:|
+| k* | 0.689 | 5.5×10⁻³ |
+| Four random momenta | 1.9–4.0 | 1.3–3.5×10⁻² |
+
+- That is roughly 10⁸–10⁹ first-order boxes.
+- Second-order bounds and the k → −k and axis symmetries would cut this further.
+- Each box still needs a rigorous positive-semidefinite check of a 240×240 matrix, so the route is costly but feasible in principle.
+- A trigonometric matrix sum of squares (Gram form) in momentum space is another option.
+
+**A real-space sum of squares fits the project's existing machinery best** (D2S signed squares; D3K and D3O square pieces with corrections and exact integer Cholesky):
 - Write C·H₀ − M_σ as a sum of translated local pieces C·S_p ± Mag_p plus corrections that telescope to zero, organized per plane as in §4.3.
 - Prove each piece positive semidefinite in exact integers.
 - By §4.3, such a certificate covers every colour pattern at once.

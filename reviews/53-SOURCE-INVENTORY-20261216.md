@@ -37,5 +37,6 @@ These scripts use floating point, numpy/scipy or `fractions`. They are kept in t
 | 53-split_scan.py | C_split over 136 momenta | 0ef0fa25434cc2f10d63e9309d73128c58e06520978e7308da623e91ed342d1e |
 | 53-cert_lower.py | Exact lower bound from the symbol data (Fraction) | 354c2ef503a6349f40b58d1f9ab0fbe3a1e2f66b1ce418453e6fcec89addc93a |
 | 53-export_witness.py | Witness exported in link coordinates for the in-tree checker | 32734fe9d85773bf6931b63e0c593e76dfb209353e3b691dc34b9c31c6f0160f |
+| 53-recheck_box.py | Corrected momentum-box estimate (whitened frame) | 557e43603fef915e9d7feab61ba520d025db0451a03375cb411a38d30e785622 |
 | bgH.py (copy of 15-bgH.py with one docstring line changed) | Geometry and float Hessian | 1717b7f7debdb16f0eefb6eb84d9659e83bdc541f4dddea5519b6811729cff5e |
 | 52-census52.py | Path census (Fraction) | c5033a5ba0160f1fa7a76d1ae09d8770ab322d07c9a2a0258e3ef98f37aec757 |
