@@ -3744,6 +3744,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-PI-POLYGON-ALLPI-20261216.md",
       "status": "LOCAL_EXACT_C11_ALLPI_RADIUS_1_OVER_2902_NOT_INSERTED_GLOBAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ALLPI-POLYGON-64",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ALLPI-ROOT-OBSTRUCTION-20261216.md",
+      "status": "LOCAL_41_OF_41_81_VERTICES_C11_RADIUS_1_OVER_33_4437_PENDING_KEYS_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ROOT-TANGENT-OBSTRUCTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ALLPI-ROOT-OBSTRUCTION-20261216.md",
+      "status": "EXACT_128_NEGATIVE_GRAM_WITNESSES_256_UNSPLIT_OUTER_ROOTS_OBSTRUCTED_TORUS_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

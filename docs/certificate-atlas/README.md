@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — all-pi polygon and coarse-root obstruction (local)
+
+[Review 66](NOTE-HARMONIC-ALLPI-ROOT-OBSTRUCTION-20261216.md). Review 66: all-pi half-angle radius 1/64 passes all 41 exact local conjugation representatives, all 81 vertices at leading-order all-colour C=11, guaranteed angular radius 1/33. Reuse without partition cuts leaves 4437 pending keys, 359 pending leaves. Exact negative reference Gram witnesses at all 128 conjugacy classes of coarse all-tangent vertices imply all 256 unsplit root arc-product triangles are obstructed for the outer-polygon certificate. This is not a physical torus counterexample. Global harmonic and continuum obligations OPEN.
+
+
 ## December 16 — pi000 polygon and all-pi harmonic enclosure (local)
 
 [Review 65](NOTE-HARMONIC-PI-POLYGON-ALLPI-20261216.md). Review 65: pi000 half-angle 1/32 cell passes 41/41 exact local conjugation representatives, all 81 vertices, angular radius 1/17 at all-colour leading-order C=11. Convex containment now leaves 4438 pending keys rather than 4594, 359 pending leaves unchanged. New all-pi auxiliary matrices via numerical cone corrections independently pass six inverse enclosures and four signed derivative bounds in local exact GMP replay; angular radius 1/2902, not inserted into the global partition. Global harmonic, nonlinear coercivity and continuum mass gap OPEN.
