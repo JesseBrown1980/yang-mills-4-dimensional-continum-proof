@@ -1,6 +1,5 @@
 """Rational arc-product proof using one inverse envelope per plane."""
 from itertools import product
-from multiprocessing import Pool
 from ym4_harmonic_region import read_inputs,unit,tangent,qmatrix,verify,U,P,norm
 from ym4_region_inverse import N,S,matmul
 import sys
@@ -53,12 +52,11 @@ if __name__=='__main__':
     ids=list(product(range(3),repeat=4))
     ids.sort(key=lambda t:(sum(j==1 for j in t),t))
     rows=[]
-    with Pool(4) as pool:
-        for ids,ok,e,sl in pool.imap_unordered(work,ids):
-            print('VERTEX|ids=%s|rounding=%d|slack=%d|%s'%(''.join(map(str,ids)),e,sl,'PASS' if ok else 'REJECT'),flush=True)
-            rows.append((ids,ok,e,sl))
-            if not ok:
-                pool.terminate();break
+    for t in ids:
+        ids,ok,e,sl=work(t)
+        print('VERTEX|ids=%s|rounding=%d|slack=%d|%s'%(''.join(map(str,ids)),e,sl,'PASS' if ok else 'REJECT'),flush=True)
+        rows.append((ids,ok,e,sl))
+        assert ok
     assert len(rows)==81 and all(row[1] for row in rows)
     assert len({row[0] for row in rows})==81
     print('REGION|vertices=81/81|six_planes=6|inequalities_per_vertex=1|C=11|PASS',flush=True)
