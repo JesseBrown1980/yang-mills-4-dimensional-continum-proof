@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — pi000 polygon and all-pi harmonic enclosure (local)
+
+[Review 65](NOTE-HARMONIC-PI-POLYGON-ALLPI-20261216.md). Review 65: pi000 half-angle 1/32 cell passes 41/41 exact local conjugation representatives, all 81 vertices, angular radius 1/17 at all-colour leading-order C=11. Convex containment now leaves 4438 pending keys rather than 4594, 359 pending leaves unchanged. New all-pi auxiliary matrices via numerical cone corrections independently pass six inverse enclosures and four signed derivative bounds in local exact GMP replay; angular radius 1/2902, not inserted into the global partition. Global harmonic, nonlinear coercivity and continuum mass gap OPEN.
+
+
 ## December 16 — distinct pi000 harmonic momentum region (local)
 
 [Review 64](NOTE-HARMONIC-PI000-REGION-20261216.md). Review 64: new local six-plane D/K at momentum (pi,0,0,0), six inverse checks and four exact signed derivative bounds, all-colour C=11 leading-order harmonic inequality on angular sup-radius 1/1687. Sixteen new analytic containment leaves, one critical leaf and 16 zero leaves retained; 359 pending leaves and 4594 distinct pending keys after new cuts. The all-pi numerical candidate did not reach the required budget before timeout and remains unverified. No global harmonic, nonlinear or continuum proof promotion.
