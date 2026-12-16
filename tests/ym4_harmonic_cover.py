@@ -32,7 +32,13 @@ def split(cell,axis):
 def roots():
     return [tuple((q,0,0) for q in qs) for qs in product(range(4),repeat=4)]
 
-def verify_cover(tree,verified):
+def conjugate(v):
+    return tuple((a,-b,d) for a,b,d in v)
+
+def canonical(v):
+    return min(v,conjugate(v))
+
+def verify_cover(tree,verified,paired=False):
     """tree[cell] is -1 for leaf, or split axis 0..3. verified = PSD-accepted vertex keys."""
     visited=set();used=set();leaves=0
     def walk(cell):
@@ -42,8 +48,9 @@ def verify_cover(tree,verified):
         if axis==-1:
             leaves+=1
             for v in product(*(vertices(a) for a in cell)):
-                assert v in verified
-                used.add(v)
+                key=canonical(v) if paired else v
+                assert key in verified
+                used.add(key)
         else:
             assert 0<=axis<4
             for child in split(cell,axis):walk(child)
@@ -55,6 +62,8 @@ def controls():
     r=roots();tree={c:-1 for c in r}
     accepted={v for c in r for v in product(*(vertices(a) for a in c))}
     assert verify_cover(tree,accepted)==(256,4096)
+    assert sum(v==conjugate(v) for v in accepted)==16
+    assert verify_cover(tree,{canonical(v) for v in accepted},True)==(256,2056)
     tree[r[0]]=2
     for c in split(r[0],2):
         tree[c]=-1;accepted.update(product(*(vertices(a) for a in c)))
@@ -67,6 +76,7 @@ def controls():
     missing=accepted.copy();missing.remove(next(iter(product(*(vertices(a) for a in split(r[0],2)[0])))));reject(tree,missing)
     orphan=tree.copy();orphan[split(r[1],0)[0]]=-1;reject(orphan,accepted)
     print('COVER|root_cells=256|root_vertex_references=20736|unique_vertices=4096|geometry=PASS')
+    print('CONJUGATE|root_fixed=16|root_orbits=2056|PASS')
     print('ADAPTIVE|leaves=%d|unique_vertices=%d|missing_child=REJECT|missing_vertex=REJECT|orphan=REJECT|PASS'%(a,b))
     print('SCOPE|synthetic_accepted_vertex_set|no_production_global_PSD_claim')
 if __name__=='__main__':controls()
