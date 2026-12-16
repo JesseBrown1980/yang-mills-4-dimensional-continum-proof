@@ -1,15 +1,15 @@
 """Integer/rational audit of inherited relative curvature and signed face bounds."""
-from fractions import Fraction as F
+from ym4_integer_ratio import F, div, ipow
 from itertools import product
 Q=F(685,81)
 k0=F(2592,2303)
 
 def kappa(d):
-    return 1/(1-F(7225,72)*d*d)
+    return div(1, 1 - F(7225, 72) * d * d)
 
 def loss(d):
     k=kappa(d)
-    return d*d/2+194*k*k*(18*d+Q*k*(54*d+180*d*d))
+    return div(d * d, 2)+194*k*k*(18*d+Q*k*(54*d+180*d*d))
 
 def main():
     sums=[]
@@ -32,16 +32,16 @@ def main():
         print(f'FACE|axis={mu}|paired=54|boundary=54|tree_area_sum={area}|PASS')
     assert sums==[36,54,72,90]
     assert kappa(F(1,30))==k0
-    old=F(1,2)/(194*k0*k0*(1+27*k0*k0*Q)*(24+162*k0*Q))
-    direct=F(1,2)/(194*k0*k0*(24+162*k0*Q))
-    assert direct/old>290
+    old=div(F(1, 2), 194 * k0 * k0 * (1 + 27 * k0 * k0 * Q) * (24 + 162 * k0 * Q))
+    direct=div(F(1, 2), 194 * k0 * k0 * (24 + 162 * k0 * Q))
+    assert div(direct, old)>290
     d=F(1,190000);r=1-loss(d)
-    assert r>F(515,1000) and d/old>1175
+    assert r>F(515,1000) and div(d, old)>1175
     assert loss(F(1,180000))>F(1,2)
     # D3N weighted transfer using original off-block bound, recomputed at d.
     k=kappa(d); A=(1+27*k*k*Q)*(24*d+Q*k*(54*d+180*d*d)); off=32*A
     N=400
-    weighted=F(1,2)/(194*k*k)-(115*k*k+2*off)/N**2
+    weighted=div(F(1, 2), 194 * k * k)-div(115 * k * k + 2 * off, ipow(N, 2))
     assert weighted>F(1,800)
     print(f'RELATIVE|old_delta={old}|direct_delta={direct}|new_delta={d}|floor_gt_515over1000|expansion_gt_1175|PASS')
     print(f'WEIGHTED|N={N}|floor_gt_1over800|PASS')
