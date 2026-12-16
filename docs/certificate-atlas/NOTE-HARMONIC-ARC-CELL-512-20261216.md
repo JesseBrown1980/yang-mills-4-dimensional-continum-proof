@@ -1,0 +1,22 @@
+# Review 59 — expanded harmonic arc cell and regional source preservation
+2026-12-16. Review 59: exact local integer replay passed all 81 distinct rational triangle-product vertices at half-angle radius 1/512, with all six inverse enclosures and C=11 for every constant-field colour assignment. The guaranteed angular cube radius is 1/1156 (16 times Review 58's guaranteed cube volume). Global coverage, finite-angle nonlinear transfer, YM4-27S and continuum mass gap remain OPEN. The executable regional checker sources are now tracked; binary inputs remain separately delivered.
+
+## Exact scope and replay
+
+Review 58 was merged at 20b9870eeaa2b42728b90e9d7e99079b965c4c4c after 19/19 hosted workflows. This is a local certificate for the leading-order flat-reference constant-field harmonic symbol, not a global bound or a new physical mass-gap theorem.
+
+Inherit the same six D_p and K_p and exact separately concave Q. Use tangent-half-angle endpoints t_j +/- 1/512 with the same four rational centres. All endpoints satisfy 8(512|a|+b)<=15*512*b, so dk/dt>=128/289 and the included angular sup-radius is 128/(289*512)=1/1156. Each of 81 distinct vertices passed the full integer acceptance checker. Minimum residual slack numerator 590247864997936784099 at scale 2^88; maximum rounding deduction 159751970 at scale 2^44. [Sorted complete receipt](EXPECTED-HARMONIC-ARC-CELL-512-20261216.hbp), SHA256 bee036774a2eb583390f397bbf764da3257ca9e5efbb62ebc5c46a618bb5991c; Git blob 10a8e44daee9473cb4100712c0b2d301b6084df4. Only parallel completion order was normalized. The execution exited zero and full coverage was checked independently of the generator.
+
+[Inverse implementation](../../tests/ym4_region_inverse.py), [exact vertex evaluation](../../tests/ym4_harmonic_region.py), [cell acceptance](../../tests/ym4_region_cell_run.py) are committed, each byte-identical to the previously delivered regional sources. Copy the three pinned gzip inputs into tests/ from the replay bundle, then run python3 tests/ym4_region_cell_run.py 512. See the Review 57 note for the three input hashes. The input archives are not tracked; hosted gate acceptance is not hosted replay of these numerical factors. The existing packed original stencil reconstructor remains available. Do not run Python with assertions disabled.
+
+## Next structural gate
+
+Fixed inverse bounds can be changed by an exact invertible congruence at individual vertices, using the same original D/K inverse certificates in transformed coordinates. For varying congruence across vertices, use multiaffine interpolation of the *auxiliary plane majorants*, not separate concavity of a varying Q. This is a candidate for more economical adaptive coverage; no additional region is claimed from point tests alone. Keep complete coverage accounting and independent source replay. No proof-node promotion or finite-spectrum change.
+
+## Metric transport — four exact vertex checks
+
+Use any exactly invertible dyadic triangular W at an individual vertex. Set A=W H0 W*, B_p=W M_p W*. With the same verified D_p,K_p, test 22A-sum_p(D_p+B_p K_p B_p)>=0. The plane majorants pull back by W^-1 and W^-*, so this proves the original all-colour inequality at that vertex. The candidate W is formed using integer fixed-point triangular Cholesky and inverse operations from the reference metric; it need not approximate the ideal transformation to any particular tolerance, because invertibility is checked exactly by its triangular diagonal. The rounded A and B_p have spectral norm error bounded by 2N(ceil(||W||)^2+1)/2^44; the product and final rounding losses are included in the verified residual.
+
+At half-angle radius 1/256, vertices 0022, 0000, 2222, 1111 all passed. Vertex 0022 was the fixed-envelope rejection in Review 57. This is four individual vertex inequalities, not the full cell. With vertex-dependent W, interpolate the pulled-back auxiliary majorants across the rational triangle product; do not claim separate concavity of the transported Q. Remaining 77 vertices and global coverage OPEN.
+
+[Transport checker](../../tests/ym4_region_transport.py), SHA256 60dcaad29c750dedfde6b035049c739f9fce11fe5e1e623310a530319cb966e3; [complete four-point receipt](EXPECTED-HARMONIC-TRANSPORT-256-20261216.hbp), SHA256 ac1621eabb9595cac412c969e0b1c8ccb1763b6b4f2180a2674fe5b741e3aa9a. Replay bundle ym4_harmonic_review59_replay.zip SHA256 84f0a71b0099fc03b2efd51823ccdc1a7059ae191319893ac00c3b5cad635605 supplied separately. Local integer verification, no native Rust or hosted factor replay claimed.

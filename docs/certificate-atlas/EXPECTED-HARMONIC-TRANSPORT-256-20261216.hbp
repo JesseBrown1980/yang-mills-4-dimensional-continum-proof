@@ -1,0 +1,11 @@
+INVERSE_REPLAY|plane=0|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=1|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=2|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=3|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=4|D_floor=1/8192|inverse_error_bounded=PASS
+INVERSE_REPLAY|plane=5|D_floor=1/8192|inverse_error_bounded=PASS
+TRANSPORT|width=256|ids=0022|W_norm=4|rounding=2746586528|slack=590248474886661691716|PASS
+TRANSPORT|width=256|ids=0000|W_norm=3|rounding=1607383891|slack=590247167173864367849|PASS
+TRANSPORT|width=256|ids=2222|W_norm=4|rounding=2746477740|slack=590249947014757946674|PASS
+TRANSPORT|width=256|ids=1111|W_norm=3|rounding=1611485475|slack=590250472644860880583|PASS
+SCOPE|point_checks_only|global_OPEN

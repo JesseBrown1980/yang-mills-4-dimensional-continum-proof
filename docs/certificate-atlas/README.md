@@ -1,5 +1,15 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — transported harmonic region and adaptive coverage (local)
+
+[Review 60](NOTE-HARMONIC-TRANSPORT-COVER-20261216.md). Review 60: all 81 rational vertices at half-angle radius 1/256 passed with exact metric transport; included angular cube radius 1/578, all constant-field colours at leading-order C=11. Local exact GMP replay, 21 distinct overlapping Python receipts matched. Adaptive global coverage ledger deduplicates 20,736 initial vertex references to 2,056 conjugation classes; 1 accepted leaf and 263 pending leaves after seeding the transported cell. Global harmonic bound, nonlinear uniform coercivity and continuum mass gap remain OPEN.
+
+
+## December 16 — expanded harmonic arc cell (local)
+
+[Review 59](NOTE-HARMONIC-ARC-CELL-512-20261216.md). Review 59: exact local integer replay passed all 81 distinct rational triangle-product vertices at half-angle radius 1/512, with all six inverse enclosures and C=11 for every constant-field colour assignment. The guaranteed angular cube radius is 1/1156 (16 times Review 58's guaranteed cube volume). Global coverage, finite-angle nonlinear transfer, YM4-27S and continuum mass gap remain OPEN. The executable regional checker sources are now tracked; binary inputs remain separately delivered.
+
+
 ## December 16 — complete harmonic rational arc cell (local)
 
 [Review 58](NOTE-HARMONIC-ARC-CELL-1024-20261216.md). The original six-plane fixed-inverse envelope now passes all 81 rational triangle-product vertices at tangent-half-angle radius 1/1024 about the Review53 critical momentum. The complete continuous arc product contains an angular sup-norm cube of radius 1/2312 at C_h=11, all colour assignments, leading order only. Exact local Python integer arithmetic; full global harmonic bound and nonlinear uniform coercivity remain OPEN. No proof-node promotion.
