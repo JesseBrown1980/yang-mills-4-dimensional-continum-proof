@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 16 — harmonic containment reuse and expanded cell (local)
+
+[Review 63](NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md). Review 63: all 41 conjugation representatives at zero-centred half-angle radius 1/32 pass exact local GMP replay with four workers; all 81 vertices and every constant-field colour covered at leading-order C=11, guaranteed angular radius 1/17. The attempted 1/16 cell failed shifted factorization; no counterexample to the original bound. Exact homogeneous rational triangle containment reuses 156 previously certified pending vertex classes, reducing the current distinct outstanding keys from 3619 to 3463. One critical and 16 zero-centred leaves accepted, 311 leaves pending. Global harmonic bound, nonlinear uniform coercivity and continuum mass gap OPEN.
+
+
 ## December 16 — complete zero-centred symmetric harmonic cell (local)
 
 [Review 62](NOTE-HARMONIC-ZERO-SYMMETRIC-64-20261216.md). Review 62: all 21 missing exact GMP representatives passed on four local parallel workers; combined with Review 61's 20 pinned receipts, 41/41 conjugation representatives cover 81/81 rational vertices at zero-centred half-angle radius 1/64. All six inverse receipts reproduced identically. All constant-field colours at leading-order C=11; guaranteed angular cube radius 1/33. Sixteen prior small zero-momentum leaves replaced by larger certified containment leaves; one critical vertex leaf and 311 pending leaves remain. Global harmonic bound, nonlinear uniform coercivity and continuum gap OPEN.

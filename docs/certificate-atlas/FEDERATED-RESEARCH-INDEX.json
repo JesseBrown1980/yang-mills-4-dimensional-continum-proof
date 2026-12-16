@@ -3714,6 +3714,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ZERO-SYMMETRIC-64-20261216.md",
       "status": "LOCAL_41_OF_41_CONJUGATE_CLASSES_81_VERTICES_C11_RADIUS_1_OVER_33_GLOBAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ZERO-SYMMETRIC-32",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md",
+      "status": "LOCAL_41_OF_41_81_VERTICES_C11_ANGULAR_RADIUS_1_OVER_17_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CONVEX-CONTAINMENT-REUSE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md",
+      "status": "EXACT_GEOMETRY_156_REUSED_3463_PENDING_KEYS_311_LEAVES_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
