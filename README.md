@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 16 — second harmonic region and mixed adaptive cover (local)
+
+[Review 61](docs/certificate-atlas/NOTE-HARMONIC-ZERO-COVER-20261216.md). Review 61: new local six-plane matrices at zero momentum, six exact inverse enclosures and four signed derivative bounds; all-colour C=11 leading-order harmonic inequality in angular sup-radius 1/1491. Exact seeded cover now has one vertex-certified leaf, 16 analytic leaves and 311 pending leaves (3619 pending vertex keys). The larger symmetric half-angle 1/64 cell has 20/41 conjugate representatives passed, 21 unchecked after local timeout; not a complete cell. No global or nonlinear proof-node promotion.
+
+
 ## December 16 — transported harmonic region and adaptive coverage (local)
 
 [Review 60](docs/certificate-atlas/NOTE-HARMONIC-TRANSPORT-COVER-20261216.md). Review 60: all 81 rational vertices at half-angle radius 1/256 passed with exact metric transport; included angular cube radius 1/578, all constant-field colours at leading-order C=11. Local exact GMP replay, 21 distinct overlapping Python receipts matched. Adaptive global coverage ledger deduplicates 20,736 initial vertex references to 2,056 conjugation classes; 1 accepted leaf and 263 pending leaves after seeding the transported cell. Global harmonic bound, nonlinear uniform coercivity and continuum mass gap remain OPEN.
