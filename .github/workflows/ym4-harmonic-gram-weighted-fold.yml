@@ -1,0 +1,28 @@
+name: YM4 harmonic Gram weighted fold and nullspace
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_gram_weighted_fold.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'tests/ym4_circle_gram_lift.py'
+      - 'tests/ym4_harmonic_grid32_counter.py'
+      - 'tests/ym4_packed_stencil_replay.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-GRAM-WEIGHTED-FOLD-20261216.hbp'
+      - '.github/workflows/ym4-harmonic-gram-weighted-fold.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-fold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Integer-only weighted fold and nullspace negative controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_gram_weighted_fold.py | tee R69.hbp
+          cmp R69.hbp docs/certificate-atlas/EXPECTED-HARMONIC-GRAM-WEIGHTED-FOLD-20261216.hbp
+          grep -Fx 'SCOPE|necessary_budget_controls_only|global_C11_OPEN' R69.hbp
