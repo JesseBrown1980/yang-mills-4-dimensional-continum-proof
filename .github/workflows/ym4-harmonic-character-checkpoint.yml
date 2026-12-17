@@ -1,0 +1,23 @@
+name: YM4 harmonic character checkpoint ledger controls
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_checkpoint_ledger.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-CHARACTER-CHECKPOINT-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-character-checkpoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify checkpoint completeness and integrity negative controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_checkpoint_ledger.py | tee R80.hbp
+          cmp R80.hbp docs/certificate-atlas/EXPECTED-HARMONIC-CHARACTER-CHECKPOINT-20261217.hbp
