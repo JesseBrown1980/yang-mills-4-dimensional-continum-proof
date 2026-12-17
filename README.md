@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 88 whole-budget max-min allocation (local)
+
+[Review 88](docs/certificate-atlas/NOTE-HARMONIC-MAXMIN-BUDGET-20261217.md). 48 exact matched grid optimizations, 18592 enumerated allocations, 48 next-grid rejections, least quadratic correction cost. DR113 min -0.0044632728; alternative dual min -0.0113046938. Historical reduced sweep one independently regenerated; no sweep six. Production joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 87 adaptive positive-margin budget (local)
 
 [Review 87](docs/certificate-atlas/NOTE-HARMONIC-MARGIN-BUDGET-20261217.md). 504 exact scalar controls for compatible normal stopping and independent seven-matrix share capacities; DR112 min -0.0045055973 and alternative dual min -0.0113358106. Reduced replay regenerated 24 historical cone blocks and six plane checkpoints, no completed sixth sweep. No production PSD or continuum promotion.

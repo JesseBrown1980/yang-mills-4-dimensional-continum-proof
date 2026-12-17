@@ -3942,6 +3942,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-MARGIN-BUDGET-20261217.md",
       "status": "EXACT_504_SCALAR_CONTROLS_COMPATIBLE_STOPPING_AND_GRID_ALLOCATION_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:WHOLE-BUDGET-MAXMIN",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-MAXMIN-BUDGET-20261217.md",
+      "status": "EXACT_48_GRID_MAXMIN_AND_COST_CONTROLS_REGENERATED_FIRST_SWEEP_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

@@ -1,0 +1,23 @@
+name: YM4 harmonic maxmin margin budget
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-MAXMIN-BUDGET-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-maxmin-budget.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-maxmin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify global grid margin and least cost allocation
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_maxmin_budget.py | tee maxmin.hbp
+          cmp maxmin.hbp docs/certificate-atlas/EXPECTED-HARMONIC-MAXMIN-BUDGET-20261217.hbp
