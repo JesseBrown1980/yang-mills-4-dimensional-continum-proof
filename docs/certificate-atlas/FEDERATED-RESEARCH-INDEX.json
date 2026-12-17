@@ -3846,6 +3846,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
       "status": "EXACT_SEPARATE_SCALAR_BUDGET_LOWER_14_154198_COMPACT_14_109103_JOINT_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PRODUCTION-CHARACTER-ASSEMBLY",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-ASSEMBLY-20261217.md",
+      "status": "EXACT_1944_SOURCE_ROWS_3590960_CHARACTER_BLOCK_ENTRIES_60_DIRECT_CONTROLS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
