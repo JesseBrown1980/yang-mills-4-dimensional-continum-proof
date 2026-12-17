@@ -30,7 +30,7 @@ def controls():
             ad=ld*ld*7;sn=5;sd=7
             a=[[7*sum(x*y for x,y in zip(l[i],l[j]))-(sn*ld*ld if i==j else 0) for j in range(n)] for i in range(n)]
             assert lower_bound(a,ad,l,ld,sn,sd)==(-5,7);exact+=1
-            # Add a rank-one PSD error: signed Gershgorin is exact for the two-entry control.
+            # Subtract a rank-one diagonal term; the null final row becomes negative.
             b=[row.copy() for row in a];b[-1][-1]-=3
             want=-(sn*ld*ld+3);g=gcd(want,ad)
             assert lower_bound(b,ad,l,ld,sn,sd)==(want//g,ad//g);perturbed+=1
@@ -44,6 +44,5 @@ def controls():
         else:raise AssertionError('invalid accepted')
     print('FLOOR|exact_shifted_factors=%d|perturbed_controls=%d|invalid_rejected=%d|PASS'%(exact,perturbed,negative))
     print('SCOPE|real_symmetric_factor_residual_floor_only|production_joint_PSD_OPEN')
-
 
 if __name__=='__main__':controls()
