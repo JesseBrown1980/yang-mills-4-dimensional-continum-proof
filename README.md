@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 85 integrated all-anchor gate (local)
+
+[Review 85](docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md). Exact combined 40-block factor and 24-anchor Fourier gate, all 405 offsets and absent-slot equality, 27 corruptions rejected; original source targets reconstructed. 32 matched sparse normal steps favor multiplicity preconditioning; 18 synthetic adaptive-share optima. Original DR110 min -0.0045918935; alternate dual min -0.0114302277. Reduced sweep-six blocked by unavailable sweep-five array. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 84 preconditioned normal solve and rational PSD factors (local)
 
 [Review 84](docs/certificate-atlas/NOTE-HARMONIC-PRECONDITIONED-FACTOR-20261217.md). Controlled fourth-sweep ablation separates weighting and normal repair. Fifth sweep min -0.3995572057 and residual -0.0752629793; preconditioned best iteration removes 76.62% squared residual; exact negative residual witness. All 40 synthetic production-dimension sparse rational factors verified, 200 corrupted controls rejected. DR109 min -0.0046358940; alternative dual min -0.0114944449. Joint PSD, global C=11 and continuum obligations OPEN.
