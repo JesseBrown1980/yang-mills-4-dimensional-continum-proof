@@ -1,0 +1,2 @@
+SPARSE_PSD|blocks=40|dimensions_sum=32704|max_dimension=1272|factor_columns=32664|matrix_nonzeros=97912|negative_controls=200|PASS
+SCOPE|production_dimensions_synthetic_sparse_factors_only|production_joint_PSD_OPEN
