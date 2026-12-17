@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — exact harmonic reflection and cyclic character census (local)
+
+[Review 74](docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md). Review 74: exact signed-permutation tree census (16/384 direct stabilizers), 96/96 reference reflection identities, 24/96 anchored magnetic identities and 72 exact rejections of both signs. Cyclically averaged magnetic form passes 96/96 reflection identities. Exact rank-two local anchor defect isolated; 63-offset support has 81-offset reflection closure. Enlarged 4672-dimensional reflection-stable evaluation lift passes 299008 group-law row identities; cyclic component admits 16 character sectors of sizes 240–344 and eight paired blocks per plane, largest 636. Original anchored C=11 and continuum obligations OPEN.
+
+
 ## December 17 — sharper harmonic reference Gram floor (local)
 
 [Review 73](docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.md). Review 73: exact weighted reconstruction Gram sharpens the common 2640D reference floor from 1/142725 to 1/11748 with unchanged Fourier fold. All 240 integer identities reconstructed and weighted row inequality checked; two local receipts identical. Original-scaling primal DR resumed to 80 sweeps, minimum affine eigenvalue -0.006518226; a separate four-sweep normalized dual search still indefinite despite negative target pairing. No production primal or dual certificate; global C=11 and continuum gap OPEN.

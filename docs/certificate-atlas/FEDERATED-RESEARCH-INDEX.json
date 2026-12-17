@@ -3816,6 +3816,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.md",
       "status": "EXACT_240_RECONSTRUCTIONS_WEIGHTED_REFERENCE_FLOOR_1_OVER_11748_JOINT_C11_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:REFLECTION-ANCHOR-CENSUS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md",
+      "status": "EXACT_96_CURL_24_ANCHORED_72_REJECTIONS_96_CYCLIC_REFLECTIONS_DEFECT_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CYCLIC-CHARACTER-LIFT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md",
+      "status": "EXACT_4672D_GROUP_299008_IDENTITIES_16_SECTORS_8_PAIRED_CYCLIC_ONLY_GLOBAL_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
