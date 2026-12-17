@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 17 — Review 94 absolute all-anchor error bounds (local)
+
+[Review 94](NOTE-HARMONIC-ABSOLUTE-NATIVE-FLOOR-20261217.md). All 25 absolute source-map errors bounded on recovered sweep two, 583200000 slots including zeros. Actual collective sufficient grid margin -0.632174; positive gate rejected. 328 portable integer controls, standalone Rust checked arithmetic principal-submatrix control pending hosted verification. DR119 min -0.0042346330; alternate dual min -0.0112131051. Historical reduced sweep three fully restored. No joint PSD, global C=11 or continuum closure.
+
 ## December 17 — Review 93 exact complex spectral floors (local)
 
 [Review 93](NOTE-HARMONIC-HERMITIAN-FLOOR-20261217.md). 24 shifted-factor controls, 66 perturbations, 3 malformed rejections. Local integer research replay of all 24 actual complex magnetic floors plus 16 prior residual floors; worst stored minimum bracketed by negative rational bounds. Independent budget gate rejects positive margin even under hypothetical zero repair error. DR118 min -0.0042704212; alternate dual min -0.0112202747; historical third replay 3 planes and 14 cone blocks. Joint PSD, global C=11 and continuum obligations OPEN.
