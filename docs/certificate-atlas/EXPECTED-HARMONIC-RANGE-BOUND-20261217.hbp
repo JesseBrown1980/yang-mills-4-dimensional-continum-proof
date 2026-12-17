@@ -1,0 +1,5 @@
+EQUIVARIANCE|lift_rows=74752|map_terms=108352|reflections=16|PASS
+RANGE|attainable_slots=6086448|ordered_pairs=21827584|min_m=1|max_m=24|PASS
+BOUND|normalized_normal_lower=1/6400|upper=360000/121|condition_upper=2304000000/121|range_only
+ANCHOR_WEIGHT|offsets=63|plane_pairs=96|residual_pairs=121|weight_checks=252|PASS
+SCOPE|structural_range_bound_and_weighted_projection|production_PSD_OPEN
