@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 87 adaptive positive-margin budget (local)
+
+[Review 87](docs/certificate-atlas/NOTE-HARMONIC-MARGIN-BUDGET-20261217.md). 504 exact scalar controls for compatible normal stopping and independent seven-matrix share capacities; DR112 min -0.0045055973 and alternative dual min -0.0113358106. Reduced replay regenerated 24 historical cone blocks and six plane checkpoints, no completed sixth sweep. No production PSD or continuum promotion.
+
 ## December 17 — Review 86 compatible normal range bound (local)
 
 [Review 86](docs/certificate-atlas/NOTE-HARMONIC-RANGE-BOUND-20261217.md). Exact reflection structure, 74752 row identities and compatible normalized normal spectral interval [1/6400,360000/121]; 252 exact weighted anchor controls and matched numerical comparison. DR111 min -0.0045484736; alternative dual min -0.0113775506. Reduced checkpoint absent; no sweep six. Joint PSD, global C=11 and continuum obligations OPEN.
