@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 17 — harmonic production character assembly (local)
+
+[Review 76](NOTE-HARMONIC-CHARACTER-ASSEMBLY-20261217.md). Review 76: exact production character assembly, all 1944 source-row occurrences (741 distinct) reconstructed, 3590960 nonzero reference and four Walsh coefficient entries, all six matrix hashes reproduced, transpose/skew and 60 direct integer quadratic checks pass. Original-anchor DR resumed to 88 sweeps, minimum affine eigenvalue -0.0058104006, all seven blocks still indefinite. All-anchor joint optimization and global C=11 OPEN.
+
+
 ## December 17 — all-anchor harmonic covariance and joint budget controls (local)
 
 [Review 75](NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md). Review 75: all 384 plane/anchor/reflection identities pass; Walsh decomposition into cyclic plus three rank-two local defect components. Exact full 4672D character covector basis with 18688 generator identities, maximum coefficient magnitude 1, four coupled blocks per plane (largest 1272) for the stronger all-anchor formulation. Integer Rayleigh witnesses reject independent uniform scalar budgets at C=11 (combined necessary lower bound 14.154198; compact tracked witnesses certify 14.109103). Two parallel 12-sweep all-anchor numerical envelope trials remain above 11. Joint matrix budget and original global C=11 OPEN.
