@@ -3828,6 +3828,24 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md",
       "status": "EXACT_4672D_GROUP_299008_IDENTITIES_16_SECTORS_8_PAIRED_CYCLIC_ONLY_GLOBAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ALL-ANCHOR-FAMILY-COVARIANCE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
+      "status": "EXACT_384_REFLECTION_ANCHOR_IDENTITIES_3_WALSH_DEFECTS_JOINT_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ANCHOR-CHARACTER-BASIS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
+      "status": "EXACT_4672_COVECTORS_18688_IDENTITIES_1272_MAX_FAMILY_BLOCK_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SEPARATE-BUDGET-OBSTRUCTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
+      "status": "EXACT_SEPARATE_SCALAR_BUDGET_LOWER_14_154198_COMPACT_14_109103_JOINT_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
