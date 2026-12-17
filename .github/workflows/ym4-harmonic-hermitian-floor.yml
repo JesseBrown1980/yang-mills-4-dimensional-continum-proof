@@ -1,0 +1,23 @@
+name: YM4 harmonic exact Hermitian factor floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-HERMITIAN-FLOOR-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-hermitian-floor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-hermitian-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact Hermitian factor and residual controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_hermitian_floor.py | tee floor.hbp
+          cmp floor.hbp docs/certificate-atlas/EXPECTED-HARMONIC-HERMITIAN-FLOOR-20261217.hbp
