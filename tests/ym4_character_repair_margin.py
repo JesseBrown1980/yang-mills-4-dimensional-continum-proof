@@ -2,7 +2,7 @@
 No numerical eigensolver and no production PSD assertion.
 """
 from collections import defaultdict, Counter
-from fractions import Fraction
+from math import gcd
 from ym4_anchor_character_assembly import make_basis, expand
 from ym4_gram_redistribution import sub
 
@@ -12,14 +12,17 @@ def gram_bound(rows, weights, divisors):
     for i, row in enumerate(rows):
         for j, v in row.items():
             cols[j].append((i, v))
-    peak = Fraction(0)
+    peak_num, peak_den = 0, 1
     for i, row in enumerate(rows):
         g = defaultdict(int)
         for k, v in row.items():
             for j, w in cols[k]:
                 g[j] += v*w*weights[k]
-        peak = max(peak, Fraction(sum(map(abs, g.values())), divisors[i]))
-    return peak
+        num, den = sum(map(abs, g.values())), divisors[i]
+        if num*peak_den > peak_num*den:
+            peak_num, peak_den = num, den
+    g = gcd(peak_num, peak_den)
+    return peak_num//g, peak_den//g
 
 
 def main():
@@ -50,8 +53,9 @@ def main():
     w0 = gram_bound(W,d,[256]*n)
     p = gram_bound(P,[1]*n,[1]*n)
     w = gram_bound(W,[1]*n,[256]*n)
-    assert (p0,w0,p,w)==(Fraction(600,11),80,4368,Fraction(3,4))
-    print(f'NORM|dimension={n}|inverse_identities={2*n}|raw_P_squared_upper={p}|raw_W_squared_upper={w}|normalized_P_squared_upper={p0}|normalized_W_squared_upper={w0}|PASS')
+    assert (p0,w0,p,w)==((600,11),(80,1),(4368,1),(3,4))
+    def show(x):return str(x[0]) if x[1]==1 else "%d/%d"%x
+    print(f'NORM|dimension={n}|inverse_identities={2*n}|raw_P_squared_upper={show(p)}|raw_W_squared_upper={show(w)}|normalized_P_squared_upper={show(p0)}|normalized_W_squared_upper={show(w0)}|PASS')
     supports=defaultdict(list)
     for X,i in keys:supports[i].append(X)
     kinds=Counter(tuple(v) for v in supports.values());hist=Counter()
@@ -63,15 +67,19 @@ def main():
     print(f'SLOTS|attainable={sum(hist.values())}|ordered_pairs={n*n}|min_multiplicity={min(hist)}|max_multiplicity={max(hist)}|PASS')
     # The exact rational gate compares squared margins; no square roots.
     # If ||E||_F <= B sqrt(s), a strict margin t is retained when t^2 > B^2 s.
-    def gate(t,s,B):return t>0 and s>=0 and t*t>B*B*s
+    def gate(t,s,B):
+        a,b=t;c,d=s;e,f=B
+        assert b>0 and d>0 and f>0
+        return a>0 and c>=0 and a*a*f*f*d>e*e*c*b*b
     checks=0
     for B in (w,w0):
+        a,b=B
         for den in (1,7,48,86016):
-            s=Fraction(1,den*den);t=B*Fraction(1,den)
-            assert gate(t+Fraction(1,den),s,B)
+            s=(1,den*den);t=(a,b*den)
+            assert gate((a+b,b*den),s,B)
             assert not gate(t,s,B)
-            assert not gate(t-Fraction(1,den),s,B)
-            assert not gate(-t,s,B)
+            assert not gate((a-b,b*den),s,B)
+            assert not gate((-a,b*den),s,B)
             checks+=4
     print(f'MARGIN|strict_rational_controls={checks}|boundary_rejected=PASS|negative_margin_rejected=PASS')
     print('SCOPE|operator_bounds_and_sufficient_repair_margin_only|production_PSD_OPEN')
