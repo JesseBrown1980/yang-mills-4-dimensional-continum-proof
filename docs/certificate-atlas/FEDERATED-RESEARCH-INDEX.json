@@ -3918,6 +3918,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-PRECONDITIONED-FACTOR-20261217.md",
       "status": "EXACT_40_SYNTHETIC_PRODUCTION_DIMENSION_FACTORS_200_NEGATIVE_CONTROLS_SWEEP5_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:JOINT-ALL-ANCHOR-ACCEPTANCE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md",
+      "status": "EXACT_SYNTHETIC_40_FACTOR_BLOCKS_24_ANCHORS_405_OFFSETS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:MATCHED-STEP-ADAPTIVE-SHARE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md",
+      "status": "EXACT_32_SPARSE_MATCHED_PROBES_18_SYNTHETIC_OPTIMA_PRODUCTION_OPTIMIZATION_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
