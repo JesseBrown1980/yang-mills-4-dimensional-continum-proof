@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 86 compatible normal range bound (local)
+
+[Review 86](docs/certificate-atlas/NOTE-HARMONIC-RANGE-BOUND-20261217.md). Exact reflection structure, 74752 row identities and compatible normalized normal spectral interval [1/6400,360000/121]; 252 exact weighted anchor controls and matched numerical comparison. DR111 min -0.0045484736; alternative dual min -0.0113775506. Reduced checkpoint absent; no sweep six. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 85 integrated all-anchor gate (local)
 
 [Review 85](docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md). Exact combined 40-block factor and 24-anchor Fourier gate, all 405 offsets and absent-slot equality, 27 corruptions rejected; original source targets reconstructed. 32 matched sparse normal steps favor multiplicity preconditioning; 18 synthetic adaptive-share optima. Original DR110 min -0.0045918935; alternate dual min -0.0114302277. Reduced sweep-six blocked by unavailable sweep-five array. Joint PSD, global C=11 and continuum obligations OPEN.

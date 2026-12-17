@@ -3930,6 +3930,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md",
       "status": "EXACT_32_SPARSE_MATCHED_PROBES_18_SYNTHETIC_OPTIMA_PRODUCTION_OPTIMIZATION_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:COMPATIBLE-NORMAL-RANGE-BOUND",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-RANGE-BOUND-20261217.md",
+      "status": "EXACT_REFLECTION_STRUCTURE_RANGE_BOUND_WEIGHTED_ANCHOR_CONTROLS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
