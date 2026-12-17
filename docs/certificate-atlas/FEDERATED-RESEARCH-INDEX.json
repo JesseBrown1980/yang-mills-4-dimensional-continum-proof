@@ -3882,6 +3882,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-METRIC-20261217.md",
       "status": "EXACT_32_SYNTHETIC_COUPLED_NORMAL_SOLVES_PRODUCTION_PROJECTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CHARACTER-CHECKPOINT-LEDGER",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-CHECKPOINT-20261217.md",
+      "status": "LOCAL_2_COMPLETE_NUMERICAL_SWEEPS_62_HASHED_FILES_INTEGER_INTEGRITY_CONTROLS_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

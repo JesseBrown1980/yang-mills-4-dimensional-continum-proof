@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 17 — harmonic character checkpoint ledger (local)
+
+[Review 80](NOTE-HARMONIC-CHARACTER-CHECKPOINT-20261217.md). Review 80: two complete reduced numerical sweeps across seven bounded invocations, resuming atomically renamed character-block and plane files. Minimum numerical eigenvalue improves from -0.9246970480 to -0.6275056793; residual minimum worsens from -0.1469150926 to -0.1930803601. Final numerical real/skew fold deltas approximately 1.05e-14/2.94e-16. All 62 historical checkpoint files hash audited. Integer-only ledger negative controls pass; two receipts identical. Numerical data only, original 106-sweep checkpoint unchanged; joint PSD, global C=11 and continuum obligations OPEN.
+
+
 ## December 17 — harmonic coupled affine metric controls (local)
 
 [Review 79](NOTE-HARMONIC-CHARACTER-METRIC-20261217.md). Review 79: 32 exact coupled two-direction affine least-squares controls in the production character geometry. Synthetic residuals completely repaired by integer normal equations; not a full production orthogonal projection or PSD certificate. Original-anchor DR reaches 106 sweeps with minimum affine eigenvalue -0.0047717833; accelerated dual two-step trial worse than prior DR result. Two reduced multi-sweep attempts interrupted by local execution limits, no new complete reduced sweep or checkpoint. Joint PSD, global C=11 and continuum obligations OPEN.
