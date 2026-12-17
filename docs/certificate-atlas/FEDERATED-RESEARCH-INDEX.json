@@ -3966,6 +3966,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-FACTOR-FLOOR-20261217.md",
       "status": "EXACT_REAL_SYMMETRIC_FLOOR_CONTROLS_LOCAL_16_ACTUAL_RESIDUAL_BOUNDS_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:HERMITIAN-ALL-BLOCK-FLOORS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-HERMITIAN-FLOOR-20261217.md",
+      "status": "EXACT_PORTABLE_HERMITIAN_CONTROLS_LOCAL_40_STORED_BLOCK_FLOORS_NEGATIVE_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

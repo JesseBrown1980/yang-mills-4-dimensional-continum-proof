@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 93 exact complex spectral floors (local)
+
+[Review 93](docs/certificate-atlas/NOTE-HARMONIC-HERMITIAN-FLOOR-20261217.md). 24 shifted-factor controls, 66 perturbations, 3 malformed rejections. Local integer research replay of all 24 actual complex magnetic floors plus 16 prior residual floors; worst stored minimum bracketed by negative rational bounds. Independent budget gate rejects positive margin even under hypothetical zero repair error. DR118 min -0.0042704212; alternate dual min -0.0112202747; historical third replay 3 planes and 14 cone blocks. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 92 exact factor-residual spectral floor (local)
 
 [Review 92](docs/certificate-atlas/NOTE-HARMONIC-FACTOR-FLOOR-20261217.md). 24 shifted-factor controls, 45 perturbations, three invalid rejections; local exact lower floors for all 16 actual regenerated sweep-two residual blocks, exact negative upper witness. Recovered second sweep min -0.6275056793, residual -0.1930803601; DR117 min -0.0043068910; alternative dual min -0.0112295005. No production joint PSD, C=11 or continuum closure.
