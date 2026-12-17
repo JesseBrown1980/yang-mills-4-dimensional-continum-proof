@@ -1,5 +1,10 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 17 — harmonic character Fourier map and repair (local)
+
+[Review 77](NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md). Review 77: exact character Fourier map and adjoint, enlarged 405-offset geometry with 6086448 attainable ordered slots (4185648 outside original physical support). All 32 adjoint and 32 signed-equivariant right-inverse controls pass; repair scale 512. Separate local exhaustive bounded-int64 sparse replay of all 30 production forms verifies 699840000 coefficient slots including zeros; 3979672 nonzero targets, no mismatch. Original-anchor numerical DR reaches 96 sweeps, minimum affine eigenvalue -0.0052849715, all seven blocks indefinite. Reduced production optimizer, joint PSD and global C=11 OPEN.
+
+
 ## December 17 — harmonic production character assembly (local)
 
 [Review 76](NOTE-HARMONIC-CHARACTER-ASSEMBLY-20261217.md). Review 76: exact production character assembly, all 1944 source-row occurrences (741 distinct) reconstructed, 3590960 nonzero reference and four Walsh coefficient entries, all six matrix hashes reproduced, transpose/skew and 60 direct integer quadratic checks pass. Original-anchor DR resumed to 88 sweeps, minimum affine eigenvalue -0.0058104006, all seven blocks still indefinite. All-anchor joint optimization and global C=11 OPEN.
