@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — all-anchor harmonic covariance and joint budget controls (local)
+
+[Review 75](docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md). Review 75: all 384 plane/anchor/reflection identities pass; Walsh decomposition into cyclic plus three rank-two local defect components. Exact full 4672D character covector basis with 18688 generator identities, maximum coefficient magnitude 1, four coupled blocks per plane (largest 1272) for the stronger all-anchor formulation. Integer Rayleigh witnesses reject independent uniform scalar budgets at C=11 (combined necessary lower bound 14.154198; compact tracked witnesses certify 14.109103). Two parallel 12-sweep all-anchor numerical envelope trials remain above 11. Joint matrix budget and original global C=11 OPEN.
+
+
 ## December 17 — exact harmonic reflection and cyclic character census (local)
 
 [Review 74](docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md). Review 74: exact signed-permutation tree census (16/384 direct stabilizers), 96/96 reference reflection identities, 24/96 anchored magnetic identities and 72 exact rejections of both signs. Cyclically averaged magnetic form passes 96/96 reflection identities. Exact rank-two local anchor defect isolated; 63-offset support has 81-offset reflection closure. Enlarged 4672-dimensional reflection-stable evaluation lift passes 299008 group-law row identities; cyclic component admits 16 character sectors of sizes 240–344 and eight paired blocks per plane, largest 636. Original anchored C=11 and continuum obligations OPEN.
