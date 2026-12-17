@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — exact harmonic repair margin (local)
+
+[Repair-margin research control](docs/certificate-atlas/NOTE-HARMONIC-REPAIR-MARGIN-20261217.md). Exact full-basis inverse reconstruction (9344 row identities), raw inverse squared norm upper bound 3/4 and normalized bound 80, 6086448 attainable slots and 32 strict rational margin controls. Recovered Review 80 logs report two completed reduced sweeps; their stage arrays were not available for independent numerical replay. Joint PSD, global C=11 and continuum obligations OPEN.
+
+
 ## December 17 — harmonic character checkpoint ledger (local)
 
 [Review 80](docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-CHECKPOINT-20261217.md). Review 80: two complete reduced numerical sweeps across seven bounded invocations, resuming atomically renamed character-block and plane files. Minimum numerical eigenvalue improves from -0.9246970480 to -0.6275056793; residual minimum worsens from -0.1469150926 to -0.1930803601. Final numerical real/skew fold deltas approximately 1.05e-14/2.94e-16. All 62 historical checkpoint files hash audited. Integer-only ledger negative controls pass; two receipts identical. Numerical data only, original 106-sweep checkpoint unchanged; joint PSD, global C=11 and continuum obligations OPEN.

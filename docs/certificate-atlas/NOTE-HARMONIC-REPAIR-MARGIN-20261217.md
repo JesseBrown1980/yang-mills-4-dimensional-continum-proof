@@ -1,0 +1,19 @@
+# Harmonic uniform Fourier repair: exact operator norm and strict margin gate
+
+2026-12-17. New exact rational research control, no proof promotion. Review 79 merged at a9c2fc8d06116f362e25400d2e99a3466e1c3001; all 22 reported PR workflows succeeded. The independently recovered Review 80 archive (SHA256 492435c2ae56722ac89c35ef5060d2e54f63c809469607e8e13d664bbb226d2a) contains logs recording two completed reduced sweeps, minimum eigenvalues -0.9246970480400052 and -0.6275056792911914, and residual-block minima -0.14691509264741426 and -0.19308036011826588. The embedded manifest and synthetic checkpoint ledger test were checked. The actual stage files and separate completed-sweep checkpoint were not available in that archive; these numerical diagnostics were not independently recomputed. No third sweep claimed.
+
+## Exact bound
+
+Let P be the unnormalized character row matrix, W its inverse, and D the diagonal matrix of squared row norms of P. Let P0=D^(-1/2) P and W0=W D^(1/2). Source reconstruction checks both integer products of P and 16W equal 16I (9344 row identities). The Gram infinity-norm bound gives ||P||_2^2 <= 4368 and ||W||_2^2 <= 3/4. The matrix P0 P0^T is similar to D^(-1) P P^T, so its spectral radius is bounded by the exact maximum absolute row sum 600/11. W0 W0^T = W D W^T has exact maximum absolute row sum 80. These are upper bounds, not eigenvalue estimates.
+
+For each ordered Fourier slot k, let m_k count ordered monomial pairs producing that slot. Uniform allocation U(r) puts r_k/m_k at each such pair. Hence ||U(r)||_F^2 = S(r) = sum_k |r_k|^2/m_k. The census checks all 6086448 attainable slots and 21827584 ordered pairs, with multiplicities 1 through 24 (not necessarily every integer attained). All 405 offsets and all imposed zeros must still be checked.
+
+Congruence by W or W0 gives ||W^T U(r) W||_F <= ||W||_2^2 sqrt(S(r)), and similarly for W0. Orthogonal entry masking and symmetric/skew projection in character coordinates cannot increase the Frobenius norm. This bound applies to the actual computed uniform-pair correction; it does not assert every arbitrary residual is in the signed-equivariant image. The repaired coefficients must be independently checked against the original target.
+
+For shared real residual r_R and plane imaginary residual r_p, distribute the former equally across seven matrices. Real and imaginary corrections are orthogonal in complex Frobenius norm. Thus with B=3/4 in raw coordinates or B=80 in normalized coordinates, the plane correction norm is at most B sqrt(S(r_R)/49+S(r_p)); for the common residual block omit S(r_p). If an independently established positive spectral margin t in the corresponding coordinates satisfies t^2 > B^2 (S(r_R)/49+S(r_p)), Weyl's bound guarantees strictly positive repaired matrices. The checker uses 32 rational boundary/sign controls. This sufficient gate is conservative and cannot certify an indefinite candidate. Singular feasible certificates may require direct exact PSD verification. The final exact coefficient replay and PSD check remain mandatory for production acceptance.
+
+## Replay
+
+[Checker](../../tests/ym4_character_repair_margin.py); [expected receipt](EXPECTED-HARMONIC-REPAIR-MARGIN-20261217.hbp). Two independent local runs were byte-identical. Python standard library integer/rational research verification only, not native Rust proof-core integration. Hosted acceptance pending.
+
+Next: recover the completed second-sweep checkpoint, bind every resumed stage to source/configuration and parent checkpoint digests, then continue the reduced search with per-block margin monitoring. Compare the normalized-character metric against a true affine least-squares projection. Preserve original-anchor primal and dual lanes. Joint PSD, global C=11 and continuum mass gap OPEN.
