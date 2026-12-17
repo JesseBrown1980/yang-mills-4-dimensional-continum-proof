@@ -1,0 +1,3 @@
+CAPACITY|grid_controls=432|seven_block_controls=24|strict_boundary=PASS
+STOP|exact_controls=48|single_and_joint=PASS
+SCOPE|sufficient_compatible_residual_bounds_and_grid_share_only|production_PSD_OPEN

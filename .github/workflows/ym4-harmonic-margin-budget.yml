@@ -1,0 +1,25 @@
+name: YM4 harmonic adaptive margin budget
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'tests/ym4_anchor_*.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-MARGIN-BUDGET-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-margin-budget.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-margin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact stopping and adaptive share controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_margin_budget.py | tee margin.hbp
+          cmp margin.hbp docs/certificate-atlas/EXPECTED-HARMONIC-MARGIN-BUDGET-20261217.hbp
