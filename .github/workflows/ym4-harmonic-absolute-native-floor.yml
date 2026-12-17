@@ -35,6 +35,7 @@ jobs:
       - name: Strict Clippy and integer replay
         run: |
           set -euo pipefail
-          cargo +1.81.0 clippy --manifest-path tests/ym4_native_floor/Cargo.toml --all-targets -- -D warnings
-          cargo +1.81.0 run --quiet --release --manifest-path tests/ym4_native_floor/Cargo.toml | tee native.hbp
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings --crate-name ym4_native_floor tests/ym4_native_floor/src/main.rs -o "$RUNNER_TEMP/ym4-native-clippy"
+          rustc +1.81.0 --edition=2021 -D warnings -O --crate-name ym4_native_floor tests/ym4_native_floor/src/main.rs -o "$RUNNER_TEMP/ym4-native-floor"
+          "$RUNNER_TEMP/ym4-native-floor" | tee native.hbp
           cmp native.hbp docs/certificate-atlas/EXPECTED-HARMONIC-NATIVE-FLOOR-20261217.hbp
