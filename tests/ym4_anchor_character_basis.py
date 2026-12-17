@@ -35,7 +35,7 @@ def main():
         for i in range(D):
             r=defaultdict(int)
             for s in signs:
-                chi=(-1)**sum(a*(b<0) for a,b in zip(c,s))
+                chi=(-1 if sum(a*(b<0) for a,b in zip(c,s))%2 else 1)
                 for j,v in maps[s][i].items():inc(r,j,chi*v)
             r=reduce_row(dict(r),p)
             if r:p[min(r)]=r
@@ -44,8 +44,8 @@ def main():
                 acc=defaultdict(int)
                 for i,v in r.items():
                     for j,u in maps[g][i].items():inc(acc,j,v*u)
-                assert dict(acc)=={i:(-1)**c[axis]*v for i,v in r.items()};count+=1
-        rank=len(p);expected=sum((-1)**sum(a*(b<0) for a,b in zip(c,s))*sum(r.get(i,0) for i,r in enumerate(maps[s])) for s in signs)//16
+                assert dict(acc)=={i:(-1 if c[axis] else 1)*v for i,v in r.items()};count+=1
+        rank=len(p);expected=sum((-1 if sum(a*(b<0) for a,b in zip(c,s))%2 else 1)*sum(r.get(i,0) for i,r in enumerate(maps[s])) for s in signs)//16
         assert rank==expected
         ranks[c]=rank;z=sum(len(r) for r in p.values());nnz+=z;peak=max(peak,max(abs(v) for r in p.values() for v in r.values()))
         print('BASIS|character=%s|rank=%d|nonzeros=%d|generator_identities=%d|PASS'%(c,rank,z,4*rank),flush=True)

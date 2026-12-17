@@ -5,7 +5,7 @@ from ym4_harmonic_symmetry_census import action,pull,original,normalize_rows,row
 BITS=((0,0),(1,0),(1,1),(0,1))
 CHARS=tuple(product(range(2),repeat=2))
 K=lambda i,j:int(j>i)-int(j<i)
-def walsh(c,k):return (-1)**sum(a*b for a,b in zip(c,BITS[k]))
+def walsh(c,k):return (-1 if sum(a*b for a,b in zip(c,BITS[k]))%2 else 1)
 def main():
     Ks=[[[K((i-k)%4,(j-k)%4) for j in range(4)] for i in range(4)] for k in range(4)]
     Q=[[[sum(walsh(c,k)*Ks[k][i][j] for k in range(4)) for j in range(4)] for i in range(4)] for c in CHARS]
