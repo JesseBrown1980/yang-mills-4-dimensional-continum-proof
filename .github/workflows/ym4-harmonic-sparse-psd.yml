@@ -1,0 +1,30 @@
+name: YM4 harmonic sparse rational PSD factor controls
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'tests/ym4_anchor_*.py'
+      - 'tests/ym4_harmonic_symmetry_census.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'tests/ym4_circle_gram_lift.py'
+      - 'tests/ym4_harmonic_grid32_counter.py'
+      - 'tests/ym4_packed_stencil_replay.py'
+      - 'tests/ym4_harmonic_cover.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-SPARSE-PSD-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-sparse-psd.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-sparse-factor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify rational PSD factors at all 40 production block dimensions
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_sparse_psd.py | tee sparse-psd.hbp
+          cmp sparse-psd.hbp docs/certificate-atlas/EXPECTED-HARMONIC-SPARSE-PSD-20261217.hbp

@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 17 — Review 84 preconditioned normal solve and rational PSD factors (local)
+
+[Review 84](NOTE-HARMONIC-PRECONDITIONED-FACTOR-20261217.md). Controlled fourth-sweep ablation separates weighting and normal repair. Fifth sweep min -0.3995572057 and residual -0.0752629793; preconditioned best iteration removes 76.62% squared residual; exact negative residual witness. All 40 synthetic production-dimension sparse rational factors verified, 200 corrupted controls rejected. DR109 min -0.0046358940; alternative dual min -0.0114944449. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 83 weighted shared repair (local)
 
 [Review 83](NOTE-HARMONIC-WEIGHTED-20261217.md). 16 exact weighted allocation controls and 32 Rayleigh controls; new numerical sweep 4 minimum -0.4276150805 and common residual -0.0790863213; exact negative witnesses for prior and new stored residual blocks. Original DR108 min -0.0046805255; alternate dual min -0.011582815. No production joint PSD, C=11 or continuum closure.

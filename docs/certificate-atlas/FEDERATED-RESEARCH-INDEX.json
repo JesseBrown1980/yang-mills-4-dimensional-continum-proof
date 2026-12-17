@@ -3912,6 +3912,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-20261217.md",
       "status": "EXACT_16_WEIGHTED_CONTROLS_NEGATIVE_WITNESSES_NUMERICAL_SWEEP4_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SPARSE-RATIONAL-PSD-FACTORS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PRECONDITIONED-FACTOR-20261217.md",
+      "status": "EXACT_40_SYNTHETIC_PRODUCTION_DIMENSION_FACTORS_200_NEGATIVE_CONTROLS_SWEEP5_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
