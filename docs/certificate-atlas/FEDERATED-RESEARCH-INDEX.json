@@ -3876,6 +3876,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md",
       "status": "EXACT_MULTIPLICITY_LCM48_SCALE86016_SEVEN_CONTROLS_REDUCED_NUMERICAL_SWEEP_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:COUPLED-AFFINE-METRIC-CONTROLS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-METRIC-20261217.md",
+      "status": "EXACT_32_SYNTHETIC_COUPLED_NORMAL_SOLVES_PRODUCTION_PROJECTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — harmonic coupled affine metric controls (local)
+
+[Review 79](docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-METRIC-20261217.md). Review 79: 32 exact coupled two-direction affine least-squares controls in the production character geometry. Synthetic residuals completely repaired by integer normal equations; not a full production orthogonal projection or PSD certificate. Original-anchor DR reaches 106 sweeps with minimum affine eigenvalue -0.0047717833; accelerated dual two-step trial worse than prior DR result. Two reduced multi-sweep attempts interrupted by local execution limits, no new complete reduced sweep or checkpoint. Joint PSD, global C=11 and continuum obligations OPEN.
+
+
 ## December 17 — exact character inverse and joint Fourier repair (local)
 
 [Review 78](docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md). Review 78: exact full 4672D character inverse at scale 16, 99456 nonzeros, both 4672 matrix-product identities. Uniform-pair joint repair census LCM 48, shared scale 86016, seven exact sparse controls pass with repeated identical receipts. First full numerical reduced sweep processes 24 plane and 16 residual blocks, minimum eigenvalue improves from -3.7477236 to -0.9246970 in row-normalized character coordinates; residual still negative. Original-anchor DR 104 sweeps, minimum -0.0048660029; dual diagnostic unchanged to numerical precision. Production PSD, global C=11 and continuum obligations OPEN.
