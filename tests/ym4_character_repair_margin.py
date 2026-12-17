@@ -67,7 +67,7 @@ def main():
     checks=0
     for B in (w,w0):
         for den in (1,7,48,86016):
-            s=Fraction(1,den*den);t=B/den
+            s=Fraction(1,den*den);t=B*Fraction(1,den)
             assert gate(t+Fraction(1,den),s,B)
             assert not gate(t,s,B)
             assert not gate(t-Fraction(1,den),s,B)
