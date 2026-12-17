@@ -1,0 +1,2 @@
+NORMAL|masks=16|parities=2|adjoint_energy_checks=32|exact_line_minimizations=32|negative_controls=32|adjoint_entries=4184|normal_slots=10240|zero_entries_checked=4008|PASS
+SCOPE|raw_character_sparse_probes_only|full_projection_and_joint_PSD_OPEN
