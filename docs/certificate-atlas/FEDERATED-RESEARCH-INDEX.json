@@ -3810,6 +3810,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-DUAL-20261216.md",
       "status": "EXACT_SYNTHETIC_SEPARATOR_AND_PRODUCTION_TARGET_CONTROL_PRIMAL_DUAL_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:WEIGHTED-REFERENCE-FLOOR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.md",
+      "status": "EXACT_240_RECONSTRUCTIONS_WEIGHTED_REFERENCE_FLOOR_1_OVER_11748_JOINT_C11_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

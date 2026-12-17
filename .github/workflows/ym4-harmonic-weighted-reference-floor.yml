@@ -1,0 +1,28 @@
+name: YM4 harmonic weighted reference Gram floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_gram_weighted_floor.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'tests/ym4_circle_gram_lift.py'
+      - 'tests/ym4_harmonic_grid32_counter.py'
+      - 'tests/ym4_packed_stencil_replay.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-weighted-reference-floor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reconstruct and verify weighted integer reference floor
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_gram_weighted_floor.py | tee R73.hbp
+          cmp R73.hbp docs/certificate-atlas/EXPECTED-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.hbp
+          grep -Fx 'REFERENCE|constant_floor=1/1068|full_floor=1/11748|previous_full_den=142725|fold_unchanged=PASS' R73.hbp

@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — sharper harmonic reference Gram floor (local)
+
+[Review 73](docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.md). Review 73: exact weighted reconstruction Gram sharpens the common 2640D reference floor from 1/142725 to 1/11748 with unchanged Fourier fold. All 240 integer identities reconstructed and weighted row inequality checked; two local receipts identical. Original-scaling primal DR resumed to 80 sweeps, minimum affine eigenvalue -0.006518226; a separate four-sweep normalized dual search still indefinite despite negative target pairing. No production primal or dual certificate; global C=11 and continuum gap OPEN.
+
+
 ## December 16 — exact joint harmonic Gram dual controls (local)
 
 [Review 72](docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-DUAL-20261216.md). Review 72: exact sufficient dual separator test for the restricted joint Gram formulation; production-dimension synthetic strict separator passes, zero pairing and nonpositive adjoint controls reject, exact production-source pairing rejects the synthetic separator. Resumed numerical DR from hash-verified 48-sweep checkpoint to 64 total sweeps; affine minimum eigenvalue -0.00868074499, all seven blocks still indefinite. No production primal or dual certificate; global harmonic C=11 and continuum gap OPEN.

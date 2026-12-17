@@ -1,0 +1,4 @@
+RECONSTRUCT|rows=3770|rank=2388|identities=240|den=1259712|PASS
+WEIGHTED_GRAM|dimension=240|nonzero=14144|ordinary_bound=1883|weighted_bound=1068|PASS
+REFERENCE|constant_floor=1/1068|full_floor=1/11748|previous_full_den=142725|fold_unchanged=PASS
+SCOPE|reference_floor_only|joint_PSD_C11_OPEN
