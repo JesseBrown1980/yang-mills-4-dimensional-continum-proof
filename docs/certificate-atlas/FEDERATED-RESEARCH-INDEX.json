@@ -3906,6 +3906,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md",
       "status": "EXACT_SMALL_PSD_AND_TRACE_SHIFT_CONTROLS_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:WEIGHTED-SHARED-REPAIR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-20261217.md",
+      "status": "EXACT_16_WEIGHTED_CONTROLS_NEGATIVE_WITNESSES_NUMERICAL_SWEEP4_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

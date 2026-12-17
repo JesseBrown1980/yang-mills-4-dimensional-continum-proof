@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 83 weighted shared repair (local)
+
+[Review 83](docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-20261217.md). 16 exact weighted allocation controls and 32 Rayleigh controls; new numerical sweep 4 minimum -0.4276150805 and common residual -0.0790863213; exact negative witnesses for prior and new stored residual blocks. Original DR108 min -0.0046805255; alternate dual min -0.011582815. No production joint PSD, C=11 or continuum closure.
+
 ## December 17 — Review 82 exact normal operator, PSD and dual shift gates (local)
 
 [Review 82](docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md). 32 sparse exact normal-operator controls (4184 nonzeros and 4008 zeros); 136 small PSD/singular, 139 indefinite and 3 malformed controls; exact reference trace 5596184/243 and 32 dual-shift controls. Historical reduced sweeps reproduced; third reduced sweep minimum -0.5090594471, residual -0.2003036296; original-anchor DR 107 minimum -0.0047258227; alternative dual improved but not a separator. All numerical candidates indefinite. Joint PSD, global C=11 and continuum obligations OPEN.
