@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 82 exact normal operator, PSD and dual shift gates (local)
+
+[Review 82](docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md). 32 sparse exact normal-operator controls (4184 nonzeros and 4008 zeros); 136 small PSD/singular, 139 indefinite and 3 malformed controls; exact reference trace 5596184/243 and 32 dual-shift controls. Historical reduced sweeps reproduced; third reduced sweep minimum -0.5090594471, residual -0.2003036296; original-anchor DR 107 minimum -0.0047258227; alternative dual improved but not a separator. All numerical candidates indefinite. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — exact harmonic repair margin (local)
 
 [Repair-margin research control](docs/certificate-atlas/NOTE-HARMONIC-REPAIR-MARGIN-20261217.md). Exact full-basis inverse reconstruction (9344 row identities), raw inverse squared norm upper bound 3/4 and normalized bound 80, 6086448 attainable slots and 32 strict rational margin controls. Recovered Review 80 logs report two completed reduced sweeps; their stage arrays were not available for independent numerical replay. Joint PSD, global C=11 and continuum obligations OPEN.

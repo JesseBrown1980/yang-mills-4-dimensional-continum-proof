@@ -3894,6 +3894,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-REPAIR-MARGIN-20261217.md",
       "status": "EXACT_INVERSE_NORM_BOUNDS_9344_IDENTITIES_STRICT_MARGIN_GATE_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SPARSE-NORMAL-OPERATOR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md",
+      "status": "EXACT_32_MASK_PARITY_NORMAL_CONTROLS_4008_ZEROS_PRODUCTION_PROJECTION_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:INTEGER-PSD-DUAL-SHIFT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md",
+      "status": "EXACT_SMALL_PSD_AND_TRACE_SHIFT_CONTROLS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
