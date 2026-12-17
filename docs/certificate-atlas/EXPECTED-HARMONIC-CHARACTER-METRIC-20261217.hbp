@@ -1,0 +1,2 @@
+METRIC|masks=16|parities=2|exact_two_direction_solves=32|coupled=32|single_step_min_micro=200000|single_step_max_micro=333333|PASS
+SCOPE|synthetic_affine_subspace_controls_only|production_PSD_OPEN
