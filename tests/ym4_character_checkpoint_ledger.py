@@ -27,14 +27,14 @@ def names(sweeps):
 
 
 def ledger(root,sweeps):
-    return [(n,(root/n).stat().st_size,digest(root/n)) for n in names(sweeps)]
+    return [(n,(root.joinpath(n)).stat().st_size,digest(root.joinpath(n))) for n in names(sweeps)]
 
 
 def verify(root,sweeps,expected):
     assert [n for n,_,_ in expected]==names(sweeps)
     assert all(size>0 and len(h)==64 for _,size,h in expected)
     for n,size,h in expected:
-        p=root/n
+        p=root.joinpath(n)
         assert p.is_file() and p.stat().st_size==size
         assert digest(p)==h
 
@@ -49,13 +49,13 @@ def main():
     # Synthetic bytes use production checkpoint topology, not matrix data.
     with TemporaryDirectory() as d:
         root=Path(d);ns=names(2)
-        for n in ns:(root/n).write_bytes(n.encode('ascii'))
+        for n in ns:(root.joinpath(n)).write_bytes(n.encode('ascii'))
         expected=ledger(root,2);verify(root,2,expected)
         assert rejected(lambda:verify(root,2,expected[:-1]))
         print('LEDGER|sweeps=2|block_files=48|plane_files=12|complete_files=2|entries=62|PASS')
-        p=root/ns[0];old=p.read_bytes();p.write_bytes(b'X'+old[1:])
+        p=root.joinpath(ns[0]);old=p.read_bytes();p.write_bytes(b'X'+old[1:])
         assert rejected(lambda:verify(root,2,expected));p.write_bytes(old)
-        p=root/ns[-1];old=p.read_bytes();p.unlink()
+        p=root.joinpath(ns[-1]);old=p.read_bytes();p.unlink()
         assert rejected(lambda:verify(root,2,expected));p.write_bytes(old)
         verify(root,2,expected)
         print('CONTROL|truncated_ledger=REJECT|same_length_mutation=REJECT|missing_completion=REJECT|restored=PASS')
