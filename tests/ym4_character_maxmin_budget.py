@@ -12,12 +12,9 @@ def feasible(c,q):
 
 def least_cost(c,weights,q):
     assert len(c)==len(weights)==7 and feasible(c,q) and min(weights)>0
-    k=[0]*7
-    # Marginal cost of increasing k by one is w*(2*k+1).
-    for _ in range(q):
-        j=min((i for i in range(7) if k[i]<c[i]),key=lambda i:(weights[i]*(2*k[i]+1),i))
-        k[j]+=1
-    return k
+    # Import locally to keep the independent reference controls available.
+    from ym4_character_budget_threshold import allocate
+    return allocate(c,weights,q)[0]
 
 
 def solve(margins,imag,real,B,q,scale,lo,hi,weights):

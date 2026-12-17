@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 17 — Reviews 89–90 scalable whole-budget threshold (local)
+
+[Reviews 89–90](NOTE-HARMONIC-BUDGET-THRESHOLD-20261217.md). Exact marginal threshold selection replaces per-unit allocation; 256 matched tests, 3396 feasible exhaustive compositions, eight full max-min integrations through denominator 2^4096, 24 corrupted witnesses rejected. DR115 min -0.0043819692; alternative dual min -0.0112582625. Historical second reduced sweep partially reconstructed. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 88 whole-budget max-min allocation (local)
 
 [Review 88](NOTE-HARMONIC-MAXMIN-BUDGET-20261217.md). 48 exact matched grid optimizations, 18592 enumerated allocations, 48 next-grid rejections, least quadratic correction cost. DR113 min -0.0044632728; alternative dual min -0.0113046938. Historical reduced sweep one independently regenerated; no sweep six. Production joint PSD, global C=11 and continuum obligations OPEN.

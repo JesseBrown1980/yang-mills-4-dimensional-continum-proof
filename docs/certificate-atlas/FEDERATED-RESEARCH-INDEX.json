@@ -3948,6 +3948,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-MAXMIN-BUDGET-20261217.md",
       "status": "EXACT_48_GRID_MAXMIN_AND_COST_CONTROLS_REGENERATED_FIRST_SWEEP_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SCALABLE-BUDGET-THRESHOLD",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-BUDGET-THRESHOLD-20261217.md",
+      "status": "EXACT_THRESHOLD_AND_4096_BIT_GRID_INTEGRATION_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
