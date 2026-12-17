@@ -1,0 +1,33 @@
+name: YM4 harmonic character inverse and joint repair
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'tests/ym4_anchor_*.py'
+      - 'tests/ym4_harmonic_symmetry_census.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'tests/ym4_circle_gram_lift.py'
+      - 'tests/ym4_harmonic_grid32_counter.py'
+      - 'tests/ym4_packed_stencil_replay.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-CHARACTER-INVERSE-20261217.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-character-joint-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-joint-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify both integer inverse identities and joint Fourier repair
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_inverse.py R78-inverse.bin | tee R78-inverse.hbp
+          cmp R78-inverse.hbp docs/certificate-atlas/EXPECTED-HARMONIC-CHARACTER-INVERSE-20261217.hbp
+          echo '8c95d3e6e559b7d9ddc1210e1ee1c91e8d3ee21144dab98a6fc88ed3a1d562b5  R78-inverse.bin' | sha256sum -c -
+          python3 -B tests/ym4_character_joint_repair.py | tee R78-repair.hbp
+          cmp R78-repair.hbp docs/certificate-atlas/EXPECTED-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.hbp

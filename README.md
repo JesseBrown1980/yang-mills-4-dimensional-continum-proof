@@ -1,5 +1,10 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — exact character inverse and joint Fourier repair (local)
+
+[Review 78](docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md). Review 78: exact full 4672D character inverse at scale 16, 99456 nonzeros, both 4672 matrix-product identities. Uniform-pair joint repair census LCM 48, shared scale 86016, seven exact sparse controls pass with repeated identical receipts. First full numerical reduced sweep processes 24 plane and 16 residual blocks, minimum eigenvalue improves from -3.7477236 to -0.9246970 in row-normalized character coordinates; residual still negative. Original-anchor DR 104 sweeps, minimum -0.0048660029; dual diagnostic unchanged to numerical precision. Production PSD, global C=11 and continuum obligations OPEN.
+
+
 ## December 17 — harmonic character Fourier map and repair (local)
 
 [Review 77](docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md). Review 77: exact character Fourier map and adjoint, enlarged 405-offset geometry with 6086448 attainable ordered slots (4185648 outside original physical support). All 32 adjoint and 32 signed-equivariant right-inverse controls pass; repair scale 512. Separate local exhaustive bounded-int64 sparse replay of all 30 production forms verifies 699840000 coefficient slots including zeros; 3979672 nonzero targets, no mismatch. Original-anchor numerical DR reaches 96 sweeps, minimum affine eigenvalue -0.0052849715, all seven blocks indefinite. Reduced production optimizer, joint PSD and global C=11 OPEN.

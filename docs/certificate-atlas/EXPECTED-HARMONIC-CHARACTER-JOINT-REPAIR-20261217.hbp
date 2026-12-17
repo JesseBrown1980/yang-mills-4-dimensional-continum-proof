@@ -1,0 +1,9 @@
+MULTIPLICITY|census=1:921600,2:2220928,3:21632,4:1981440,6:32448,8:776544,12:16224,16:112928,24:2704|lcm=48|PASS
+REAL|blocks=7|target_entries=384|lift_entries_per_block=128|common_scale=86016|PASS
+SKEW|plane=01|four_masks=PASS|target_entries=704|lift_entries=896|scale=12288|PASS
+SKEW|plane=02|four_masks=PASS|target_entries=704|lift_entries=896|scale=12288|PASS
+SKEW|plane=03|four_masks=PASS|target_entries=704|lift_entries=896|scale=12288|PASS
+SKEW|plane=12|four_masks=PASS|target_entries=704|lift_entries=896|scale=12288|PASS
+SKEW|plane=13|four_masks=PASS|target_entries=704|lift_entries=896|scale=12288|PASS
+SKEW|plane=23|four_masks=PASS|target_entries=704|lift_entries=896|scale=12288|PASS
+SCOPE|uniform_joint_repair_controls_only|joint_PSD_OPEN
