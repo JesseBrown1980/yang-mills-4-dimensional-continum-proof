@@ -1,0 +1,23 @@
+name: YM4 harmonic scalable budget threshold
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-BUDGET-THRESHOLD-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-budget-threshold.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-threshold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact scalable allocation and max-min integration
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_budget_threshold.py | tee threshold.hbp
+          cmp threshold.hbp docs/certificate-atlas/EXPECTED-HARMONIC-BUDGET-THRESHOLD-20261217.hbp
