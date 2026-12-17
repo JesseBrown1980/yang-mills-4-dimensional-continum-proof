@@ -3852,6 +3852,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-ASSEMBLY-20261217.md",
       "status": "EXACT_1944_SOURCE_ROWS_3590960_CHARACTER_BLOCK_ENTRIES_60_DIRECT_CONTROLS_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CHARACTER-FOURIER-MAP",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md",
+      "status": "EXACT_405_OFFSETS_6086448_SLOTS_32_ADJOINT_32_REPAIR_CONTROLS_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CHARACTER-EXHAUSTIVE-FOLD",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md",
+      "status": "LOCAL_BOUNDED_INT64_30_FORMS_699840000_SLOTS_NO_MISMATCH_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

@@ -1,0 +1,2 @@
+RIGHT_INVERSE|masks=16|transpose_parities=2|checks=32|scale=512|target_entries=7296|lift_entries=10368|cached_coordinate_expansions=156|PASS
+SCOPE|signed_equivariant_affine_repair_only|no_PSD_claim

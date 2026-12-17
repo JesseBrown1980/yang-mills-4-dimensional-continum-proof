@@ -1,0 +1,4 @@
+GEOMETRY|lift=4672|physical=240|types=5|global_offsets=405|attainable_slots=6086448|physical_support_slots=1900800|off_support_slots=4185648|PASS
+SLOT_CENSUS|81:18496,108:28288,135:2704,144:8112|PASS
+ADJOINT|masks=16|symmetric_and_skew=32|corruption_controls=32|PASS
+SCOPE|factorized_map_and_adjoint_controls_only|production_PSD_OPEN
