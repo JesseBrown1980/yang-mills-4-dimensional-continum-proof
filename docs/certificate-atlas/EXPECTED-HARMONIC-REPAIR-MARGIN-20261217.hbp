@@ -1,0 +1,4 @@
+NORM|dimension=4672|inverse_identities=9344|raw_P_squared_upper=4368|raw_W_squared_upper=3/4|normalized_P_squared_upper=600/11|normalized_W_squared_upper=80|PASS
+SLOTS|attainable=6086448|ordered_pairs=21827584|min_multiplicity=1|max_multiplicity=24|PASS
+MARGIN|strict_rational_controls=32|boundary_rejected=PASS|negative_margin_rejected=PASS
+SCOPE|operator_bounds_and_sufficient_repair_margin_only|production_PSD_OPEN
