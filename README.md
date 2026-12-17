@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — exact harmonic repair margin (local)
+
+[Repair-margin research control](docs/certificate-atlas/NOTE-HARMONIC-REPAIR-MARGIN-20261217.md). Exact full-basis inverse reconstruction (9344 row identities), raw inverse squared norm upper bound 3/4 and normalized bound 80, 6086448 attainable slots and 32 strict rational margin controls. Recovered Review 80 logs report two completed reduced sweeps; their stage arrays were not available for independent numerical replay. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — harmonic coupled affine metric controls (local)
 
 [Review 79](docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-METRIC-20261217.md). Review 79: 32 exact coupled two-direction affine least-squares controls in the production character geometry. Synthetic residuals completely repaired by integer normal equations; not a full production orthogonal projection or PSD certificate. Original-anchor DR reaches 106 sweeps with minimum affine eigenvalue -0.0047717833; accelerated dual two-step trial worse than prior DR result. Two reduced multi-sweep attempts interrupted by local execution limits, no new complete reduced sweep or checkpoint. Joint PSD, global C=11 and continuum obligations OPEN.
