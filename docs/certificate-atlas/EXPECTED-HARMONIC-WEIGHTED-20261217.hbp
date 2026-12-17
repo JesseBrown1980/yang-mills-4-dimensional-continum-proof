@@ -1,0 +1,3 @@
+WEIGHTED|masks=16|fold_slots=2861|share_den=84|plane_num=13|residual_num=6|weighted_stationarity=16|PASS
+RAYLEIGH|exact_bound_controls=32|PASS
+SCOPE|weighted_sparse_controls_and_optional_negative_witness|joint_PSD_OPEN
