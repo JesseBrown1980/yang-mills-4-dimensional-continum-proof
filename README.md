@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 91 independent whole-budget certificate (local)
+
+[Review 91](docs/certificate-atlas/NOTE-HARMONIC-BUDGET-CERTIFICATE-20261217.md). Independent capacity, next-margin and marginal-cost boundary verification; 57 counted feasible certificates, 343 corruptions rejected, eight large grids through denominator 2^4096. DR116 min -0.0043440649; alternative dual min -0.0112418158. Historical second reduced replay now three planes and 15 cone blocks. Production joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 17 — Reviews 89–90 scalable whole-budget threshold (local)
 
 [Reviews 89–90](docs/certificate-atlas/NOTE-HARMONIC-BUDGET-THRESHOLD-20261217.md). Exact marginal threshold selection replaces per-unit allocation; 256 matched tests, 3396 feasible exhaustive compositions, eight full max-min integrations through denominator 2^4096, 24 corrupted witnesses rejected. DR115 min -0.0043819692; alternative dual min -0.0112582625. Historical second reduced sweep partially reconstructed. Joint PSD, global C=11 and continuum obligations OPEN.
