@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 17 — Review 92 exact factor-residual spectral floor (local)
+
+[Review 92](docs/certificate-atlas/NOTE-HARMONIC-FACTOR-FLOOR-20261217.md). 24 shifted-factor controls, 45 perturbations, three invalid rejections; local exact lower floors for all 16 actual regenerated sweep-two residual blocks, exact negative upper witness. Recovered second sweep min -0.6275056793, residual -0.1930803601; DR117 min -0.0043068910; alternative dual min -0.0112295005. No production joint PSD, C=11 or continuum closure.
+
 ## December 17 — Review 91 independent whole-budget certificate (local)
 
 [Review 91](docs/certificate-atlas/NOTE-HARMONIC-BUDGET-CERTIFICATE-20261217.md). Independent capacity, next-margin and marginal-cost boundary verification; 57 counted feasible certificates, 343 corruptions rejected, eight large grids through denominator 2^4096. DR116 min -0.0043440649; alternative dual min -0.0112418158. Historical second reduced replay now three planes and 15 cone blocks. Production joint PSD, global C=11 and continuum obligations OPEN.
