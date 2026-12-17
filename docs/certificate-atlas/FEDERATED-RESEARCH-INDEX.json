@@ -3954,6 +3954,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-BUDGET-THRESHOLD-20261217.md",
       "status": "EXACT_THRESHOLD_AND_4096_BIT_GRID_INTEGRATION_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:INDEPENDENT-BUDGET-CERTIFICATE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-BUDGET-CERTIFICATE-20261217.md",
+      "status": "EXACT_57_GRID_CERTIFICATES_343_REJECTIONS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
