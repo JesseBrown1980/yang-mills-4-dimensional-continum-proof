@@ -3864,6 +3864,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md",
       "status": "LOCAL_BOUNDED_INT64_30_FORMS_699840000_SLOTS_NO_MISMATCH_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:FULL-CHARACTER-INVERSE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md",
+      "status": "EXACT_4672_LEFT_4672_RIGHT_INTEGER_INVERSE_SCALE16_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:UNIFORM-JOINT-REPAIR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md",
+      "status": "EXACT_MULTIPLICITY_LCM48_SCALE86016_SEVEN_CONTROLS_REDUCED_NUMERICAL_SWEEP_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
