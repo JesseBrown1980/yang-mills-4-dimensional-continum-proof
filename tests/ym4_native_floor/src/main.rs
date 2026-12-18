@@ -105,6 +105,7 @@ fn main() {
     full[0] ^= 1;
     assert_eq!(replay_bytes(&full),None);
     println!("NATIVE_FULL|synthetic_dimension=266|malformed=3|PASS");
+
     // Exact binary64 bit encodings of +1, -1, minimum subnormal and infinity.
     assert_eq!(trunc40(0x3ff0_0000_0000_0000), Some(1i128 << 40));
     assert_eq!(trunc40(0xbff0_0000_0000_0000), Some(-(1i128 << 40)));
