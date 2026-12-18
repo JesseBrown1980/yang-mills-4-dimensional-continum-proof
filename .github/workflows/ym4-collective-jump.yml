@@ -1,0 +1,19 @@
+name: YM4 collective jump
+on:
+  push:
+    branches: [review105-collective-jump]
+  pull_request:
+    paths:
+      - 'tests/ym4_collective_jump*'
+      - '.github/workflows/ym4-collective-jump.yml'
+jobs:
+  exact-projector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tests/ym4_collective_jump_reference.py
+      - run: python tests/ym4_collective_jump_character.py
