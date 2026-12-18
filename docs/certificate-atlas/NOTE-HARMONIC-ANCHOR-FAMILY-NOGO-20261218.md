@@ -20,7 +20,7 @@ Suppose Hermitian Y_1, …, Y_6 satisfy Y_p ⪰ M_{p,r}(k_q) and Y_p ⪰ −M_{p
 **What follows.**
 - Review 75 states the reduced 40-block system as "Y_p ≥ ±M_{p,k} for every k and sum Y_p ≤ 11H". Any certificate of that system, with any support, optimizer or step rule, gives such matrices at k_q. **So the reduced all-anchor system cannot certify C = 11.**
 - The negative deficits that Reviews 95–104 recorded for the reduced system are consistent with this: no feasible point exists at 11.
-- The measured best value at k_q is about 11.0056 (compressed interior-point primal–dual). The family's value at k_q therefore lies between 11.00543 (proved) and about 11.0056 (measured). Other momenta can only raise the requirement.
+- The best measured primal, an approximately feasible family from compressed splitting, is about 11.0065. The family's value at k_q therefore lies between 11.00543 (proved) and about 11.0065 (measured). The interior-point value 11.005563 is on the dual side: it is the unrounded value of the certificate checked here, not an upper bound. Other momenta can only raise the requirement.
 
 **What it does not say.**
 - It does not refute C_h ≤ 11 itself.
