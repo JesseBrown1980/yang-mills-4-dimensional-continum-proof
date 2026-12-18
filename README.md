@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 18 — Review 100 genuine seventh sweep and exact jump-line upper bound (local)
+
+[Review 100](docs/certificate-atlas/NOTE-HARMONIC-JUMP-LINE-20261218.md). DR124 min -0.0040655295, new best alternate dual -0.0092000490 (no separator). Genuine reduced sweep seven min -0.3530474595, residual -0.0670714450. Sweep-five-to-six secant t=4 min -0.3090032930, all three guards improved. Exact dyadic Rayleigh line envelope certifies negativity throughout t in [1,4], not SDP infeasibility. Two absolute sweep-six map errors bounded; 64 exact interior controls and actual scalar fixture. Joint PSD, global C=11 and continuum obligations OPEN; hosted acceptance pending.
+
 ## December 18 — Review 99 genuine sixth sweep and independent plane weights (local)
 
 [Review 99](docs/certificate-atlas/NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md). DR123 min -0.0040980616; alternate dual min -0.0093024653, new best numerical dual but no separator. Genuine reduced sweep six min -0.3744285375, residual -0.0711647115. Guarded multidirectional candidate min -0.0039822839. Exact finite-table DP selects (1,2,3,1,2,3)/12, 48 matched tests and 141 actual rounded table compositions. Both new reduced candidates have 40 local rational spectral lower floors and negative upper witnesses. Joint PSD, global C=11 and continuum obligations OPEN; hosted controls pending.
