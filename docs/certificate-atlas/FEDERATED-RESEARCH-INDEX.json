@@ -3998,6 +3998,12 @@
       "target": "YM4-27S"
     },
     {
+      "id": "HARMONIC:PROJECTED-SPECTRAL-FIXED-SUM",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PROJECTED-SPECTRAL-20261218.md",
+      "status": "LOCAL_SWEEP8_FIXED_SUM_OBSTRUCTION_FULL_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
       "id": "HARMONIC:GUARDED-COMMON-RESIDUAL-REDISTRIBUTION",
       "source": "docs/certificate-atlas/NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md",
       "status": "EXACT_96_EMBEDDINGS_NUMERICAL_THREE_GUARD_IMPROVEMENT_PRODUCTION_PSD_OPEN",
