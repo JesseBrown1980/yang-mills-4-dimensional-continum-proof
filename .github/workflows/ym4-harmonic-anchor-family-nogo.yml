@@ -1,0 +1,25 @@
+name: YM4 harmonic all-anchor family no-go (integer dual certificate, C = 11 unreachable)
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_anchor_family_nogo.py'
+      - 'docs/certificate-atlas/HARMONIC-ANCHOR-FAMILY-NOGO-CERTIFICATE-20261218.txt.gz'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.hbp'
+      - '.github/workflows/ym4-harmonic-anchor-family-nogo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  family-nogo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the symbols from VOL14-C and verify the dual certificate in integers
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/ym4_anchor_family_nogo.py | tee family-nogo.hbp
+          cmp family-nogo.hbp docs/certificate-atlas/EXPECTED-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.hbp
+          grep -Fx 'VERDICT|PASS|all_anchor_family_needs_t>11_at_k_q' family-nogo.hbp

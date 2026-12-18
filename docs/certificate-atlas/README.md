@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 18 — Claude review 56: the all-anchor family cannot certify C = 11 (local)
+
+[Claude review 56](NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md). Integer-only dual certificate at review 53's rational momentum: any Y_p >= ±M_{p,r} for all four anchors with sum Y_p <= t H needs t >= 11.0054250145 > 11, so the reduced 40-block (all-anchor) system cannot certify C = 11 with any support or solver. Pure-Python verifier rebuilds every symbol from VOL14-C (no float, no matrix library), 683 KB low-rank certificate, tamper controls rejected. Original-anchor system, C_h <= 11 and continuum obligations OPEN; hosted run pending.
+
 ## December 18 — Review 99 genuine sixth sweep and independent plane weights (local)
 
 [Review 99](NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md). DR123 min -0.0040980616; alternate dual min -0.0093024653, new best numerical dual but no separator. Genuine reduced sweep six min -0.3744285375, residual -0.0711647115. Guarded multidirectional candidate min -0.0039822839. Exact finite-table DP selects (1,2,3,1,2,3)/12, 48 matched tests and 141 actual rounded table compositions. Both new reduced candidates have 40 local rational spectral lower floors and negative upper witnesses. Joint PSD, global C=11 and continuum obligations OPEN; hosted controls pending.
