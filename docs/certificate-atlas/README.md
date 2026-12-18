@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 18 — Review 99 genuine sixth sweep and independent plane weights (local)
+
+[Review 99](NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md). DR123 min -0.0040980616; alternate dual min -0.0093024653, new best numerical dual but no separator. Genuine reduced sweep six min -0.3744285375, residual -0.0711647115. Guarded multidirectional candidate min -0.0039822839. Exact finite-table DP selects (1,2,3,1,2,3)/12, 48 matched tests and 141 actual rounded table compositions. Both new reduced candidates have 40 local rational spectral lower floors and negative upper witnesses. Joint PSD, global C=11 and continuum obligations OPEN; hosted controls pending.
+
 ## December 18 — Reviews 96–98 guarded collective jumps (local)
 
 [Reviews 96–98](NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md). Reconcile previous jump evidence with accepted PR285, correct integer decoder, verify exact 96 group-to-plane embeddings. Original guarded affine blend min -0.0039746173 with nonincreasing aggregate negativity and improved residual versus DR122; reduced guarded redistribution min -0.3819189395 with residual unchanged and aggregate negativity decreased. Alternate dual min -0.0106029296. No new reduced sweep or production PSD; hosted acceptance pending.
