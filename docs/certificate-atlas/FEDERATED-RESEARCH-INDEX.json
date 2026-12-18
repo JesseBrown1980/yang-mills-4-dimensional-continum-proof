@@ -3972,6 +3972,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-HERMITIAN-FLOOR-20261217.md",
       "status": "EXACT_PORTABLE_HERMITIAN_CONTROLS_LOCAL_40_STORED_BLOCK_FLOORS_NEGATIVE_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ABSOLUTE-ALL-ANCHOR-ERROR-BOUND",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ABSOLUTE-NATIVE-FLOOR-20261217.md",
+      "status": "LOCAL_25_ABSOLUTE_FOURIER_BOUNDS_ACTUAL_MARGIN_NEGATIVE_NATIVE_CONTROL_PENDING_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
