@@ -1,0 +1,21 @@
+name: YM4 original-anchor plane locality on 16 and 256 momenta
+on:
+  push:
+    branches: ['research/plane-locality-review59-20261218']
+  pull_request:
+    paths:
+      - 'docs/certificate-atlas/plane-locality-20261218/**'
+      - '.github/workflows/ym4-plane-locality-review59.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integer-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reconstruct VOL14-C and match all four lower and three upper receipts
+        run: sh docs/certificate-atlas/plane-locality-20261218/replay.sh

@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 18 — Original-anchor plane locality on 16 and 256 momenta
+
+[Review 59 addendum and integer replay](plane-locality-20261218/README.md). The same plane matrix is reused whenever its two momenta agree. On 16 points the optimum satisfies **10.621082 < C ≤ 10.625**. On 256 points it satisfies **10.751733 < C ≤ 10.76**. Thus C = 11 works on both grids. Requiring four simultaneous anchors is a separate problem. The all-momentum bound and continuum obligations remain open.
+
 ## December 18 — Review 99 genuine sixth sweep and independent plane weights (local)
 
 [Review 99](NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md). DR123 min -0.0040980616; alternate dual min -0.0093024653, new best numerical dual but no separator. Genuine reduced sweep six min -0.3744285375, residual -0.0711647115. Guarded multidirectional candidate min -0.0039822839. Exact finite-table DP selects (1,2,3,1,2,3)/12, 48 matched tests and 141 actual rounded table compositions. Both new reduced candidates have 40 local rational spectral lower floors and negative upper witnesses. Joint PSD, global C=11 and continuum obligations OPEN; hosted controls pending.

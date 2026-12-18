@@ -1,0 +1,8 @@
+CONTROLS|packed_decoder=PASS|gram_rows=PASS|positive_definite_accepts_identity=PASS|rejects_negative_pivot=PASS|rejects_singular_pair=PASS
+PLANE|01|both_sign_checks=8|PASS
+PLANE|02|both_sign_checks=8|PASS
+PLANE|03|both_sign_checks=8|PASS
+PLANE|12|both_sign_checks=8|PASS
+PLANE|13|both_sign_checks=8|PASS
+PLANE|23|both_sign_checks=8|PASS
+UPPER|sha256=89a0a8bc282831e9fd074c5655eae485dffdf5727b876ad10f189fd6ed373072|grid=16|plane_matrices=24|sign_tests=48|budget_tests=16|C=85/8|PASS
