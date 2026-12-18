@@ -3978,6 +3978,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ABSOLUTE-NATIVE-FLOOR-20261217.md",
       "status": "LOCAL_25_ABSOLUTE_FOURIER_BOUNDS_ACTUAL_MARGIN_NEGATIVE_NATIVE_CONTROL_PENDING_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SPLIT-FOLD-PRECISION-AND-FULL-BLOCK-REPLAY",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-SPLIT-FOLD-20261218.md",
+      "status": "EXACT_SPLIT_CONTROLS_LOCAL_40_FLOORS_7_BASE_MAPS_FULL_BLOCK_NATIVE_PENDING_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

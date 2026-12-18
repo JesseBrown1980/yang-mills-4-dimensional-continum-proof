@@ -6,6 +6,7 @@ on:
       - 'tests/ym4_native_floor/**'
       - 'docs/certificate-atlas/EXPECTED-HARMONIC-ABSOLUTE-BOUNDS-20261217.hbp'
       - 'docs/certificate-atlas/EXPECTED-HARMONIC-NATIVE-FLOOR-20261217.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-SPLIT-FOLD-20261218.hbp'
       - '.github/workflows/ym4-harmonic-absolute-native-floor.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +24,11 @@ jobs:
           set -euo pipefail
           python3 -B tests/ym4_character_absolute_bounds.py | tee absolute.hbp
           cmp absolute.hbp docs/certificate-atlas/EXPECTED-HARMONIC-ABSOLUTE-BOUNDS-20261217.hbp
+      - name: Replay exact signed split-fold controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_split_fold.py | tee split.hbp
+          cmp split.hbp docs/certificate-atlas/EXPECTED-HARMONIC-SPLIT-FOLD-20261218.hbp
   native-rust-floor:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

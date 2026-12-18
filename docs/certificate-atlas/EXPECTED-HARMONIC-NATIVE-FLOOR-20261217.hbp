@@ -1,2 +1,3 @@
+NATIVE_FULL|synthetic_dimension=266|malformed=3|PASS
 NATIVE_FLOOR|bit_controls=4|synthetic=8|malformed_or_overflow=3|actual_principal_submatrix=1|PASS
 SCOPE|native_integer_arithmetic_controls_only|full_production_PSD_OPEN
