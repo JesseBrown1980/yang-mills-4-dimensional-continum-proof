@@ -7,6 +7,7 @@ on:
       - 'docs/certificate-atlas/EXPECTED-HARMONIC-ABSOLUTE-BOUNDS-20261217.hbp'
       - 'docs/certificate-atlas/EXPECTED-HARMONIC-NATIVE-FLOOR-20261217.hbp'
       - 'docs/certificate-atlas/EXPECTED-HARMONIC-SPLIT-FOLD-20261218.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-TRIANGULAR-FLOOR-20261218.hbp'
       - '.github/workflows/ym4-harmonic-absolute-native-floor.yml'
   workflow_dispatch:
 permissions:
@@ -29,6 +30,11 @@ jobs:
           set -euo pipefail
           python3 -B tests/ym4_character_split_fold.py | tee split.hbp
           cmp split.hbp docs/certificate-atlas/EXPECTED-HARMONIC-SPLIT-FOLD-20261218.hbp
+      - name: Replay exact triangular Hermitian row bounds
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_triangular_floor.py | tee triangular.hbp
+          cmp triangular.hbp docs/certificate-atlas/EXPECTED-HARMONIC-TRIANGULAR-FLOOR-20261218.hbp
   native-rust-floor:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -1,0 +1,2 @@
+JUMP_REDISTRIBUTION|residual_groups=16|plane_blocks=24|embeddings=96|fold_slots=14336|PASS
+SCOPE|exact_linear_budget_preservation_only|production_PSD_OPEN

@@ -1,6 +1,5 @@
 """Integer-only row bound replay: reference full rows and one-pair accumulation."""
 from pathlib import Path
-from struct import unpack_from
 import sys
 
 
@@ -51,8 +50,8 @@ def controls():
 
 
 def actual(path):
-    b=Path(path).read_bytes();assert b[:8]==b'YM4FLR95';n=unpack_from('<Q',b,8)[0];assert 0<n<=1272 and len(b)==32+32*n*n
-    ar=[unpack_from('<'+str(n*n)+t,b,16+8*n*n*i) for i,t in enumerate('QQqq')]
+    b=Path(path).read_bytes();assert b[:8]==b'YM4FLR95';n=int.from_bytes(b[8:16],'little');assert 0<n<=1272 and len(b)==32+32*n*n
+    ar=[[int.from_bytes(b[16+8*(i*n*n+j):24+8*(i*n*n+j)],'little',signed=i>=2) for j in range(n*n)] for i in range(4)]
     want=int.from_bytes(b[-16:],'little',signed=True)
     a,f=bound(n,*ar,False);v,h=bound(n,*ar,True);assert a==v==want
     print('ACTUAL_PAIR_FLOOR|n=%d|numerator=%d|full_terms=%d|pair_terms=%d|PASS'%(n,v,f,h))
