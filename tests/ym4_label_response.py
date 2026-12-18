@@ -1,6 +1,5 @@
 """Exact replay of character responses. Quotients are inputs from the local matrix audit."""
 from collections import defaultdict
-from fractions import Fraction as F
 from pathlib import Path
 from math import isqrt
 import json
@@ -49,22 +48,24 @@ def check(data):
         assert len(z)==m and max(map(abs,z))<=10**9
         assert len(set(rows))==len(set(cols))==len(U)==len(rows)==len(cols)==d
         assert min(rows+cols)>=0 and max(rows)<16 and max(cols)<m
+        common=1<<64
+        for g in rows:common*=den[g]
         for i,weights in enumerate(U):
             assert len(weights)==d
             error=0
             for j,c in enumerate(cols):
-                lo=hi=F(-int(i==j))
+                lo=hi=-common*int(i==j)
                 for g,v in zip(rows,weights):
-                    a,b=A[c][g];k=F(v,den[g]<<64)
+                    a,b=A[c][g];k=v*(common//(den[g]<<64))
                     lo+=min(k*a,k*b);hi+=max(k*a,k*b)
                 error+=max(abs(lo),abs(hi))
-            assert error<1
-        gain=[F(sum(q*A[k][g][int(q<0)] for k,q in enumerate(z)),10**9*den[g]) for g in range(16)]
+            assert error<common
+        gain=[sum(q*A[k][g][int(q<0)] for k,q in enumerate(z)) for g in range(16)]
         if m>=9:assert min(gain)>0
         if m==81:
             assert len(data['base'])==16
-            for q,h in zip(data['base'],gain):
-                assert F(*q)<0<F(*q)+2*h
+            for g,((n,dn),h) in enumerate(zip(data['base'],gain)):
+                assert dn>0 and n<0 and n*10**9*den[g]+2*h*dn>0
         print('LABELS',m,'RANK',d,'POSITIVE_GAINS',sum(q>0 for q in gain))
     print('EXACT_FOLDED_PAIRS 81 | FULL_PSD OPEN')
 if __name__=='__main__':
