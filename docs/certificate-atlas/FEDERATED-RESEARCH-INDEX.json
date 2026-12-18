@@ -3984,6 +3984,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-SPLIT-FOLD-20261218.md",
       "status": "EXACT_SPLIT_CONTROLS_LOCAL_40_FLOORS_7_BASE_MAPS_FULL_BLOCK_NATIVE_PENDING_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GUARDED-AFFINE-MATRIX-JUMP",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-MATRIX-JUMP-20261218.md",
+      "status": "NUMERICAL_JUMP_IMPROVES_WORST_EIGENVALUE_TRADEOFFS_RETAINED_EXACT_PAIR_REFERENCE_LOCAL_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

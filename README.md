@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 18 — Reviews 96–97 guarded matrix jump (local)
+
+[Reviews 96–97](docs/certificate-atlas/NOTE-HARMONIC-MATRIX-JUMP-20261218.md). DR122 ordinary -0.0041312198, best short secant k=12 -0.0039207454 (aggregate negativity worsens); reduced sweep five recovered, guarded reduced jump k=4 -0.3476841526 (residual worsens). All 40 fourth-sweep floors and remaining 18 third-sweep anchors locally computed. Exact pair reference 32 matched controls and actual R4 integer replay; native pair optimization pending. Ordinary and jumped restarts preserved separately. Joint PSD, global C=11 and continuum obligations OPEN.
+
 ## December 18 — Review 95 split-fold precision and full-block replay (local)
 
 [Review 95](docs/certificate-atlas/NOTE-HARMONIC-SPLIT-FOLD-20261218.md). Exact split-fold controls, matched real-error upper bound 256 times tighter, all 40 recovered third-sweep spectral floors and seven base Fourier bounds; sufficient margin -0.509288. Actual 266-dimensional residual integer witness exported for native full-block replay (hosted synthetic pending). DR120 min -0.0041995063; alternate dual min -0.0112079872. Historical fourth sweep recovered and split checkpoint verified. Joint PSD, C=11 and continuum obligations OPEN.
