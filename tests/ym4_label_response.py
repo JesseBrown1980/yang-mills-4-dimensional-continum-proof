@@ -1,0 +1,72 @@
+"""Exact replay of character responses. Quotients are inputs from the local matrix audit."""
+from collections import defaultdict
+from fractions import Fraction as F
+from pathlib import Path
+from math import isqrt
+import json
+from ym4_anchor_character_assembly import make_basis, expand
+
+def check(data):
+    keys,_,maps,signs,chars,piv=make_basis()
+    P=[r for p in piv for _,r in sorted(p.items())]
+    nx=[sum(t*t for t in a.values()) for a in P]
+    scale=1<<96
+    roots=[isqrt(n*scale*scale) for n in nx]
+    X=data['vectors']
+    assert len(X)==len(piv)==16
+    norms=[sum(t*t for t in x) for x in X]
+    assert min(norms)>0 and all(len(x)==len(p) for x,p in zip(X,piv))
+    cache={}
+    def column(i):
+        if i in cache:return cache[i]
+        assert 0<=i<len(keys)
+        blocks=expand({i:1},maps,signs,chars,piv)
+        co=defaultdict(int);out=[];start=0
+        for g,lane in enumerate(blocks):
+            row=defaultdict(int);m=e=0
+            for j,v in lane.items():
+                a=v*X[g][j]
+                m+=a*roots[start+j];e+=abs(a)
+                for k,w in P[start+j].items():row[k]+=v*w
+            start+=len(piv[g])
+            out.append((max(0,abs(m)-e)**2,(abs(m)+e)**2))
+            rr=[(keys[k],v) for k,v in row.items() if v]
+            for (x,u),a in rr:
+                for (y,v),b in rr:
+                    co[u,v,tuple(t-s for s,t in zip(x,y))]+=a*b
+        cache[i]=({k:v for k,v in co.items() if v},out)
+        return cache[i]
+    A=[]
+    assert len(data['pairs'])==81
+    for a,b in data['pairs']:
+        ca,x=column(a);cb,y=column(b)
+        assert ca==cb and a!=b
+        A.append([(l-t,h-s) for (l,h),(s,t) in zip(x,y)])
+    den=[256*scale**2*n for n in norms]
+    for m in (3,9,27,81):
+        ticket=data[str(m)];d=min(m,16)
+        rows,cols,U,z=[ticket[k] for k in ('rows','cols','U','z')]
+        assert len(z)==m and max(map(abs,z))<=10**9
+        assert len(set(rows))==len(set(cols))==len(U)==len(rows)==len(cols)==d
+        assert min(rows+cols)>=0 and max(rows)<16 and max(cols)<m
+        for i,weights in enumerate(U):
+            assert len(weights)==d
+            error=0
+            for j,c in enumerate(cols):
+                lo=hi=F(-int(i==j))
+                for g,v in zip(rows,weights):
+                    a,b=A[c][g];k=F(v,den[g]<<64)
+                    lo+=min(k*a,k*b);hi+=max(k*a,k*b)
+                error+=max(abs(lo),abs(hi))
+            assert error<1
+        gain=[F(sum(q*A[k][g][int(q<0)] for k,q in enumerate(z)),10**9*den[g]) for g in range(16)]
+        if m>=9:assert min(gain)>0
+        if m==81:
+            assert len(data['base'])==16
+            for q,h in zip(data['base'],gain):
+                assert F(*q)<0<F(*q)+2*h
+        print('LABELS',m,'RANK',d,'POSITIVE_GAINS',sum(q>0 for q in gain))
+    print('EXACT_FOLDED_PAIRS 81 | FULL_PSD OPEN')
+if __name__=='__main__':
+    assert __debug__
+    check(json.loads(Path(__file__).with_suffix('.json').read_text()))

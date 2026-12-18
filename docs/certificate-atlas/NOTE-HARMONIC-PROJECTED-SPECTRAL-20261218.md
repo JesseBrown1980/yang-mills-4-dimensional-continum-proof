@@ -37,3 +37,5 @@ Thus the worst eigenvalue stays below −0.03317645 under any redistribution pre
 The separate original-anchor DR125 minimum was −0.0040336133. The dual minimum reached −0.0089619288 with positive shifted pairing 22.65949. Production joint positivity, the global coefficient-11 inequality and continuum obligations remain open.
 
 The unit-step trial worsened the full minimum to −0.1438100 and aggregate negativity to 10.42834. It was rejected.
+
+[Review 103](NOTE-HARMONIC-LABEL-RESPONSE-20261218.md) checks the rank of Fourier-preserving directions and compares fixed witnesses with the full matrix spectrum.
