@@ -3990,6 +3990,18 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-MATRIX-JUMP-20261218.md",
       "status": "NUMERICAL_SEVEN_AND_FORTY_BLOCK_JUMPS_IMPROVED_ALL_ANCHOR_BOUNDS_TRIANGULAR_CONTROLS_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GUARDED-AFFINE-MATRIX-JUMP",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md",
+      "status": "NUMERICAL_JUMP_AND_EXACT_PAIR_REFERENCE_CORRECTED_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GUARDED-COMMON-RESIDUAL-REDISTRIBUTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md",
+      "status": "EXACT_96_EMBEDDINGS_NUMERICAL_THREE_GUARD_IMPROVEMENT_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",

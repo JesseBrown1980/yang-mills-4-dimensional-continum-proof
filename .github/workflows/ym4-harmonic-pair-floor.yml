@@ -1,0 +1,29 @@
+name: YM4 harmonic pair floor reference
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-PAIR-FLOOR-20261218.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-JUMP-REDISTRIBUTION-20261218.hbp'
+      - '.github/workflows/ym4-harmonic-pair-floor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-pair-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact pair-once floor equivalence
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_pair_floor.py | tee pair.hbp
+          cmp pair.hbp docs/certificate-atlas/EXPECTED-HARMONIC-PAIR-FLOOR-20261218.hbp
+      - name: Verify exact affine redistribution embeddings
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_jump_redistribution.py | tee redistribution.hbp
+          cmp redistribution.hbp docs/certificate-atlas/EXPECTED-HARMONIC-JUMP-REDISTRIBUTION-20261218.hbp

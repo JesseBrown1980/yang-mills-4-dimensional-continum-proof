@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 18 — Reviews 96–98 guarded collective jumps (local)
+
+[Reviews 96–98](NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md). Reconcile previous jump evidence with accepted PR285, correct integer decoder, verify exact 96 group-to-plane embeddings. Original guarded affine blend min -0.0039746173 with nonincreasing aggregate negativity and improved residual versus DR122; reduced guarded redistribution min -0.3819189395 with residual unchanged and aggregate negativity decreased. Alternate dual min -0.0106029296. No new reduced sweep or production PSD; hosted acceptance pending.
+
 ## December 18 — Review 96 collective matrix jumps and exact triangular floors (local)
 
 [Review 96](NOTE-HARMONIC-MATRIX-JUMP-20261218.md). Original secant jump best sampled worst min -0.0039754087 (4.55% improvement); reduced 40-block jump -0.3594590275 (10.04% improvement), residual worsens. All 25 third-sweep absolute Fourier bounds, 40 fourth-sweep spectral floors, tighter exact row modulus. Historical fifth sweep restored. Native triangular controls pending. Joint PSD, global C=11 and continuum obligations OPEN.
