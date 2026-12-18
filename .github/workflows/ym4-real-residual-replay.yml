@@ -1,0 +1,37 @@
+name: YM4 real residual factor replay
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_native_floor/**'
+      - '.github/workflows/ym4-real-residual-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-rust-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.81.0 --profile minimal --component clippy
+      - name: Strict Clippy and integer replay
+        run: |
+          set -euo pipefail
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings --crate-name ym4_native_floor tests/ym4_native_floor/src/main.rs -o "$RUNNER_TEMP/ym4-native-clippy"
+          rustc +1.81.0 --edition=2021 -D warnings -O --crate-name ym4_native_floor tests/ym4_native_floor/src/main.rs -o "$RUNNER_TEMP/ym4-native-floor"
+          "$RUNNER_TEMP/ym4-native-floor" | tee native.hbp
+          cmp native.hbp docs/certificate-atlas/EXPECTED-HARMONIC-NATIVE-FLOOR-20261217.hbp
+
+      - name: Check two complete Review 101 residual factors
+        run: |
+          set -euo pipefail
+          for key in R0 R8; do
+            xz -dc "tests/ym4_native_floor/fixtures/$key.bin.xz" > "$key.bin"
+          done
+          echo '050dd9abd70d3ad2ed8f36dcfb43ae851f72a2bb1767d5274d86b69bc392c085  R0.bin' | sha256sum -c -
+          echo '3a2aee4a629669590da1aac80c74d246f497b2ad1c657d19adc59f4624a5ce7e  R8.bin' | sha256sum -c -
+          "$RUNNER_TEMP/ym4-native-floor" R0.bin | grep -Fx 'FULL_BLOCK|dimension=240|numerator=-7602632387519|denominator=281474976710656|PASS'
+          "$RUNNER_TEMP/ym4-native-floor" R8.bin | grep -Fx 'FULL_BLOCK|dimension=266|numerator=-9980280414643|denominator=281474976710656|PASS'
