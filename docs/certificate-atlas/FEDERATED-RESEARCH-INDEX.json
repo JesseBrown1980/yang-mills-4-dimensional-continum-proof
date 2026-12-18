@@ -4008,6 +4008,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md",
       "status": "EXACT_48_GRID_CONTROLS_141_ACTUAL_TABLE_COMPOSITIONS_NEW_SWEEP6_80_LOCAL_SPECTRAL_FLOORS_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:EXACT-SECANT-LINE-UPPER-SWEEP7",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JUMP-LINE-20261218.md",
+      "status": "EXACT_LINE_UPPER_NEGATIVE_ON_STORED_SECANT_NEW_SWEEP7_LOCAL_TWO_ABSOLUTE_MAPS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
