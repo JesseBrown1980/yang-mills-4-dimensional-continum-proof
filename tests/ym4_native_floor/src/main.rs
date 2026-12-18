@@ -30,7 +30,7 @@ fn floor(n: usize, br: &[u64], bi: &[u64], lr: &[i128], li: &[i128]) -> Option<i
             let ai = im[ij].checked_sub(im[ji])?.checked_mul(128)?;
             let mut gr = 0i128;
             let mut gi = 0i128;
-            for k in 0..n {
+            for k in 0..=i.min(j) {
                 let (a,b,c,d) = (lr[i*n+k], li[i*n+k], lr[j*n+k], li[j*n+k]);
                 gr = gr.checked_add(a.checked_mul(c)?)?.checked_add(b.checked_mul(d)?)?;
                 gi = gi.checked_add(b.checked_mul(c)?)?.checked_sub(a.checked_mul(d)?)?;
@@ -49,7 +49,63 @@ fn floor(n: usize, br: &[u64], bi: &[u64], lr: &[i128], li: &[i128]) -> Option<i
     lower.checked_sub(i128::try_from(n).ok()?.checked_mul(512)?)
 }
 
+// Replay format: magic, dimension, four row-major 64-bit arrays,
+// claimed signed 128-bit floor numerator at denominator 2^48.
+fn replay_bytes(bytes: &[u8]) -> Option<(usize,i128)> {
+    if bytes.get(..8)? != b"YM4FLR95" { return None; }
+    let n = usize::try_from(u64::from_le_bytes(bytes.get(8..16)?.try_into().ok()?)).ok()?;
+    if n == 0 || n > 1272 { return None; }
+    let size = n.checked_mul(n)?;
+    let len = size.checked_mul(32)?.checked_add(32)?;
+    if bytes.len() != len { return None; }
+    let mut words = bytes.get(16..len-16)?.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap()));
+    let br: Vec<u64> = words.by_ref().take(size).collect();
+    let bi: Vec<u64> = words.by_ref().take(size).collect();
+    let lr: Vec<i128> = words.by_ref().take(size).map(|x| i128::from(i64::from_le_bytes(x.to_le_bytes()))).collect();
+    let li: Vec<i128> = words.by_ref().take(size).map(|x| i128::from(i64::from_le_bytes(x.to_le_bytes()))).collect();
+    if words.next().is_some() { return None; }
+    let claimed = i128::from_le_bytes(bytes.get(len-16..)?.try_into().ok()?);
+    let actual = floor(n,&br,&bi,&lr,&li)?;
+    if actual != claimed { return None; }
+    Some((n,actual))
+}
+
+fn fixture(n: usize) -> Vec<u8> {
+    let mut b = b"YM4FLR95".to_vec();
+    b.extend_from_slice(&u64::try_from(n).unwrap().to_le_bytes());
+    // Singular identity with a null last row; exact factor.
+    for a in 0..4 {
+        for i in 0..n {
+            for j in 0..n {
+                let v = if i==j && i+1<n {
+                    match a { 0 => 0x3ff0_0000_0000_0000u64, 2 => 1u64 << 24, _ => 0 }
+                } else { 0 };
+                b.extend_from_slice(&v.to_le_bytes());
+            }
+        }
+    }
+    b.extend_from_slice(&(-512*i128::try_from(n).unwrap()).to_le_bytes());
+    b
+}
+
 fn main() {
+    if let Some(path) = std::env::args_os().nth(1) {
+        let bytes = std::fs::read(path).expect("read replay fixture");
+        let (n,num) = replay_bytes(&bytes).expect("invalid floor certificate");
+        println!("FULL_BLOCK|dimension={n}|numerator={num}|denominator=281474976710656|PASS");
+        return;
+    }
+    let mut full = fixture(266);
+    assert_eq!(replay_bytes(&full),Some((266,-136192)));
+    assert_eq!(replay_bytes(&full[..full.len()-1]),None);
+    let end = full.len()-1;
+    full[end] ^= 1;
+    assert_eq!(replay_bytes(&full),None);
+    full[end] ^= 1;
+    full[0] ^= 1;
+    assert_eq!(replay_bytes(&full),None);
+    println!("NATIVE_FULL|synthetic_dimension=266|malformed=3|PASS");
+
     // Exact binary64 bit encodings of +1, -1, minimum subnormal and infinity.
     assert_eq!(trunc40(0x3ff0_0000_0000_0000), Some(1i128 << 40));
     assert_eq!(trunc40(0xbff0_0000_0000_0000), Some(-(1i128 << 40)));

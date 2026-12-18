@@ -1,5 +1,9 @@
 # Four-dimensional SU(2) lattice Yang–Mills: exact finite-lattice and strong-coupling results
 
+## December 18 — Review 95 split-fold precision and full-block replay (local)
+
+[Review 95](docs/certificate-atlas/NOTE-HARMONIC-SPLIT-FOLD-20261218.md). Exact split-fold controls, matched real-error upper bound 256 times tighter, all 40 recovered third-sweep spectral floors and seven base Fourier bounds; sufficient margin -0.509288. Actual 266-dimensional residual integer witness exported for native full-block replay (hosted synthetic pending). DR120 min -0.0041995063; alternate dual min -0.0112079872. Historical fourth sweep recovered and split checkpoint verified. Joint PSD, C=11 and continuum obligations OPEN.
+
 ## December 17 — Review 94 absolute all-anchor error bounds (local)
 
 [Review 94](docs/certificate-atlas/NOTE-HARMONIC-ABSOLUTE-NATIVE-FLOOR-20261217.md). All 25 absolute source-map errors bounded on recovered sweep two, 583200000 slots including zeros. Actual collective sufficient grid margin -0.632174; positive gate rejected. 328 portable integer controls, standalone Rust checked arithmetic principal-submatrix control pending hosted verification. DR119 min -0.0042346330; alternate dual min -0.0112131051. Historical reduced sweep three fully restored. No joint PSD, global C=11 or continuum closure.
