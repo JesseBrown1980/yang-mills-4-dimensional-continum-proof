@@ -2,7 +2,42 @@
 from collections import defaultdict
 from pathlib import Path
 from math import isqrt
-import json
+def parse(source):
+    """Read the canonical fixture grammar of signed integers, lists and named fields."""
+    pos=0
+    def value():
+        nonlocal pos
+        ch=source[pos]
+        if ch in '[{':
+            close=']' if ch=='[' else '}'
+            result=[] if ch=='[' else {}
+            pos+=1
+            while source[pos]!=close:
+                if result:
+                    assert source[pos]==','
+                    pos+=1
+                if ch=='[':
+                    result.append(value())
+                else:
+                    assert source[pos]=='"'
+                    end=source.index('"',pos+1)
+                    name=source[pos+1:end]
+                    assert name.isalnum() and name not in result and source[end+1]==':'
+                    pos=end+2
+                    result[name]=value()
+            pos+=1
+            return result
+        start=pos
+        if ch=='-':pos+=1
+        while pos<len(source) and source[pos] in '0123456789':pos+=1
+        token=source[start:pos]
+        n=int(token)
+        assert token==str(n)
+        return n
+    answer=value()
+    assert pos==len(source)
+    return answer
+
 from ym4_anchor_character_assembly import make_basis, expand
 
 def check(data):
@@ -70,4 +105,4 @@ def check(data):
     print('EXACT_FOLDED_PAIRS 81 | FULL_PSD OPEN')
 if __name__=='__main__':
     assert __debug__
-    check(json.loads(Path(__file__).with_suffix('.json').read_text()))
+    check(parse(Path(__file__).with_suffix('.json').read_text().strip()))
