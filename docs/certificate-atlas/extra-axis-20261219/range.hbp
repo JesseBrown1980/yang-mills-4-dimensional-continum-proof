@@ -1,0 +1,7 @@
+PI|all_rows=486|rayleigh_num=62801710173760208866225864704|rayleigh_den=1152921503781830925000000000000|floor_12dp=54471800523|reject_0.057=PASS
+FILTER|C=1051/100|constant=3418|weighted_ordered_pairs=1296|residual=237572991851192058939540765546855|PASS
+FILTER|C=11/1|constant=3540|weighted_ordered_pairs=1296|residual=25052850887005680111737317878171|PASS
+CONDITIONAL|regular_grid_per_axis=187|input_C=1051/100|degree_per_kept_axis=185|output_C<11
+CONDITIONAL|regular_grid_per_axis=211|input_C=106/10|degree_per_kept_axis=209|output_C<11
+CONDITIONAL|regular_grid_per_axis=421|input_C=109/10|degree_per_kept_axis=419|output_C<11
+SCOPE|filter_constants_proved|dense_grid_premise_open

@@ -1,0 +1,8 @@
+CONTROLS|packed_decoder=PASS|gram_rows=PASS|positive_definite_accepts_identity=PASS|rejects_negative_pivot=PASS|rejects_singular_pair=PASS
+PLANE|01|axis=3|both_sign_checks=128|PASS
+PLANE|02|axis=3|both_sign_checks=128|PASS
+PLANE|03|axis=2|both_sign_checks=128|PASS
+PLANE|12|axis=0|both_sign_checks=128|PASS
+PLANE|13|axis=2|both_sign_checks=128|PASS
+PLANE|23|axis=1|both_sign_checks=128|PASS
+UPPER|mode=111011|grid=256|matrices=384|sign_tests=768|budget_tests=256|C=1051/100|PASS

@@ -1,5 +1,9 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
+## December 19 — Global curl minimum and one extra axis per plane
+
+[Review 61 addendum and integer replay](extra-axis-20261219/README.md). The VOL14-C curl Gram matrix in search units attains its minimum eigenvalue at the all-π momentum, between 0.054471800523 and 0.054471800524. On 256 momenta, mode 111011 has **10.388898 < C* ≤ 10.51**. A conditional finite-range construction gives a sufficient grid size. The all-momentum correction inequalities and continuum obligations remain open.
+
 ## December 18 — Original-anchor plane locality on 16 and 256 momenta
 
 [Review 59 addendum and integer replay](plane-locality-20261218/README.md). The same plane matrix is reused whenever its two momenta agree. On 16 points the optimum satisfies **10.621082 < C ≤ 10.625**. On 256 points it satisfies **10.751733 < C ≤ 10.76**. Thus C = 11 works on both grids. Requiring four simultaneous anchors is a separate problem. The all-momentum bound and continuum obligations remain open.

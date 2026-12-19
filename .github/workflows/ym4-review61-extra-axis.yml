@@ -1,0 +1,22 @@
+name: YM4 Review 61 global curl minimum and extra-axis certificates
+on:
+  push:
+    branches: ['research/extra-axis-review61-20261219']
+  pull_request:
+    paths:
+      - 'docs/certificate-atlas/extra-axis-20261219/**'
+      - '.github/workflows/ym4-review61-extra-axis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the lift and all 256-point inequalities
+        run: sh docs/certificate-atlas/extra-axis-20261219/replay.sh
+
