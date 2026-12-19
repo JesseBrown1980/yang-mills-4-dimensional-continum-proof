@@ -4008,8 +4008,45 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md",
       "status": "EXACT_48_GRID_CONTROLS_141_ACTUAL_TABLE_COMPOSITIONS_NEW_SWEEP6_80_LOCAL_SPECTRAL_FLOORS_PRODUCTION_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:UPPER-BOUND-C12",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1fa884228bc3ebfb23d8c8089319d6de1ad91472/certificates/review63/README.md",
+      "status": "INTEGER_GRAM_CERTIFICATE_C_H_LE_12_ALL_MOMENTA_TWO_CHECKERS_GITRAM3_NOT_REPOSITORY_CI",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ANCHOR-FAMILY-NOGO-C11",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/c73128d0c8553d60cf66377e7e15623665fd7e63/docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md",
+      "status": "INTEGER_NOGO_FAMILY_NEEDS_C_GT_11.0054_PR291_GREEN_UNMERGED",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PLANE-LOCAL-BRACKET",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/536bc0f1ae3a130855170af54e082e77f165fff7/docs/certificate-atlas/plane-locality-20261218/README.md",
+      "status": "INTEGER_BRACKETS_16_AND_256_MOMENTA_LOWER_10.826_ON_4096_FORMAT_WALL_NOT_C_H",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:EXTRA-AXIS-BRACKET",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8cf26e3e85a0439ce702ebb17650be023886d31a/docs/certificate-atlas/extra-axis-20261219/README.md",
+      "status": "INTEGER_BRACKET_10.3889_TO_10.51_ON_256_MOMENTA_RANGE_LEMMA_PREMISE_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CURL-MINIMUM-ALL-PI",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8cf26e3e85a0439ce702ebb17650be023886d31a/docs/certificate-atlas/extra-axis-20261219/README.md",
+      "status": "INTEGER_LIFT_PROOF_MIN_LAMBDA_0.054471800523_TO_0.054471800524_AT_ALL_PI",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SYMMETRIC-MOMENTA-INTEGER-SPECTRUM",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/3d95e51f4520efbb648b4f66285c65c42e405b02/certificates/review64/README.md",
+      "status": "EXACT_CHARPOLY_FACTORIZATION_79_TO_112_INTEGER_EIGENVALUES_PER_SYMMETRIC_POINT",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
-  "last_reconciled": "2026-12-16"
+  "last_reconciled": "2026-12-19",
+  "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1204 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 12; no status promotion; continuum mass gap OPEN."
 }

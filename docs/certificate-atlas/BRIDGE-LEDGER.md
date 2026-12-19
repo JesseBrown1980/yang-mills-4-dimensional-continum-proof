@@ -1,3 +1,29 @@
+## December 19 — atlas reconciliation: harmonic coefficient bracketed, December 14–19 lanes registered (158 nodes)
+
+**Gate status, unchanged:** existence is imported (YM4-29, YM4-Q09 EXTERNAL); the single step YM4-27S, the multiscale iteration YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**; YM4-Q01–Q06 remain the optional finite-volume route; YM4-Q11 stays retired. No node changed status.
+
+**What is new for YM4-27S.** The harmonic (constant-field) coefficient of the one-step floor is bracketed at every momentum:
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-HARM-LOWER | C_h ≥ 10.310612 | in-tree integer checker (Review 53) | DRAFT_CHECKED |
+| YM4-HARM-UPPER | C_h ≤ 12 (also ≤ 13) at every momentum | integer Gram certificate, six 960×960 plane blocks and a 2640×2640 residual; two separate integer checkers; data on GitRAM 3, not yet repository CI | DRAFT_CHECKED |
+| YM4-HARM-FAMILY-NOGO | the all-anchor family needs C > 11.0054 | pure-Python integer verifier, PR #291 (green, unmerged) | DRAFT_CHECKED |
+| YM4-HARM-PLANE-BRACKET | plane-local format: (10.621, 10.625] on 16 momenta, (10.7517, 10.760] on 256, > 10.826 on 4096 | integer duals and tables | DRAFT_CHECKED |
+| YM4-HARM-EXTRA-AXIS | one-extra-axis format: (10.3889, 10.51] on 256 momenta | integer dual and tables | DRAFT_CHECKED |
+| YM4-HARM-CURL-MIN | min over k of λ_min(H(k)) in (0.054471800523, 0.054471800524), at all-π | 550-dimensional lifted integer proof | DRAFT_CHECKED |
+| YM4-HARM-SYM-SPECTRUM | integer spectrum of H(k) at the 16 symmetric momenta | exact characteristic polynomials | DRAFT_CHECKED |
+| YM4-HARM-REGIONS, YM4-HARM-GRAM | scoped C = 11 cells; joint Gram controls (Reviews 58–99) | merged notes and receipts | DRAFT_CHECKED |
+
+Consequence at leading order: floor 1 − C_h·δ ≥ 0.60 at δ = 1/30 from the harmonic part alone. Still OPEN inside YM4-27S: the non-harmonic part (measured joint slopes 3.7–5.4), the nonlinear remainder, the decomposition that preserves the angle budget (additive splitting gives total C ≈ 17.4 and floor 0.42, quadratic splitting C ≈ 13.2 and floor 0.56; see project Review 64), and a uniform floor over backgrounds.
+
+**Also registered:** YM4-VOL14-D3Q (corrected census, 32/32 cells, 960/960 pieces, hosted candidate completion), YM4-CIPC-STAT (CIPC141–195 stationarity and residual descent), YM4-SLAB-15 (CIPC196–209 physical slab and transfer complement) and YM4-WSHELL-15 (December 15 Wilson source-shell and Gaussian covariance candidates), each DRAFT_CHECKED and serving YM4-27S or YM4-Q08.
+
+**Outside sources (CANDIDATE, not checked here):** Shen–Zhu–Zhu strong-coupling gap ([arXiv 2204.12737](https://arxiv.org/abs/2204.12737)); anisotropic semi-strong couplings ([arXiv 2611.39042](https://arxiv.org/abs/2611.39042)); tensor-RG roadmap ([arXiv 2612.06189](https://arxiv.org/abs/2612.06189)); reduction of the gap to one finite-torus inequality, proved to β_W = 0.3626, local criterion failing from β_W = 1.205 ([preprint](https://doi.org/10.20944/preprints202611.1282.v4), not peer reviewed). The working group's assessment and nLab's status page of 30 November both list the mass gap as open. OpenAI's exotic 4-sphere construction (announced 4 December) concerns the smooth structure of S⁴ and is not an input to any gate.
+
+**Inventory:** 158 nodes, 1204 pinned resources (every file added or changed on main since f81373a, plus PR #291, two research branches and three GitRAM 3 certificate folders) and 278 PR events (#180–#291 added).
+
+
 ## December 16 — harmonic coercivity research and reconciliation
 
 [Scoped harmonic certificate register](NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md). Reviews 52–57 and exact radius-budget refinement: independent signed path census; formal harmonic lower bound C_h >= 10.310612; exact N=32 compensated-grid obstruction; 1,070,640 regenerated integer stencil coefficients; 13/13 local all-colour inequalities at one rational vertex; six reusable inverse enclosures and a continuous angular cube at C_h=11. Inheriting Review 57's local constants, the certified sup-norm angular radius improves from 1/16384 to 1/8267 by exact monotone integer budget search. These are leading-order harmonic and restricted-domain research results, not a background-uniform nonlinear coercivity theorem. Regional binary factors and full regional scripts remain separately supplied, not yet tracked. Full momentum coverage, realizability/finite-angle transfer, non-harmonic control, YM4-27S, YM4-27, Q07/Q08 and Q10 remain OPEN. Original 141 proof nodes unchanged. [PR #247](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/247) merged after 9/9 hosted checks, including both no-float gates. [PR #248](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/248) carries the harmonic supplement; prior head 86a4f514 passed 9/9 hosted checks, not a replay of the external regional factors.

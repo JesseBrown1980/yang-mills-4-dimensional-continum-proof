@@ -111,7 +111,7 @@ VOL14_DRAFT_CHECKED = (
     "YM4-VOL14-D2S", "YM4-VOL14-D3A", "YM4-VOL14-D3B", "YM4-VOL14-D3C",
     "YM4-VOL14-D3D", "YM4-VOL14-D3E", "YM4-VOL14-D3F", "YM4-VOL14-D3G",
     "YM4-VOL14-D3H", "YM4-VOL14-D3I", "YM4-VOL14-D3K", "YM4-VOL14-D3O",
-    "YM4-VOL14-D3P", "YM4-VOL14-D3L", "YM4-VOL14-D3M")
+    "YM4-VOL14-D3P", "YM4-VOL14-D3L", "YM4-VOL14-D3M", "YM4-VOL14-D3Q")
 VOL14_NODES = VOL14_DRAFT_CHECKED + ("YM4-VOL14-D3N",)
 VOL14_SOURCES = (
     "NOTE-YM4-VOL14-GAUSSIAN-BLOCKING-20261124.md",
@@ -151,6 +151,14 @@ VOL14_SOURCES = (
     "47-SHARE-DRIVEN-CORRECTION-RULE-2026-12-08.md",
     "48-SHARE-RULE-CLOSES-AT-GOPT-V4-AND-D3P-2026-12-08.md",
 )
+DECEMBER_19_INTERNAL = (
+    "YM4-HARM-LOWER", "YM4-HARM-UPPER", "YM4-HARM-FAMILY-NOGO",
+    "YM4-HARM-PLANE-BRACKET", "YM4-HARM-EXTRA-AXIS", "YM4-HARM-CURL-MIN",
+    "YM4-HARM-SYM-SPECTRUM", "YM4-HARM-REGIONS", "YM4-HARM-GRAM",
+    "YM4-VOL14-D3Q", "YM4-CIPC-STAT", "YM4-SLAB-15", "YM4-WSHELL-15")
+DECEMBER_19_EXTERNAL = (
+    "EXT-SZZ-STRONG", "EXT-SHEN-ANISO", "EXT-TRG-ROADMAP",
+    "EXT-FINITE-TORUS-BOUND")
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
 GATE_STATUS = {
@@ -198,7 +206,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 141, "atlas_expected_nodes")
+    require(len(rows) == 158, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -227,7 +235,7 @@ def hbp_nodes(text):
     require(sum(1 for uid in rows if uid.startswith("YM4-Q")) == 11,
             "open_subgates_missing")
     require(sum(1 for v in rows.values()
-                if v["status"] == "CANDIDATE") == 21,
+                if v["status"] == "CANDIDATE") == 25,
             "external_search_node_mismatch")
     require(rows["YM4-WG09-ORDER"]["status"] == "FINITE_PASS",
             "fixed_L2_WG09_order_not_accepted")
@@ -290,6 +298,17 @@ def hbp_nodes(text):
                 "VOL14_single_scale_result_premature_promotion_" + uid)
     require(rows["YM4-VOL14-D3N"]["status"] == "CONDITIONAL",
             "VOL14_D3N_uniform_relative_floor_is_OPEN")
+    # December 19 reconciliation: the harmonic coefficient bracket and the
+    # December 14-15 lanes are single-scale or candidate-level evidence; none
+    # of them closes YM4-27S, and the new outside sources stay CANDIDATE.
+    for uid in DECEMBER_19_INTERNAL:
+        require(rows[uid]["status"] == "DRAFT_CHECKED",
+                "december_19_node_premature_promotion_" + uid)
+    for uid in DECEMBER_19_EXTERNAL:
+        require(rows[uid]["status"] == "CANDIDATE",
+                "december_19_outside_source_not_candidate_" + uid)
+    require("C_h_upper=12" in text and "YM4_27S=OPEN" in text,
+            "harmonic_bracket_summary_missing")
     return rows
 
 
@@ -393,7 +412,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 141,
+    require(page.count('<article class="entry" id="') == 158,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -433,9 +452,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 141' in manifest
-            and '"resource_files": 749' in manifest
-            and '"pr_events": 169' in manifest,
+    require('"curated_records": 158' in manifest
+            and '"resource_files": 1204' in manifest
+            and '"pr_events": 278' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -641,8 +660,9 @@ def atlas_provenance():
     tray = '<g role="group" aria-label="Certificate tracks outside the 3D projection"'
     require(page.count(tray) == 12 and overview.count(tray) == 4
             and 'class="wg09-updates"' not in page, "certificate_tray_layout")
-    for uid in VOL14_NODES + ("YM4-WT01", "YM4-WG09-ORDER", "YM4-VOL01",
-                              "YM4-VOL12-E", "EXT-NS-CELL"):
+    for uid in VOL14_NODES + DECEMBER_19_INTERNAL + DECEMBER_19_EXTERNAL + (
+            "YM4-WT01", "YM4-WG09-ORDER", "YM4-VOL01", "YM4-VOL12-E",
+            "EXT-NS-CELL"):
         for chunk in page.split(tray)[1:]:
             require('href="#' + uid + '"' in chunk.split("</g>")[0],
                     "tray_node_missing_" + uid)
@@ -749,6 +769,12 @@ def atlas_provenance():
                     "id=YM4-VOL14-D2S|status=FINITE_PASS"),
         hbp.replace("id=YM4-VOL14-D3M|status=DRAFT_CHECKED",
                     "id=YM4-VOL14-D3M|status=FINITE_PASS"),
+        hbp.replace("id=YM4-HARM-UPPER|status=DRAFT_CHECKED",
+                    "id=YM4-HARM-UPPER|status=FINITE_PASS"),
+        hbp.replace("id=YM4-HARM-LOWER|status=DRAFT_CHECKED",
+                    "id=YM4-HARM-LOWER|status=FINITE_PASS"),
+        hbp.replace("id=EXT-FINITE-TORUS-BOUND|status=CANDIDATE",
+                    "id=EXT-FINITE-TORUS-BOUND|status=EXTERNAL"),
     ):
         try:
             hbp_nodes(bad)
@@ -764,13 +790,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 38, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=141|subgates=11|critical_open=3"
-          "|optional_open=6|external_import=1|retired=1|external_leads=21"
+    require(failures == 41, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=158|subgates=11|critical_open=3"
+          "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=141|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=38_REJECTED"
+          "|script_free=YES|source_cards=158|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=41_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
