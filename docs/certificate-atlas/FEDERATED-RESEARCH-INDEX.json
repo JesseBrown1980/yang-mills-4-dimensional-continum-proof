@@ -4010,9 +4010,9 @@
       "target": "YM4-27S"
     },
     {
-      "id": "HARMONIC:UPPER-BOUND-C12",
-      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1fa884228bc3ebfb23d8c8089319d6de1ad91472/certificates/review63/README.md",
-      "status": "INTEGER_GRAM_CERTIFICATE_C_H_LE_12_ALL_MOMENTA_TWO_CHECKERS_GITRAM3_NOT_REPOSITORY_CI",
+      "id": "HARMONIC:UPPER-BOUND-C23-2",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1a3474647313643ecfd870195743cafb785f6ca8/certificates/review63/README.md",
+      "status": "INTEGER_GRAM_CERTIFICATES_C_H_LE_12_AND_23_2_ALL_MOMENTA_TWO_CHECKERS_GITRAM3_NOT_REPOSITORY_CI",
       "target": "YM4-27S"
     },
     {
@@ -4048,5 +4048,5 @@
   ],
   "proof_promotion": "NONE",
   "last_reconciled": "2026-12-19",
-  "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1204 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 12; no status promotion; continuum mass gap OPEN."
+  "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1205 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 23/2; no status promotion; continuum mass gap OPEN."
 }

@@ -79,13 +79,13 @@
     "vol14_blocking_line": "20 nodes YM4-VOL14-A..D3P: exact flat floors (D1 1/105, D2S 1/40), flat weighted locality (D2, D2S), covariant background-uniform locality of H_ref at plaquette angle <= 1/30 (D3L+D3M, AI-reviewed proof candidate), relative-floor transfer D3N CONDITIONAL, fixture charged inertia D3I (H_aug >= H_ref/2 at the two D3F fixtures), fixture weighted floors Re(W H W^-1) >= 1/150 at t = 11/10 for H_ref (D3K) and H_aug (D3O), and Re(W H_aug W^-1) >= 1/300 at t = 21/20 at the non-Abelian minimizer gopt_v4 (D3P, one background); uniform floor over backgrounds (YM4-27S), multiscale RG (YM4-27) and the MG target OPEN",
     "overview_svg_xml_escape_fixed": "2026-12-04: four bare '<' in VOL05 titles escaped; the SVG had not parsed as XML since 2026-11-22",
     "rebaseline_2026_12_05": "Existence imported: YM4-29 and YM4-Q09 EXTERNAL after the Yang-Mills working group's assessment of OpenAI's Lean construction (yang-mills-group/YM 319ecd5; not reviewed here; uniqueness and mass gap not proved there). YM4-Q10 restated as the MG target (uniform exponential clustering), OPEN. Critical OPEN gates: YM4-Q07, YM4-Q08, YM4-Q10. YM4-Q01..Q06 downgraded to an optional finite-volume route (still OPEN). YM4-Q11 RETIRED. YM4-27 split into the single step YM4-27S and the multiscale iteration YM4-27. EXT-OPENAI-LEAN CANDIDATE -> EXTERNAL.",
-    "harmonic_line": "9 nodes YM4-HARM-*: proved lower bound C_h >= 10.310612 (in-tree checker) and integer Gram certificate C_h <= 12 at every momentum (GitRAM 3, not yet repository CI); format walls: all-anchor family > 11.0054 (PR #291), plane-local > 10.826 on 4096 momenta, one-extra-axis 10.3889-10.51 on 256 momenta; curl Gram minimum 0.0544718005 at all-pi; integer spectrum at symmetric momenta. YM4-27S, YM4-27, YM4-Q07, YM4-Q08 and YM4-Q10 remain OPEN.",
+    "harmonic_line": "9 nodes YM4-HARM-*: proved lower bound C_h >= 10.310612 (in-tree checker) and integer Gram certificates C_h <= 12 and C_h <= 23/2 at every momentum (GitRAM 3, not yet repository CI); format walls: all-anchor family > 11.0054 (PR #291), plane-local > 10.826 on 4096 momenta, one-extra-axis 10.3889-10.51 on 256 momenta; curl Gram minimum 0.0544718005 at all-pi; integer spectrum at symmetric momenta. YM4-27S, YM4-27, YM4-Q07, YM4-Q08 and YM4-Q10 remain OPEN.",
     "reconciliation_2026_12_19": "Adds 17 nodes (13 internal DRAFT_CHECKED, 4 external CANDIDATE), 455 pinned resources (every file added or changed on main since f81373a plus PR #291, two research branches and GitRAM 3 certificate folders) and 109 PR events (#180-#291). No status promotion; the continuum mass gap remains OPEN."
   },
   "summary": {
     "curated_records": 158,
     "physical_gap_claims": 0,
-    "resource_files": 1204,
+    "resource_files": 1205,
     "pr_events": 278,
     "review_receipts": 310,
     "status_counts": {
@@ -99,7 +99,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 1204,
+    "linked_resources": 1205,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -3656,14 +3656,14 @@
     },
     {
       "id": "YM4-HARM-UPPER",
-      "title": "Harmonic coefficient upper bound C_h <= 12 at every momentum (integer Gram certificate)",
+      "title": "Harmonic coefficient upper bound C_h <= 23/2 at every momentum (integer Gram certificate)",
       "status": "DRAFT_CHECKED",
       "category": "harmonic",
       "scope": "Leading-order harmonic coefficient, original anchor, every momentum and every colour pattern through review 53's per-plane colour lemma",
-      "result": "Plane-local Gram certificate in the VOL14-C basis: six 960x960 Hermitian plane blocks on monomials {0,1}^2 and one 2640x2640 real residual on 11 monomials. Exact folds give 12 H0 on all 63 offsets (zero off support) and -Omega_p/2 on all 54 plane offsets; every block is positive definite by fixed-point integer Cholesky with exact residual row sums, in two separately written checkers. The same format also certifies C_h <= 13. Hence 10.310612 <= C_h <= 12, a leading-order floor of at least 0.60 at delta = 1/30. Certificates (about 80 MB each) and the checker are on GitRAM 3; not yet a repository CI replay. The search that produced the candidates was floating point and is untrusted.",
-      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1fa884228bc3ebfb23d8c8089319d6de1ad91472/certificates/review63/README.md",
+      "result": "Plane-local Gram certificate in the VOL14-C basis: six 960x960 Hermitian plane blocks on monomials {0,1}^2 and one 2640x2640 real residual on 11 monomials. Exact folds give (23/2) H0 on all 63 offsets (zero off support) and -Omega_p/2 on all 54 plane offsets; every block is positive definite by fixed-point integer Cholesky with exact residual row sums, in two separately written checkers. The same format certifies C_h <= 13 and C_h <= 12; the C = 23/2 certificate came from route 1 (GitRAM 3 run 50512987008), was exported to integers twice (in the job and locally) and replayed from its committed parts in a clean folder, and two tamper controls are rejected. Hence 10.310612 <= C_h <= 23/2, a leading-order floor of at least 37/60 (about 0.617) at delta = 1/30. Certificates (about 80 MB each) and the checker are on GitRAM 3; not yet a repository CI replay. The search that produced the candidates was floating point and is untrusted.",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1a3474647313643ecfd870195743cafb785f6ca8/certificates/review63/README.md",
       "repository": "JesseBrown1980/Gitram-3",
-      "ref": "1fa884228bc3ebfb23d8c8089319d6de1ad91472",
+      "ref": "1a3474647313643ecfd870195743cafb785f6ca8",
       "dependencies": [
         "YM4-VOL14-D1",
         "YM4-VOL14-D2S"
@@ -13675,6 +13675,14 @@
       "ref": "3d95e51f4520efbb648b4f66285c65c42e405b02",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Gitram-3/blob/3d95e51f4520efbb648b4f66285c65c42e405b02/certificates/review64/algid2.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review63/README.md",
+      "blob": "0971a04e073a490fff71408b522a4fded8b451a9",
+      "origin": "GitRAM3_certificates",
+      "ref": "1a3474647313643ecfd870195743cafb785f6ca8",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1a3474647313643ecfd870195743cafb785f6ca8/certificates/review63/README.md"
     }
   ],
   "pr_events": [
