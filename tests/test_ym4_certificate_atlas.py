@@ -307,7 +307,7 @@ def hbp_nodes(text):
     for uid in DECEMBER_19_EXTERNAL:
         require(rows[uid]["status"] == "CANDIDATE",
                 "december_19_outside_source_not_candidate_" + uid)
-    require("C_h_upper=23/2" in text and "YM4_27S=OPEN" in text,
+    require("C_h_upper=11" in text and "YM4_27S=OPEN" in text,
             "harmonic_bracket_summary_missing")
     return rows
 
@@ -453,7 +453,7 @@ def atlas_provenance():
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
     require('"curated_records": 158' in manifest
-            and '"resource_files": 1205' in manifest
+            and '"resource_files": 1206' in manifest
             and '"pr_events": 278' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")

@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (19 December 2026)
 
-**158 nodes · 1205 pinned resources · 278 PR records · 12 camera views.**
+**158 nodes · 1206 pinned resources · 278 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -29,7 +29,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Strong coupling and volume | YM4-VOL01 – VOL07 | Selection rules, cube Haar 1/16, fourth-order coefficient, volume-uniform gap for β < 1/18 (VOL06), conditional physical-block rate (VOL07) | DRAFT_CHECKED; VOL05–07 CONDITIONAL; VOL04-AUDIT and VOL05-GEOM FINITE_PASS |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
-| Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM | **10.310612 ≤ C_h ≤ 23/2 = 11.5 at every momentum**; format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
+| Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM | **10.310612 ≤ C_h ≤ 11 at every momentum**; format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
 | Physical coupling research | YM4-SLAB-15, YM4-WSHELL-15 | Physical slab and transfer-complement gates; original Wilson shell and Gaussian covariance at β = 9¹² | DRAFT_CHECKED (candidate level) |
 | Continuum | YM4-25 – YM4-29, YM4-27S, YM4-Q01–Q11 | Existence imported (YM4-29); everything else OPEN | OPEN, EXTERNAL |
 | Outside sources | EXT-* | Lean strong coupling, Lean constructions, Bałaban formalization, one-cube criterion, Shen–Zhu–Zhu, anisotropic couplings, tensor-RG roadmap, finite-torus reduction | CANDIDATE or EXTERNAL |
