@@ -2,6 +2,10 @@
 
 *Moved here from the [atlas guide](README.md) on 19 December 2026 when the guide was reorganized around the current state. Every line below is byte-identical to the section it came from, in the original order (newest first), followed by the November 21 external-audit subsection that closed the old guide. Counts and statuses inside these sections are dated snapshots; the current state is in the [atlas guide](README.md), the [bridge ledger](BRIDGE-LEDGER.md) and [`certificates.json`](certificates.json).*
 
+## December 18 — Accelerated branch, Reviews 100–102
+
+[Projected corrections and fixed-sum obstruction](NOTE-HARMONIC-PROJECTED-SPECTRAL-20261218.md). The protected eighth sweep with projected updates has a local worst eigenvalue interval [−0.135139541, −0.134972033]. Exact witnesses exclude positivity at the stored fixed group sums. The full Fourier problem remains open. Native replay covers two earlier residual blocks.
+
 ## December 18 — Review 100 genuine seventh sweep and exact jump-line upper bound (local)
 
 [Review 100](NOTE-HARMONIC-JUMP-LINE-20261218.md). DR124 min -0.0040655295, new best alternate dual -0.0092000490 (no separator). Genuine reduced sweep seven min -0.3530474595, residual -0.0670714450. Sweep-five-to-six secant t=4 min -0.3090032930, all three guards improved. Exact dyadic Rayleigh line envelope certifies negativity throughout t in [1,4], not SDP infeasibility. Two absolute sweep-six map errors bounded; 64 exact interior controls and actual scalar fixture. Joint PSD, global C=11 and continuum obligations OPEN; hosted acceptance pending.
