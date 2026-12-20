@@ -1,3 +1,19 @@
+## December 20 — harmonic coefficient in the block-local Coulomb slice (160 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status.
+
+**Why a second slice.** The magnetic form is not gauge invariant on the constrained space, so the harmonic coefficient C_h depends on the gauge slice; H0 and the full Hessian are the same in every slice, only the reference form changes. In review 53's coordinate-ordered tree slice the worst mode is almost pure gauge (96.8% in L², measured). A symmetric block-local Coulomb slice (inner-link divergence zero at the 80 non-centre sites of each block, Dirichlet at the centre) removes most of that.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-HARM-COUL-LOWER | C_h ≥ 4.46813 in the block-local Coulomb slice | frozen integer witness at a rational momentum, exact Rayleigh quotient 4.4681301739… in Python integers; threshold 446814/100000 and a flipped colour sign both rejected; GitRAM 3 `certificates/review65` | DRAFT_CHECKED |
+| YM4-HARM-COUL-UPPER | C_h ≤ 5 at every momentum in the same slice | plane-local integer Gram certificate (six 960×960 plane blocks, 2640×2640 residual) against the exact integer Coulomb-slice symbol; independent checker PASS, clean-folder replay, three tamper controls rejected; GitRAM 3 `certificates/review65` | DRAFT_CHECKED |
+
+Consequence at leading order, if the chain can be run in this slice: harmonic floor 1 − 5/30 = 5/6 at δ = 1/30, against 19/30 in the tree slice. **Open:** redoing D1/D2 locality and D3L covariant locality in the new slice, the non-harmonic term there (three fixtures measured, slopes 2.1–3.0), the nonlinear remainder and uniformity over backgrounds.
+
+**Inventory:** 160 nodes, 1248 pinned resources (adds the files changed on main since 133629e and the GitRAM 3 review65 folder) and 279 PR events (#292 added; #207, #210 and #211 recorded as closed, #208, #288, #289 and #291 as merged).
+
+
 ## December 19 — atlas reconciliation: harmonic coefficient bracketed, December 14–19 lanes registered (158 nodes)
 
 **Gate status, unchanged:** existence is imported (YM4-29, YM4-Q09 EXTERNAL); the single step YM4-27S, the multiscale iteration YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**; YM4-Q01–Q06 remain the optional finite-volume route; YM4-Q11 stays retired. No node changed status.

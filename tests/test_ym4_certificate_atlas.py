@@ -159,6 +159,9 @@ DECEMBER_19_INTERNAL = (
 DECEMBER_19_EXTERNAL = (
     "EXT-SZZ-STRONG", "EXT-SHEN-ANISO", "EXT-TRG-ROADMAP",
     "EXT-FINITE-TORUS-BOUND")
+# December 20: the harmonic bracket in the block-local Coulomb slice. Slice-
+# specific single-scale evidence on GitRAM 3; it does not close YM4-27S.
+DECEMBER_20_INTERNAL = ("YM4-HARM-COUL-LOWER", "YM4-HARM-COUL-UPPER")
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
 GATE_STATUS = {
@@ -206,7 +209,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 158, "atlas_expected_nodes")
+    require(len(rows) == 160, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -309,6 +312,12 @@ def hbp_nodes(text):
                 "december_19_outside_source_not_candidate_" + uid)
     require("C_h_upper=11" in text and "YM4_27S=OPEN" in text,
             "harmonic_bracket_summary_missing")
+    for uid in DECEMBER_20_INTERNAL:
+        require(rows[uid]["status"] == "DRAFT_CHECKED",
+                "december_20_node_premature_promotion_" + uid)
+    require("C_h_coulomb=4.46813_to_5" in text
+            and "chain_in_slice=OPEN" in text,
+            "coulomb_slice_bracket_summary_missing")
     return rows
 
 
@@ -412,7 +421,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 158,
+    require(page.count('<article class="entry" id="') == 160,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -452,9 +461,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 158' in manifest
-            and '"resource_files": 1206' in manifest
-            and '"pr_events": 278' in manifest,
+    require('"curated_records": 160' in manifest
+            and '"resource_files": 1248' in manifest
+            and '"pr_events": 279' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -660,7 +669,11 @@ def atlas_provenance():
     tray = '<g role="group" aria-label="Certificate tracks outside the 3D projection"'
     require(page.count(tray) == 12 and overview.count(tray) == 4
             and 'class="wg09-updates"' not in page, "certificate_tray_layout")
-    for uid in VOL14_NODES + DECEMBER_19_INTERNAL + DECEMBER_19_EXTERNAL + (
+    for uid in DECEMBER_20_INTERNAL:
+        require(overview.count('href="index.html#' + uid + '"') == 4,
+                "overview_tray_node_missing_" + uid)
+    for uid in VOL14_NODES + DECEMBER_19_INTERNAL + DECEMBER_19_EXTERNAL + \
+            DECEMBER_20_INTERNAL + (
             "YM4-WT01", "YM4-WG09-ORDER", "YM4-VOL01", "YM4-VOL12-E",
             "EXT-NS-CELL"):
         for chunk in page.split(tray)[1:]:
@@ -775,6 +788,9 @@ def atlas_provenance():
                     "id=YM4-HARM-LOWER|status=FINITE_PASS"),
         hbp.replace("id=EXT-FINITE-TORUS-BOUND|status=CANDIDATE",
                     "id=EXT-FINITE-TORUS-BOUND|status=EXTERNAL"),
+        hbp.replace("id=YM4-HARM-COUL-UPPER|status=DRAFT_CHECKED",
+                    "id=YM4-HARM-COUL-UPPER|status=FINITE_PASS"),
+        hbp.replace("chain_in_slice=OPEN", "chain_in_slice=CLOSED"),
     ):
         try:
             hbp_nodes(bad)
@@ -790,13 +806,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 41, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=158|subgates=11|critical_open=3"
+    require(failures == 43, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=160|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=158|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=41_REJECTED"
+          "|script_free=YES|source_cards=160|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=43_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

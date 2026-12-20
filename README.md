@@ -4,7 +4,7 @@ This repository builds exact, integer-checked certificates for four-dimensional 
 
 **[▶ Live 3D certificate atlas](https://raw.githack.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/main/docs/certificate-atlas/index.html)** · [Atlas guide](docs/certificate-atlas/README.md) · [Problem statement](PROBLEM.md) · [Obligation ledger](docs/PROOF_OBLIGATIONS.md) · [Bridge ledger](docs/certificate-atlas/BRIDGE-LEDGER.md) · [Dated history](HISTORY.md)
 
-## Current state (19 December 2026)
+## Current state (20 December 2026)
 
 | Question | Answer | Atlas nodes |
 |---|---|---|
@@ -12,7 +12,7 @@ This repository builds exact, integer-checked certificates for four-dimensional 
 | Is there a mass gap? | **Open**, here and in every source we track. | YM4-Q10 (OPEN) |
 | Strong coupling | Volume-uniform transfer gap Λ₁/Λ₀ ≤ 18β for β < 1/18 (classical type, explicit constant). | VOL06 |
 | Weak coupling, one lattice scale | Large-field bounds (VOL08–VOL12) and the one-step blocking line (VOL14): exact flat floors, background-uniform covariant locality of the reference Hessian, conditional relative-floor transfer, fixture-level floors of the full Hessian. | VOL08–VOL14 |
-| Harmonic coefficient of the one-step floor | **10.310612 ≤ C_h ≤ 11 at every momentum.** At plaquette angle δ = 1/30 the harmonic part alone leaves a floor of at least 1 − 11/30 = 19/30 ≈ 0.633. | YM4-HARM-LOWER, YM4-HARM-UPPER |
+| Harmonic coefficient of the one-step floor | **10.310612 ≤ C_h ≤ 11 at every momentum** in the tree slice. At plaquette angle δ = 1/30 the harmonic part alone leaves a floor of at least 1 − 11/30 = 19/30 ≈ 0.633. The coefficient depends on the gauge slice: in a symmetric block-local Coulomb slice it is **4.46813 ≤ C_h ≤ 5** (floor ≥ 5/6 at δ = 1/30). Whether the single-step chain can be run in that slice is open. | YM4-HARM-LOWER, YM4-HARM-UPPER, YM4-HARM-COUL-LOWER, YM4-HARM-COUL-UPPER |
 | What is open | The rest of the single step (non-harmonic part, nonlinear remainder, a decomposition that respects the angle budget, a floor uniform over backgrounds), the multiscale iteration, and the critical gates. | YM4-27S, YM4-27, YM4-Q07, YM4-Q08, YM4-Q10 |
 
 **Where the difficulty is.** Every volume-uniform estimate here holds either at strong coupling (β below about 0.06 here; claimed up to β ≈ 0.36 in a December 2026 preprint) or at a single lattice scale at weak coupling (plaquette angles below 1/30, which needs β of order 10⁴). A physical mass gap needs control through the window between them, about four decades of β and, under one-loop running, tens of thousands of blocking steps. Better constants inside the single step move the weak-coupling threshold only polynomially (it grows like C²), so they cannot close the window by themselves; a nonperturbative statement at intermediate coupling is needed. Nothing in this repository crosses the window yet.
@@ -21,6 +21,7 @@ This repository builds exact, integer-checked certificates for four-dimensional 
 
 | Dates | What changed | Status |
 |---|---|---|
+| 20 Dec | Harmonic coefficient in a block-local Coulomb slice bracketed 4.46813 ≤ C_h ≤ 5 (integer witness and integer Gram certificate, GitRAM 3); atlas at 160 nodes, PR records refreshed | DRAFT_CHECKED; slice legitimacy open |
 | 19 Dec | Atlas reconciled: 17 new nodes (158 total), every file added since 9 December pinned as a resource, PR records through #291; this README reorganized, dated sections moved to [HISTORY.md](HISTORY.md) | navigation only, no status promotion |
 | 18–19 Dec | Harmonic coefficient bracketed at every momentum, 10.310612 ≤ C_h ≤ 11 (integer certificates at C = 13, 12, 23/2 and 11); format walls for all-anchor, plane-local and one-extra-axis certificates; curl Gram minimum at all-π; integer spectrum at symmetric momenta | DRAFT_CHECKED |
 | 16–18 Dec | Harmonic momentum-region cells at C = 11 and the joint Gram programme (Reviews 58–99): exact controls, no feasible C = 11 point | DRAFT_CHECKED |
@@ -32,7 +33,7 @@ This repository builds exact, integer-checked certificates for four-dimensional 
 
 ![Four-panel 4D certificate atlas](docs/certificate-atlas/overview.svg)
 
-Main inventory (reconciled 19 December 2026): **158 source-linked proof nodes, 1206 pinned evidence resources, 278 PR records, 12 camera views**, including the VOL14 blocking line (21 nodes, with D3Q), the harmonic-coefficient line (9 nodes) and the December 14–15 lanes. Existence is an external import (not reviewed here); the mass gap (YM4-Q10) and its critical inputs remain OPEN.
+Main inventory (reconciled 20 December 2026): **160 source-linked proof nodes, 1248 pinned evidence resources, 279 PR records, 12 camera views**, including the VOL14 blocking line (21 nodes, with D3Q), the harmonic-coefficient line (11 nodes) and the December 14–15 lanes. Existence is an external import (not reviewed here); the mass gap (YM4-Q10) and its critical inputs remain OPEN.
 
 **[▶ OPEN THE COMPANION FINITE S₃ CERTIFICATE ATLAS](https://raw.githack.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/main/docs/certificate-atlas/atlas-current-20261120.html)** · [Finite Yang–Mills repository](https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C). The finite Wilson acceptance and 4D continuous SU(2) research are separately scoped.
 
