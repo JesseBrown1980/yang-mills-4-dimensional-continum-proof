@@ -1,0 +1,3 @@
+JUMP_LINE|interior=64|rational_grid=6464|invalid_rejected=128|endpoint_controls=3|PASS
+JUMP_LINE_ACTUAL_TABLE|lines=3|endpoint=4|negative_upper=PASS|invalid_rejected=2
+SCOPE|upper_envelope_of_certified_Rayleigh_lines_only|production_PSD_OPEN
