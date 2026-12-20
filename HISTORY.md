@@ -349,6 +349,16 @@ CIPC174/175 preservation [merged in PR #212](https://github.com/JesseBrown1980/y
 
 [Integration scope and provenance](docs/INTEGRATION-CIPC170-177-20261214.md).
 
+## December 14, 2026 — acceptance reconciliation checkpoint
+
+The original CIPC153 failure below remains historical. The corrected CIPC153 combined augmented Hessian and CIPC154 outward-rounding gates on [#189](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/189) passed at a9da1a5 ([combined replay](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155440248), [rounding](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155440240)). The original CIPC166 #201 run failed source-bound/no-float checks; corrected #205 at 91f30ba passed [source-bound repair](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650397) and [CIPC168 residual descent](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49306650783). These are candidate exact-head results, not a main-branch acceptance of every historical draft.
+
+Integrated [#206](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/206) at ba2457b has active full acceptance; [#207](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/207) reports all nine exact-head checks PASS, including CIPC170 and CIPC171. Its five additional changed files diverge from integrated #206's head; source reconciliation and the broader #206 acceptance remain required. Exact stationarity, background-uniform coercivity, off-block bound and continuum mass gap remain OPEN. Preserve original frozen receipts and avoid merging overlapping historical stacks before reviewing the integrated result.
+
+The [P-NP collective](https://github.com/JesseBrown1980/P-NP#readme) now has four exact source-weighted branch integers and independent semantic verification; no general SAT or gauge-theory consequence follows. [Cross-repository reconciliation ledger](https://github.com/JesseBrown1980/P-NP/blob/main/docs/RECONCILIATION_20261214.md).
+
+The historical PR queue was administratively closed (59 PRs) under [preservation tracker #209](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/issues/209); historical draft labels below describe the evidence at the time, not current GitHub PR status. No branches were deleted and no blanket mathematical or source-level acceptance is asserted. Active integration #206/#207 and this README update remain distinct.
+
 ## December 14, 2026 — consolidated certificate and acceptance position
 
 **The continuum existence and mass-gap problem remains OPEN here.** The results below are fixed-field, finite-lattice or conditional research results, not an accepted Clay proof. The companion repository's continuous SU(2) single- and two-plaquette spectral certificates are now merged into its main branch, distinct from its accepted finite S3 result.
