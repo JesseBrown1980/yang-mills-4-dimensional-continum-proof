@@ -8,7 +8,7 @@
 |---|---|---|---|
 | YM4-HARM-LOWER | C_h ≥ 10.310612 | in-tree integer checker (Review 53) | DRAFT_CHECKED |
 | YM4-HARM-UPPER | C_h ≤ 11 (also ≤ 23/2, 12 and 13) at every momentum | integer Gram certificates: one extra axis per plane at C = 11 (1920×1920 plane blocks, 3600×3600 residual); plane-local at 23/2, 12, 13 (960×960, 2640×2640); two separate integer checkers; data on GitRAM 3, not yet repository CI | DRAFT_CHECKED |
-| YM4-HARM-FAMILY-NOGO | the all-anchor family needs C > 11.0054 | pure-Python integer verifier, PR #291 (green, unmerged) | DRAFT_CHECKED |
+| YM4-HARM-FAMILY-NOGO | the all-anchor family needs C > 11.0054 | pure-Python integer verifier, PR #291 (merged into main, a2be7d1) | DRAFT_CHECKED |
 | YM4-HARM-PLANE-BRACKET | plane-local format: (10.621, 10.625] on 16 momenta, (10.7517, 10.760] on 256, > 10.826 on 4096 | integer duals and tables | DRAFT_CHECKED |
 | YM4-HARM-EXTRA-AXIS | one-extra-axis format: (10.3889, 10.51] on 256 momenta | integer dual and tables | DRAFT_CHECKED |
 | YM4-HARM-CURL-MIN | min over k of λ_min(H(k)) in (0.054471800523, 0.054471800524), at all-π | 550-dimensional lifted integer proof | DRAFT_CHECKED |

@@ -16452,12 +16452,13 @@
     {
       "number": 291,
       "title": "Claude review 56: integer-only proof that the all-anchor family cannot certify C = 11",
-      "state": "open",
+      "state": "closed",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/291",
       "base": "main",
       "head_sha": "c73128d0c8553d60cf66377e7e15623665fd7e63",
-      "merged_at": null,
-      "origin": "live_GitHub_2026_12_19"
+      "merged_at": "2026-12-20T00:04:04Z",
+      "origin": "live_GitHub_2026_12_19",
+      "merge_sha": "a2be7d1cbae9f8368e613558510a2c90d711ff5c"
     }
   ],
   "cross_repository": [

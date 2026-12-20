@@ -1,0 +1,13 @@
+CONTROLS|packed_decoder=PASS|gram_rows=PASS|positive_definite_accepts_identity=PASS|rejects_negative_pivot=PASS|rejects_singular_pair=PASS
+CERTIFICATE|sha256=812e7da1e670e44f41e6da2b71b1082adb718b254cc212169fcb95144fb7a95b|scale_bits=36|columns=339|correction_columns=20|eta_bits=43|PASS
+PHASES|offsets=33|denominator_digits=29|unit_modulus=PASS
+DUAL|Z=S_0+GG*+eta_I|hermitian=PASS|gram_construction=PSD
+PLANE|01|Z-S_p_positive_definite=PASS|residual_bits=56|tau_bits=90|anchors=4|magnetic_hermitian=PASS
+PLANE|02|Z-S_p_positive_definite=PASS|residual_bits=57|tau_bits=90|anchors=4|magnetic_hermitian=PASS
+PLANE|03|Z-S_p_positive_definite=PASS|residual_bits=56|tau_bits=90|anchors=4|magnetic_hermitian=PASS
+PLANE|12|Z-S_p_positive_definite=PASS|residual_bits=56|tau_bits=90|anchors=4|magnetic_hermitian=PASS
+PLANE|13|Z-S_p_positive_definite=PASS|residual_bits=56|tau_bits=90|anchors=4|magnetic_hermitian=PASS
+PLANE|23|Z-S_p_positive_definite=PASS|residual_bits=56|tau_bits=90|anchors=4|magnetic_hermitian=PASS
+VALUE|Q=Re_tr(Z_DH)_positive=PASS|V/Q=11.0054250145
+VERDICT|PASS|all_anchor_family_needs_t>11_at_k_q
+SCOPE|one_momentum|reduced_all_anchor_family_only|C_h<=11_itself_OPEN|original_anchor_system_OPEN

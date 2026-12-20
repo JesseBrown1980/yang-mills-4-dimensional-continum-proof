@@ -4017,8 +4017,8 @@
     },
     {
       "id": "HARMONIC:ANCHOR-FAMILY-NOGO-C11",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/c73128d0c8553d60cf66377e7e15623665fd7e63/docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md",
-      "status": "INTEGER_NOGO_FAMILY_NEEDS_C_GT_11.0054_PR291_GREEN_UNMERGED",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md",
+      "status": "EXACT_INTEGER_DUAL_CERTIFICATE_ALL_ANCHOR_FAMILY_NEEDS_T_GT_11_AT_KQ_ORIGINAL_ANCHOR_AND_C11_OPEN",
       "target": "YM4-27S"
     },
     {
