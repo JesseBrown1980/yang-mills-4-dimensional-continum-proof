@@ -4016,6 +4016,12 @@
       "target": "YM4-27S"
     },
     {
+      "id": "HARMONIC:COULOMB-SLICE-BRACKET",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/9844999c3ead8f210c316ec727b312de7c28ec1e/certificates/review65/README.md",
+      "status": "INTEGER_WITNESS_C_H_GE_4.46813_AND_INTEGER_GRAM_C_H_LE_5_BLOCK_LOCAL_COULOMB_SLICE_GITRAM3_CHAIN_IN_SLICE_OPEN",
+      "target": "YM4-27S"
+    },
+    {
       "id": "HARMONIC:ANCHOR-FAMILY-NOGO-C11",
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md",
       "status": "EXACT_INTEGER_DUAL_CERTIFICATE_ALL_ANCHOR_FAMILY_NEEDS_T_GT_11_AT_KQ_ORIGINAL_ANCHOR_AND_C11_OPEN",
@@ -4059,6 +4065,7 @@
     }
   ],
   "proof_promotion": "NONE",
-  "last_reconciled": "2026-12-19",
-  "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1206 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 11; no status promotion; continuum mass gap OPEN."
+  "last_reconciled": "2026-12-20",
+  "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1206 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 11; no status promotion; continuum mass gap OPEN.",
+  "reconciliation_2026_12_20": "Atlas registers 2 new nodes (160 total), 1248 pinned resources and 279 PR events; block-local Coulomb slice bracket 4.46813 <= C_h <= 5 (tree slice 10.310612 <= C_h <= 11); no status promotion; continuum mass gap OPEN."
 }

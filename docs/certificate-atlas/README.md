@@ -1,15 +1,15 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
-A source-pinned index of every certificate, receipt and open obligation in the four-dimensional SU(2) programme, with a script-free 3D viewer. The atlas is navigation, not proof: each node links to its immutable source, and no node is ever promoted by the atlas itself. **Reconciled 19 December 2026.** Dated history: [HISTORY.md](HISTORY.md).
+A source-pinned index of every certificate, receipt and open obligation in the four-dimensional SU(2) programme, with a script-free 3D viewer. The atlas is navigation, not proof: each node links to its immutable source, and no node is ever promoted by the atlas itself. **Reconciled 20 December 2026.** Dated history: [HISTORY.md](HISTORY.md).
 
-## Current inventory (19 December 2026)
+## Current inventory (20 December 2026)
 
-**158 nodes · 1206 pinned resources · 278 PR records · 12 camera views.**
+**160 nodes · 1248 pinned resources · 279 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
 | FINITE_PASS | 30 | Exact finite-lattice or Haar result with an accepted checker |
-| DRAFT_CHECKED | 67 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
+| DRAFT_CHECKED | 69 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
 | CONDITIONAL | 8 | An implication whose hypothesis is open |
 | OPEN | 14 | Missing mathematics, including the gates YM4-Q01–Q10 (Q09 external) |
 | HOLD | 2 | A certificate gate failed by the current envelopes |
@@ -29,7 +29,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Strong coupling and volume | YM4-VOL01 – VOL07 | Selection rules, cube Haar 1/16, fourth-order coefficient, volume-uniform gap for β < 1/18 (VOL06), conditional physical-block rate (VOL07) | DRAFT_CHECKED; VOL05–07 CONDITIONAL; VOL04-AUDIT and VOL05-GEOM FINITE_PASS |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
-| Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM | **10.310612 ≤ C_h ≤ 11 at every momentum**; format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
+| Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM, -COUL-LOWER, -COUL-UPPER | **10.310612 ≤ C_h ≤ 11 at every momentum** in the tree slice; **4.46813 ≤ C_h ≤ 5** in the block-local Coulomb slice (whether the chain can use that slice is OPEN); format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
 | Physical coupling research | YM4-SLAB-15, YM4-WSHELL-15 | Physical slab and transfer-complement gates; original Wilson shell and Gaussian covariance at β = 9¹² | DRAFT_CHECKED (candidate level) |
 | Continuum | YM4-25 – YM4-29, YM4-27S, YM4-Q01–Q11 | Existence imported (YM4-29); everything else OPEN | OPEN, EXTERNAL |
 | Outside sources | EXT-* | Lean strong coupling, Lean constructions, Bałaban formalization, one-cube criterion, Shen–Zhu–Zhu, anisotropic couplings, tensor-RG roadmap, finite-torus reduction | CANDIDATE or EXTERNAL |
@@ -70,7 +70,7 @@ Tap a colored point to scroll directly to its source card. The original 4D notes
 
 ## Updating the atlas
 
-The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (158 nodes, 25 external candidates, 1204 resources, 278 PR records), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 41 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
+The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (160 nodes, 25 external candidates, 1248 resources, 279 PR records), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 43 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
 
 To add evidence, preserve prior pinned records, add a dated node, update the linked proof obligations and statuses, and keep a distinct machine or theorem acceptance gate. If an external paper addresses an OPEN node, mark **CANDIDATE** until its mathematical object and proof checker are compatible. Continuum existence is an external import (YM4-29, not reviewed here); the full physical mass gap remains **OPEN**.
 
@@ -78,6 +78,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 
 | Date | Change |
 |---|---|
+| 20 December | Two nodes for the block-local Coulomb slice: YM4-HARM-COUL-LOWER (integer witness, C_h ≥ 4.46813) and YM4-HARM-COUL-UPPER (integer Gram certificate, C_h ≤ 5), both on GitRAM 3 (`certificates/review65`); 42 resources pinned (files changed on `main` since 133629e and the GitRAM 3 folder); PR records refreshed from GitHub (#207, #210, #211 closed; #208, #288, #289, #291, #292 merged); test extended to 160 nodes and 43 negative controls. No status promotion. |
 | 19 December | Reconciliation: 17 nodes added (13 internal, 4 outside sources), every file added or changed on `main` since 9 December pinned as a resource, PR records #180–#291 added, harmonic and December 14–15 lanes shown in all viewer trays, test extended to 158 nodes and 41 negative controls. This guide reorganized; dated sections moved to [HISTORY.md](HISTORY.md). |
 | 16–18 December | Harmonic momentum-region cells and the joint Gram programme, Reviews 58–99 (see [HISTORY.md](HISTORY.md)). |
 | 14–15 December | Federated research index, frontier audit, Wilson supplement acceptance, CIPC and physical-slab research (see [HISTORY.md](HISTORY.md)). |
