@@ -2,6 +2,10 @@
 
 *Moved here from the [atlas guide](README.md) on 19 December 2026 when the guide was reorganized around the current state. Every line below is byte-identical to the section it came from, in the original order (newest first), followed by the November 21 external-audit subsection that closed the old guide. Counts and statuses inside these sections are dated snapshots; the current state is in the [atlas guide](README.md), the [bridge ledger](BRIDGE-LEDGER.md) and [`certificates.json`](certificates.json).*
 
+## December 18 — Review 100 genuine seventh sweep and exact jump-line upper bound (local)
+
+[Review 100](NOTE-HARMONIC-JUMP-LINE-20261218.md). DR124 min -0.0040655295, new best alternate dual -0.0092000490 (no separator). Genuine reduced sweep seven min -0.3530474595, residual -0.0670714450. Sweep-five-to-six secant t=4 min -0.3090032930, all three guards improved. Exact dyadic Rayleigh line envelope certifies negativity throughout t in [1,4], not SDP infeasibility. Two absolute sweep-six map errors bounded; 64 exact interior controls and actual scalar fixture. Joint PSD, global C=11 and continuum obligations OPEN; hosted acceptance pending.
+
 ## December 18 — Claude review 56: the all-anchor family cannot certify C = 11 (local)
 
 [Claude review 56](NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md). Integer-only dual certificate at review 53's rational momentum: any Y_p >= ±M_{p,r} for all four anchors with sum Y_p <= t H needs t >= 11.0054250145 > 11, so the reduced 40-block (all-anchor) system cannot certify C = 11 with any support or solver. Pure-Python verifier rebuilds every symbol from VOL14-C (no float, no matrix library), 683 KB low-rank certificate, tamper controls rejected. Original-anchor system, C_h <= 11 and continuum obligations OPEN; hosted run pending.

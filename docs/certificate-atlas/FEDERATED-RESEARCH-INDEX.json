@@ -4044,6 +4044,12 @@
       "source": "https://github.com/JesseBrown1980/Gitram-3/blob/3d95e51f4520efbb648b4f66285c65c42e405b02/certificates/review64/README.md",
       "status": "EXACT_CHARPOLY_FACTORIZATION_79_TO_112_INTEGER_EIGENVALUES_PER_SYMMETRIC_POINT",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:EXACT-SECANT-LINE-UPPER-SWEEP7",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JUMP-LINE-20261218.md",
+      "status": "EXACT_LINE_UPPER_NEGATIVE_ON_STORED_SECANT_NEW_SWEEP7_LOCAL_TWO_ABSOLUTE_MAPS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
