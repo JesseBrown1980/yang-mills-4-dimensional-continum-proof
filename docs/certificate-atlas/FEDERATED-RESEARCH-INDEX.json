@@ -4050,6 +4050,12 @@
       "source": "docs/certificate-atlas/NOTE-HARMONIC-JUMP-LINE-20261218.md",
       "status": "EXACT_LINE_UPPER_NEGATIVE_ON_STORED_SECANT_NEW_SWEEP7_LOCAL_TWO_ABSOLUTE_MAPS_JOINT_PSD_OPEN",
       "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PROJECTED-SPECTRAL-FIXED-SUM",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PROJECTED-SPECTRAL-20261218.md",
+      "status": "LOCAL_SWEEP8_FIXED_SUM_OBSTRUCTION_FULL_PSD_OPEN",
+      "target": "YM4-27S"
     }
   ],
   "proof_promotion": "NONE",
