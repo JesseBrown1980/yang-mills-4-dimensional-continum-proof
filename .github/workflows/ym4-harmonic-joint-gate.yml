@@ -1,0 +1,41 @@
+name: YM4 harmonic joint factor Fourier and adaptive controls
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'tests/ym4_anchor_*.py'
+      - 'tests/ym4_harmonic_symmetry_census.py'
+      - 'tests/ym4_gram_redistribution.py'
+      - 'tests/ym4_circle_gram_lift.py'
+      - 'tests/ym4_harmonic_grid32_counter.py'
+      - 'tests/ym4_packed_stencil_replay.py'
+      - 'tests/ym4_harmonic_cover.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-JOINT-GATE-20261217.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-MATCHED-STEP-20261217.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-ADAPTIVE-SHARE-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-joint-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - script: joint_gate
+            receipt: JOINT-GATE
+          - script: matched_step
+            receipt: MATCHED-STEP
+          - script: adaptive_share
+            receipt: ADAPTIVE-SHARE
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact integer replay
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_${{ matrix.script }}.py | tee result.hbp
+          cmp result.hbp docs/certificate-atlas/EXPECTED-HARMONIC-${{ matrix.receipt }}-20261217.hbp

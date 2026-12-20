@@ -1,0 +1,5 @@
+WEIGHTED|ordinary=REJECT|weighted_PSD=PASS
+SYNTHETIC|dimensions=[960, 960, 960, 960, 960, 960, 2640]|offsets=63|real_corrections=2|imag_corrections=8|minimum_margin=13020|seven_PSD=PASS
+CONTROL|large_budget_corruption=REJECT|production_PSD=OPEN
+SOURCE|reference_keys=383056|magnetic_keys=640000|offsets=63|PASS
+SCOPE|factor_margin_acceptance_rule_only|global_C11_OPEN

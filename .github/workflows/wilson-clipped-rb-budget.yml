@@ -1,0 +1,27 @@
+name: Wilson clipped conditional error budget
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_clipped_rb_budget.py'
+      - '.github/workflows/wilson-clipped-rb-budget.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_clipped_rb_budget.py'
+      - '.github/workflows/wilson-clipped-rb-budget.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay exact conditional clipping and certified error arithmetic
+        run: |
+          set -euo pipefail
+          printf '%s\n' '63b97cdc190d9669dacb7a064c460f6f8a7f3bc8cd2da232ea69168c2039f3ce  tests/wilson_clipped_rb_budget.py' | sha256sum -c -
+          python3 -B tests/wilson_clipped_rb_budget.py | tee /tmp/clipped-rb.hbp
+          grep -Fx 'CONTROLS|paired_atoms=900|conditional_blocks=144|clipping_after_integration=PASS|TV_range=PASS' /tmp/clipped-rb.hbp
+          printf '%s\n' '9d7639cd680e6a7c23190544387bcb3e516a7f18989c206612d5f5f5d2d7756a  /tmp/clipped-rb.hbp' | sha256sum -c -

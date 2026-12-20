@@ -1,0 +1,26 @@
+name: Wilson shell source symmetry
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-shell-symmetry.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-shell-symmetry.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact source stabilizer, compression and integer budgets
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' | sha256sum -c -
+          python3 -B tests/wilson_shell_symmetry.py | tee /tmp/symmetry.hbp
+          printf '%s\n' '52efe98d4d88a777748b978a5288eb2430e67d88ad2989b5327864ddfa32cba0  /tmp/symmetry.hbp' | sha256sum -c -

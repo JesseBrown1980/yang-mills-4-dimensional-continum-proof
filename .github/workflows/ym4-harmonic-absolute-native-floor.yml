@@ -1,0 +1,53 @@
+name: YM4 harmonic absolute bounds and native floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'tests/ym4_native_floor/**'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-ABSOLUTE-BOUNDS-20261217.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-NATIVE-FLOOR-20261217.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-SPLIT-FOLD-20261218.hbp'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-TRIANGULAR-FLOOR-20261218.hbp'
+      - '.github/workflows/ym4-harmonic-absolute-native-floor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-scalar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay outward normalization and weighted pair-sum controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_absolute_bounds.py | tee absolute.hbp
+          cmp absolute.hbp docs/certificate-atlas/EXPECTED-HARMONIC-ABSOLUTE-BOUNDS-20261217.hbp
+      - name: Replay exact signed split-fold controls
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_split_fold.py | tee split.hbp
+          cmp split.hbp docs/certificate-atlas/EXPECTED-HARMONIC-SPLIT-FOLD-20261218.hbp
+      - name: Replay exact triangular Hermitian row bounds
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_triangular_floor.py | tee triangular.hbp
+          cmp triangular.hbp docs/certificate-atlas/EXPECTED-HARMONIC-TRIANGULAR-FLOOR-20261218.hbp
+  native-rust-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.81.0 --profile minimal --component clippy
+      - name: Strict Clippy and integer replay
+        run: |
+          set -euo pipefail
+          rustup run 1.81.0 clippy-driver --edition=2021 -D warnings --crate-name ym4_native_floor tests/ym4_native_floor/src/main.rs -o "$RUNNER_TEMP/ym4-native-clippy"
+          rustc +1.81.0 --edition=2021 -D warnings -O --crate-name ym4_native_floor tests/ym4_native_floor/src/main.rs -o "$RUNNER_TEMP/ym4-native-floor"
+          "$RUNNER_TEMP/ym4-native-floor" | tee native.hbp
+          cmp native.hbp docs/certificate-atlas/EXPECTED-HARMONIC-NATIVE-FLOOR-20261217.hbp

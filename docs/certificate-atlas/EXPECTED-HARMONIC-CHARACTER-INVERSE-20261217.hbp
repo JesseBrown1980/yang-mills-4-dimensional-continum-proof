@@ -1,0 +1,2 @@
+INVERSE|dimension=4672|nonzeros=99456|max_abs=2|max_row_nonzeros=48|left_identities=4672|right_identities=4672|scale=16|sha256=8c95d3e6e559b7d9ddc1210e1ee1c91e8d3ee21144dab98a6fc88ed3a1d562b5|PASS
+SCOPE|exact_basis_inverse_only|joint_PSD_OPEN

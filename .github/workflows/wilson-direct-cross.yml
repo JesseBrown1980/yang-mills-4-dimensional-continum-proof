@@ -1,0 +1,29 @@
+name: Wilson direct cross certification
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_cross_direct.py'
+      - 'tests/wilson_annealed_bracket.py'
+      - 'tests/wilson_stationary_bracket.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-direct-cross.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_cross_direct.py'
+      - '.github/workflows/wilson-direct-cross.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify normalization-free scalar brackets and original Wilson rarity budgets
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' '36e719abf334a33ab30874bfa12478e3d34ac3efef009cd20de1bb7391de9d02  tests/wilson_stationary_bracket.py' '22b639fd80405df7b70fc58b11a1e2c5b826441ccedfd5b8699d499a7e415b68  tests/wilson_annealed_bracket.py' '33dbdd682273da73f371891f0641e138b07718ee4da6861916ca0f714a0198d3  tests/wilson_cross_direct.py' | sha256sum -c -
+          python3 -B tests/wilson_cross_direct.py | tee /tmp/direct-cross.hbp
+          printf '%s\n' '7d0dbe5a1b435a02e5a2234bb87c93147177edcdc8fc126e519a679b83e9aeae  /tmp/direct-cross.hbp' | sha256sum -c -

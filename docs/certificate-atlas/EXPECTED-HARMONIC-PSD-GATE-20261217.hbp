@@ -1,0 +1,4 @@
+PSD|positive_and_singular=136|indefinite_rejected=139|malformed_rejected=3|PASS
+TRACE|curl_rows=486|target_pairing_num=5596184|target_pairing_den=243|PASS
+DUAL_SHIFT|strict_pairing_controls=32|raw_and_normalized=PASS
+SCOPE|integer_PSD_small_controls_and_dual_shift_gate_only|production_PSD_OPEN

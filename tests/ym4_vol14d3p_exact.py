@@ -88,7 +88,7 @@ def qadd(x, y):
 
 def qscale(x, num, den):
     """x * num/den (exact rational factor)."""
-    return tuple((v * num) // den for v in x[:4]) + (((x[4] * abs(num)) // abs(den)) + 1,)
+    return tuple((v * num) // den for v in x[:4]) + (((x[4] * abs(num)) // abs(den)) + 2,)
 
 
 def comp(x, i):
@@ -100,7 +100,7 @@ def sadd(x, y):
 
 
 def sscale(x, num, den):
-    return ((x[0] * num) // den, (x[1] * abs(num)) // abs(den) + 1)
+    return ((x[0] * num) // den, (x[1] * abs(num)) // abs(den) + 2)
 
 
 def plaquette_hessian(A0, A1, A2c, A3c):
@@ -132,8 +132,8 @@ def plaquette_hessian(A0, A1, A2c, A3c):
 
 
 # ---------------------------------------------------------------- scalar ball helpers
-def smul(x, y):
-    return ((x[0] * y[0]) >> P, ((abs(x[0]) * y[1] + abs(y[0]) * x[1] + x[1] * y[1]) >> P) + 1)
+def smul(x, y, shift=P):
+    return ((x[0] * y[0]) >> shift, ((abs(x[0]) * y[1] + abs(y[0]) * x[1] + x[1] * y[1]) >> shift) + 2)
 
 
 def ssub(x, y):
@@ -159,11 +159,11 @@ def sinv(x):
     return ((ONE << P) // c, ((r << (2 * P)) // ((abs(c) - r) * abs(c))) + 2)
 
 
-def qsmul(x, s):
+def qsmul(x, s, shift=P):
     """quaternion ball times scalar ball."""
     c, r = s
     n = max(abs(v) for v in x[:4])
-    return tuple((v * c) >> P for v in x[:4]) + (((n * r + abs(c) * x[4] + x[4] * r) >> P) + 1,)
+    return tuple((v * c) >> shift for v in x[:4]) + (((n * r + abs(c) * x[4] + x[4] * r) >> shift) + 2,)
 
 
 def inv3(M):
@@ -316,7 +316,7 @@ def face_hessian_bases(qf, Xc, mu, Cbar, LOC, path_of, sidx, unit):
                 A = [pre[k + 1] if SG[k] > 0 else pre[k] for k in range(n)]
                 Bq = [suf[k + 1] if SG[k] > 0 else suf[k] for k in range(n)]
                 CP = qmul(Cbar, pre[n])
-                hv = [(-CP[1 + c] // wden, CP[4] // wden + 1) for c in range(3)]      # -w Im(Cbar P)_c
+                hv = [(-CP[1 + c] // wden, CP[4] // wden + 2) for c in range(3)]      # -w Im(Cbar P)_c
                 for k in range(n):
                     for a in range(3):
                         addto((LI[k] * 3 + a, LI[k] * 3 + a), hv)
@@ -332,7 +332,7 @@ def face_hessian_bases(qf, Xc, mu, Cbar, LOC, path_of, sidx, unit):
                             TM = qmul(Ta[a], Mkk)
                             for bb in range(3):
                                 Q = qmul(TM, Sb[k2][bb])
-                                vals = [((Q[1 + c] * sg) // wden, Q[4] // wden + 1) for c in range(3)]
+                                vals = [((Q[1 + c] * sg) // wden, Q[4] // wden + 2) for c in range(3)]
                                 addto((LI[k] * 3 + a, LI[k2] * 3 + bb), vals)
                                 addto((LI[k2] * 3 + bb, LI[k] * 3 + a), vals)
     return H
@@ -534,7 +534,7 @@ def face_part(faces, shares, Hb_list, cols, colidx):
                         c += ms[0] * hv[0]
                         rad += abs(ms[0]) * hv[1] + abs(hv[0]) * ms[1] + ms[1] * hv[1]
                 c >>= P
-                rad = (rad >> P) + 1
+                rad = (rad >> P) + 2
                 Gc[a][b] -= c
                 Gr[a][b] += rad
                 if b != a:

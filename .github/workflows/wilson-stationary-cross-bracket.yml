@@ -1,0 +1,28 @@
+name: Wilson stationary cross bracket
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_stationary_bracket.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-stationary-cross-bracket.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_stationary_bracket.py'
+      - 'tests/wilson_shell_symmetry.py'
+      - '.github/workflows/wilson-stationary-cross-bracket.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact covariance brackets, sign controls and shell color schedule
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0ded45fe2faa0ae4b368c887b26828d909e5f3247be42911173c8bdee7ad8992  tests/wilson_shell_symmetry.py' '36e719abf334a33ab30874bfa12478e3d34ac3efef009cd20de1bb7391de9d02  tests/wilson_stationary_bracket.py' | sha256sum -c -
+          python3 -B tests/wilson_stationary_bracket.py | tee /tmp/stationary-bracket.hbp
+          printf '%s\n' 'a0176886c0d46b5245ae678d772ceaacc40bc498648bfa86537af153125414c0  /tmp/stationary-bracket.hbp' | sha256sum -c -

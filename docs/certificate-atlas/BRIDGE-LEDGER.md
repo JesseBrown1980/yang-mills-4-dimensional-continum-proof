@@ -1,3 +1,49 @@
+## December 19 — atlas reconciliation: harmonic coefficient bracketed, December 14–19 lanes registered (158 nodes)
+
+**Gate status, unchanged:** existence is imported (YM4-29, YM4-Q09 EXTERNAL); the single step YM4-27S, the multiscale iteration YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**; YM4-Q01–Q06 remain the optional finite-volume route; YM4-Q11 stays retired. No node changed status.
+
+**What is new for YM4-27S.** The harmonic (constant-field) coefficient of the one-step floor is bracketed at every momentum:
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-HARM-LOWER | C_h ≥ 10.310612 | in-tree integer checker (Review 53) | DRAFT_CHECKED |
+| YM4-HARM-UPPER | C_h ≤ 11 (also ≤ 23/2, 12 and 13) at every momentum | integer Gram certificates: one extra axis per plane at C = 11 (1920×1920 plane blocks, 3600×3600 residual); plane-local at 23/2, 12, 13 (960×960, 2640×2640); two separate integer checkers; data on GitRAM 3, not yet repository CI | DRAFT_CHECKED |
+| YM4-HARM-FAMILY-NOGO | the all-anchor family needs C > 11.0054 | pure-Python integer verifier, PR #291 (merged into main, a2be7d1) | DRAFT_CHECKED |
+| YM4-HARM-PLANE-BRACKET | plane-local format: (10.621, 10.625] on 16 momenta, (10.7517, 10.760] on 256, > 10.826 on 4096 | integer duals and tables | DRAFT_CHECKED |
+| YM4-HARM-EXTRA-AXIS | one-extra-axis format: (10.3889, 10.51] on 256 momenta | integer dual and tables | DRAFT_CHECKED |
+| YM4-HARM-CURL-MIN | min over k of λ_min(H(k)) in (0.054471800523, 0.054471800524), at all-π | 550-dimensional lifted integer proof | DRAFT_CHECKED |
+| YM4-HARM-SYM-SPECTRUM | integer spectrum of H(k) at the 16 symmetric momenta | exact characteristic polynomials | DRAFT_CHECKED |
+| YM4-HARM-REGIONS, YM4-HARM-GRAM | scoped C = 11 cells; joint Gram controls (Reviews 58–99) | merged notes and receipts | DRAFT_CHECKED |
+
+Consequence at leading order: floor 1 − C_h·δ ≥ 19/30 ≈ 0.633 at δ = 1/30 from the harmonic part alone. Still OPEN inside YM4-27S: the non-harmonic part (measured joint slopes 3.7–5.4), the nonlinear remainder, the decomposition that preserves the angle budget (with C_h = 12, additive splitting gives total C ≈ 17.4 and floor 0.42, quadratic splitting C ≈ 13.2 and floor 0.56; see project Review 64), and a uniform floor over backgrounds.
+
+**Also registered:** YM4-VOL14-D3Q (corrected census, 32/32 cells, 960/960 pieces, hosted candidate completion), YM4-CIPC-STAT (CIPC141–195 stationarity and residual descent), YM4-SLAB-15 (CIPC196–209 physical slab and transfer complement) and YM4-WSHELL-15 (December 15 Wilson source-shell and Gaussian covariance candidates), each DRAFT_CHECKED and serving YM4-27S or YM4-Q08.
+
+**Outside sources (CANDIDATE, not checked here):** Shen–Zhu–Zhu strong-coupling gap ([arXiv 2204.12737](https://arxiv.org/abs/2204.12737)); anisotropic semi-strong couplings ([arXiv 2611.39042](https://arxiv.org/abs/2611.39042)); tensor-RG roadmap ([arXiv 2612.06189](https://arxiv.org/abs/2612.06189)); reduction of the gap to one finite-torus inequality, proved to β_W = 0.3626, local criterion failing from β_W = 1.205 ([preprint](https://doi.org/10.20944/preprints202611.1282.v4), not peer reviewed). The working group's assessment and nLab's status page of 30 November both list the mass gap as open. OpenAI's exotic 4-sphere construction (announced 4 December) concerns the smooth structure of S⁴ and is not an input to any gate.
+
+**Inventory:** 158 nodes, 1206 pinned resources (every file added or changed on main since f81373a, plus PR #291, two research branches and three GitRAM 3 certificate folders) and 278 PR events (#180–#291 added).
+
+
+## December 16 — harmonic coercivity research and reconciliation
+
+[Scoped harmonic certificate register](NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md). Reviews 52–57 and exact radius-budget refinement: independent signed path census; formal harmonic lower bound C_h >= 10.310612; exact N=32 compensated-grid obstruction; 1,070,640 regenerated integer stencil coefficients; 13/13 local all-colour inequalities at one rational vertex; six reusable inverse enclosures and a continuous angular cube at C_h=11. Inheriting Review 57's local constants, the certified sup-norm angular radius improves from 1/16384 to 1/8267 by exact monotone integer budget search. These are leading-order harmonic and restricted-domain research results, not a background-uniform nonlinear coercivity theorem. Regional binary factors and full regional scripts remain separately supplied, not yet tracked. Full momentum coverage, realizability/finite-angle transfer, non-harmonic control, YM4-27S, YM4-27, Q07/Q08 and Q10 remain OPEN. Original 141 proof nodes unchanged. [PR #247](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/247) merged after 9/9 hosted checks, including both no-float gates. [PR #248](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/248) carries the harmonic supplement; prior head 86a4f514 passed 9/9 hosted checks, not a replay of the external regional factors.
+
+
+## December 15 — current acceptance and research navigation
+
+[Corrected hardest-cell PASS](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49413817347): 30/30 pieces, 6/6 squares, minimum slack bit length 62. [Remaining cells](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359) submitted; no all-960 frozen acceptance yet. [CIPC189–195 source-specific research](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json) remains separately scoped; actual Gibbs source overlap and equilibrium certification OPEN. CIPC170–177 merged at 3a8bd121fbb2f94c9f09d19609e9a83a3f72c94f; no proof-node promotion.
+
+## December 14 — CIPC174/175 local checkpoint archive (no graph promotion)
+
+## December 14 — federated research index and corrected frontier
+
+[Atlas-wide review](ATLAS-WIDE-FRONTIER-AUDIT-20261214.md) · [Machine-readable federated research index](FEDERATED-RESEARCH-INDEX.json) · [Formula codebook](COLLECTIVE-FORMULA-CODEBOOK.md). The federation indexes 36 historical VOL12–35 notes and 169 related source files by immutable blob and commit, with 38 entries in their original candidate map. The historical WILSON-SHELL namespace is distinct from BLOCKING:VOL14. PR113 and PR121 are closed unmerged, not rejected mathematically. Current proof atlas stays 141 nodes, with all statuses unchanged. CIPC155 conditional off-block envelope and CIPC156 one-square limits are recovered. The original D3Q bootstrap used legacy rounding and remains on hold; [corrected source branch](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/622cfc5b65887e4ee211893ac36956694aeefc3b) inherits CIPC154 and has a mandatory arithmetic preflight. The corrected hardest cell passed (run 49413817347); remaining 31 cells submitted (run 49523375359), candidate-only pending frozen replay. The merged 600-cell degree-11 Haar coefficient certificate and historical full excited transfer complement lemma are indexed. Critical missing results: uniform background floor, genuine physical Gibbs shell loss, scale iteration and full excited-space control. No continuum promotion.
+
+[Source bundles and exact replay](checkpoints/2026-12-14/README.md). CIPC174: independent field geometry and conditional L<=365341. CIPC175: restricted three-dimensional signed block, uniform lower Hessian bound 7696048720723/2^40, mixed variation <=1, unique restricted minimum. Status LOCAL_REPLAY / RESTRICTED; native acceptance, full-field stationarity, cross-block Hessian control, uniformity and continuum gap OPEN. These archive records do not increment the accepted atlas node count.
+
+
+Original ZIPs are pinned to the [evidence commit](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/tree/f66344613bd0b7d740273f09c050c79da4b75603/docs/certificate-atlas/checkpoints/2026-12-14); readable integer-only replay sources and locally byte-matched receipts are in the checkpoint directory. Hosted acceptance is pending; no source-gate exception is used.
+
 ## December 9 — VOL14-D3P registered (141 nodes)
 
 The first non-Abelian member of the weighted-floor family joins the VOL14 line: DRAFT_CHECKED, hosted replay PASS, independent review pending.

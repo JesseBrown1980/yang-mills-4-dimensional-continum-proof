@@ -1,0 +1,6 @@
+JOINT|plane_blocks=6|plane_dimension=960|residual_dimension=2640|offsets=63|slots=217|scale=140|PASS
+MULTIPLICITIES|1:30,2:12,4:12,10:8,35:1|PASS
+REAL|source_plane_coefficients=430640|joint_target_nonzero=383056|projected_entries=3832938|all_63_offsets=PASS|transpose=PASS
+MAGNETIC|plane_coefficients=640000|projected_entries=1639122|six_exact_folds=PASS|skew_transpose=PASS
+CONTROL|off_support_zero_repaired=PASS|one_entry_corruption=REJECT
+SCOPE|affine_feasibility_only|joint_PSD_C11_OPEN

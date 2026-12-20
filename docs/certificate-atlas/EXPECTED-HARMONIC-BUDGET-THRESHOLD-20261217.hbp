@@ -1,0 +1,3 @@
+INTEGRATED|large_grid_maxmin=8|next_margin_rejected=8|PASS
+THRESHOLD|matched=256|exhaustive_compositions=3396|large_grids=8|max_grid_bits=4097|max_bisections=4101|negative_controls=24|PASS
+SCOPE|exact_quadratic_tiebreak_on_fixed_caps_only|production_PSD_OPEN

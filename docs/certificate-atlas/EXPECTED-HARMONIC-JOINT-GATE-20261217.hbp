@@ -1,0 +1,3 @@
+JOINT|blocks=40|offsets=405|attainable_slots=6086448|synthetic_joint_equal=PASS|anchors=24|corruptions=27|PASS
+SOURCE|real_nonzeros=383056|imag_nonzeros=2605080|synthetic_vs_original=REJECT
+SCOPE|joint_all_anchor_gate_controls_only|production_PSD_OPEN

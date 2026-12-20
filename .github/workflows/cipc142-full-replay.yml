@@ -1,0 +1,96 @@
+name: CIPC142 full residual replay and CIPC143 Wilson reconstruction
+on:
+  pull_request:
+    paths:
+      - 'tests/cipc142_*'
+      - 'tests/cipc143_*'
+      - '.github/workflows/cipc142-full-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cipc142-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native independent integer verifier
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c142-tests
+          /tmp/c142-tests
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on -o /tmp/c142-clippy tests/cipc141_chq_independent.rs
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c142
+      - name: Six original squares, thirty independently checked residuals
+        run: |
+          set -euo pipefail
+          mkdir -p c142
+          git rev-parse HEAD > c142/COMMIT.hbp
+          sha256sum tests/cipc141_chq_independent.rs tests/cipc142_all_residuals.py tests/ym4_vol14d3p_* tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py docs/certificate-atlas/*VOL14D3P* > c142/SOURCES.sha256
+          python3 -E -s -B tests/cipc142_all_residuals.py /tmp/c142 "$CELL" 16 | tee c142/ROWS.hbp
+          test "$(grep -c '^CIPC142_RESIDUAL|' c142/ROWS.hbp)" -eq 30
+          test "$(grep -c '^D3P_PIECE|' c142/ROWS.hbp)" -eq 30
+          (cd c142 && sha256sum COMMIT.hbp SOURCES.sha256 ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c142-cell-${{ matrix.cell }}
+          path: c142/
+          if-no-files-found: error
+  fan-in:
+    needs: cell
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c142-cell-*
+          path: c142-in
+      - name: Source binding and exact 480-piece coverage
+        run: |
+          set -euo pipefail
+          mkdir -p c142-sealed
+          for i in $(seq 0 15); do
+            d="c142-in/c142-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCES.sha256"
+            cat "$d/ROWS.hbp" >> c142-sealed/ROWS.hbp
+          done
+          python3 -E -s -B tests/cipc142_all_residuals.py fan-in c142-sealed/ROWS.hbp docs/certificate-atlas/EXPECTED-YM4-VOL14D3P-NONABELIAN-HAUG-FLOOR-20261208.hbp | tee c142-sealed/VERDICT.hbp
+          (cd c142-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c142-sealed
+          path: c142-sealed/
+  wilson:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Independent ordered-path derivatives and full projected Wilson contraction
+        run: |
+          set -euo pipefail
+          python3 -E -s -B tests/cipc143_ordered_wilson.py | tee CIPC143.hbp
+          grep -E '^CIPC143\|plaquette_entries=11664\|projected_entries=4148640\|sign_controls_detected=[1-9][0-9]*\|face_Hessian=OPEN\|PASS$' CIPC143.hbp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c143-wilson
+          path: CIPC143.hbp

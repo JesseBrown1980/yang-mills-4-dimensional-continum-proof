@@ -1,0 +1,15 @@
+PACKED_CONTROLS|signed_entries=9|overflow_rejected=PASS
+SOURCE|plane=01|kind=0|entries=125518|reconstructed=PASS
+SOURCE|plane=01|kind=1|entries=152346|reconstructed=PASS
+SOURCE|plane=02|kind=0|entries=101318|reconstructed=PASS
+SOURCE|plane=02|kind=1|entries=135282|reconstructed=PASS
+SOURCE|plane=03|kind=0|entries=44242|reconstructed=PASS
+SOURCE|plane=03|kind=1|entries=83710|reconstructed=PASS
+SOURCE|plane=12|kind=0|entries=93830|reconstructed=PASS
+SOURCE|plane=12|kind=1|entries=129374|reconstructed=PASS
+SOURCE|plane=13|kind=0|entries=39346|reconstructed=PASS
+SOURCE|plane=13|kind=1|entries=77970|reconstructed=PASS
+SOURCE|plane=23|kind=0|entries=26386|reconstructed=PASS
+SOURCE|plane=23|kind=1|entries=61318|reconstructed=PASS
+SOURCE|entries=1070640|all_six_planes=PASS|full_integer_reconstruction=PASS
+CANONICAL|sha256=0059c116bab265a941b7bc43e75879839476311facff28ffc5fd3b9947f8625e|PASS

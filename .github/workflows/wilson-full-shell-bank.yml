@@ -1,0 +1,26 @@
+name: Wilson full shell bank
+on:
+  pull_request:
+    paths:
+      - 'tests/wilson_full_shell_bank.py'
+      - '.github/workflows/wilson-full-shell-bank.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/wilson_full_shell_bank.py'
+      - '.github/workflows/wilson-full-shell-bank.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify full conditional shell geometry and inherited radial budget
+        run: |
+          set -euo pipefail
+          printf '%s\n' '5e03928ce83a03369a21e038a9c885ab9dab29ea536e4018946dcdd70f79c27e  tests/wilson_full_shell_bank.py' | sha256sum -c -
+          python3 -B tests/wilson_full_shell_bank.py | tee /tmp/full-shell.hbp
+          printf '%s\n' 'c7f5c32e6b19f8bb036f1bc472b1225d1316c047a7509dafd8db766847590c2e  /tmp/full-shell.hbp' | sha256sum -c -

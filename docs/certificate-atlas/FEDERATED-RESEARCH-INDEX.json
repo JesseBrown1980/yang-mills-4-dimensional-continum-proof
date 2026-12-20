@@ -1,0 +1,4058 @@
+{
+  "schema": "YM4_FEDERATED_RESEARCH_INDEX_V1",
+  "date": "2026-12-14",
+  "policy": "Navigation only. Historical source statuses preserved. No proof-node promotion. GitHub PR inventory is connector-visible user PRs, not an assertion of all authors or all branches.",
+  "inventories": [
+    {
+      "namespace": "YM4-MAIN",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "9724a9e037a22878ea21b703da654b90438fcb8f",
+      "path": "docs/certificate-atlas/certificates.json",
+      "blob": "e02d0fb5302eec46640602d7b4fdc70d925188d6",
+      "nodes": 141
+    },
+    {
+      "namespace": "FINITE-CURRENT",
+      "repository": "JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C",
+      "ref": "9a22760bca89b2eac655ea5bac72379beb3d9bfa",
+      "path": "docs/certificate-atlas/certificates-current-20261120.json",
+      "blob": "7eb0d693fa647fab71cc3ad1a779459b89255eb6"
+    },
+    {
+      "namespace": "WILSON-SHELL",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "path": "docs/certificate-atlas/VOL12-CANDIDATE-SOURCE-MAP-20261123.md",
+      "blob": "a9fa3bbdf6e8554f5ba0f4679351ef0390555234",
+      "source_map_rows": 38
+    }
+  ],
+  "namespaces": {
+    "WILSON-SHELL": "Historical boundary coupling and shell VOL12–35 (PR113 closed unmerged)",
+    "BLOCKING": "Current VOL14-A through D3Q, plus standalone geometric VOL13",
+    "COLLECTIVE": "CIPC178–188 supplemental local and hosted evidence",
+    "FINITE": "Fixed finite S3 and continuous SU2 fixed graph; separate scope",
+    "HARMONIC": "Reviews 52–57: leading-order constant-field coercivity research, no proof-node promotion"
+  },
+  "historical_notes": [
+    {
+      "id": "WILSON-SHELL:VOL12-AVERAGED-BOUNDARY-COUPLING",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-AVERAGED-BOUNDARY-COUPLING-20261123.md",
+      "blob": "0b2025b13581837d7cad0aa347bd7502bd2c10bc",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL12-CHESSBOARD-BRIDGE",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-CHESSBOARD-BRIDGE-20261123.md",
+      "blob": "398f0a8c1daaf09df187b79eac7fe68f31d4f201",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL12-FINITE-PACKET-PILOT",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-FINITE-PACKET-PILOT-20261123.md",
+      "blob": "24416f184e0320fe974bbbb17e132ed4956b91a5",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL12-GOOD-STAR-RADIAL-TRANSPORT",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-GOOD-STAR-RADIAL-TRANSPORT-20261123.md",
+      "blob": "04eef08be053fb92274b972b7c7d5fdd39a9f759",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL12-PHYSICAL-BOX-CROSSING",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-PHYSICAL-BOX-CROSSING-20261123.md",
+      "blob": "d5956fb8ba322f8172213c81c86d3b3d36d27c7c",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL12-REPAIR-DEFICIT",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-REPAIR-DEFICIT-20261123.md",
+      "blob": "6bee8978683febf84d2997a0c7a5c31648e38217",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL13-CENTER-FRAME-COCYCLE",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-CENTER-FRAME-COCYCLE-20261123.md",
+      "blob": "4d19047e29b3cc51386c87b5f4efeca9c1af39ce",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL13-FLAT-SU2-TORON",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-FLAT-SU2-TORON-20261123.md",
+      "blob": "1868d221ea0ddd79773eae9863e740625f12db6c",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL13-GIBBS-AVERAGED-CHORD",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-GIBBS-AVERAGED-CHORD-20261123.md",
+      "blob": "15ca4de27e29fd9bd0715ee0774fdf03bd5fa92c",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL13-NONABELIAN-TREE-CHORD",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-NONABELIAN-TREE-CHORD-20261123.md",
+      "blob": "d19ce35728d7513623786f837af2363416c7e4e5",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL14-CENTERED-SOURCE-COLLAR",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14-CENTERED-SOURCE-COLLAR-20261123.md",
+      "blob": "a1df40a4c877dd4fded6b871ae9cdec79b1f36dc",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL14-WEIGHTED-ORBIT-COUPLING",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14-WEIGHTED-ORBIT-COUPLING-20261123.md",
+      "blob": "76a2040e1d7e3ad815000d87dd943d7530ae6dba",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL15-BOUNDARY-RESPONSE",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL15-BOUNDARY-RESPONSE-20261123.md",
+      "blob": "56869bf415e943b802bc38b43b7b3c43fd816c7c",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL15-BOUNDARY-SUFFICIENT-STATISTIC",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL15-BOUNDARY-SUFFICIENT-STATISTIC-20261123.md",
+      "blob": "94f5a9e9249c246bf0e389feefc91531c371a21d",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL16-UNWEIGHTED-DOBRUSHIN",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL16-UNWEIGHTED-DOBRUSHIN-20261123.md",
+      "blob": "da5939f3385c19fa190d3e569b665c3ded01b927",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL17-HIGH-BETA-DOBRUSHIN-OBSTRUCTION",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL17-HIGH-BETA-DOBRUSHIN-OBSTRUCTION-20261123.md",
+      "blob": "92e546873fc865950c1bda3fe25b15aa368f3835",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL18-BOUNDARY-WARD-PROJECTION",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL18-BOUNDARY-WARD-PROJECTION-20261123.md",
+      "blob": "bd70d298861ff6f9c9d991c96a75518386caf637",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL19-BOUNDARY-ORBIT-SOURCE-GRAM",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL19-BOUNDARY-ORBIT-SOURCE-GRAM-20261123.md",
+      "blob": "31b68714e1413e057b74dcd6d63dd8d36a1db259",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL20-SOURCE-FISHER-EQUILIBRIUM-SHELL",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL20-SOURCE-FISHER-EQUILIBRIUM-SHELL-20261123.md",
+      "blob": "5c3824ff2e8b43c878697b8767291f40f96509a0",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL21-ORIGINAL-SU2-SHELL-NOISE",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL21-ORIGINAL-SU2-SHELL-NOISE-20261123.md",
+      "blob": "cd79fb4304d67b926f062841b99430e6b5d29ca2",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL22-FREE-BOUNDARY-SOURCE-GRAM",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL22-FREE-BOUNDARY-SOURCE-GRAM-20261123.md",
+      "blob": "772bddbd463c31896bc2c91671bde2b29de5a38a",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL23-NATIVE-SU2-FOUR-SOURCE-GRAM",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL23-NATIVE-SU2-FOUR-SOURCE-GRAM-20261123.md",
+      "blob": "f303a8649c44e9c7ec9e15ddb2911f0cec19ecc3",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL24-NATIVE-ADJOINT-DEGREE2",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL24-NATIVE-ADJOINT-DEGREE2-20261123.md",
+      "blob": "9490111af42c4880654b821f4ef2927b8e4e331b",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL25-SU2-HEATBATH-13BLOCKS",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL25-SU2-HEATBATH-13BLOCKS-20261123.md",
+      "blob": "8bf5a0217caac2d2b4b3e6f1efa8d0be1b457933",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL26-CENTERED-SOURCE-HARMONIC-TAIL",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL26-CENTERED-SOURCE-HARMONIC-TAIL-20261123.md",
+      "blob": "db60041b62d7e45d0851571cc6f6552a12f9375b",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL27-WILSON-TRANSFER-STRICT-PREDICTOR",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL27-WILSON-TRANSFER-STRICT-PREDICTOR-20261123.md",
+      "blob": "f38e941ef4185df66a6a01c70f4ba2ce222b7443",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL28-NEAREST-SLICE-MARGIN",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL28-NEAREST-SLICE-MARGIN-20261123.md",
+      "blob": "db1943a15933fc1bb728d3dfd389bb46ec323138",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL29-LOCAL-HARNACK-VOLUME-FREE",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL29-LOCAL-HARNACK-VOLUME-FREE-20261123.md",
+      "blob": "55a4cbf2eb60d058e6e23a5f0eaa8f14fd6e1340",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL30-SPHERICAL-FISCHER",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL30-SPHERICAL-FISCHER-20261123.md",
+      "blob": "f2209ba9651e80251bf508deaa0feecdbeb6cc3c",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL31-24CELL-PATTERN",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL31-24CELL-PATTERN-20261123.md",
+      "blob": "9b448ef0a778fcb4986803ab3cf24964d6dd6ed7",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL32-EXACT-HAAR-SHELL-CORRELATIONS",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL32-EXACT-HAAR-SHELL-CORRELATIONS-20261124.md",
+      "blob": "8d7951aea97cfaabb283c3d6128f8c942a0ac50c",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL32-EXPLORATORY-SU2-HEATBATH-PILOT",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL32-EXPLORATORY-SU2-HEATBATH-PILOT-20261124.md",
+      "blob": "dca1901ab1ae0768ccfe27320998b3e8a40dd302",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL33-CONNECTED-SU2-SPHERICAL-RECONSTRUCTION",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL33-CONNECTED-SU2-SPHERICAL-RECONSTRUCTION-20261124.md",
+      "blob": "a07e9484070f8f3ad117119dab7730f4bced0a87",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL34-INDEPENDENT-METROPOLIS-SPHERICAL-REPLICATION",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL34-INDEPENDENT-METROPOLIS-SPHERICAL-REPLICATION-20261124.md",
+      "blob": "96bbf6824273c06db074116bd772ba436d9a7dbb",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL34-L8-PERIODIC-ALIAS-SCREENING",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL34-L8-PERIODIC-ALIAS-SCREENING-20261124.md",
+      "blob": "a960b5bad50267d32a87e758452d8f7cea35da10",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    },
+    {
+      "id": "WILSON-SHELL:VOL35-L8-L10-SU2-RADIAL-VOLUME-COMPARISON",
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL35-L8-L10-SU2-RADIAL-VOLUME-COMPARISON-20261124.md",
+      "blob": "4d6dd84a19c5bbb023b15aa603724632cf774683",
+      "ref": "672ce2ba84806029143368460423266ff9806568",
+      "status": "HISTORICAL_SCOPE_SEE_SOURCE"
+    }
+  ],
+  "historical_resources": [
+    {
+      "path": ".github/workflows/ym4-vol12-block-crossing.yml",
+      "blob": "865dea18825a809dfad7c18566bfce4db5540c1d"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-chessboard-bridge.yml",
+      "blob": "23871e88744b360113f8313bbcdc7424892adba4"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-external-chessboard-attest.yml",
+      "blob": "2c53e5d47a92ecf0697cc1c7730a4c423d4e07d2"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-finite-packet.yml",
+      "blob": "4a6a5cdf5af26c67402a75d6471fd718e4a75b01"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-good-star-transport.yml",
+      "blob": "84d7e1915e36c4e15b14b8687db13881338c7741"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-independent-holonomy.yml",
+      "blob": "793cc16c05dd36fd40e4824bbb33c9bb210233f3"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-repair-packet.yml",
+      "blob": "39e432061592319844229bf4522bb55052a5286c"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-upstream-lean-kernel.yml",
+      "blob": "8128c25045978554ddfbdb38e413dfe0bae5ed80"
+    },
+    {
+      "path": ".github/workflows/ym4-vol12-upstream-model-map.yml",
+      "blob": "bad51086b2393b43df3a5420ba80a2ff67172f77"
+    },
+    {
+      "path": ".github/workflows/ym4-vol13-center-frame.yml",
+      "blob": "668901ca74f9cb2567170383c5a5856035d32da3"
+    },
+    {
+      "path": ".github/workflows/ym4-vol13-flat-toron.yml",
+      "blob": "b561ec567293acbef57d5a958cb72e45b06c2b52"
+    },
+    {
+      "path": ".github/workflows/ym4-vol13-gibbs-averaged-chord.yml",
+      "blob": "45f4550700417314e7a20090bd4f11146bd15264"
+    },
+    {
+      "path": ".github/workflows/ym4-vol13-nonabelian-tree-chord.yml",
+      "blob": "43e22c439ebd55e3b016da5fbbf9c797557368de"
+    },
+    {
+      "path": ".github/workflows/ym4-vol14-centered-orbit.yml",
+      "blob": "060cc4d2a8b261ad96d7600e9bba5177c60d773d"
+    },
+    {
+      "path": ".github/workflows/ym4-vol14-weighted-orbit.yml",
+      "blob": "8f721f2319fca0e073a588ffeedeef61f58bb780"
+    },
+    {
+      "path": ".github/workflows/ym4-vol15-boundary-response.yml",
+      "blob": "be235bc08ef691a9441bb081822f3a7117d15164"
+    },
+    {
+      "path": ".github/workflows/ym4-vol15-boundary-staples.yml",
+      "blob": "cb278d0ae30c18688fb40e449376c52c9a99ea37"
+    },
+    {
+      "path": ".github/workflows/ym4-vol16-dobrushin.yml",
+      "blob": "6a778bb6da2deaaee09105078e59d7fd9f99b109"
+    },
+    {
+      "path": ".github/workflows/ym4-vol17-high-beta-obstruction.yml",
+      "blob": "b4dfd45a6fb93cabdd95abaa3516827deca86155"
+    },
+    {
+      "path": ".github/workflows/ym4-vol18-boundary-ward.yml",
+      "blob": "cca807866db5eb7b3de46d284c5bdf63132af904"
+    },
+    {
+      "path": ".github/workflows/ym4-vol19-orbit-source-gram.yml",
+      "blob": "bc67ced3edb688fdf880ccfe1f218b970c3b899a"
+    },
+    {
+      "path": ".github/workflows/ym4-vol20-source-fisher-shell.yml",
+      "blob": "4db3403a6932c9d326a6cf4a391cb5cd99277eb0"
+    },
+    {
+      "path": ".github/workflows/ym4-vol21-original-shell-noise.yml",
+      "blob": "3c66409bac315ef0fe5cbc4b8bf794178035ab40"
+    },
+    {
+      "path": ".github/workflows/ym4-vol22-free-boundary-gram.yml",
+      "blob": "ee2e87ece75f38c7616d357987907cec941e6131"
+    },
+    {
+      "path": ".github/workflows/ym4-vol23-native-su2-boundary-gram.yml",
+      "blob": "9e4c0689f9bfa22bb1c277ed4a888090ff168f83"
+    },
+    {
+      "path": ".github/workflows/ym4-vol24-native-adjoint-degree2.yml",
+      "blob": "a17542d012de6a74e26fe46a1d31d1e24700afae"
+    },
+    {
+      "path": ".github/workflows/ym4-vol25-heatbath-13blocks.yml",
+      "blob": "8bd85fd731160b40b953c660ef2783a78ba9a359"
+    },
+    {
+      "path": ".github/workflows/ym4-vol26-centered-source-harmonic-tail.yml",
+      "blob": "573eed110692b1f65d23f5455e7f9e855110993d"
+    },
+    {
+      "path": ".github/workflows/ym4-vol27-transfer-strict-predictor.yml",
+      "blob": "2c164ff4d53789376a794a2f504dcaf15c7629fb"
+    },
+    {
+      "path": ".github/workflows/ym4-vol28-nearest-slice-margin.yml",
+      "blob": "25b8f3381dcbe94bd616ed89f93851fbb783c6bb"
+    },
+    {
+      "path": ".github/workflows/ym4-vol29-local-harnack-volume-free.yml",
+      "blob": "e9523fad5781f83e89e22e4ae844edaf7c8b3f8c"
+    },
+    {
+      "path": ".github/workflows/ym4-vol30-spherical-fischer.yml",
+      "blob": "6781624357d1562ba4454f995a245d5f1b0bf4a8"
+    },
+    {
+      "path": ".github/workflows/ym4-vol31-spherical-pattern.yml",
+      "blob": "2047f6fdd4b1e6719feceb96f4e877f3a5162124"
+    },
+    {
+      "path": ".github/workflows/ym4-vol32-exact-haar-shell-correlations.yml",
+      "blob": "35ddb39c4a2b0191bceb741730598142eb9f136a"
+    },
+    {
+      "path": ".github/workflows/ym4-vol33-shell-contraction.yml",
+      "blob": "8f40a47397bedbebc11d1a7dbea10c731123fe90"
+    },
+    {
+      "path": ".github/workflows/ym4-vol34-independent-replica.yml",
+      "blob": "1998d8742737817210eba06b994f9d37bab36f73"
+    },
+    {
+      "path": ".github/workflows/ym4-vol35-volume-comparison.yml",
+      "blob": "959a6d4aa1326398fcfb29231e822cbe6c9088d1"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-AVERAGED-BOUNDARY-COUPLING-20261123.md",
+      "blob": "0b2025b13581837d7cad0aa347bd7502bd2c10bc"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-CHESSBOARD-BRIDGE-20261123.md",
+      "blob": "398f0a8c1daaf09df187b79eac7fe68f31d4f201"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-FINITE-PACKET-PILOT-20261123.md",
+      "blob": "24416f184e0320fe974bbbb17e132ed4956b91a5"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-GOOD-STAR-RADIAL-TRANSPORT-20261123.md",
+      "blob": "04eef08be053fb92274b972b7c7d5fdd39a9f759"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-PHYSICAL-BOX-CROSSING-20261123.md",
+      "blob": "d5956fb8ba322f8172213c81c86d3b3d36d27c7c"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL12-REPAIR-DEFICIT-20261123.md",
+      "blob": "6bee8978683febf84d2997a0c7a5c31648e38217"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-CENTER-FRAME-COCYCLE-20261123.md",
+      "blob": "4d19047e29b3cc51386c87b5f4efeca9c1af39ce"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-FLAT-SU2-TORON-20261123.md",
+      "blob": "1868d221ea0ddd79773eae9863e740625f12db6c"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-GIBBS-AVERAGED-CHORD-20261123.md",
+      "blob": "15ca4de27e29fd9bd0715ee0774fdf03bd5fa92c"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL13-NONABELIAN-TREE-CHORD-20261123.md",
+      "blob": "d19ce35728d7513623786f837af2363416c7e4e5"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14-CENTERED-SOURCE-COLLAR-20261123.md",
+      "blob": "a1df40a4c877dd4fded6b871ae9cdec79b1f36dc"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL14-WEIGHTED-ORBIT-COUPLING-20261123.md",
+      "blob": "76a2040e1d7e3ad815000d87dd943d7530ae6dba"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL15-BOUNDARY-RESPONSE-20261123.md",
+      "blob": "56869bf415e943b802bc38b43b7b3c43fd816c7c"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL15-BOUNDARY-SUFFICIENT-STATISTIC-20261123.md",
+      "blob": "94f5a9e9249c246bf0e389feefc91531c371a21d"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL16-UNWEIGHTED-DOBRUSHIN-20261123.md",
+      "blob": "da5939f3385c19fa190d3e569b665c3ded01b927"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL17-HIGH-BETA-DOBRUSHIN-OBSTRUCTION-20261123.md",
+      "blob": "92e546873fc865950c1bda3fe25b15aa368f3835"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL18-BOUNDARY-WARD-PROJECTION-20261123.md",
+      "blob": "bd70d298861ff6f9c9d991c96a75518386caf637"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL19-BOUNDARY-ORBIT-SOURCE-GRAM-20261123.md",
+      "blob": "31b68714e1413e057b74dcd6d63dd8d36a1db259"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL20-SOURCE-FISHER-EQUILIBRIUM-SHELL-20261123.md",
+      "blob": "5c3824ff2e8b43c878697b8767291f40f96509a0"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL21-ORIGINAL-SU2-SHELL-NOISE-20261123.md",
+      "blob": "cd79fb4304d67b926f062841b99430e6b5d29ca2"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL22-FREE-BOUNDARY-SOURCE-GRAM-20261123.md",
+      "blob": "772bddbd463c31896bc2c91671bde2b29de5a38a"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL23-NATIVE-SU2-FOUR-SOURCE-GRAM-20261123.md",
+      "blob": "f303a8649c44e9c7ec9e15ddb2911f0cec19ecc3"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL24-NATIVE-ADJOINT-DEGREE2-20261123.md",
+      "blob": "9490111af42c4880654b821f4ef2927b8e4e331b"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL25-SU2-HEATBATH-13BLOCKS-20261123.md",
+      "blob": "8bf5a0217caac2d2b4b3e6f1efa8d0be1b457933"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL26-CENTERED-SOURCE-HARMONIC-TAIL-20261123.md",
+      "blob": "db60041b62d7e45d0851571cc6f6552a12f9375b"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL27-WILSON-TRANSFER-STRICT-PREDICTOR-20261123.md",
+      "blob": "f38e941ef4185df66a6a01c70f4ba2ce222b7443"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL28-NEAREST-SLICE-MARGIN-20261123.md",
+      "blob": "db1943a15933fc1bb728d3dfd389bb46ec323138"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL29-LOCAL-HARNACK-VOLUME-FREE-20261123.md",
+      "blob": "55a4cbf2eb60d058e6e23a5f0eaa8f14fd6e1340"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL30-SPHERICAL-FISCHER-20261123.md",
+      "blob": "f2209ba9651e80251bf508deaa0feecdbeb6cc3c"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL31-24CELL-PATTERN-20261123.md",
+      "blob": "9b448ef0a778fcb4986803ab3cf24964d6dd6ed7"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL32-EXACT-HAAR-SHELL-CORRELATIONS-20261124.md",
+      "blob": "8d7951aea97cfaabb283c3d6128f8c942a0ac50c"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL32-EXPLORATORY-SU2-HEATBATH-PILOT-20261124.md",
+      "blob": "dca1901ab1ae0768ccfe27320998b3e8a40dd302"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL33-CONNECTED-SU2-SPHERICAL-RECONSTRUCTION-20261124.md",
+      "blob": "a07e9484070f8f3ad117119dab7730f4bced0a87"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL34-INDEPENDENT-METROPOLIS-SPHERICAL-REPLICATION-20261124.md",
+      "blob": "96bbf6824273c06db074116bd772ba436d9a7dbb"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL34-L8-PERIODIC-ALIAS-SCREENING-20261124.md",
+      "blob": "a960b5bad50267d32a87e758452d8f7cea35da10"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-VOL35-L8-L10-SU2-RADIAL-VOLUME-COMPARISON-20261124.md",
+      "blob": "4d6dd84a19c5bbb023b15aa603724632cf774683"
+    },
+    {
+      "path": "docs/certificate-atlas/VOL12-CANDIDATE-SOURCE-MAP-20261123.md",
+      "blob": "a9fa3bbdf6e8554f5ba0f4679351ef0390555234"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL12-BLOCK-CROSSING-20261123.hbp",
+      "blob": "8d5f2b08f89e722506dd76866a2ca76f96c1a736"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL12-CHESSBOARD-BRIDGE-20261123.hbp",
+      "blob": "ed36f1a2b993d6fa9a866840d89baf80ecd3948f"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL12-FINITE-PACKET-PILOT-20261123.hbp",
+      "blob": "36f86fd8e3d4c0ee51693f1aba2b5ad1da1eaded"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL12-GOOD-STAR-RADIAL-TRANSPORT-20261123.hbp",
+      "blob": "638a435defe312093032c6b6c3f7552e03512acd"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL12-INDEPENDENT-HOLONOMY-20261123.hbp",
+      "blob": "2db66f49514a62928de0edf0e6fbedd5fcddbbe1"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL12-REPAIR-PACKET-20261123.hbp",
+      "blob": "d51c1613d4380c705dfd75f88af2a5131d6eaf0f"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL13-CENTER-FRAME-20261123.hbp",
+      "blob": "a78eee1b55d133f1247ad8fd9d78430b0a3431be"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL13-GIBBS-AVERAGED-CHORD-20261123.hbp",
+      "blob": "680d822847b06e00a23803a8b9c412fce2627e16"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL13-NONABELIAN-CHORD-20261123.hbp",
+      "blob": "cda3f22c32fd078343e52818f0b4217f6c06ab90"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL13-RATIONAL-TORON-20261123.hbp",
+      "blob": "cee71e9847c0773d16bb808f9b21e988788148d0"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL14-CENTERED-SOURCE-20261123.hbp",
+      "blob": "117ca851c24c91ee12b0d75bdba937b84f79c988"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL14-WEIGHTED-ORBIT-20261123.hbp",
+      "blob": "31f17f9302776bfc9471ca80620c7f2f5450fee5"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL15-BOUNDARY-RESPONSE-20261123.hbp",
+      "blob": "34285a19746ced50a8833ab68f3701610aa02da6"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL15-BOUNDARY-STAPLES-20261123.hbp",
+      "blob": "640abb1eecf12499f157afd430b347f32acea1a4"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL16-DOBRUSHIN-20261123.hbp",
+      "blob": "3ddddaf07a99420701fb259a551fad7fc9b5c41c"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL17-HIGH-BETA-OBSTRUCTION-20261123.hbp",
+      "blob": "21bad68d8ddcbfa918459e1ef23e515f6eefe550"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL18-BOUNDARY-WARD-20261123.hbp",
+      "blob": "81b50e447aea6e753df08c93686ea54b8109afd6"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL19-ORBIT-SOURCE-GRAM-20261123.hbp",
+      "blob": "dcdf9f5bf0709967575c1f43e87daf9ca5a8161c"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL20-SOURCE-FISHER-SHELL-20261123.hbp",
+      "blob": "f0a1a2f9631fc37a11894d04cf07233f995b0500"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL21-ORIGINAL-SHELL-NOISE-20261123.hbp",
+      "blob": "06695889dc35ed2796759d99daaf28ff757cc38a"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL22-FREE-BOUNDARY-GRAM-20261123.hbp",
+      "blob": "443e49a11cbe29227dcb83f25e6114c494ecae1a"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL23-NATIVE-SU2-FOUR-SOURCE-GRAM-20261123.hbp",
+      "blob": "9e486f2ecae24d77aa178a3b4a29faee4c28d7b3"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL24-ADJOINT-DEGREE2-20261123.hbp",
+      "blob": "464c1d58bfbeeea0561b3a3d9cefa9e96b7c24bc"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL25-HEATBATH-13BLOCKS-20261123.hbp",
+      "blob": "cff2f0479744f0f9dbc3571f6b6c0663d83cd7f6"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL26-CENTERED-HARMONIC-TAIL-20261123.hbp",
+      "blob": "c9f68c44017ba001194b4e33c4a251a5e88993f0"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL27-TRANSFER-STRICT-PREDICTOR-20261123.hbp",
+      "blob": "18386c3d4940ca1cf25b38d1f0768ffa4c5b642a"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL28-NEAREST-SLICE-MARGIN-20261123.hbp",
+      "blob": "d0e3029352288fa0d0027b8b3063b969e6c36ad1"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL29-LOCAL-HARNACK-VOLUME-FREE-20261123.hbp",
+      "blob": "f44cca5c0eb63e622029b10c288a93c81bb629c3"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL30-SPHERE-FRAMES-20261123.json",
+      "blob": "c07ffaa38b5b951e8c50e086c3b64bf15248aafb"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL30-SPHERICAL-FISCHER-20261123.hbp",
+      "blob": "e06ec98a789487014d58f3fa66a04f1ea8a47144"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL31-SPHERICAL-PATTERN-20261123.hbp",
+      "blob": "25495c2cc249a919517ca02dc263921f675cf370"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL32-EXACT-HAAR-SPHERICAL-CORRELATIONS-20261124.hbp",
+      "blob": "6687d71f0f746415f1d959c87f9d2243888ffc93"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL33-EXPLORATORY-L6-SHELL-RESIDUALS-20261124.csv",
+      "blob": "88917e040308828b5a3ce94890e818fdc2e044de"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL33-EXPLORATORY-L6-TWO-POINT-20261124.csv",
+      "blob": "156c16b495b8fdecf81d660278f27eee82bb5e63"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL33-SHELL-CONTRACTION-20261124.hbp",
+      "blob": "acda7886be7c1c69d34db6f2ab62888e5aee8656"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL34-FIXED-POINT-CHAINS-20261124.csv",
+      "blob": "909feb76df453874d88947f64e1f8e42466fc98f"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL34-INDEPENDENT-METROPOLIS-RESULTS-20261124.csv",
+      "blob": "dabbb5935c24ace4cabc58614046a4e6f6b147f3"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL34-INDEPENDENT-REPLICA-20261124.hbp",
+      "blob": "da9ade1dc39d58b77d3eff87baf2041439e7b92b"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL34-L8-SCREENING-20261124.csv",
+      "blob": "e731f5062e29f8c64daa9663360f39c7dbfba70b"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL34-PERIODIC-ALIAS-20261124.hbp",
+      "blob": "11d6dbd389a6965b06f931afb3230eb531673a77"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL35-FIXED-POINT-CHAINS-20261124.csv",
+      "blob": "3147519c6744e1f567e6d9da96690f82bbbd4bcd"
+    },
+    {
+      "path": "docs/certificate-atlas/YM4-VOL35-VOLUME-COMPARISON-20261124.hbp",
+      "blob": "87dd95189d85b1ff73fa9db3867a4029b3e985cd"
+    },
+    {
+      "path": "docs/certificate-atlas/vol30-spherical-fischer.html",
+      "blob": "2932f917f402de373eb931bbd6aa63874762f935"
+    },
+    {
+      "path": "docs/certificate-atlas/vol32-exact-haar-correlations.html",
+      "blob": "f5cdae5938a859f6b67aa9b1cbce3136e4996df5"
+    },
+    {
+      "path": "docs/certificate-atlas/vol33-connected-shell-residual.html",
+      "blob": "595ecb730c1d02b571768ce9724bee4006f7729d"
+    },
+    {
+      "path": "docs/certificate-atlas/vol35-lattice-volume-comparison.html",
+      "blob": "8f624788895a2755935e4b11ee7967470f336f91"
+    },
+    {
+      "path": "docs/certificate-atlas/ym4-vol34-independent-metropolis.html",
+      "blob": "c3ebe5bb65223889170a33e988166f3234281a59"
+    },
+    {
+      "path": "reviews/YM4-VOL12-CHESSBOARD-IMPORT-AUDIT-20261123.md",
+      "blob": "6155c89fa38b75c49b75c9a455b06355604786d2"
+    },
+    {
+      "path": "reviews/YM4-VOL12-FINITE-PACKET-INDEPENDENT-AUDIT-20261123.md",
+      "blob": "5cae93e32947a4087a1ecb47163535c4abb79147"
+    },
+    {
+      "path": "reviews/YM4-VOL12-INDEPENDENT-SECTOR-AND-COVARIANCE-REVIEW-20261123.md",
+      "blob": "e84f715beb5bf9e60e93e2cc06dcd79057c334ea"
+    },
+    {
+      "path": "reviews/YM4-VOL12-UPSTREAM-FOLDMIX-SOURCE-ATTESTATION-20261123.md",
+      "blob": "5ef86e94134dbe3e2bc854f92a9d4455846ee7c0"
+    },
+    {
+      "path": "reviews/YM4-VOL27-TRANSFER-STRICT-PREDICTOR-AUDIT-20261123.md",
+      "blob": "d174c6be32c7a350e2b5a80126661bf876650a8a"
+    },
+    {
+      "path": "reviews/YM4-VOL28-FOURIER-PERRON-INDEPENDENT-AUDIT-20261123.md",
+      "blob": "9a9e9e15cca9ee9311b9ab4e57079c431702cb76"
+    },
+    {
+      "path": "reviews/YM4-VOL29-LOCAL-HARNACK-INDEPENDENT-AUDIT-20261123.md",
+      "blob": "887ac9ce8282f2430cf66b35e261f951f74b6a5e"
+    },
+    {
+      "path": "reviews/YM4-VOL30-TWO-ENDED-SPHERE-MEASUREMENT-AUDIT-20261123.md",
+      "blob": "e7a33b853c6b3e9737bb0c4d7f6a4a4e6811dbe2"
+    },
+    {
+      "path": "reviews/YM4-VOL31-24CELL-ARITHMETIC-AUDIT-20261123.md",
+      "blob": "69408d2852a33ba2712ba91e376f91d629dd7ce8"
+    },
+    {
+      "path": "reviews/YM4-VOL32-EXACT-HAAR-SPHERICAL-CORRELATIONS-AUDIT-20261124.md",
+      "blob": "ff298f753515a4346397321d976e661ce74f0c79"
+    },
+    {
+      "path": "reviews/YM4-VOL33-CONNECTED-SHELL-RECONSTRUCTION-AUDIT-20261124.md",
+      "blob": "775040dd6722e4792a97aecf43786f822cc7d76b"
+    },
+    {
+      "path": "reviews/YM4-VOL34-INDEPENDENT-METROPOLIS-REPLICATION-AUDIT-20261124.md",
+      "blob": "094196dbd81daea630bce4d0ac5d167e48218323"
+    },
+    {
+      "path": "reviews/YM4-VOL35-INDEPENDENT-RADIAL-VOLUME-AUDIT-20261124.md",
+      "blob": "1a0f946e43d71d1308d80a3d6331b32e89c0fafa"
+    },
+    {
+      "path": "tests/ym4_su2_vol12_block_crossing.py",
+      "blob": "f22ed20a6a777a444fd3f44b8278e2dc74a59474"
+    },
+    {
+      "path": "tests/ym4_su2_vol12_chessboard_bridge.py",
+      "blob": "7f43c9afb638519e77701a54d5b9e6ac571a843d"
+    },
+    {
+      "path": "tests/ym4_su2_vol12_finite_packet.py",
+      "blob": "fcaea16618ba71fca4af65d7a78c45b4a1eca496"
+    },
+    {
+      "path": "tests/ym4_su2_vol12_repair_packet.py",
+      "blob": "1bde8107da61da1759506958ebb6d55daeec47fd"
+    },
+    {
+      "path": "tests/ym4_vol12_good_star_radial_transport.py",
+      "blob": "7797939bed2da5c6368ad0c53414270435a1fa43"
+    },
+    {
+      "path": "tests/ym4_vol12_independent_holonomy_audit.py",
+      "blob": "ea540c000472b89780091885526cd89742b5c218"
+    },
+    {
+      "path": "tests/ym4_vol13_averaged_gibbs_chord.py",
+      "blob": "4359b5a294104b48231f95cbb6f7bc980f97da9e"
+    },
+    {
+      "path": "tests/ym4_vol13_center_frame_cocycle.py",
+      "blob": "4c30578de3dd3cd2f6c1731408c7e59e6db3e9af"
+    },
+    {
+      "path": "tests/ym4_vol13_flat_rational_su2_toron.py",
+      "blob": "e18ad6d9834b2b8d415afa71f2502aa1cbadb87f"
+    },
+    {
+      "path": "tests/ym4_vol13_nonabelian_tree_chord.py",
+      "blob": "83cf3af5ef0302ee165bc8c384e3bef55d9e967b"
+    },
+    {
+      "path": "tests/ym4_vol14_centered_orbit.py",
+      "blob": "0609b63c22911c731c24b8937826c4df4e2858f8"
+    },
+    {
+      "path": "tests/ym4_vol14_weighted_orbit.py",
+      "blob": "70c4e0dc42d6df332e7d108bd653622273a2923a"
+    },
+    {
+      "path": "tests/ym4_vol15_boundary_response.py",
+      "blob": "b48b2be77c06d4917e56ff93d9ef80c0b0e13c36"
+    },
+    {
+      "path": "tests/ym4_vol15_boundary_staples.py",
+      "blob": "da3dc9051f812651ce993a488345b581b0ad3d78"
+    },
+    {
+      "path": "tests/ym4_vol16_dobrushin_control.py",
+      "blob": "169638acae73c56d15fd4003f1021c0aaebafc8b"
+    },
+    {
+      "path": "tests/ym4_vol17_high_beta_obstruction.py",
+      "blob": "36a72c4aafee108333d3d29690ae94f369d3ca7d"
+    },
+    {
+      "path": "tests/ym4_vol18_boundary_ward.py",
+      "blob": "55df1dd650f5b0ee2ba77aba49b5826caabce424"
+    },
+    {
+      "path": "tests/ym4_vol19_orbit_source_gram.py",
+      "blob": "4835873ee572705eaec35385010da483f9937ed2"
+    },
+    {
+      "path": "tests/ym4_vol20_source_fisher_shell.py",
+      "blob": "2d527d8cc2cd7c863bbe9d339e6a9a6d5b892d1c"
+    },
+    {
+      "path": "tests/ym4_vol21_original_su2_shell_noise.py",
+      "blob": "cbc6683de8fb9b3a6e4be3191744b3c076fb4814"
+    },
+    {
+      "path": "tests/ym4_vol22_free_boundary_gram.py",
+      "blob": "eaaf7cc424528a5903b147e048af20bfc79af660"
+    },
+    {
+      "path": "tests/ym4_vol23_native_su2_boundary_gram.py",
+      "blob": "ff9f7e54f492bd18ee74845d84eff67c1d9a696a"
+    },
+    {
+      "path": "tests/ym4_vol24_native_su2_adjoint_degree2.py",
+      "blob": "7dedffcf5675cab624232c82e222beee3b7f1427"
+    },
+    {
+      "path": "tests/ym4_vol25_su2_heatbath_13blocks.py",
+      "blob": "d7a42d7b66ad898745baeed642cdb11ab14422a5"
+    },
+    {
+      "path": "tests/ym4_vol26_centered_source_harmonic_tail.py",
+      "blob": "2931abfb70c9e915a1aabfdf81677061c5977585"
+    },
+    {
+      "path": "tests/ym4_vol27_transfer_strict_predictor.py",
+      "blob": "16e2fabcccaff95b12886e5353d87a0c1be05fb1"
+    },
+    {
+      "path": "tests/ym4_vol28_nearest_slice_margin.py",
+      "blob": "fcf54bb2cb1d734e2969c937ac3e93a8ecf22faf"
+    },
+    {
+      "path": "tests/ym4_vol29_local_harnack_volume_free.py",
+      "blob": "038901f2049952bf6928b93950374a221ac0db12"
+    },
+    {
+      "path": "tests/ym4_vol30_spherical_fischer.py",
+      "blob": "e3c412f5d396f47e5117f14093c94df68152e261"
+    },
+    {
+      "path": "tests/ym4_vol31_pattern_verify.py",
+      "blob": "574338ffbb75ce36c5bc38dc79c46f6b06824c7e"
+    },
+    {
+      "path": "tests/ym4_vol32_exact_haar_shell_correlations.py",
+      "blob": "7124ac72104760c0747c9e5d04d6f6e38558cb0d"
+    },
+    {
+      "path": "tests/ym4_vol33_shell_pair_histogram.py",
+      "blob": "1189063e2711eec5c7a5a4e495b624d6d5da91a2"
+    },
+    {
+      "path": "tests/ym4_vol34_fixed_point_replica_verifier.py",
+      "blob": "a17fb5edf1841130eb5ad3c7c2fc908773e92f35"
+    },
+    {
+      "path": "tests/ym4_vol34_periodic_alias_verifier.py",
+      "blob": "5514b2727b22cf377f802181dd0cad76656637bb"
+    },
+    {
+      "path": "tests/ym4_vol35_fixedpoint_volume_checker.py",
+      "blob": "537b79c028f4357e0db6a23eda47c15cadb924e5"
+    }
+  ],
+  "supplemental_prs": {
+    "four_dimensional": [
+      {
+        "number": 180,
+        "title": "Atlas: register VOL14-D3P (141 nodes), index reviews 46–48 and PRs #175–#179",
+        "lifecycle": "MERGED",
+        "head": "52c1a195dd49c125c2ec9543457b4ff98e07459d",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/180",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 181,
+        "title": "CIPC-140: authenticate D3P correction data and verify weighting geometry",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "c24be4415aecfebc725bb8512269fd9560262b30",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/181",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 182,
+        "title": "CIPC-141: one-square frozen CHQ1 replay with independent Rust residual checker",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "40d3df15cf0c8d2d9b2d23fef2db4cf04159e528",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/182",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 183,
+        "title": "CIPC-144: independent ordered face Hessian components",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "1f59a37cbe14950a460f9d5948c0b4bbf6333147",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/183",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 184,
+        "title": "CIPC-153: combine independent Wilson and face derivative routes",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "361ae04cd728e993e8c6f7cd34ed99d56da120bd",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/184",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 185,
+        "title": "Document CIPC182 collective function-inheritance checkpoint",
+        "lifecycle": "MERGED",
+        "head": "7cef611fc03dffea26e4c409105de5fa8dee3aaa",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/185",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 188,
+        "title": "docs: reconcile December 13 Yang–Mills mathematical status",
+        "lifecycle": "MERGED",
+        "head": "cd478f4806c8937a60934c0a8efdf4b9a46255ea",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/188",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 189,
+        "title": "CIPC154: conservative D3P outward rounding and integer endpoint census",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "a9da1a52ba15c779ee232d07539dadeee941505f",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/189",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 190,
+        "title": "CIPC155: original SU(2) path-incidence uniform off-block envelope",
+        "lifecycle": "MERGED",
+        "head": "d15a6fb9caeec24c548df9171ded182e39212fb0",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/190",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 191,
+        "title": "CIPC156: signed relative pencil using original D3P corrections",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "080d289610c3cac86af677de666a7a6aa9c6fc75",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/191",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 192,
+        "title": "CIPC157: original-field admissibility and constrained stationarity residual",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "77de36d45f7d89eb36f10b3b3895850df2366a83",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/192",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 193,
+        "title": "CIPC158: exact nonlinear face chart and proxy-to-chart Hessian transfer",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "5c4f56940212d956a0348cd297425c95eb7766f6",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/193",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 194,
+        "title": "CIPC159: matrix-free constrained chart Hessian and first signed Newton trial",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "c2df863022b7d62e6c80f835d2ba9fd98fba1ac6",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/194",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 195,
+        "title": "CIPC160: independent mixed derivative audit and four-step integer Krylov pilot",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "36ea0381522b74b840046639c75b8778849f8d32",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/195",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 196,
+        "title": "CIPC161: quantitative chart Hessian variation and strict stationary-point gate",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "e459027ba1f824800e12f050b1b39e96a9eab542",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/196",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 197,
+        "title": "CIPC162: exact localized path-moment Schur row majorant",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "b16f49f595f74461862d335d75d0dd2868f0e0c6",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/197",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 198,
+        "title": "CIPC163: exact nonlinear reconstruction and residual of certified first trial",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "3477e02fc29caf77fdc36f1b62ceb25e98bbf8c4",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/198",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 199,
+        "title": "CIPC164: authenticated four-step nonlinear field and recentered signed positivity pilot",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "36304cd721335c454da560c248aa547732caf613",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/199",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 200,
+        "title": "CIPC165: full 64-face mixed-action audit and native crossing geometry",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "19d82717a81465218180f8a7126e3dafe0f75262",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/200",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 201,
+        "title": "CIPC166: complete authenticated recentered signed floor replay",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "eeb9500ebc6f015a0c94d8bb93feaec3eeda7c67",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/201",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 202,
+        "title": "CIPC167: recentered Newton iteration and targeted BCH correction audit",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "75e72e868c6601497c4771a0c498e9cc60a0e76f",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/202",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 203,
+        "title": "Exact SU(2) Haar moment certificate through degree eleven",
+        "lifecycle": "MERGED",
+        "head": "97391eb75b029a9160b3352561fb3cb1229ce80d",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/203",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 204,
+        "title": "Full excited transfer comparison and continuum obligations",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "7bbb4a4903992c368eff72c202dd34d60264b24a",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/204",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 205,
+        "title": "CIPC168: strict residual descent and CIPC166 source-bound acceptance repair",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "91f30bab4f74f0b687a99f206f6d2fefee86aebc",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/205",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 206,
+        "title": "CIPC169: continued monotone residual descent from accepted field",
+        "lifecycle": "OPEN",
+        "head": "ba2457b17f32dff7c1a27aa50f30bc12dbf4aac4",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/206",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 207,
+        "title": "CIPC170–171: orthogonal residual descent and latest-field signed pilot",
+        "lifecycle": "OPEN",
+        "head": "8e2d6ab330307f385cefc5b4b2c4abb2c38cc866",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/207",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 208,
+        "title": "docs: reconcile December 14 corrected D3P and integrated acceptance status",
+        "lifecycle": "OPEN",
+        "head": "4ed1370a2b9e7b3740c8a5ef037bc88ac0278612",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/208",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 210,
+        "title": "CIPC172–173: full latest-field signed floor and local existence obligations",
+        "lifecycle": "OPEN",
+        "head": "6b0fcf4cb262ab00478c7d4b0124ad1e3a88f094",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/210",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 211,
+        "title": "CIPC173: exact local existence budget and negative controls",
+        "lifecycle": "OPEN",
+        "head": "7006c415d4973f2824fd4f47e8604a77d8d6d35d",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/211",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 212,
+        "title": "Archive CIPC174 and CIPC175 local exact signed certificates",
+        "lifecycle": "MERGED",
+        "head": "e39fe0fa1f7d2e9bdf132bdea230ad4a5572d198",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/212",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 213,
+        "title": "Review 49 / VOL14-D3Q: one correction rule, H_aug floor at both non-Abelian minimizers (Re(W H W^-1) >= 1/300 at t = 21/20)",
+        "lifecycle": "OPEN",
+        "head": "0384d3321b3d14f2fab5ae935483b9e00264a700",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/213",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 214,
+        "title": "Consolidate CIPC170–177: verified source histories and spherical-zero atlas",
+        "lifecycle": "OPEN",
+        "head": "61f652ad97bd72b4169839c34fc957092866e7af",
+        "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/214",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      }
+    ],
+    "finite": [
+      {
+        "number": 4,
+        "title": "Stages 2G–2I: certified finite S3 torus spectrum and cross-geometry verification",
+        "lifecycle": "MERGED",
+        "head": "fe0daee0aa13e7d78a86a0374b2340d503dd8943",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/4",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 5,
+        "title": "Stage 2I: exact RIME C3 / 1393-state Hamiltonian moment audit",
+        "lifecycle": "MERGED",
+        "head": "a8d5c8c40f658f0365670e78fb4971c8e186a360",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/5",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 6,
+        "title": "Stage 2J: Byte-exact RIME Prism / HEB-C bridge",
+        "lifecycle": "MERGED",
+        "head": "16ad1e4d5d8fbf4a7d2bacdb55a0d17b82355e9e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/6",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 7,
+        "title": "Independent seat: finite S3 torus orbit, operator SHA and exact ground-gap cross-check",
+        "lifecycle": "MERGED",
+        "head": "b35a65f76f4e9f47f3580519d6cfb8bb32fcd606",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/7",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 8,
+        "title": "Direct integer Sturm inertia: partial certified prefixes, full Stage 2H proof pending",
+        "lifecycle": "MERGED",
+        "head": "4a9445bb72960629fc62476d3954f4834ddaa6d2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/8",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 9,
+        "title": "Full 1393-state finite S3 Sturm inertia: independent integer certificate for E1 thresholds",
+        "lifecycle": "MERGED",
+        "head": "198a0f793cbae342cfb3b1ace5b7cce01405ad9d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/9",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 10,
+        "title": "HTTP-0 / SG-RAM: headless HEB-C backend test ground and disk-shard CI",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "a304596c045ade78595e2406416a99fb98dc510b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/10",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 11,
+        "title": "Finite S3 coupling charts: exact 8-flat quadratic magnetic gap and certified regions",
+        "lifecycle": "MERGED",
+        "head": "71588908a18661f9bd822186c1e7404a8a29da2a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/11",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 12,
+        "title": "Finite S3 full coupling-ratio gap: diameter-eight analytic bound and sharper two-chart intervals",
+        "lifecycle": "MERGED",
+        "head": "3096b69e2f717fcbd01fdef4de3a5edaf598a777",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/12",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 13,
+        "title": "Finite S3 adaptive cells: six proved r intervals and rigorous O(r^-2) low-energy slope",
+        "lifecycle": "MERGED",
+        "head": "4e19ae31c8bee6085d55152bba30d623b7c5d3bb",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/13",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 14,
+        "title": "Finite S3 integer symmetry trick: 4 translation sectors, 8 Sturm controls, new r=2–3 cells",
+        "lifecycle": "MERGED",
+        "head": "9248bbbefe3d6399e127c8fd592e5ebce08d0ee3",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/14",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 15,
+        "title": "Integer SHA experiment: hash cannot predict inertia, but certified operator ordering skips Sturm",
+        "lifecycle": "MERGED",
+        "head": "fac5fb65ee24c7bd8d754ef376248a618142a761",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/15",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 16,
+        "title": "HTTP-0 finite S3 integer wave observatory: controlled full-state interaction trace and web page",
+        "lifecycle": "MERGED",
+        "head": "c0a124c7701627bc476cd401ca75794fb4ec421d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/16",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 17,
+        "title": "HTTP-0 integer wave correction: exact arbitrary-length numerator evolution with no rounding",
+        "lifecycle": "MERGED",
+        "head": "916d073deca55f918d7bd113db14ed3604d77d88",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/17",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 18,
+        "title": "3x3 finite S3 vacuum-ball block-Krylov Ritz resolution: 59,246 states, 8-fold spectrum, gap matches 3rd-order law",
+        "lifecycle": "MERGED",
+        "head": "0e528bfee6594bd4a53e1756c816d48824497bd8",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/18",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 19,
+        "title": "Consolidate HEB-C finite-volume backend and verified receipts into main",
+        "lifecycle": "MERGED",
+        "head": "87d94988f23eda26ba2f5654715fa7f433a0322b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/19",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 20,
+        "title": "README around the results; proof document; reflection-only full-space sectors; 2x5 stage A",
+        "lifecycle": "MERGED",
+        "head": "65eab11c4efeb6b6018107e0eb9a665edca9d1e4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/20",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 21,
+        "title": "native README reorganized",
+        "lifecycle": "MERGED",
+        "head": "23881b1568d15cf80e071f95d8814292d9112a17",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/21",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 22,
+        "title": "Full space by Möbius inversion, 3x3 full-space stage A + frozen stage B, N-Nest gate, independent verifier, streaming and play for 3x4",
+        "lifecycle": "MERGED",
+        "head": "16aee96db353d9d47f12d589db889164e90a0227",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/22",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 23,
+        "title": "Play index certificate: validated address files, fail-closed rows, orbit consistency",
+        "lifecycle": "MERGED",
+        "head": "1956758b6db1f40e32f675563bd0dc57fe6aa05f",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/23",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 24,
+        "title": "Play certificate: mandatory address manifests, end-to-end inertia gate, CI for native/ym",
+        "lifecycle": "MERGED",
+        "head": "517cbec2d79195aa0f4e5a7c3ce37c72f43a9e13",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/24",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 25,
+        "title": "3x3 certify step (frozen) and the shadow verification stack",
+        "lifecycle": "MERGED",
+        "head": "626d3f95589e7ad499e6a4d70442ffdc47017abc",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/25",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 26,
+        "title": "Triage: 2x5 stage B INCONCLUSIVE (seal path defect); 3x4 admission HOLD",
+        "lifecycle": "MERGED",
+        "head": "07c076a76074acdd3671918c82324b094fa9ecec",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/26",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 27,
+        "title": "2x5 stage B r=9 sealed by seal-only re-run (PASS); generator sidecar fix",
+        "lifecycle": "MERGED",
+        "head": "a853916e3f4717fbe83bbbd042a8f4f78fdf611c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/27",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 28,
+        "title": "3x4 room-backed lane (in progress): ymroom + roomschur, identity gates, pass A 45,508,080 states",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "2e4846e7440000b2b0ee6b0fabbea65afbfbe17c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/28",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 29,
+        "title": "3x3 full space r=9 certified (PASS, 340 nodes green; erratum 1)",
+        "lifecycle": "MERGED",
+        "head": "b019162ae11724aaf362964958144b3ce9085cf6",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/29",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 30,
+        "title": "3x4 memory pilot spec (frozen before any run); HOLD unchanged",
+        "lifecycle": "MERGED",
+        "head": "9f60d568f66aa63989def94c6a7494dd27d5b6ef",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/30",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 31,
+        "title": "Certify generator: receipt packaging fix (synthetic controls only)",
+        "lifecycle": "MERGED",
+        "head": "8079e560d698c56a05e90e4696eca65a662286a7",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/31",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 32,
+        "title": "README: list the certified 2×5 and 3×3 full-space results",
+        "lifecycle": "MERGED",
+        "head": "1816e73260a06f06c82f6e3a49d98874b3134b7c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/32",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 33,
+        "title": "3×4 room-backed lane: ymroom + roomschur, HTTP-0 room routes, comparator v2, and the P2/P3 CI receipt (run 40936173167)",
+        "lifecycle": "MERGED",
+        "head": "7ae85005294ad5362981b260fca79c9979f3087b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/33",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 34,
+        "title": "P4 draft: frozen 3×4 cgroup memory pilot workflow (dispatch-only; HOLD unchanged)",
+        "lifecycle": "MERGED",
+        "head": "fdaf4bdd6fc16f352fafddac6b4c3fa7b8c48221",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/34",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 35,
+        "title": "P4 pilot workflow: full-history checkout for the P1 ancestry check",
+        "lifecycle": "MERGED",
+        "head": "f232c2c2433708425df547309505dc7c75576aa3",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/35",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 36,
+        "title": "P4 pilot: dedicated parent cgroup, measurement as root",
+        "lifecycle": "MERGED",
+        "head": "001db97ffc55138c512ed58c5706f935f5530f49",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/36",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 37,
+        "title": "YM 3x4: local segmented-store evidence (LOCAL EVIDENCE, do not merge until provenance reconciled)",
+        "lifecycle": "MERGED",
+        "head": "7045b6843fd196aac15bf6e3638cbd132a9b4d6a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/37",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 38,
+        "title": "zlight: pre-registered test of an instant global hash layer vs light at c = 1 (5/5 predictions hold)",
+        "lifecycle": "MERGED",
+        "head": "544e90e220a0c269796d6411850efdad519a62d1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/38",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 39,
+        "title": "zlight cloud seat: independent z-versus-light test (2026-10-30)",
+        "lifecycle": "MERGED",
+        "head": "6d66d698880ad7bee04099a6e90bbcdea5f02c2e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/39",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 40,
+        "title": "perlevel: pre-registered test of \"instant PER LEVEL, three per level\" (6/6 predictions hold)",
+        "lifecycle": "MERGED",
+        "head": "1e1414b8476c0bcf9b0791a8683fcb05db19b2c1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/40",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 41,
+        "title": "Dictionary tests B/A/C and zdest destination-pull test (all pre-registered predictions hold)",
+        "lifecycle": "MERGED",
+        "head": "9ee648fdbe485c639b5aafb32a115362be8dcb12",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/41",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 42,
+        "title": "One-matrix evidence: destination-bound z, curved j both directions and per-level cross-seat replay",
+        "lifecycle": "MERGED",
+        "head": "f9c938abe2af273a89122fb731e4cb0b5e411618",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/42",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 43,
+        "title": "Q3: three prisms × 3 — hash-selected curved j, local causal arrival",
+        "lifecycle": "MERGED",
+        "head": "5f55681686f27fe3a98f51fb822003f601d56c0d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/43",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 44,
+        "title": "zlevel and zcurve, cloud seat, with Rust 1.81 exact-head replay (2026-10-30)",
+        "lifecycle": "MERGED",
+        "head": "d3b2e381c0f5bf0db1fbb918be5934d861efde9a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/44",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 45,
+        "title": "prism3: hash-selected curved j through three prisms (Rust 1.81 replication beside PR #43)",
+        "lifecycle": "MERGED",
+        "head": "2cde036b4d5286595b2baadf5d133eb0487c5339",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/45",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 46,
+        "title": "CHSH: Bell test of the z model (6/6 pre-registered predictions hold)",
+        "lifecycle": "MERGED",
+        "head": "6a85e37f47fc160bc643c817af1a97d2cb613fbf",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/46",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 47,
+        "title": "CHSH third-seat: frozen synthetic Bell controls and byte-exact Python replay",
+        "lifecycle": "MERGED",
+        "head": "0e46277f5eee35e8496593496f1e110e80abee29",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/47",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 48,
+        "title": "prism-Bell: CHSH on the actual three-prism mechanism, separated stations, raw outcomes",
+        "lifecycle": "MERGED",
+        "head": "285f807ef37fe94ee76083af58a4e9f99f4cfe0f",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/48",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 49,
+        "title": "Cantor all-band laser test (all predictions hold), with correction beside",
+        "lifecycle": "MERGED",
+        "head": "a2390fe94bf3ed28243d0ebf82d1b07c34c30d9b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/49",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 50,
+        "title": "README: P4 memory PILOT_PASS, 3×4 ambiguity, evidence scope (docs only)",
+        "lifecycle": "MERGED",
+        "head": "ac6db186df637dcb4f32ef3cd2e7a478b82c9b03",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/50",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 51,
+        "title": "Frustrated-orientation benchmark (all pre-registered predictions hold)",
+        "lifecycle": "MERGED",
+        "head": "d4699744b8b045896bccc5845ab9589b1098f9bf",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/51",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 52,
+        "title": "README: status after merges of #45, #48, #49, #51 (docs only)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "2a1dcc4c9ae6da6ca6495d73d2bc1a88e081555a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/52",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 53,
+        "title": "zteleport, cloud seat: iterated-teleportation hierarchy for the zbell models (2026-10-30)",
+        "lifecycle": "MERGED",
+        "head": "71ca9482f99ec5f5f997dcb56569c6a81900afa4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/53",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 54,
+        "title": "zgap2, cloud seat: exact second-order gap law, c = 21 on every width-3+ lattice (2026-10-30)",
+        "lifecycle": "MERGED",
+        "head": "92f4252c24b5f61ab7075dd6d1fc476708289518",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/54",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 55,
+        "title": "Finite-fluid cutoff and transport calibration, cloud seat (2026-10-30)",
+        "lifecycle": "MERGED",
+        "head": "b3860a36773585636d0399fa417c2e1568096ad6",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/55",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 56,
+        "title": "zconf cloud: S3 confining phase and string tension to O(r^2)",
+        "lifecycle": "MERGED",
+        "head": "12eca90774234158f6f6a8b0a1a09c8990feac58",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/56",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 57,
+        "title": "zconfcert: certified finite-coupling S3 static-charge energies through HTTP-0",
+        "lifecycle": "MERGED",
+        "head": "5c3d14d3515a5f434a3f8f4c90ece955bf42f6de",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/57",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 58,
+        "title": "zwilson: certified spatial Wilson loops through HTTP-0",
+        "lifecycle": "MERGED",
+        "head": "f526d22ef7024abb1f5b87c5952415154306bfe8",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/58",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 59,
+        "title": "backend: find tools with the platform executable suffix",
+        "lifecycle": "MERGED",
+        "head": "515511d7b8f2446cd32650d63dc0f56fd6325228",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/59",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 60,
+        "title": "CI: replay each cloud package in its own job",
+        "lifecycle": "MERGED",
+        "head": "142ef10e1e0cefa3f0739487bc201d7b3dd659b3",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/60",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 61,
+        "title": "Experimental: Cantor-27 numerical drive for finite S3 Yang–Mills sectors",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "b7827c40fc1228f2915d5995f1b0524ade626c26",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/61",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 62,
+        "title": "3x4 speed: roomjump point mode + residual certificate (3x3: 15 vs 19 passes, LOCAL EVIDENCE)",
+        "lifecycle": "MERGED",
+        "head": "dc6b95bf665e3d5c32da98204991809da3695942",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/62",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 63,
+        "title": "3x4 J2 record: roomjump point mode on cols 0:4 (local)",
+        "lifecycle": "MERGED",
+        "head": "61c40175adc07ebfd1b058bd5ceef5123c039c2d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/63",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 64,
+        "title": "3x4: record P4 PILOT_PASS (CAP=12) and the Hugging Face store",
+        "lifecycle": "MERGED",
+        "head": "e9b3f71920d3aef6638e437516c0c6edff73d17a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/64",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 65,
+        "title": "3x4: freeze production fan-out compute plan (NOT RUN)",
+        "lifecycle": "MERGED",
+        "head": "f88ce0496eef67a64a649382d4e741ce00041e2c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/65",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 66,
+        "title": "3x4: fan-out workflow (control stage + gated production)",
+        "lifecycle": "MERGED",
+        "head": "4415856752ad4ac5d9a3abd82f7466770cf1d44e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/66",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 67,
+        "title": "3x4 fan-out: one device file from the sectors (fix for run 41293163660)",
+        "lifecycle": "MERGED",
+        "head": "4675f5152564c2d9d39934ead205bc5eb86aa08a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/67",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 68,
+        "title": "3x4: DRAFT gap-verdict rule (for approval, not registration)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "cef468300faee85cd24bad1041f8d711fd1e1d9f",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/68",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 69,
+        "title": "3x4 fan-out: enforce control gate, lock production to t = 60M",
+        "lifecycle": "MERGED",
+        "head": "7ee5a4baae3ef068f3010b03871ae4ffc1daffd5",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/69",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 70,
+        "title": "3x4: control receipt, run 41294035019 (C1/C2/C3 PASS)",
+        "lifecycle": "MERGED",
+        "head": "cdb7719095c698c71ddcea76fdc1ffa19faba866",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/70",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 71,
+        "title": "3x4: REGISTER gap-verdict rule rev 2 (60M only) — needs operator approval",
+        "lifecycle": "MERGED",
+        "head": "4d7f05e79a25ce46bf7cb0655af6d540fa8302ad",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/71",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 72,
+        "title": "3x4 fan-out spec revision 1: local rerun + local merge (NOT RUN)",
+        "lifecycle": "MERGED",
+        "head": "89b37b68548dc137a5b689dc3f8014ce96e35d86",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/72",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 73,
+        "title": "README: 3×4 status November 1 (60M production running)",
+        "lifecycle": "MERGED",
+        "head": "f42c64a19ccce3588d554ae2223687bd361409d6",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/73",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 74,
+        "title": "README: scope the November 1 HOLD lift to 60M",
+        "lifecycle": "MERGED",
+        "head": "0bb605f519df56fd12319adf0d8324cfa87281f5",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/74",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 75,
+        "title": "Plan doc: November 1 status table and dated notes",
+        "lifecycle": "MERGED",
+        "head": "e28ced521297374b08a88ce1ea81a5b9cd8b0dfa",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/75",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 76,
+        "title": "Docs: record that Issue #2 is closed",
+        "lifecycle": "MERGED",
+        "head": "b60cf1cd84ccdf220a564be178f0ce14e60334ac",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/76",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 77,
+        "title": "3×4 production run 41321108365: 60M PASS, receipt, and timeout correction",
+        "lifecycle": "MERGED",
+        "head": "d8c3c4c8901031f31b38025b204865b20ace4029",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/77",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 78,
+        "title": "3x3 90M: recheck the final inertia step, 44/2896 with none undecided",
+        "lifecycle": "MERGED",
+        "head": "508fedd56ffc3e424c872d46023cfd61faabde27",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/78",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 79,
+        "title": "3x4: P0 passes; Perron bound 94.070673 J_E, matched by an outside seat's Go checker; all 45,508,080 rows match H, 0 mismatches",
+        "lifecycle": "MERGED",
+        "head": "3174bb5e5730b4d4cef98272a388d1cb7b3d8b43",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/79",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 80,
+        "title": "3x3 recheck: state what is measured and what is open",
+        "lifecycle": "MERGED",
+        "head": "2e76895e7a39d3701572021d872b032ef61d973e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/80",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 81,
+        "title": "README: whole-space Perron bounds, 94.070673 J_E on 3x4, independent verdict pending",
+        "lifecycle": "MERGED",
+        "head": "91ff609bc166e6724423da5229d22567d4a4bb3e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/81",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 82,
+        "title": "README: the Go checker passed, and every 3×4 row is recomputed from the rules, 0 mismatches",
+        "lifecycle": "MERGED",
+        "head": "442b3e93d9f7a5bb2d7f107f48abf2997d0578b3",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/82",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 83,
+        "title": "3x4: all 1,632,625,631 off-diagonal pairs match exactly; fault controls reach the row-sum and symmetry gates",
+        "lifecycle": "MERGED",
+        "head": "8faadb07748417e713e95723f01d83e0ad80b93f",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/83",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 84,
+        "title": "allpairs: both count gates must read PASS for exit 0; the full 3x4 run and a second seat's review",
+        "lifecycle": "MERGED",
+        "head": "4f8605b4bbbd33f6acd7c39047ffd922450b45d1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/84",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 85,
+        "title": "allpairs: fix D3 to D8, with controls on the old executables and the new one",
+        "lifecycle": "MERGED",
+        "head": "6ec2a808196dccf60abd8175bbcb4f21ad06a225",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/85",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 86,
+        "title": "Docs: current finite-YM research status, affirmative milestones, independent checker-review scope",
+        "lifecycle": "MERGED",
+        "head": "712ba1af1953d43274362cdc97ec7346fd5adbf9",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/86",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 87,
+        "title": "README: link the companion SU(N) repository, the proof plan and the continuum track",
+        "lifecycle": "MERGED",
+        "head": "fa3c7d0d9950f8d27fdab9fb301f29a57c050569",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/87",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 88,
+        "title": "Stability plan: the region dictionary and the theorem matching, for even square tori",
+        "lifecycle": "MERGED",
+        "head": "ecb85d5f0c5531d5290b2ae945e2fc83587b64ab",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/88",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 89,
+        "title": "A Perron vector with few numbers, and a store-free bound on E9 - E8",
+        "lifecycle": "MERGED",
+        "head": "46758c941154877f1abfbf14a3c507a044bd6f5a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/89",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 90,
+        "title": "Where we stand: a status table at the top of the README, and the register brought current",
+        "lifecycle": "MERGED",
+        "head": "5f064bde4354cdf5534ff8e491ea7876159e4b32",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/90",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 91,
+        "title": "A separate seat's October 25 work reaches main, with the READMEs saying what arrived",
+        "lifecycle": "MERGED",
+        "head": "9c01930d0f2e356186e0deb5339633371bd08411",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/91",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 92,
+        "title": "The RIME stages 2I and 2J reach main, with the README and register saying what arrived",
+        "lifecycle": "MERGED",
+        "head": "fd3d49d55196f9dad0173e199e62bb3d6a82ea70",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/92",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 93,
+        "title": "The last older PRs reach main, with the README, the register and the plans brought current",
+        "lifecycle": "MERGED",
+        "head": "254e9cc41a061f414d9157f0afa37db406f4698e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/93",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 94,
+        "title": "The register says exactly where each older PR stands",
+        "lifecycle": "MERGED",
+        "head": "66ebc6f4d36078ae3c1c37d6804d91e5923a65ae",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/94",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 95,
+        "title": "Independent GPT-6: reconstruct finite S3 2×2 spectrum inputs and audit theorems",
+        "lifecycle": "MERGED",
+        "head": "97c64abcf4786fe90d13ae613336a1bf525f367e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/95",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 96,
+        "title": "Cantor-27 redone in integers only, with the floating-point run kept as evidence",
+        "lifecycle": "MERGED",
+        "head": "ec197f2efd6a637b04b4f6f0040da4d3228fe729",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/96",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 97,
+        "title": "The other float uses redone in integers, and a gate on every pull request",
+        "lifecycle": "MERGED",
+        "head": "7008eb5b38f23207a0fd6706e40045f0efe34c8d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/97",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 98,
+        "title": "Independent GPT-6: full four-sector Sturm, independent Ritz, and hybrid census/E8 audit",
+        "lifecycle": "MERGED",
+        "head": "d44f64cb7263f60a277469c9e05759ddeae76323",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/98",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 101,
+        "title": "3x3 Ritz: outward intervals, trial-space labels, GPT-6's verifier on all five rows, and a second seat's attack",
+        "lifecycle": "MERGED",
+        "head": "88d5ade200a156338b267b3fe9620aead41406b2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/101",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 102,
+        "title": "gap(E) = 6 counted at J_B = 0 on the 2x2 torus, with a second seat's attack, and gap(E) = 3 min(4, Lx, Ly) on periodic tori",
+        "lifecycle": "MERGED",
+        "head": "247ce66b29cf36036707ba457740255c3e1ac006",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/102",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 103,
+        "title": "Integer pairs and clocks, the v4 no-float gate with every list row pinned, the vendored floats compiled out, and the run-time rows",
+        "lifecycle": "MERGED",
+        "head": "ebe4107d26346c2673a63ec925fb60e66f587ed0",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/103",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 104,
+        "title": "The README and register carry #101 to #103, the required checks and the 4D companion",
+        "lifecycle": "MERGED",
+        "head": "3e1c861814f18488a0ffcf8d5baed58bc5e81468",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/104",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 105,
+        "title": "Status, November 4: the four-dimensional results, the operator's finite scope, and the evidence archive",
+        "lifecycle": "MERGED",
+        "head": "7e6a8db1e239c83ccaaac0eda67b320c60b29114",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/105",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 106,
+        "title": "Random.sample to integers, with the same picks and the same generator state",
+        "lifecycle": "MERGED",
+        "head": "c984af306406d18fa5c0ee1d6a86a03b9f77b7c1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/106",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 107,
+        "title": "README: a visible link to the Hugging Face dataset",
+        "lifecycle": "MERGED",
+        "head": "099f9b8c62d27bf275cdb2acb3aae21b2838476b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/107",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 108,
+        "title": "Cross-link Yang-Mills 3x4 certificate receipts to HTTP-0 3^16 with independent source auditor",
+        "lifecycle": "MERGED",
+        "head": "93877f3d747b6beeeb73a2807a3f6a7d67c3f052",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/108",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 109,
+        "title": "Status after the four-dimensional PR 14 and PR 106",
+        "lifecycle": "MERGED",
+        "head": "c3ef1d078520faef59f2c8031b8816172e1c7ae4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/109",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 110,
+        "title": "Sync main into YM #108 HTTP-0 source audit branch (no physics changes)",
+        "lifecycle": "MERGED",
+        "head": "a00aec4a9258d48c727d36b93a9d73e87dccde81",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/110",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 111,
+        "title": "Run measured Yang–Mills full-test fanout through HTTP-0: 11 cloud replays, real calculations, 3^16 index",
+        "lifecycle": "MERGED",
+        "head": "d400da67417aee83e75973a3467a02c9f7f43941",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/111",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 112,
+        "title": "Harden HTTP-0 YM receipt audit: source-change triggers and computed ternary address collision tests",
+        "lifecycle": "MERGED",
+        "head": "83666fdd4fe03b7a175d272239ba001a3ef18e51",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/112",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 113,
+        "title": "HTTP-0 documents: scope and measured rows, one row in the status table, the register through #112",
+        "lifecycle": "MERGED",
+        "head": "7dad1a6f1fd7503fba65f3f3b91d02d43d0d057a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/113",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 114,
+        "title": "Status after the four-dimensional PR 22",
+        "lifecycle": "MERGED",
+        "head": "f4c0d060ff2d45e0b74a5bf4d08ae26ff9ae2be0",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/114",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 115,
+        "title": "Add cross-repository evidence map, Google qsim QNN test and HTTP-0 native-engine backlinks",
+        "lifecycle": "MERGED",
+        "head": "7352dee7afa2a6c201d298be614163b20dcf8e42",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/115",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 116,
+        "title": "Status: HTTP-0's 96³ engine, and the register",
+        "lifecycle": "MERGED",
+        "head": "fce6889bb1df0bc23eab66113321caeeec5ddc4b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/116",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 117,
+        "title": "Status: the four-dimensional YM4-02e in the companion line",
+        "lifecycle": "MERGED",
+        "head": "cc08ca98c61e240af863ea258716fce73c9014ef",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/117",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 118,
+        "title": "README: November 6, the 4D companion's YM4-03 and PROBLEM.md",
+        "lifecycle": "MERGED",
+        "head": "f8ecdc5681843d287d3cff57b6c25a4c1f34f774",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/118",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 119,
+        "title": "Stage 2K: issue #3's bindings tested, prediction first (closes #3)",
+        "lifecycle": "MERGED",
+        "head": "03b4867b9ab950f4f5f52266831a2f5661d33011",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/119",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 121,
+        "title": "Finite 4D Z3/S3 existence and strictly positive transfer-gap proof (exact integer audit)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "9cd25878de027a7ffed43336d5988a442c8353f7",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/121",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 122,
+        "title": "Fixed-finite S3 first spectral gap: explicit lower bound and ternary Schur inertia prototype",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "24412ee07d3512bee29202f0562c197311b6de55",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/122",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 123,
+        "title": "Finite-slice observer bridge: exact 3^k jumps and continuous shear calibration",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "9c19b99fd29e740583235769b2f16aa84e066d60",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/123",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 124,
+        "title": "Fixed-lattice continuous SU(3) transfer mass gap and exact sliced-viewer semigroup",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "4d5c3cc467bd42ed30131766c9b872d6e935c707",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/124",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 125,
+        "title": "Cross-link Shadow Cat ternary residual and S3 gauge-conjugacy proof boundary to YM4",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "6215e598284ad34af769ddad49bce8c0ac93f055",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/125",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 126,
+        "title": "README: bring Shadow Cat, 43M matrix jumps and YM4 evidence map current",
+        "lifecycle": "MERGED",
+        "head": "9c76e358da78dd39fb803052415afa2590645d94",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/126",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 127,
+        "title": "Finite S3 Yang–Mills Wilson correlation: 11-state mass gap and 3^16 continuous-time matrix jump (predictions first)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "1ca7f432c9abedc0ccf2413ba87c8892030338b5",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/127",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 128,
+        "title": "2x2 finite S3: exact first-excitation parity and winding-sum overlap; 2x3 operator selection",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "8b92f64001695f8ddf2e36efe528788073cb1d23",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/128",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 129,
+        "title": "3×3 and 3×4 finite S₃: gauge-invariant winding sector tests, exact E=9 eigenmodes and 3¹⁶ time jumps",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "da74632823216f2c9bb617e68acb4fd0aecc022b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/129",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 130,
+        "title": "Interacting 3×3: certify r=27 global first gap by full-space-to-T transfer; 3×4 exact flat Wilson selection",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "263b274b5f5bf2dc66364f8b2a0a2e2af0e801e2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/130",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 131,
+        "title": "Resolve original 3×4 Perron HOLD: register finite E9−E8 high-cluster verdict, preserve first-gap OPEN",
+        "lifecycle": "MERGED",
+        "head": "a936834cf04a657ebc1c0e200038bfaef070a8fd",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/131",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 132,
+        "title": "Finite 3×4 S3: actual first-gap large-r Schur certificate (8 flats, exact rational tail)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "0b6f31088f1de49d0ecc28c33db527c3122fa4ef",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/132",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 134,
+        "title": "Finite S3 first-gap theorem: reviewed #122 content on current main",
+        "lifecycle": "MERGED",
+        "head": "4df71347852167dfdd7ee98ccd0af8e826742c6c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/134",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 135,
+        "title": "Exact S3 r=9 Feshbach inertia control: 1×1 full/Schur and residual sandwich",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "fef2bcc55feff48db69409e04d7a337aea19b833",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/135",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 136,
+        "title": "Finite 3×4 S3 r=9: actual first-gap conditional integer Schur inertia certificate",
+        "lifecycle": "MERGED",
+        "head": "2da76c80bac7a6c8c3ada4e7d5d88ec70170b6e2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/136",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 138,
+        "title": "README: register conditional finite 3×4 first-gap certificate and preserve open boundaries",
+        "lifecycle": "MERGED",
+        "head": "826e60e0e88b1608b4d5e42c26adcf696a2faf2d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/138",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 139,
+        "title": "README: record finite 3×4 r=9 actual first gap from merged #136",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "e2de497d966df1866d1e591f02fdd4bebf73d3a2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/139",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 140,
+        "title": "README: Where we stand, November 8, 2026",
+        "lifecycle": "MERGED",
+        "head": "dc64ebb86aae80449d4879bab10f20d34e6093cd",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/140",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 141,
+        "title": "Finite 3×3 r=27: transfer certified first gap to full space; 3×4 zero-momentum selection",
+        "lifecycle": "MERGED",
+        "head": "f48d2b3181cf9f6b05cdb894dbae2687031be161",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/141",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 142,
+        "title": "Review and independently rebuild finite 3×4 S3 strong-r first-gap theorem (#132)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "bf02fb615e580d4f861f7a838c960102cf496bf9",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/142",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 143,
+        "title": "Merge-reviewed finite S3 3×4 strong-r gap: current-main replay of #142",
+        "lifecycle": "MERGED",
+        "head": "ca13c308d8c6d7a69f43de4ba1518232498331ae",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/143",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 144,
+        "title": "3×4 finite S3: strict first-excitation weight for an explicit dual winding shift at large r",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "eee183c63500266354395bcb8949a3658965ed2b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/144",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 145,
+        "title": "README: which first-gap controls the script refuses, and which only the receipt comparison catches",
+        "lifecycle": "MERGED",
+        "head": "cbd8b70d3cf0e6d3c346ddef2fcbee321696c500",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/145",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 146,
+        "title": "Independent full-3×4 S3 first-gap existence proof without Perron store; exact Burnside and discriminant",
+        "lifecycle": "MERGED",
+        "head": "fdcc56d0252655f8366a0ce0f224f74ed4f3e027",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/146",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 147,
+        "title": "Current-main exact-blob successor of reviewed #144 dual winding",
+        "lifecycle": "MERGED",
+        "head": "f371d06a186705ea1a12430e63d3fa1560ab43fc",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/147",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 148,
+        "title": "Freeze-first full-3x4 S3 r9 Wilson-sum first-weight prediction and exact preflight",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "29fefad875973ccf4a0195e88f8797ba89e23987",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/148",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 149,
+        "title": "Current-main exact-blob successor of reviewed #148 r9 Wilson preflight",
+        "lifecycle": "MERGED",
+        "head": "27e9cf2275318effb00cc177a4f4aeb5f420c72c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/149",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 150,
+        "title": "README: reconcile finite first-gap proofs and winding-operator release scopes",
+        "lifecycle": "MERGED",
+        "head": "fc9e005763b3e78d1f2a9732f634447c3a1751a3",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/150",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 151,
+        "title": "README: #150 release map with the consolidated second-seat correction",
+        "lifecycle": "MERGED",
+        "head": "6b7832035cd106549deb616fa644df340d03e917",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/151",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 152,
+        "title": "Independent finite S3 complete 3×4 Perron sector replay: 45,508,080 rows, 771 leaves",
+        "lifecycle": "MERGED",
+        "head": "cc3e5f96aa75d799b808e25807c28e1faceffb3d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/152",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 153,
+        "title": "README: November 9 #152 notes beside the six lines that list the 3×4 store replay as open",
+        "lifecycle": "MERGED",
+        "head": "aec3452b60bed66daffb245a2ba53301c3c97648",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/153",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 154,
+        "title": "The relationship to Iconic 3-space: eight flat sectors = eight irreps of D(S₃), S₃ ⊂ W(G₂), the Dic₃ rung",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "b8a2daa7e90b0f99db17d5d3ce5db293a90fd338",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/154",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 155,
+        "title": "#137: gate-clean integer certificate for the reflection-sector isolation of E₂ (draft, for refutation)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "30a08260d9827d61b37d8fbb4817513f9e487369",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/155",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 156,
+        "title": "docs: literature-priority audit of finite S3 spectral certificates",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "efa5ea1c132b43b8bdce4af8bf010fa171ead63a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/156",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 157,
+        "title": "Literature priority: the local seat's frozen-scope search beside GPT-6's (#156, Iconic #9), for adjudication",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "ac6f4dd0ddd2ffd34ff783f1efa7f78d278e74cf",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/157",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 158,
+        "title": "Global-lock gap: prediction frozen before any run (GL1–GL3), with its exact structure and pre-freeze refutation",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "dc84087c4249ff55d32d54930397a3bbb61e3367",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/158",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 159,
+        "title": "Global-lock measurement stage 1: GL1/GL3 on 3x3 and 3x4, controls, pre-compare snapshot",
+        "lifecycle": "MERGED",
+        "head": "1ee2e6bbc3d3d15e91b6778b50292b44b5465b47",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/159",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 160,
+        "title": "Finite-vs-continuous freeze: float erratum, integer replay, corrected evidence row",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "99614e8ed6656e25d70fe61e47c13b0d55ef8c0f",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/160",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 161,
+        "title": "README and plan documents: where we stand, November 11",
+        "lifecycle": "MERGED",
+        "head": "8644b91d0206efd441a80528a20da4231bdce811",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/161",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 162,
+        "title": "Residual leaves and the low spectrum at r = 12 (y140); README, status and plan to November 12",
+        "lifecycle": "MERGED",
+        "head": "ee5f9411ee873e131b4b99f18bfe69ab4ae9ffb4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/162",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 163,
+        "title": "GitRAM: exact Pascal-pyramid audit and triadic finite-wave readouts (r12)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "7e41515e9f0a301c6191ad8b1b769b5ba95bfc22",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/163",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 164,
+        "title": "Independent 27-column Pascal freeze: 351 pair tables, r9 excluded",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "947c994c467406072ba943590598654df4fb1222",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/164",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 165,
+        "title": "Independent density audit: reported 9-cell checks and fail-closed 27-shuffle acceptance verifier",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "0068f33731da7f1ac8913e8f28efd112641c032e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/165",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 166,
+        "title": "y140: density and global-hash room tests (V19-V19C) and the leaf equation (V20, V21)",
+        "lifecycle": "MERGED",
+        "head": "8e8cdcb62577d857d437a6b489337a9852854ac5",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/166",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 167,
+        "title": "Exact GS sweep-order intervention: 9 verified reverse-writer certificates and density V19C replay",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "9497bbef56342116afd3f627d61d472f16da5f82",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/167",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 168,
+        "title": "Independent r12 counting bridge: exact Schur proof and three certified invariant-sector inertia tests",
+        "lifecycle": "MERGED",
+        "head": "6eda03c8d79f660fd11feb0ee29861134ea76870",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/168",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 169,
+        "title": "Prepare full S3 gauge-orbit spectral basis: 111,906 states and exact D3×D4 symmetry decomposition",
+        "lifecycle": "MERGED",
+        "head": "d954afd581ae6db9ab955ad5ccb531a6c4c015c2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/169",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 170,
+        "title": "r12 complete 111,906-row gauge-orbit core and exact nontrivial Krylov levels below 105.5",
+        "lifecycle": "MERGED",
+        "head": "d1730881ccd058b4a364ae4f804d06593afad7f1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/170",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 171,
+        "title": "y140: sweep-order reversal (V22), powers of three (V18), pull falloff (V23), charge-pair design; READMEs updated",
+        "lifecycle": "MERGED",
+        "head": "ac9caba96a215a206303ace8d1b7906b44887351",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/171",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 172,
+        "title": "r = 9 floor run: result (CERTIFICATE=PASS, DECISION=UNRESOLVED), nine certificates rechecked, freeze v2 rounds",
+        "lifecycle": "MERGED",
+        "head": "1a5b36a69e06801b6222f69443da7d416ed3c2a0",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/172",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 173,
+        "title": "Floor weight-word search at r = 9: lift-free bound 94.0673 -> 94.0682 (IMPROVED BELOW THRESHOLD)",
+        "lifecycle": "MERGED",
+        "head": "f75a7a584de6814af4726532b66a73de15bba667",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/173",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 174,
+        "title": "#137: independent pinned K2 sensitivity replay using new lift-free 94.0682 floor",
+        "lifecycle": "MERGED",
+        "head": "14e9cff74bf2149962f5c403ed821bce15c3feb4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/174",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 175,
+        "title": "README and plan files: the November 13 measurements (lift-free floor 94.0682, first-gap windows on it)",
+        "lifecycle": "MERGED",
+        "head": "2b1e10b536a5b93276cd34ac3ceac41483fd3490",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/175",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 176,
+        "title": "#137: E3 isolation of draft #155 on the lift-free floor 94.0682 — PRIMARY PASS (held for GPT-6's evaluation)",
+        "lifecycle": "MERGED",
+        "head": "8b9e1f87c7099ccddeaea6f458304cb8b93de97c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/176",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 177,
+        "title": "#137: clean merge of independently reviewed K3 reflection-sector certificate, no amplitude evidence",
+        "lifecycle": "MERGED",
+        "head": "e9ae3f0534241afb522f5ebe373b9563791a5c1a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/177",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 178,
+        "title": "#137: independent full-space Wilson symmetry and Q-corrected Feshbach transition controls",
+        "lifecycle": "MERGED",
+        "head": "1995a91a69bc2ce0245a06d528cc9a0bd3a532fe",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/178",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 179,
+        "title": "#137: eight frozen K3 Schur inertia probes, certified energy windows and W-trace error bound",
+        "lifecycle": "MERGED",
+        "head": "d31093f69b037b48be65b9dab1390759e5725ce1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/179",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 180,
+        "title": "#137: full-K3 Wilson O_eff trial and dual Q-residual bound, frozen exact inputs",
+        "lifecycle": "MERGED",
+        "head": "323080d917e7da8e1b0def29313d7d56e073a6d4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/180",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 181,
+        "title": "#137: actual eight-flat E1/E2 Schur projector directional error bounds on K3",
+        "lifecycle": "MERGED",
+        "head": "7128f533dc24a297006a5044efb63e13c2dd88ad",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/181",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 182,
+        "title": "#137: freeze and execute 14 exact 10^-9 K3 inertia probes to tighten E1/E2 windows",
+        "lifecycle": "MERGED",
+        "head": "2fb75c523e71d2ad458ad34e3db34090d4c87dbe",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/182",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 183,
+        "title": "#137: frozen exact Q-resolvent directional Schur projector drift and old-bound cross-check",
+        "lifecycle": "MERGED",
+        "head": "bf4669f956c5ba9c639734bde4a44594bc5a2f0c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/183",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 184,
+        "title": "#137: exact centered Schur-null projector and Rayleigh branch gate on tightened E1/E2 windows",
+        "lifecycle": "MERGED",
+        "head": "1dfddb042c7eb95284401229557428f2c096b61a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/184",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 185,
+        "title": "#137: exact weighted P→Q Gram and full normalized true-eigenstate Wilson transfer budget",
+        "lifecycle": "MERGED",
+        "head": "4d36cab9c60cb1734648d26a4942e7046c9b7386",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/185",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 186,
+        "title": "#137: exact 7D W-orthogonal Schur PSD residual, sharper true eigendirection enclosure",
+        "lifecycle": "MERGED",
+        "head": "75e133972c390c38eba80d28bc74fa3a0f400519",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/186",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 187,
+        "title": "#137: combined exact sqrt72 Q drift, 7D Schur projector and fully normalized Wilson transfer",
+        "lifecycle": "MERGED",
+        "head": "35b38829a85500f273c99a137c1ddc20a052c72e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/187",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 188,
+        "title": "#137: independent Krylov shell5 omission verifier and exact full-state transfer acceptance budget",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "227a8a497246a2b3fdf1dc82dfb4f053b3d461a9",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/188",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 189,
+        "title": "#137: full shell4 residual Gram and complete-Q boundary-resolvent Schur supersolution",
+        "lifecycle": "MERGED",
+        "head": "990d6ecde59d196b05571b48c25e343f498aafa2",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/189",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 190,
+        "title": "#137: per-magnetic shell4 Schur bound and hash-verified instant fixed-trial inertia",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "80352d9335d13bcbbc26b181093817fb66517637",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/190",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 191,
+        "title": "#137: exact full-Q Chebyshev trial and certified >1550x residual contraction",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "65b69cee5c9af4a67f2bb42cdbb14ded01f32c70",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/191",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 192,
+        "title": "#137: real 3x4 Q source degree-7 pilot with complete 72-move passes",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "55a69d0f21dfea238e010b299254afcdb7a89185",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/192",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 193,
+        "title": "#137: accepted-K3 full-Q moments toward degree-11 Schur/Wilson certificate",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "80aa8656e2e7875110dcf5dcdbbc5e4811067009",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/193",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 194,
+        "title": "#137 degree-11: bounded real K3 shell5 target-spill and weighted paired-moment controls",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "6cc2c44b0e724fd5f3116ffc5099153473aa5581",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/194",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 195,
+        "title": "#137 degree11: full 18.6M-state accepted K3 Q5 V1 recovery, exact μ2 replay PASS",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "39dd70fdf1399b6c435f91898119ac6451c1c42c",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/195",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 196,
+        "title": "#137 degree11: independently reconstruct real Q5 V1 raw 72-move source rows for odd mu3",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "28c9805ca621d68f60a6091b13b5aabeedfabe9d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/196",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 197,
+        "title": "#137: bound real mu3 from mu0–mu2 and certify degree2 Schur enclosure via positive cubics",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "d84ca0209c641bfcc58b0ae40a6c55da1688ffd1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/197",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 198,
+        "title": "#137: sharp moment brackets (matrix Gauss, Lobatto, Radau) from mu0..mu2, about 7.2x narrower than degree-2 Chebyshev, no new pass",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "fe7bbd3c611d8977b65b6c69f06cbfcee3e20fcf",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/198",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 199,
+        "title": "README: where we stand, November 15, 2026",
+        "lifecycle": "MERGED",
+        "head": "cd271fb793da6235f6ee135c64d441b11662e67a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/199",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 200,
+        "title": "README: November 15 open-grid row up to date",
+        "lifecycle": "MERGED",
+        "head": "160aa5cf0503878a31e8a8b702665b5655c1b566",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/200",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 201,
+        "title": "Stability route: odd sides and rectangles in the dictionary, BHM hypotheses read, r0 status",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "e1c77ef1128db0cfd2f3a203d6e274a811df6bdd",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/201",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 202,
+        "title": "Hybrid no-store certificate: 13 new torus points (lower r on 4x4, 4x5, 5x5; 4x6 and 5x6 at r = 9)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "dab1674b65331dbf997894daa13f4760797855dc",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/202",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 203,
+        "title": "README: November 15 rows for the hybrid batch, the linear law and the stability checks",
+        "lifecycle": "MERGED",
+        "head": "d8611123c4fad02027c5ee9beb11f9e3b01b05a1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/203",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 204,
+        "title": "README: add independently checked large-torus finite gap results",
+        "lifecycle": "MERGED",
+        "head": "c883a887a39de4a097d5ec03360b8e788b0e806b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/204",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 205,
+        "title": "README: complete independently checked 6×6 gap; all seven vector source certificates",
+        "lifecycle": "MERGED",
+        "head": "41b98625ada206e5529f649fd0ed5e1621bef5c9",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/205",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 206,
+        "title": "#137 second-seat μ3 acceptance attack: forged integer moment passes window; hash and rank controls",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "777a074d7dbcd2aaca09bac02915b084caf056a4",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/206",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 207,
+        "title": "#137 second-seat signed μ3 edge-form controls: Q4 sign and cross-group source gates",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "6f8a72c332664cba93da0e9051ab9abd1a179abe",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/207",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 208,
+        "title": "#137 Worker1 Stage B source recovery: all eight Q5 spool SHA/bucket gates (B1/B2)",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "f89b4b4dc9675c3ed2262ab80bbb56f311c18c02",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/208",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 209,
+        "title": "#137 Worker1 B3: full 18.6M Q5 independent 72-move electric census",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "75ee29905ead87b40c3420941d1f64a95e9a8b79",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/209",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 210,
+        "title": "#137 Worker1 B4: exact 256-way W-weighted Q5 reciprocal edge certificate",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "fb767e8f8886100472bc4944e2598e958ffb0297",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/210",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 211,
+        "title": "#137 Worker1 B7: exact checked signed 320-bit Q5 moment accumulator",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "4f0ee9026b82a61c907f4d8dfb75297c41edc27b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/211",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 212,
+        "title": "#137 Worker1 B5: exact two-energy Q5 third-moment operator and lockfile hardening",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "1a9d58863d774c37cad4098e49b32a909f5e65ca",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/212",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 213,
+        "title": "#137 Worker1 B6: independently replay all 16 frozen Q5 Gram fingerprints",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "639fac34011ecfa9fd1159f7ffd75863d7113f21",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/213",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 214,
+        "title": "#137 Worker1 B8: independent semantic corruption controls for Q5 exact moments",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "67d61ef9d5fd2645de24f93cb8b41cce3c733800",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/214",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 215,
+        "title": "#137 Worker1 unified B6/B8 tree, real forged-PASS verifier attacks, Stage C preparation",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "633ac75e4edfac51369a0c12eb9c3e1872cb981a",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/215",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 216,
+        "title": "#137 Worker1 Stage C: authenticate two-energy signed Q4 source from frozen K3/Y builder",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "417c38364fd54c39e2eee90a5520c310898817b9",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/216",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 217,
+        "title": "#137 Worker1 Stage C full signed K3/Q4 sources and global 2^117 amplitude certificate",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "45b6ee3860e8996fe0f54b2a5a09e5a1539374fe",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/217",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 218,
+        "title": "#137 Worker1 Stage C full K3/Q4 residual envelope for sufficient physical V1<2^117 bound",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "73c1be3148f3947de65c109fc9afa570dda66e9e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/218",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 219,
+        "title": "#137 Worker1 Stage C: authenticate and prove all 20,738,636 K3/Q4/Q5 source keys disjoint",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "8de793dfbab7fc8e841d68e11371a0f51cff1a79",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/219",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 220,
+        "title": "#137 Worker1 unify certified full signed sources, complete support and 2^294 bound",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "f157c01654628fe2331a80f3b5ac0ad20be94497",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/220",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 221,
+        "title": "#137 scanner: distinguish integer MOVD/MOVQ from actual FP instructions, preserve adversarial red controls",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "c8a5365aa2032ff4b1d7fbeeadc6ba2c8557023d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/221",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 222,
+        "title": "#137 Worker1 Stage C 1,493,181,792-move exhaustive K3/Q4/Q5 cross-block reciprocity",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "36be585ec7054b693c627a23657153ae76f194b5",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/222",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 223,
+        "title": "#137 Worker1 independent Python full K3/Q4 154M electric census vs Rust three-block graph",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "273843d713a959dca977a39f744b307f79436690",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/223",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 224,
+        "title": "#137 Worker1 unified full Stage C electric graph, independent Python census and compiled-scanner fix",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "2f7e23f517748a44c474a6f5cf8f59bc575c5604",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/224",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 225,
+        "title": "#137 Worker1 actual full signed 8×8 μ₃ at both energies: independent rows and 256 exact edge partitions",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "227681e561b48bec486ff2f4b0a918dcd087204d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/225",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 226,
+        "title": "#137 Worker1 permanently preserve 5.02 GB cross-pair binaries in SHA-verified unpublished draft release",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "6fb29c9506a6670368d19e6e130bacf7b8f07a65",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/226",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 227,
+        "title": "#137 public integration: accepted Stage B/C, exact whole-Q signed μ3, durable graph archive",
+        "lifecycle": "MERGED",
+        "head": "394e72d69de5613ab4de17129ce550f9a36a0edb",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/227",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 228,
+        "title": "#137 merge authorized public Stage B/C into main with README conflict reconciled",
+        "lifecycle": "MERGED",
+        "head": "d6bc3e9a286eb7bf048b45c55cbad0af64af3bc3",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/228",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 229,
+        "title": "#137 Cloud GPT-6: independently certify actual four-moment Schur brackets from complete signed μ₃",
+        "lifecycle": "MERGED",
+        "head": "1d32c512ca139798a0733ef04f28d6f221e2fe14",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/229",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 230,
+        "title": "docs: current November 16 Yang–Mills Stage C, Stage D and Wilson-weight status",
+        "lifecycle": "MERGED",
+        "head": "bfe540c2146a96c7a7a9d8d7751aff6505dd2812",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/230",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 231,
+        "title": "docs: finalize merged Stage D provenance, main receipt links and exact numbers",
+        "lifecycle": "MERGED",
+        "head": "a7659dcf26f11fa001731785d2a0f10ad297099b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/231",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 232,
+        "title": "docs: link verified linear finite-size law from finite Yang–Mills main",
+        "lifecycle": "MERGED",
+        "head": "d684b9a54c9835c54bd3e73e9bac9cf98e1a21ff",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/232",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 234,
+        "title": "#137 Stage E: actual four-moment full-W normalization error from signed μ₃",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "6b340306e159899cfeeb93de83b52ef093228210",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/234",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 235,
+        "title": "#137 Stage F: exact E2 error budget and Wilson trial-vector interpolation",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "91bae9d29023b478a482e2613e47101e5addbcbe",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/235",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 237,
+        "title": "#137 Stage G: exact eight-flat NO-GO for unshifted Wilson action-norm target",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "8561dd507d5478b1dd7ace6e3dae6a1092ba707b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/237",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 238,
+        "title": "#137 GPT-6 exact 12×12 flat plus two-step Q-Krylov Hamiltonian and Ritz test",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "d9d72d8cf8a5017fd3562535526c95fc88098ae9",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/238",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 239,
+        "title": "#137 Stage G exact continuous rational Wilson-shift exclusion intervals",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "ed8f7b7a06b41e4814a17e52d7ce055167e89fcc",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/239",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 240,
+        "title": "#137 H12 exact modular CRT, Berkowitz and degree-eight generalized factorization",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "b5a58c2ca997ca852d7b3786fdb402c7492fddc7",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/240",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 241,
+        "title": "#137 nested exact 12→24→48→96→144 weighted Hamiltonians and Ritz bounds",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "a1b3d9b8a1e56f58d737fa996d65819e8c4dcb57",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/241",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 242,
+        "title": "#137 exact sparse 20736×20736 weighted Hamiltonian via K3 shell3 support",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "493647576c341bca71f97d6b52ae3f4b8639f6ac",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/242",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 245,
+        "title": "docs(main): update verified H12→H144→H20736 results and gated 429M target",
+        "lifecycle": "MERGED",
+        "head": "1bc8b3b7fd7dd22a8283ee25c4ef090e9f59d340",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/245",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 246,
+        "title": "#137 exact 429981696-dimensional S3 matrix-free orbit indexing and bounded hosted pilot",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "ef9fa0c09e0a1792ba876bbd59ced39fc7285823",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/246",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 247,
+        "title": "#137 H429M exact full physical residual projection and residual-guided candidate ranks",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "9467cd9e7299b1e522944f212f36c7ffc7d24fd1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/247",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 248,
+        "title": "docs(main): certify H429M residual capture, 626017 targets and residual-guided gate",
+        "lifecycle": "MERGED",
+        "head": "f4147b24a9f3e6f3f6230d9794658813b807e87d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/248",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 249,
+        "title": "#137 exact two-residual full-physical Krylov Gram and 20738 rank gate",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "95a7293fd0026351c4549743675ffe3c2aceef17",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/249",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 250,
+        "title": "docs(main): certify 20738 exact residual-Krylov rank and improved four-vector Ritz upper bounds",
+        "lifecycle": "MERGED",
+        "head": "7f55839af9c74c8f8949b9fa98b51d3f797433a1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/250",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 251,
+        "title": "#137 Stage I exact H_tt: 8 streamed original S3 physical source shards and fan-in",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "45b17f68dfb3ebaffaa7a3eeba54932951b90898",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/251",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 252,
+        "title": "#137 independent exact physical Htt replay and four-vector Ritz intervals",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "12800fbfd3529ab79241e5030806d5274fb049b5",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/252",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 253,
+        "title": "docs(main): accept full original S3 Htt and two-method exact four-vector Ritz",
+        "lifecycle": "MERGED",
+        "head": "4f117000bc75ba561ed5128eac9292dfdd9a9bf1",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/253",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 254,
+        "title": "#137 Stage J full 20736×2 physical old-to-residual H coupling: 2.06M moves",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "f3cb87e5ac049c7ac0b4f077b7b6f9eb01d11c00",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/254",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 255,
+        "title": "#137 independent whole-cross 468 operator norm and dual integer Gram acceptance",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "a91e004fe6c56602bede1aa15518dc47e2c94413",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/255",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 256,
+        "title": "README: accept full 20,738D Galerkin matrix blocks, source cross coupling and independent norm",
+        "lifecycle": "MERGED",
+        "head": "4281685092708bddce9ed39a686eeda44f038c6e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/256",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 257,
+        "title": "#137 Stage K: exact full 20,738 Ritz inertia via 10x10 certified Schur bounds",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "a73e33b33b9fc62eac77c4bd6b6553c6a0538bfd",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/257",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 258,
+        "title": "README: Stage K full 20,738D exact-inertia acceptance and next Wilson gates",
+        "lifecycle": "MERGED",
+        "head": "114fe7c482c16d7fe7c46fa19fd99307eabc488d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/258",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 259,
+        "title": "#137 Stage L: full-physical Ritz residual and K5 exterior acceptance pilot",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "604e005bdc9188f8465adcb199db0dc088751e60",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/259",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 260,
+        "title": "README: clarify sharper Stage E full-physical gap vs Stage K projected gap",
+        "lifecycle": "MERGED",
+        "head": "4f94f89e4b34dc99feb2913520ea30ecaa483121",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/260",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 261,
+        "title": "#137 Stage L K5-inclusive exact physical H2 production with 8x8 source-target shards",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "4e1802f528c7283a4e122755f670b70e9696e41b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/261",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 262,
+        "title": "docs(main): accept Stage L original physical K5 H2, exact seals and next Wilson gate",
+        "lifecycle": "MERGED",
+        "head": "a8ac274e44451d525666f61388d1991d89fad04e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/262",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 263,
+        "title": "#137 Stage M: exact four-vector full-physical H2 and rational Ritz residuals",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "9c8944afd752a24408873d45835c57ad73285db6",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/263",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 264,
+        "title": "#137 Stage N: original seven-loop Wilson direct spectral-projector moment",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "aa81275c97d4d17fd6c1abd14cf1268fcd94a03d",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/264",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 265,
+        "title": "#137 two-state deflated Wilson: exact BigInt sufficient-inequality gate",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "e35fa0618888ed0723bf4dd469b8e79b044562f6",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/265",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 266,
+        "title": "docs(main): update current Stage M/N results and direct Wilson projector HOLD",
+        "lifecycle": "MERGED",
+        "head": "7546b85e09ab829c26d8c43660211ad8cd5aac5b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/266",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 267,
+        "title": "docs: integrate 3D Yang–Mills certificate atlas, README preview and hypothesis",
+        "lifecycle": "MERGED",
+        "head": "dfbe0fecd3a86ccd8694ab743bb40df7e412eb4b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/267",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 351,
+        "title": "Atlas/main: record independently accepted original finite Wilson first-weight certificate",
+        "lifecycle": "MERGED",
+        "head": "ca39a0cb7a56c0247992c3d3d882ddc21dc94bee",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/351",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 352,
+        "title": "Finite atlas: reciprocal live viewer link to 4D SU2 certificate map and OPEN gate ledger",
+        "lifecycle": "MERGED",
+        "head": "7381a4ccdf0241e3e1d43b766429872c3fb8ef17",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/352",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 353,
+        "title": "Reconcile finite atlas inventory and 4D cross-links in README",
+        "lifecycle": "MERGED",
+        "head": "d50c35be9b5673e0c6cce880b2ed685f75f6948e",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/353",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 354,
+        "title": "Atlas cross-links: 4D atlas now has 136 nodes including the VOL14 line",
+        "lifecycle": "MERGED",
+        "head": "e914230a69dd758d7c3f9c22f406303a050fe707",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/354",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 355,
+        "title": "Cross-links: 4D atlas rebaselined December 5 (138 nodes; existence imported, mass gap OPEN)",
+        "lifecycle": "MERGED",
+        "head": "e88a5cc5176ba7f0bd56627e02696450ab7e3fb6",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/355",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 356,
+        "title": "docs: reconcile finite P-NP lineage and 4D research status through December 14",
+        "lifecycle": "CLOSED_UNMERGED",
+        "head": "46b43a59f37be8ab34ad4124b3c3d5b5f4470ec7",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/356",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 357,
+        "title": "docs: reconcile December 13 Yang–Mills mathematical status",
+        "lifecycle": "MERGED",
+        "head": "4330bbd0ba871294b73f40a4cee43a7aae19aa48",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/357",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 358,
+        "title": "Continuous SU(2) character-tail bridge: exact single-plaquette spectral bounds",
+        "lifecycle": "MERGED",
+        "head": "1c08e496128208796dc6d6ce06bb743454c80072",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/358",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 359,
+        "title": "Two coupled SU(2) plaquettes: exact physical basis and tail reduction",
+        "lifecycle": "MERGED",
+        "head": "257c5b65e2cfc8c704e4ad93ad69f45778e05124",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/359",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 360,
+        "title": "Document merged SU(2) fixed-graph certificates, P-NP lineage, and reconciled PR inventory",
+        "lifecycle": "OPEN",
+        "head": "88cd554f524d701ae17a4beda7711c541c09a39b",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/360",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      },
+      {
+        "number": 362,
+        "title": "SU(2): exact first-excitation exchange parity and three/four-plaquette weak bounds",
+        "lifecycle": "MERGED",
+        "head": "0a59081bd34742bd3458e3b7b56ea2d306fa245f",
+        "source": "https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/pull/362",
+        "proof_status": "NOT_INFERRED_FROM_LIFECYCLE"
+      }
+    ]
+  },
+  "pr_query_counts": {
+    "four_dimensional": 201,
+    "finite": 348
+  },
+  "critical_links": [
+    {
+      "id": "BLOCKING:CIPC155",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49144924532",
+      "status": "CONDITIONAL_NATIVE_PASS",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "BLOCKING:CIPC156",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49155708525",
+      "status": "ONE_SQUARE_ONLY_RHO_1_OVER_100",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HAAR:600CELL",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49302993175",
+      "status": "HOSTED_COEFFICIENT_PASS_DEGREE_11",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "TRANSFER:COMPLEMENT",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7bbb4a4903992c368eff72c202dd34d60264b24a/docs/NOTE-FULL-TRANSFER-COMPLEMENT-20261214.md",
+      "status": "CONDITIONAL_UNMERGED",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "BLOCKING:D3Q-LEGACY",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/213",
+      "status": "ARITHMETIC_HOLD",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "BLOCKING:D3Q-CORRECTED-CELL27",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49413817347",
+      "status": "HOSTED_30_PIECES_PASS_CANDIDATE_ONLY",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "BLOCKING:D3Q-REMAINING",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/runs/49523375359",
+      "status": "HOSTED_31_CELLS_PASS_COMPLETE_32_CELL_CANDIDATE_FROZEN_REPLAY_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC189",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3ec127f2595675c0bfddad37ec38a27cf743f83e/docs/certificate-atlas/NOTE-CIPC189-SHELL-PRODUCT-GRAM-20261214.md",
+      "status": "ANALYTIC_CANDIDATE_LOCAL_INTEGER_GEOMETRY_HAAR_PASS",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC190",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a79b208a9fb42d13069868ee540c64148a57dc0f/docs/certificate-atlas/NOTE-CIPC190-HEATBATH-METRIC-20261214.md",
+      "status": "LOCAL_RATIONAL_INTERVAL_PASS_SOURCE_OVERLAP_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC191",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/2091a25c54c9c166563bdf6ad35105305b92790c/docs/certificate-atlas/NOTE-CIPC191-DIRECT-SOURCE-DUAL-20261214.md",
+      "status": "ANALYTIC_DUAL_LOCAL_GEOMETRY_ALGEBRA_PASS_POSITIVE_BETA_SOURCE_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC192",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC192-SOURCE-MOMENT-BUDGET-20261214.md",
+      "status": "CONDITIONAL_ON_IMPORTED_CHESSBOARD_EXACT_ARITHMETIC_PASS_OVERLAP_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC193",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC193-WILSON-CROSS-RATIO-20261214.md",
+      "status": "ANALYTIC_FINITE_BETA_CANDIDATE_LOCAL_EXACT_GEOMETRY_PASS_PHYSICAL_RATE_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC194",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3f3482539fd59be5b1c4abe740ebaa0e941528d6/docs/certificate-atlas/NOTE-CIPC194-SOURCE-LINK-INTEGRATION-20261214.md",
+      "status": "LOCAL_INTERVAL_CONDITIONAL_INTEGRALS_PASS_EQUILIBRIUM_OVERLAP_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CIPC195",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/7ed665da816306e6d821fd150b5bef725cbd9940/docs/certificate-atlas/NOTE-CIPC195-RADIAL-HEATBATH-20261215.md",
+      "status": "ANALYTIC_RADIAL_PROPOSAL_LOCAL_INTEGER_INTERVAL_DIAGNOSTIC_PASS_GLOBAL_EQUILIBRIUM_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC196-200",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8c8f69f76714d86d1373d697d25257249181fb90/docs/certificate-atlas/NOTE-CIPC196-200-PHYSICAL-SLAB-20261215.md",
+      "status": "DEDICATED_NATIVE_AND_ALL_20_WORKFLOWS_PASS_MERGED_UNIFORM_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC201-203",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8c8f69f76714d86d1373d697d25257249181fb90/docs/certificate-atlas/NOTE-CIPC201-203-TRIAL-SLAB-20261215.md",
+      "status": "DEDICATED_NATIVE_AND_ALL_20_WORKFLOWS_PASS_MERGED_UNIFORM_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC204-206",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/63d9298bbdc2bf9607197621a545039fe46d1e28/docs/certificate-atlas/NOTE-CIPC204-206-LOCALIZED-TRIAL-20261215.md",
+      "status": "ALL_20_WORKFLOWS_PASS_MERGED_UNIFORM_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CIPC207-209",
+      "source": "NOTE-CIPC207-209-NORMALIZED-COMPLEMENT-20261215.md",
+      "status": "ALL_20_WORKFLOWS_PASS_MERGED_REGULAR_SECTOR_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:REGULAR-SECTOR-HS",
+      "source": "NOTE-REGULAR-SECTOR-WINDING-HS-20261215.md",
+      "status": "ALL_20_WORKFLOWS_PASS_MERGED_WILSON_TRACE_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:POWER-TRACE-CLOSURE",
+      "source": "NOTE-WILSON-POWER-TRACE-CLOSURE-20261215.md",
+      "status": "MERGED_HOSTED_PASS_ANALYTIC_CANDIDATE_PRODUCTION_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "WILSON-SLAB:CRT-MOMENT-LIFT",
+      "source": "NOTE-WILSON-CRT-MOMENT-LIFT-20261215.md",
+      "status": "MERGED_HOSTED_PASS_DEGREE4_PRODUCTION_OPEN",
+      "target": "YM4-Q10"
+    },
+    {
+      "id": "BLOCKING:D3Q-CANDIDATE-CENSUS",
+      "source": "NOTE-D3Q-CANDIDATE-CENSUS-COMPLETE-20261215.md",
+      "status": "HOSTED_32_CELLS_960_PIECES_CANDIDATE_PASS_INDEPENDENT_REPLAY_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "WILSON-SHELL:RADIAL-REFLECTION-CRT",
+      "source": "NOTE-WILSON-RADIAL-REFLECTION-20261215.md",
+      "status": "MERGED_HOSTED_PASS_LOCAL_CONDITIONAL_GLOBAL_EQUILIBRIUM_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:FULL-CONDITIONAL-TENSOR",
+      "source": "NOTE-WILSON-FULL-CONDITIONAL-20261215.md",
+      "status": "MERGED_HOSTED_PASS_LOCAL_TENSOR_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:PAIRED-COLOR",
+      "source": "NOTE-WILSON-PAIRED-COLOR-20261215.md",
+      "status": "MERGED_PR227_HOSTED_21_PASS_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CLIPPED-RB-BUDGET",
+      "source": "NOTE-WILSON-CLIPPED-RB-BUDGET-20261215.md",
+      "status": "MERGED_PR227_HOSTED_21_PASS_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:ADJACENT-PAIR",
+      "source": "NOTE-WILSON-ADJACENT-PAIR-20261215.md",
+      "status": "MERGED_PR228_HOSTED_20_PASS_ALIGNED_PRODUCTION_NONCOLLINEAR_WEAK_COUPLING_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:ACCEPTED-SUPPLEMENT-20261215",
+      "source": "ACCEPTED-WILSON-SUPPLEMENT-20261215.json",
+      "status": "SIX_SOURCE_PINNED_SUPPLEMENTAL_ACCEPTANCE_RECORDS_NO_PROOF_PROMOTION",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:NONCOLLINEAR-PRODUCTION",
+      "source": "NOTE-WILSON-NONCOLLINEAR-PRODUCTION-20261215.md",
+      "status": "MERGED_PR230_HOSTED_20_PASS_THREE_FIXED_COMPLEMENTS_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:NEAR-ALIGNED-PRODUCTION",
+      "source": "NOTE-WILSON-NEAR-ALIGNED-20261215.md",
+      "status": "MERGED_PR231_HOSTED_20_PASS_FIXED_COMPLEMENTS_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:UNIFORM-TRANSVERSE",
+      "source": "NOTE-WILSON-UNIFORM-TRANSVERSE-20261215.md",
+      "status": "MERGED_PR232_HOSTED_20_PASS_CONTINUOUS_BOXES_CONDITIONAL_RARITY_COVERAGE",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CENTERED-TRANSVERSE",
+      "source": "NOTE-WILSON-CENTERED-TRANSVERSE-20261215.md",
+      "status": "MERGED_PR233_HOSTED_20_PASS_CENTERED_ERROR_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:FIRST-ORDER-MEAN",
+      "source": "NOTE-WILSON-FIRST-ORDER-20261215.md",
+      "status": "MERGED_PR234_HOSTED_20_PASS_FIRST_ORDER_MEAN_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:CONDITIONAL-COVARIANCE",
+      "source": "NOTE-WILSON-CONDITIONAL-COVARIANCE-20261215.md",
+      "status": "MERGED_PR235_HOSTED_20_PASS_LOCAL_COVARIANCE_GLOBAL_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:PAIRED-SECOND-MOMENT",
+      "source": "NOTE-WILSON-PAIRED-SECOND-MOMENT-20261215.md",
+      "status": "MERGED_PR236_HOSTED_20_PASS_CONDITIONAL_OMISSION_AND_LOCAL_SIGN_OBSTRUCTION",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:FULL-CONDITIONAL-BANK",
+      "source": "NOTE-WILSON-FULL-SHELL-BANK-20261215.md",
+      "status": "MERGED_PR237_HOSTED_20_PASS_CONDITIONAL_GIBBS_METRIC_FLOOR_SOURCE_CROSS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:SOURCE-CROSS-SYMMETRY",
+      "source": "NOTE-WILSON-SHELL-SYMMETRY-20261215.md",
+      "status": "MERGED_PR238_HOSTED_20_PASS_SIX_CROSS_CLASSES_EIGHT_OPTIMIZATION_VARIABLES_ACTUAL_B_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:STATIONARY-CROSS-BRACKET",
+      "source": "NOTE-WILSON-STATIONARY-CROSS-BRACKET-20261215.md",
+      "status": "MERGED_PR239_HOSTED_20_PASS_FINITE_LAG_COVARIANCE_SANDWICH_GIBBS_START_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:ANNEALED-BRACKET",
+      "source": "NOTE-WILSON-ANNEALED-BRACKET-20261215.md",
+      "status": "MERGED_PR240_HOSTED_20_PASS_WEIGHTED_IDENTITY_RAW_REJECTION_OBSTRUCTION_ALTERNATE_LANE",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:DIRECT-CROSS",
+      "source": "NOTE-WILSON-DIRECT-CROSS-20261215.md",
+      "status": "MERGED_PR241_HOSTED_20_PASS_NORMALIZATION_FREE_CERTIFICATE_PRODUCTION_INEQUALITIES_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:RADIUS-ONE-GAUSSIAN",
+      "source": "NOTE-WILSON-RADIUS-ONE-GAUSSIAN-20261215.md",
+      "status": "MERGED_PR242_HOSTED_20_PASS_SIX_GAUSSIAN_REFERENCE_VALUES_NONLINEAR_GIBBS_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:RADIUS-ONE-SIGN-TWISTS",
+      "source": "NOTE-WILSON-RADIUS-ONE-SIGN-TWISTS-20261215.md",
+      "status": "MERGED_PR243_HOSTED_20_PASS_32_POSITIVE_GAUSSIAN_CLASS_ENCLOSURES_CONTINUOUS_HOLONOMY_NONLINEAR_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:RADIUS-ONE-ALL-CLASSES",
+      "source": "NOTE-WILSON-RADIUS-ONE-ALL-CLASSES-20261215.md",
+      "status": "MERGED_PR244_HOSTED_20_PASS_96_GAUSSIAN_CLASS_ENCLOSURES_NONLINEAR_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "WILSON-SHELL:RADIUS-ONE-JOINT-MATRIX",
+      "source": "NOTE-WILSON-RADIUS-ONE-JOINT-MATRIX-20261215.md",
+      "status": "MERGED_PR245_HOSTED_20_PASS_SIX_CLASS_GAIN_NULL_SUPPRESSION_NONLINEAR_OPEN",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "QUANTUM-FRAME:PHYSICAL-SU2-REPLAY",
+      "source": "docs/certificate-atlas/NOTE-PHYSICAL-QUANTUM-FRAME-BRIDGE-20261215.md",
+      "status": "CROSS_REPO_LOCAL_FULL_FIXED_GRAPH_REAL_TIME_TAYLOR_PASS_HOSTED_PENDING_NO_CONTINUUM_PROMOTION",
+      "target": "YM4-Q08"
+    },
+    {
+      "id": "HARMONIC:SIGNED-PATH",
+      "source": "reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md",
+      "status": "HOSTED_REVIEW52_INTEGER_CENSUS_PASS_RESTRICTED_DOMAIN_INHERITED",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:LOWER-WITNESS",
+      "source": "reviews/53-HARMONIC-MAGNETIC-SLOPE-2026-12-16.md",
+      "status": "HOSTED_EXACT_FORMAL_LOWER_BOUND_10_310612_GLOBAL_UPPER_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:POSITIVE-GRID",
+      "source": "reviews/54-POSITIVE-FOURIER-GRID-HARMONIC-20261216.md",
+      "status": "LOCAL_EXACT_INTERPOLATION_IDENTITY_ONLY",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:N32-OBSTRUCTION",
+      "source": "reviews/55-HARMONIC-COMPENSATION-OBSTRUCTION-20261216.md",
+      "status": "LOCAL_EXACT_COUNTERCERTIFICATE_COMPENSATED_GRID_ONLY",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SOURCE-REPLAY",
+      "source": "reviews/56-PACKED-HARMONIC-REPLAY-20261216.md",
+      "status": "LOCAL_FULL_INTEGER_STENCIL_REPLAY_1070640_ENTRIES_ONE_VERTEX_13_PSD",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:REGIONAL",
+      "source": "reviews/57-HARMONIC-REGIONAL-INVERSE-ENVELOPE-20261216.md",
+      "status": "LOCAL_ALL_COLOUR_ANGULAR_CUBE_C11_EXTERNAL_FACTORS_REPLAY_PENDING",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:RADIUS-REFINEMENT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md",
+      "status": "EXACT_INHERITED_BUDGET_RADIUS_1_OVER_8267_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ARC-CELL-1024",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ARC-CELL-1024-20261216.md",
+      "status": "LOCAL_81_OF_81_ALL_COLOUR_C11_ANGULAR_RADIUS_1_OVER_2312_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ARC-CELL-512",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ARC-CELL-512-20261216.md",
+      "status": "LOCAL_81_OF_81_ALL_COLOUR_C11_RADIUS_1_OVER_1156_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:TRANSPORT-CELL-256",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-TRANSPORT-COVER-20261216.md",
+      "status": "LOCAL_GMP_81_OF_81_C11_RADIUS_1_OVER_578_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ADAPTIVE-COVER",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-TRANSPORT-COVER-20261216.md",
+      "status": "GEOMETRY_AND_SEEDED_PARTITION_ONE_ACCEPTED_263_PENDING_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ZERO-REGION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ZERO-COVER-20261216.md",
+      "status": "LOCAL_EXACT_GMP_C11_ZERO_ANGULAR_RADIUS_1_OVER_1491_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:MIXED-COVER",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ZERO-COVER-20261216.md",
+      "status": "GEOMETRY_17_ACCEPTED_311_PENDING_LARGER_SYMMETRIC_20_OF_41_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ZERO-SYMMETRIC-64",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ZERO-SYMMETRIC-64-20261216.md",
+      "status": "LOCAL_41_OF_41_CONJUGATE_CLASSES_81_VERTICES_C11_RADIUS_1_OVER_33_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ZERO-SYMMETRIC-32",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md",
+      "status": "LOCAL_41_OF_41_81_VERTICES_C11_ANGULAR_RADIUS_1_OVER_17_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CONVEX-CONTAINMENT-REUSE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CONTAINMENT-REUSE-20261216.md",
+      "status": "EXACT_GEOMETRY_156_REUSED_3463_PENDING_KEYS_311_LEAVES_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PI000-REGION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PI000-REGION-20261216.md",
+      "status": "LOCAL_EXACT_C11_PI000_RADIUS_1_OVER_1687_16_NEW_ANALYTIC_LEAVES_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PI000-POLYGON-32",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PI-POLYGON-ALLPI-20261216.md",
+      "status": "LOCAL_41_OF_41_81_VERTICES_C11_RADIUS_1_OVER_17_4438_PENDING_KEYS_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ALLPI-REGION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PI-POLYGON-ALLPI-20261216.md",
+      "status": "LOCAL_EXACT_C11_ALLPI_RADIUS_1_OVER_2902_NOT_INSERTED_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ALLPI-POLYGON-64",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ALLPI-ROOT-OBSTRUCTION-20261216.md",
+      "status": "LOCAL_41_OF_41_81_VERTICES_C11_RADIUS_1_OVER_33_4437_PENDING_KEYS_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ROOT-TANGENT-OBSTRUCTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ALLPI-ROOT-OBSTRUCTION-20261216.md",
+      "status": "EXACT_128_NEGATIVE_GRAM_WITNESSES_256_UNSPLIT_OUTER_ROOTS_OBSTRUCTED_TORUS_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CIRCLE-GRAM-LIFT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CIRCLE-GRAM-LIFT-20261216.md",
+      "status": "EXACT_1070640_FOLDED_COEFFICIENTS_128_POSITIVE_LIFTED_WITNESSES_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CIRCLE-PLANE-BUDGET",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CIRCLE-GRAM-LIFT-20261216.md",
+      "status": "EXACT_GLOBAL_PLANE_SIGNS_SIMPLE_C11_BUDGET_REJECTED_NEW_GRAM_COMPLETION_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-FIXED-LIFT-OBSTRUCTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md",
+      "status": "EXACT_SIX_FIXED_NATURAL_LIFT_KERNEL_MAGNETIC_OBSTRUCTIONS",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-POSITIVE-REFERENCE-COMPLETION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-REDISTRIBUTION-20261216.md",
+      "status": "EXACT_240_RECONSTRUCTIONS_2640_REFERENCE_FLOOR_1_OVER_142725_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-NULLSPACE-COMPATIBILITY",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-NULLSPACE-BUDGET-20261216.md",
+      "status": "EXACT_252_NULL_VECTORS_6_NATURAL_ANNIHILATION_WEIGHTED_FOLD_C11_REJECTED_IN_FIVE_PLANES",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GRAM-FIXED-QUOTIENT-BUDGET",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GRAM-NULLSPACE-BUDGET-20261216.md",
+      "status": "LOCAL_EXACT_12_FIXED_REPRESENTATIVE_REJECTIONS_GLOBAL_TORUS_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:JOINT-GRAM-AFFINE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-AFFINE-20261216.md",
+      "status": "EXACT_SOURCE_ONLY_63_OFFSETS_217_SLOTS_SCALE_140_AFFINE_PASS_PSD_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:JOINT-GRAM-FACTOR-MARGIN",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-MARGIN-20261216.md",
+      "status": "EXACT_SYNTHETIC_7_BLOCK_MARGIN_CONTROLS_AND_SOURCE_TARGETS_PRODUCTION_PSD_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:JOINT-GRAM-DUAL-CONTROLS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GRAM-DUAL-20261216.md",
+      "status": "EXACT_SYNTHETIC_SEPARATOR_AND_PRODUCTION_TARGET_CONTROL_PRIMAL_DUAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:WEIGHTED-REFERENCE-FLOOR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-REFERENCE-FLOOR-20261217.md",
+      "status": "EXACT_240_RECONSTRUCTIONS_WEIGHTED_REFERENCE_FLOOR_1_OVER_11748_JOINT_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:REFLECTION-ANCHOR-CENSUS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md",
+      "status": "EXACT_96_CURL_24_ANCHORED_72_REJECTIONS_96_CYCLIC_REFLECTIONS_DEFECT_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CYCLIC-CHARACTER-LIFT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-REFLECTION-CENSUS-20261217.md",
+      "status": "EXACT_4672D_GROUP_299008_IDENTITIES_16_SECTORS_8_PAIRED_CYCLIC_ONLY_GLOBAL_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ALL-ANCHOR-FAMILY-COVARIANCE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
+      "status": "EXACT_384_REFLECTION_ANCHOR_IDENTITIES_3_WALSH_DEFECTS_JOINT_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ANCHOR-CHARACTER-BASIS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
+      "status": "EXACT_4672_COVECTORS_18688_IDENTITIES_1272_MAX_FAMILY_BLOCK_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SEPARATE-BUDGET-OBSTRUCTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-BUDGET-20261217.md",
+      "status": "EXACT_SEPARATE_SCALAR_BUDGET_LOWER_14_154198_COMPACT_14_109103_JOINT_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PRODUCTION-CHARACTER-ASSEMBLY",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-ASSEMBLY-20261217.md",
+      "status": "EXACT_1944_SOURCE_ROWS_3590960_CHARACTER_BLOCK_ENTRIES_60_DIRECT_CONTROLS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CHARACTER-FOURIER-MAP",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md",
+      "status": "EXACT_405_OFFSETS_6086448_SLOTS_32_ADJOINT_32_REPAIR_CONTROLS_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CHARACTER-EXHAUSTIVE-FOLD",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-FOURIER-MAP-20261217.md",
+      "status": "LOCAL_BOUNDED_INT64_30_FORMS_699840000_SLOTS_NO_MISMATCH_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:FULL-CHARACTER-INVERSE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md",
+      "status": "EXACT_4672_LEFT_4672_RIGHT_INTEGER_INVERSE_SCALE16_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:UNIFORM-JOINT-REPAIR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-JOINT-REPAIR-20261217.md",
+      "status": "EXACT_MULTIPLICITY_LCM48_SCALE86016_SEVEN_CONTROLS_REDUCED_NUMERICAL_SWEEP_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:COUPLED-AFFINE-METRIC-CONTROLS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-METRIC-20261217.md",
+      "status": "EXACT_32_SYNTHETIC_COUPLED_NORMAL_SOLVES_PRODUCTION_PROJECTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CHARACTER-CHECKPOINT-LEDGER",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-CHARACTER-CHECKPOINT-20261217.md",
+      "status": "LOCAL_2_COMPLETE_NUMERICAL_SWEEPS_62_HASHED_FILES_INTEGER_INTEGRITY_CONTROLS_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:UNIFORM-REPAIR-MARGIN",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-REPAIR-MARGIN-20261217.md",
+      "status": "EXACT_INVERSE_NORM_BOUNDS_9344_IDENTITIES_STRICT_MARGIN_GATE_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SPARSE-NORMAL-OPERATOR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md",
+      "status": "EXACT_32_MASK_PARITY_NORMAL_CONTROLS_4008_ZEROS_PRODUCTION_PROJECTION_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:INTEGER-PSD-DUAL-SHIFT",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-NORMAL-PSD-20261217.md",
+      "status": "EXACT_SMALL_PSD_AND_TRACE_SHIFT_CONTROLS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:WEIGHTED-SHARED-REPAIR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-WEIGHTED-20261217.md",
+      "status": "EXACT_16_WEIGHTED_CONTROLS_NEGATIVE_WITNESSES_NUMERICAL_SWEEP4_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SPARSE-RATIONAL-PSD-FACTORS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-PRECONDITIONED-FACTOR-20261217.md",
+      "status": "EXACT_40_SYNTHETIC_PRODUCTION_DIMENSION_FACTORS_200_NEGATIVE_CONTROLS_SWEEP5_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:JOINT-ALL-ANCHOR-ACCEPTANCE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md",
+      "status": "EXACT_SYNTHETIC_40_FACTOR_BLOCKS_24_ANCHORS_405_OFFSETS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:MATCHED-STEP-ADAPTIVE-SHARE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JOINT-GATE-20261217.md",
+      "status": "EXACT_32_SPARSE_MATCHED_PROBES_18_SYNTHETIC_OPTIMA_PRODUCTION_OPTIMIZATION_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:COMPATIBLE-NORMAL-RANGE-BOUND",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-RANGE-BOUND-20261217.md",
+      "status": "EXACT_REFLECTION_STRUCTURE_RANGE_BOUND_WEIGHTED_ANCHOR_CONTROLS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ADAPTIVE-POSITIVE-MARGIN-BUDGET",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-MARGIN-BUDGET-20261217.md",
+      "status": "EXACT_504_SCALAR_CONTROLS_COMPATIBLE_STOPPING_AND_GRID_ALLOCATION_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:WHOLE-BUDGET-MAXMIN",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-MAXMIN-BUDGET-20261217.md",
+      "status": "EXACT_48_GRID_MAXMIN_AND_COST_CONTROLS_REGENERATED_FIRST_SWEEP_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SCALABLE-BUDGET-THRESHOLD",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-BUDGET-THRESHOLD-20261217.md",
+      "status": "EXACT_THRESHOLD_AND_4096_BIT_GRID_INTEGRATION_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:INDEPENDENT-BUDGET-CERTIFICATE",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-BUDGET-CERTIFICATE-20261217.md",
+      "status": "EXACT_57_GRID_CERTIFICATES_343_REJECTIONS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:FACTOR-RESIDUAL-SPECTRAL-FLOOR",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-FACTOR-FLOOR-20261217.md",
+      "status": "EXACT_REAL_SYMMETRIC_FLOOR_CONTROLS_LOCAL_16_ACTUAL_RESIDUAL_BOUNDS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:HERMITIAN-ALL-BLOCK-FLOORS",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-HERMITIAN-FLOOR-20261217.md",
+      "status": "EXACT_PORTABLE_HERMITIAN_CONTROLS_LOCAL_40_STORED_BLOCK_FLOORS_NEGATIVE_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ABSOLUTE-ALL-ANCHOR-ERROR-BOUND",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ABSOLUTE-NATIVE-FLOOR-20261217.md",
+      "status": "LOCAL_25_ABSOLUTE_FOURIER_BOUNDS_ACTUAL_MARGIN_NEGATIVE_NATIVE_CONTROL_PENDING_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SPLIT-FOLD-PRECISION-AND-FULL-BLOCK-REPLAY",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-SPLIT-FOLD-20261218.md",
+      "status": "EXACT_SPLIT_CONTROLS_LOCAL_40_FLOORS_7_BASE_MAPS_FULL_BLOCK_NATIVE_PENDING_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:COLLECTIVE-MATRIX-SECANT-JUMP",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-MATRIX-JUMP-20261218.md",
+      "status": "NUMERICAL_SEVEN_AND_FORTY_BLOCK_JUMPS_IMPROVED_ALL_ANCHOR_BOUNDS_TRIANGULAR_CONTROLS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GUARDED-AFFINE-MATRIX-JUMP",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md",
+      "status": "NUMERICAL_JUMP_AND_EXACT_PAIR_REFERENCE_CORRECTED_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:GUARDED-COMMON-RESIDUAL-REDISTRIBUTION",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-GUARDED-REDISTRIBUTION-20261218.md",
+      "status": "EXACT_96_EMBEDDINGS_NUMERICAL_THREE_GUARD_IMPROVEMENT_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:INDEPENDENT-WEIGHT-GRID-SWEEP6",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-INDEPENDENT-WEIGHT-GRID-20261218.md",
+      "status": "EXACT_48_GRID_CONTROLS_141_ACTUAL_TABLE_COMPOSITIONS_NEW_SWEEP6_80_LOCAL_SPECTRAL_FLOORS_PRODUCTION_PSD_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:UPPER-BOUND-C11",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1d159c9abb157ce4f7869286f7a86697f015004f/certificates/review63/README.md",
+      "status": "INTEGER_GRAM_CERTIFICATES_C_H_LE_12_23_2_AND_11_ALL_MOMENTA_TWO_CHECKERS_GITRAM3_NOT_REPOSITORY_CI",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:ANCHOR-FAMILY-NOGO-C11",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md",
+      "status": "EXACT_INTEGER_DUAL_CERTIFICATE_ALL_ANCHOR_FAMILY_NEEDS_T_GT_11_AT_KQ_ORIGINAL_ANCHOR_AND_C11_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:PLANE-LOCAL-BRACKET",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/536bc0f1ae3a130855170af54e082e77f165fff7/docs/certificate-atlas/plane-locality-20261218/README.md",
+      "status": "INTEGER_BRACKETS_16_AND_256_MOMENTA_LOWER_10.826_ON_4096_FORMAT_WALL_NOT_C_H",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:EXTRA-AXIS-BRACKET",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8cf26e3e85a0439ce702ebb17650be023886d31a/docs/certificate-atlas/extra-axis-20261219/README.md",
+      "status": "INTEGER_BRACKET_10.3889_TO_10.51_ON_256_MOMENTA_RANGE_LEMMA_PREMISE_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:CURL-MINIMUM-ALL-PI",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8cf26e3e85a0439ce702ebb17650be023886d31a/docs/certificate-atlas/extra-axis-20261219/README.md",
+      "status": "INTEGER_LIFT_PROOF_MIN_LAMBDA_0.054471800523_TO_0.054471800524_AT_ALL_PI",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:SYMMETRIC-MOMENTA-INTEGER-SPECTRUM",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/3d95e51f4520efbb648b4f66285c65c42e405b02/certificates/review64/README.md",
+      "status": "EXACT_CHARPOLY_FACTORIZATION_79_TO_112_INTEGER_EIGENVALUES_PER_SYMMETRIC_POINT",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "HARMONIC:EXACT-SECANT-LINE-UPPER-SWEEP7",
+      "source": "docs/certificate-atlas/NOTE-HARMONIC-JUMP-LINE-20261218.md",
+      "status": "EXACT_LINE_UPPER_NEGATIVE_ON_STORED_SECANT_NEW_SWEEP7_LOCAL_TWO_ABSOLUTE_MAPS_JOINT_PSD_OPEN",
+      "target": "YM4-27S"
+    }
+  ],
+  "proof_promotion": "NONE",
+  "last_reconciled": "2026-12-19",
+  "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1206 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 11; no status promotion; continuum mass gap OPEN."
+}

@@ -1,0 +1,3 @@
+WEIGHT_GRID|matched=48|enumerated=8396|empty=30|edge_controls=3|PASS
+WEIGHT_GRID_TABLE|plane_options=18|share_compositions=141|guard_pass=141|selected=1,2,3,1,2,3|margin=-381910185630|cost=26351653010925|PASS
+SCOPE|finite_tabulated_margin_and_cost_grid_only|production_PSD_OPEN

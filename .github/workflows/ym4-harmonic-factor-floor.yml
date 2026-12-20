@@ -1,0 +1,23 @@
+name: YM4 harmonic exact factor residual floor
+on:
+  pull_request:
+    paths:
+      - 'tests/ym4_character_*.py'
+      - 'docs/certificate-atlas/EXPECTED-HARMONIC-FACTOR-FLOOR-20261217.hbp'
+      - '.github/workflows/ym4-harmonic-factor-floor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-floor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify integer shifted factor and error floor
+        run: |
+          set -euo pipefail
+          python3 -B tests/ym4_character_factor_floor.py | tee floor.hbp
+          cmp floor.hbp docs/certificate-atlas/EXPECTED-HARMONIC-FACTOR-FLOOR-20261217.hbp

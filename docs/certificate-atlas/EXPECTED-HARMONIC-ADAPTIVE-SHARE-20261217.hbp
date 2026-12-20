@@ -1,0 +1,2 @@
+ADAPTIVE|interior_optima=16|endpoint_optima=2|exact_rayleigh_upper_controls=16|PASS
+SCOPE|synthetic_affine_diagonal_pencils_only|production_share_OPTIMIZATION_OPEN

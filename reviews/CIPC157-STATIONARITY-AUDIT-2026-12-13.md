@@ -1,0 +1,11 @@
+# CIPC157 — original field admissibility and constrained first variation
+
+This is a separate audit on the CIPC154/CIPC156 research stack. It does not claim stationarity, or an existence theorem for a nearby stationary field.
+
+Independent exact rational reconstruction of the original D3P stereographic field on the 6^4 lattice established 5,184 unit links and 7,776 unit plaquettes. All 7,776 satisfy Re U_p >= 1 - 1/(2*30^2) + 1/(24*30^4) >= cos(1/30). The smallest scalar part occurs at site (0,1,4,3), plane (1,2). The original file also contains exactly 1,280 identity links. The hosted checker verifies the actual 1,280 tree links, not merely an identity count. No approximate angles or trigonometric evaluation are used.
+
+For the actual stationary-point question write g=grad S in right exponential coordinates, L=D normalized blocking in a fixed output frame and R the uniform crossing lift. Define lambda=(LR)^(-T) R* g, h=g-L*lambda. On the tree-zero ambient space R*h=0, so h lies in Z. For T=I-R(LR)^(-1)L, the constrained first variation is exactly T*g=h restricted to tree-zero Z. In particular the norm of h on tree-zero links is the Euclidean dual norm of the first variation in Z coordinates. Common orthogonal face rotations do not alter this norm. No assumption of stationarity is used.
+
+The test uses separately ordered plaquette first derivatives to construct g, comparing all 93,312 slot-colour entries to D3P's original formula; then reconstructs all 64 normalized face derivative maps with corrected interval arithmetic. It encloses the gradient-attributed multipliers, checks all 192 crossing-sum components enclose zero, and computes integer upper and lower bounds on ||h|| times 2^40, from 11,712 tree-zero real components. The lower bound may prove nonstationarity; an interval containing zero cannot prove stationarity.
+
+This supplies data needed before a quantitative implicit-function or Newton/Kantorovich transfer can be attempted. Such a transfer additionally needs an exact fixed constraint chart, a positive local derivative/inverse bound on a neighborhood, higher derivative and radius estimates, and a check that the neighborhood stays in the admissible domain. A fixture Hessian floor and residual alone do not establish these conditions. Full domain uniform relative floor, stationary-point transfer and continuum remain OPEN.

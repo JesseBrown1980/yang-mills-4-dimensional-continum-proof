@@ -1,0 +1,15 @@
+LIFT|plane=01|kind=0|folded=125518|lifted=206336|radial_terms=77218|PASS
+LIFT|plane=01|kind=1|folded=152346|lifted=305630|radial_terms=132300|PASS
+LIFT|plane=02|kind=0|folded=101318|lifted=165048|radial_terms=60562|PASS
+LIFT|plane=02|kind=1|folded=135282|lifted=293170|radial_terms=129956|PASS
+LIFT|plane=03|kind=0|folded=44242|lifted=68804|radial_terms=22690|PASS
+LIFT|plane=03|kind=1|folded=83710|lifted=249314|radial_terms=116844|PASS
+LIFT|plane=12|kind=0|folded=93830|lifted=152312|radial_terms=55458|PASS
+LIFT|plane=12|kind=1|folded=129374|lifted=288410|radial_terms=128868|PASS
+LIFT|plane=13|kind=0|folded=39346|lifted=60676|radial_terms=19602|PASS
+LIFT|plane=13|kind=1|folded=77970|lifted=243914|radial_terms=114892|PASS
+LIFT|plane=23|kind=0|folded=26386|lifted=39364|radial_terms=11682|PASS
+LIFT|plane=23|kind=1|folded=61318|lifted=227970|radial_terms=108604|PASS
+IDENTITY|folded=[430640, 640000]|lifted=[692540, 1608408]|radial_terms=[247212, 731464]|planes=6|PASS
+ROOT_LIFT|previous_negative_witnesses=128|strictly_positive=128|min_numerator=2717511192576|max_numerator=18703958925312|denominator=2176782336|PASS
+SCOPE|global_reference_Gram_lift_only|magnetic_C11_OPEN

@@ -1,0 +1,13 @@
+CIPC176_SPHERE|states=27|nonzero_rays=26|antipodal_pairs=13|zero_derivatives=EXACT|parity=PASS|json=0
+CIPC176_RECONSTRUCTION|linear=3|quadratic=6|cubic=10|comparisons=81|PASS|json=0
+CIPC176_DIRECTION|ray=3,4,0|norm_squared=25|rational_unit=1|gradient_2p40=1001,1002|hessian_2p40=384811043953907,384813758636555|third_2p40=-11637428429812,-11584166969642|PASS|json=0
+CIPC176_DIRECTION|ray=0,3,4|norm_squared=25|rational_unit=1|gradient_2p40=578,579|hessian_2p40=384807818515403,384810352361741|third_2p40=-21893638129072,-21839984087157|PASS|json=0
+CIPC176_DIRECTION|ray=4,0,-3|norm_squared=25|rational_unit=1|gradient_2p40=800,801|hessian_2p40=384810008521340,384812845151260|third_2p40=9345369722305,9397880608096|PASS|json=0
+CIPC176_DIRECTION|ray=2,3,6|norm_squared=49|rational_unit=1|gradient_2p40=1398,1399|hessian_2p40=754225221603038,754230947835873|third_2p40=-57154980727609,-56988342631612|PASS|json=0
+CIPC176_DIRECTION|ray=2,-3,6|norm_squared=49|rational_unit=1|gradient_2p40=1202,1203|hessian_2p40=754231324542601,754236955581206|third_2p40=-24913909077736,-24751459600595|PASS|json=0
+CIPC176_DIRECTION|ray=-2,3,6|norm_squared=49|rational_unit=1|gradient_2p40=238,239|hessian_2p40=754223155039778,754228956086305|third_2p40=-55468500316839,-55302717462197|PASS|json=0
+CIPC176_DIRECTION|ray=1,-1,1|norm_squared=3|rational_unit=0|gradient_2p40=377,378|hessian_2p40=46177384955748,46177790229939|third_2p40=-107491902473,-104742139403|PASS|json=0
+CIPC176_DIRECTION|ray=1,1,-1|norm_squared=3|rational_unit=0|gradient_2p40=202,203|hessian_2p40=46177396161191,46177798827404|third_2p40=53120269138,55879200058|PASS|json=0
+CIPC176_HELD_OUT|rays=8|rational_unit=6|comparisons=40|PASS|json=0
+CIPC176_HARMONIC|quadratic_degrees=0,2|cubic_degrees=1,3|cubic_tracefree=ENCLOSED|recombination=27/27|PASS|json=0
+CIPC176_VARIATION|metric=2I|normalized_mixed_L_le=73/1000|previous_integer_L_le=1|scope=restricted_3D|PASS|json=0
