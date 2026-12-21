@@ -1,3 +1,19 @@
+## December 21 — strong end ranks 0 and 1, and the averaged harmonic form (163 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-STRONG-R0 | Wilson Dobrushin coefficient α ≤ 9β, so mixing for β < 1/9 (classical: 18β, β < 1/18) | integer certificate imported byte-identically from Metatagging-data-for-a-Quantum-universe (PR #13, predictions frozen first), replayed in this repository by `tests/test_ym4_strong_end_import.py` with independent geometry and Lemma A checks | DRAFT_CHECKED |
+| YM4-STRONG-R1 | after one exact quarter decimation, mixing for β ≤ 23/125 | imported integer certificate (PR #15, predictions frozen first): perfect plaquette cover, exact single-link integration, Lemmas H1/H2; bound ≤ 0.9955 at 23/125 and ≥ 1.0112 at 37/200, both rederived independently here | DRAFT_CHECKED |
+| YM4-HARM-COUL-AVG | four-corner averaged form in the block-local Coulomb slice: 4.1442992 < C_h ≤ 22/5 | upper: integer Gram certificate (GitRAM 3 `certificates/review65/avg`); lower: exact independent-colour witness at k = (0,0,0,π) (GitRAM 3 `certificates/review65/colour`) | DRAFT_CHECKED |
+
+**Correction.** The earlier lower bounds in the Coulomb slice used aligned colours f_p = σ_p n. C_h is the supremum over independent unit colour vectors, one per plane. With independent colours the corner-0 form gives C_h > 4.5897872 (aligned: 4.46813), and the average gives C_h > 4.1442992 (aligned: 3.64293). Both are recorded on YM4-HARM-COUL-LOWER and YM4-HARM-COUL-AVG.
+
+**Scope.** β ≤ 23/125 is strong coupling, about 14 times below β = 5/2 where the measured gap sits. The averaged harmonic bracket is leading order in one slice, and the chain in that slice is OPEN.
+
+**Inventory:** 163 nodes, 1284 pinned resources (adds the files changed on main since d7aa374, the strong-end import and the GitRAM 3 avg and colour folders) and 280 PR events (#293 added; #213 and #290 closed unmerged as superseded; drafts closed on 14 December and merge commits of earlier PRs recorded from GitHub).
+
 ## December 20 — harmonic coefficient in the block-local Coulomb slice (160 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status.

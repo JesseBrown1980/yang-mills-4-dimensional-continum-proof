@@ -162,6 +162,10 @@ DECEMBER_19_EXTERNAL = (
 # December 20: the harmonic bracket in the block-local Coulomb slice. Slice-
 # specific single-scale evidence on GitRAM 3; it does not close YM4-27S.
 DECEMBER_20_INTERNAL = ("YM4-HARM-COUL-LOWER", "YM4-HARM-COUL-UPPER")
+# December 21: imported strong-end certificates (repository CI replay) and the
+# four-corner averaged harmonic form in the Coulomb slice. Strong coupling and
+# single-scale evidence only; none of them closes YM4-27S, Q07, Q08 or Q10.
+DECEMBER_21_INTERNAL = ("YM4-STRONG-R0", "YM4-STRONG-R1", "YM4-HARM-COUL-AVG")
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
 GATE_STATUS = {
@@ -209,7 +213,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 160, "atlas_expected_nodes")
+    require(len(rows) == 163, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -318,6 +322,15 @@ def hbp_nodes(text):
     require("C_h_coulomb=4.46813_to_5" in text
             and "chain_in_slice=OPEN" in text,
             "coulomb_slice_bracket_summary_missing")
+    for uid in DECEMBER_21_INTERNAL:
+        require(rows[uid]["status"] == "DRAFT_CHECKED",
+                "december_21_node_premature_promotion_" + uid)
+    require("rank1=exact_quarter_decimation_beta_le_23/125" in text
+            and "crossover=OPEN" in text and "continuum_mass_gap=OPEN" in text,
+            "strong_end_summary_missing")
+    require("C_h_avg=4.1442992_to_22/5" in text
+            and "independent_colours=YES" in text,
+            "coulomb_average_summary_missing")
     return rows
 
 
@@ -421,7 +434,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 160,
+    require(page.count('<article class="entry" id="') == 163,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -461,9 +474,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 160' in manifest
-            and '"resource_files": 1248' in manifest
-            and '"pr_events": 279' in manifest,
+    require('"curated_records": 163' in manifest
+            and '"resource_files": 1284' in manifest
+            and '"pr_events": 280' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -669,11 +682,11 @@ def atlas_provenance():
     tray = '<g role="group" aria-label="Certificate tracks outside the 3D projection"'
     require(page.count(tray) == 12 and overview.count(tray) == 4
             and 'class="wg09-updates"' not in page, "certificate_tray_layout")
-    for uid in DECEMBER_20_INTERNAL:
+    for uid in DECEMBER_20_INTERNAL + DECEMBER_21_INTERNAL:
         require(overview.count('href="index.html#' + uid + '"') == 4,
                 "overview_tray_node_missing_" + uid)
     for uid in VOL14_NODES + DECEMBER_19_INTERNAL + DECEMBER_19_EXTERNAL + \
-            DECEMBER_20_INTERNAL + (
+            DECEMBER_20_INTERNAL + DECEMBER_21_INTERNAL + (
             "YM4-WT01", "YM4-WG09-ORDER", "YM4-VOL01", "YM4-VOL12-E",
             "EXT-NS-CELL"):
         for chunk in page.split(tray)[1:]:
@@ -791,6 +804,9 @@ def atlas_provenance():
         hbp.replace("id=YM4-HARM-COUL-UPPER|status=DRAFT_CHECKED",
                     "id=YM4-HARM-COUL-UPPER|status=FINITE_PASS"),
         hbp.replace("chain_in_slice=OPEN", "chain_in_slice=CLOSED"),
+        hbp.replace("id=YM4-STRONG-R1|status=DRAFT_CHECKED",
+                    "id=YM4-STRONG-R1|status=FINITE_PASS"),
+        hbp.replace("crossover=OPEN", "crossover=CLOSED"),
     ):
         try:
             hbp_nodes(bad)
@@ -806,13 +822,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 43, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=160|subgates=11|critical_open=3"
+    require(failures == 45, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=163|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=160|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=43_REJECTED"
+          "|script_free=YES|source_cards=163|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=45_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
