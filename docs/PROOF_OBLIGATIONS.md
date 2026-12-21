@@ -1,5 +1,9 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 21 — strong end ranks 0 and 1; averaged harmonic form
+
+[Strong-end note](certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md). Two imported integer certificates (integer-only ports whose source files are rebuilt and hash-checked; receipts byte-identical), replayed in CI with independent checks: the Wilson Dobrushin coefficient satisfies α ≤ 9β (mixing for β < 1/9), and after one exact quarter decimation the Wilson measure mixes for β ≤ 23/125. These are strong-coupling results (YM4-02e/04B scope), about 14 times below β = 5/2. In the block-local Coulomb slice the four-corner averaged harmonic form is bracketed 4.1442992 < C_h ≤ 22/5 with independent plane colours (GitRAM 3), and the corner-0 lower bound is corrected to 4.5897872. The chain in that slice, YM4-27S, YM4-27, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 16 — scope of harmonic research
 
 [Harmonic supplemental register](certificate-atlas/NOTE-HARMONIC-RESEARCH-RECONCILIATION-20261216.md). Reviews 52–57 and exact radius-budget refinement: independent signed path census; formal harmonic lower bound C_h >= 10.310612; exact N=32 compensated-grid obstruction; 1,070,640 regenerated integer stencil coefficients; 13/13 local all-colour inequalities at one rational vertex; six reusable inverse enclosures and a continuous angular cube at C_h=11. Inheriting Review 57's local constants, the certified sup-norm angular radius improves from 1/16384 to 1/8267 by exact monotone integer budget search. These are leading-order harmonic and restricted-domain research results, not a background-uniform nonlinear coercivity theorem. Regional binary factors and full regional scripts remain separately supplied, not yet tracked. Full momentum coverage, realizability/finite-angle transfer, non-harmonic control, YM4-27S, YM4-27, Q07/Q08 and Q10 remain OPEN. Original 141 proof nodes unchanged.

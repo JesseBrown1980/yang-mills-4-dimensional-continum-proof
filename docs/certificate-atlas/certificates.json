@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "2026-12-20",
+    "version": "2026-12-21",
     "title": "Four-dimensional continuous-SU(2) Yang–Mills certificate atlas",
     "graph_coordinates": "Ordinal navigation only; x,y,z are NOT physical measurements",
     "main_4d_commit": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
@@ -16,11 +16,11 @@
     "open_certificates": 11,
     "external_candidates": 25,
     "crossrepo_claim_status": "Finite and conditional certificates found; full continuum mass gap remains open",
-    "sources_last_checked": "2026-12-20",
+    "sources_last_checked": "2026-12-21",
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "d7aa374a1831a631214376249873d3e33d1b3a38",
+    "latest_reconciled_main_commit": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -79,20 +79,22 @@
     "vol14_blocking_line": "20 nodes YM4-VOL14-A..D3P: exact flat floors (D1 1/105, D2S 1/40), flat weighted locality (D2, D2S), covariant background-uniform locality of H_ref at plaquette angle <= 1/30 (D3L+D3M, AI-reviewed proof candidate), relative-floor transfer D3N CONDITIONAL, fixture charged inertia D3I (H_aug >= H_ref/2 at the two D3F fixtures), fixture weighted floors Re(W H W^-1) >= 1/150 at t = 11/10 for H_ref (D3K) and H_aug (D3O), and Re(W H_aug W^-1) >= 1/300 at t = 21/20 at the non-Abelian minimizer gopt_v4 (D3P, one background); uniform floor over backgrounds (YM4-27S), multiscale RG (YM4-27) and the MG target OPEN",
     "overview_svg_xml_escape_fixed": "2026-12-04: four bare '<' in VOL05 titles escaped; the SVG had not parsed as XML since 2026-11-22",
     "rebaseline_2026_12_05": "Existence imported: YM4-29 and YM4-Q09 EXTERNAL after the Yang-Mills working group's assessment of OpenAI's Lean construction (yang-mills-group/YM 319ecd5; not reviewed here; uniqueness and mass gap not proved there). YM4-Q10 restated as the MG target (uniform exponential clustering), OPEN. Critical OPEN gates: YM4-Q07, YM4-Q08, YM4-Q10. YM4-Q01..Q06 downgraded to an optional finite-volume route (still OPEN). YM4-Q11 RETIRED. YM4-27 split into the single step YM4-27S and the multiscale iteration YM4-27. EXT-OPENAI-LEAN CANDIDATE -> EXTERNAL.",
-    "harmonic_line": "11 nodes YM4-HARM-*: tree slice 10.310612 <= C_h <= 11 at every momentum (in-tree lower bound; integer Gram certificate on GitRAM 3); block-local Coulomb slice 4.46813 <= C_h <= 5 (integer witness and integer Gram certificate on GitRAM 3; whether the chain can use that slice is OPEN); format walls: all-anchor family > 11.0054, plane-local > 10.826 on 4096 momenta, one-extra-axis 10.3889-10.51 on 256 momenta; curl Gram minimum 0.0544718005 at all-pi; integer spectrum at symmetric momenta. YM4-27S, YM4-27, YM4-Q07, YM4-Q08 and YM4-Q10 remain OPEN.",
+    "harmonic_line": "12 nodes YM4-HARM-*: tree slice 10.310612 <= C_h <= 11 at every momentum (in-tree lower bound; integer Gram certificate on GitRAM 3); block-local Coulomb slice, corner-0 form 4.5897872 < C_h <= 5 (independent colours; aligned 4.46813), four-corner averaged form 4.1442992 < C_h <= 22/5 (integer witness and integer Gram certificate on GitRAM 3); whether the chain can use that slice is OPEN; format walls: all-anchor family > 11.0054, plane-local > 10.826 on 4096 momenta, one-extra-axis 10.3889-10.51 on 256 momenta; curl Gram minimum 0.0544718005 at all-pi; integer spectrum at symmetric momenta. YM4-27S, YM4-27, YM4-Q07, YM4-Q08 and YM4-Q10 remain OPEN.",
     "reconciliation_2026_12_19": "Adds 17 nodes (13 internal DRAFT_CHECKED, 4 external CANDIDATE), 455 pinned resources (every file added or changed on main since f81373a plus PR #291, two research branches and GitRAM 3 certificate folders) and 109 PR events (#180-#291). No status promotion; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_20": "Adds 2 nodes (YM4-HARM-COUL-LOWER, YM4-HARM-COUL-UPPER, DRAFT_CHECKED), 42 pinned resources (files added or changed on main since 133629e and the GitRAM 3 review65 folder) and 1 PR events; refreshes 7 PR states from live GitHub. No status promotion; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_20": "Adds 2 nodes (YM4-HARM-COUL-LOWER, YM4-HARM-COUL-UPPER, DRAFT_CHECKED), 42 pinned resources (files added or changed on main since 133629e and the GitRAM 3 review65 folder) and 1 PR events; refreshes 7 PR states from live GitHub. No status promotion; the continuum mass gap remains OPEN.",
+    "strong_end_line": "2 nodes YM4-STRONG-R0/R1: Wilson Dobrushin mixing for beta < 1/9 (alpha <= 9 beta) and, after one exact quarter decimation, for beta <= 23/125; imported integer certificates replayed in repository CI (tests/test_ym4_strong_end_import.py). Classical threshold 1/18. Strong coupling only; the crossover to beta = 5/2 and the continuum mass gap remain OPEN.",
+    "reconciliation_2026_12_21": "Adds 3 nodes (YM4-STRONG-R0, YM4-STRONG-R1, YM4-HARM-COUL-AVG, DRAFT_CHECKED), 41 pinned resources (files changed on main since d7aa374, the strong-end import files and the GitRAM 3 review65 avg and colour folders) and 1 PR events; refreshes 77 PR states from live GitHub (#213 and #290 closed unmerged as superseded). No status promotion; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 160,
+    "curated_records": 163,
     "physical_gap_claims": 0,
-    "resource_files": 1248,
-    "pr_events": 279,
+    "resource_files": 1289,
+    "pr_events": 280,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 8,
-      "DRAFT_CHECKED": 69,
+      "DRAFT_CHECKED": 72,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -100,7 +102,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 1248,
+    "linked_resources": 1289,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -126,9 +128,11 @@
         "YM4-Q11"
       ]
     },
-    "harmonic_nodes": 11,
+    "harmonic_nodes": 12,
     "december_14_19_nodes": 17,
-    "december_20_nodes": 2
+    "december_20_nodes": 2,
+    "december_21_nodes": 3,
+    "strong_end_nodes": 2
   },
   "records": [
     {
@@ -358,7 +362,7 @@
       "status": "FINITE_PASS",
       "category": "cluster",
       "scope": "Finite-volume strong coupling",
-      "result": "Local cluster/Dobrushin control",
+      "result": "Local cluster/Dobrushin control December 21: sharpened to alpha <= 9 beta (beta < 1/9, YM4-STRONG-R0) and, after one exact decimation, to mixing for beta <= 23/125 (YM4-STRONG-R1), both DRAFT_CHECKED.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b8f4260d2c74f93a0222a4a3de24d90131afd4a6/docs/NOTE-YM4-04B-LOCAL-CLUSTER-20261107.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
       "ref": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
@@ -3531,7 +3535,7 @@
       "status": "OPEN",
       "category": "continuum",
       "scope": "One b = 3 blocking step at weak coupling; every admissible background (fine plaquette angle <= 1/30); split from YM4-27 on 2026-12-05",
-      "result": "A relative floor H_aug >= rho H_ref with explicit rho > 0, or directly a weighted floor of H_aug, uniform over admissible backgrounds; hence background-uniform signed locality and the one-step effective-action bound. The VOL14 line supplies the flat floors (D1, D2S), covariant locality of H_ref (D3L + D3M), the conditional transfer D3N, fixture-level charged inertia (D3I) and fixture-level weighted floors of H_ref and H_aug at t = 11/10 (D3K, D3O), and a weighted floor of H_aug at one non-Abelian background at t = 21/20 (D3P, corrections fitted to that field); the uniform statement is OPEN and, by review 44, needs corrections whose odd part follows the flux. (In this graph the VOL14 nodes point toward the gates they serve, so they are not listed as inputs here.) Floating-point reviews 23-48 are exploratory and not part of this node. December 19: the harmonic (constant-field) part is bracketed at every momentum, 10.310612 <= C_h <= 12 (YM4-HARM-LOWER, YM4-HARM-UPPER, both DRAFT_CHECKED); the non-harmonic part, the nonlinear remainder, the decomposition preserving the angle budget and the uniform floor remain OPEN. December 20: in the block-local Coulomb slice the harmonic coefficient is bracketed 4.46813 <= C_h <= 5 (YM4-HARM-COUL-LOWER, YM4-HARM-COUL-UPPER, both DRAFT_CHECKED); whether the single-step chain can be run in that slice is OPEN.",
+      "result": "A relative floor H_aug >= rho H_ref with explicit rho > 0, or directly a weighted floor of H_aug, uniform over admissible backgrounds; hence background-uniform signed locality and the one-step effective-action bound. The VOL14 line supplies the flat floors (D1, D2S), covariant locality of H_ref (D3L + D3M), the conditional transfer D3N, fixture-level charged inertia (D3I) and fixture-level weighted floors of H_ref and H_aug at t = 11/10 (D3K, D3O), and a weighted floor of H_aug at one non-Abelian background at t = 21/20 (D3P, corrections fitted to that field); the uniform statement is OPEN and, by review 44, needs corrections whose odd part follows the flux. (In this graph the VOL14 nodes point toward the gates they serve, so they are not listed as inputs here.) Floating-point reviews 23-48 are exploratory and not part of this node. December 19: the harmonic (constant-field) part is bracketed at every momentum, 10.310612 <= C_h <= 12 (YM4-HARM-LOWER, YM4-HARM-UPPER, both DRAFT_CHECKED); the non-harmonic part, the nonlinear remainder, the decomposition preserving the angle budget and the uniform floor remain OPEN. December 20: in the block-local Coulomb slice the harmonic coefficient is bracketed 4.46813 <= C_h <= 5 (YM4-HARM-COUL-LOWER, YM4-HARM-COUL-UPPER, both DRAFT_CHECKED); whether the single-step chain can be run in that slice is OPEN. December 21: with the four-corner averaged form in that slice the bracket is 4.1442992 < C_h <= 22/5 (YM4-HARM-COUL-AVG, DRAFT_CHECKED); the chain in the slice remains OPEN.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
       "ref": "75d83edf275de52b64a1a6b39d9370b58df4c1f8",
@@ -3855,7 +3859,7 @@
       "status": "DRAFT_CHECKED",
       "category": "blocking",
       "scope": "Corrected D3Q census of weighted 2880-dimensional H_aug pieces over 32 cells (the D3P line, corrected interval helper)",
-      "result": "Hosted candidate completion: the corrected remaining-cell workflow and the separately corrected hardest cell 27 together cover 32/32 cells and 960/960 weighted 2880-dimensional pieces (minimum slack bit length 62 in the hardest cell). This records hosted candidate completion, not an independent frozen replay; PR #213 (Review 49) is still open. A uniform floor over backgrounds remains OPEN.",
+      "result": "Hosted candidate completion: the corrected remaining-cell workflow and the separately corrected hardest cell 27 together cover 32/32 cells and 960/960 weighted 2880-dimensional pieces (minimum slack bit length 62 in the hardest cell). This records hosted candidate completion, not an independent frozen replay; PR #213 (Review 49) was closed unmerged on 21 December as superseded. A uniform floor over backgrounds remains OPEN.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/133629e4028a182189f2f0b4f21d1d0a67df3ba6/docs/certificate-atlas/NOTE-D3Q-CANDIDATE-CENSUS-COMPLETE-20261215.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
       "ref": "133629e4028a182189f2f0b4f21d1d0a67df3ba6",
@@ -4050,7 +4054,7 @@
       "status": "DRAFT_CHECKED",
       "category": "harmonic",
       "scope": "Leading-order harmonic coefficient in the block-local Coulomb slice (fluctuations in ker L with inner-link divergence zero at the 80 non-centre sites of each block, Dirichlet condition at the centre); one rational momentum and one colour pattern",
-      "result": "A frozen integer witness (rational momentum tan(k_j/2) = -435/71, 16/65, -44/395, -116/321; all six colour signs +1; Gaussian-integer vector at scale 2^20) is evaluated against the exact integer Coulomb-slice symbol in Python integers with exact rational phases: both imaginary parts are exactly 0 and the Rayleigh quotient is 4.4681301739..., so C_h >= 4.46813 in this slice. Controls: the threshold 446814/100000 is rejected, and so is the witness with one colour sign flipped. The symbol is built with integers only (block Laplacian inverse with common denominator 181440, CRT over seven primes); H0 in this slice equals 181440^2 times the tree-slice H0 entry for entry. The witness was found by floating-point search (untrusted). Checker and data on GitRAM 3; not yet a repository CI replay.",
+      "result": "A frozen integer witness (rational momentum tan(k_j/2) = -435/71, 16/65, -44/395, -116/321; all six colour signs +1; Gaussian-integer vector at scale 2^20) is evaluated against the exact integer Coulomb-slice symbol in Python integers with exact rational phases: both imaginary parts are exactly 0 and the Rayleigh quotient is 4.4681301739..., so C_h >= 4.46813 in this slice. Controls: the threshold 446814/100000 is rejected, and so is the witness with one colour sign flipped. The symbol is built with integers only (block Laplacian inverse with common denominator 181440, CRT over seven primes); H0 in this slice equals 181440^2 times the tree-slice H0 entry for entry. The witness was found by floating-point search (untrusted). Checker and data on GitRAM 3; not yet a repository CI replay. 21 December: these lower bounds use aligned colour fields f_p = sigma_p n; C_h is the supremum over independent unit colour vectors, one per plane. With independent rational colours at k = (0,0,0,pi) the corner-0 form gives C_h > 4.5897872 exactly (GitRAM 3 c2122fa, certificates/review65/colour), so its bracket is 4.5897872 < C_h <= 5. The four-corner averaged form (YM4-HARM-COUL-AVG) is lower on both sides.",
       "source": "https://github.com/JesseBrown1980/Gitram-3/blob/9844999c3ead8f210c316ec727b312de7c28ec1e/certificates/review65/README.md",
       "repository": "JesseBrown1980/Gitram-3",
       "ref": "9844999c3ead8f210c316ec727b312de7c28ec1e",
@@ -4086,6 +4090,81 @@
       "point": [
         19,
         7,
+        9
+      ],
+      "views": [
+        "proof",
+        "cutoff",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-STRONG-R0",
+      "title": "Strong end, rank 0: Wilson Dobrushin coefficient alpha <= 9 beta, mixing for beta < 1/9",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "4D SU(2) Wilson action on Z^4, 0 <= beta <= 1/3, single-link Dobrushin influence; volume-uniform; strong coupling only",
+      "result": "Integer certificate (source PR #13, predictions frozen at 3a8c73d), ported from Metatagging-data-for-a-Quantum-universe as an integer-only port (six integer powers rewritten as repeated multiplication and one helper defined locally; the test rebuilds the source file from the port and checks its SHA-256; receipt byte-identical), and replayed in this repository: 18 plaquette neighbours per link; the one-neighbour total variation is at most (beta/2)|d| sup sqrt(lambda_max(Cov)) with |d| <= 2; Lemma A (E t^2 >= 1/4 at every tilt, series coefficients 3k/(4k!(k+2)!)) and Lemma B (Var t <= 1/4 for tilts up to 2, exact to order 122 plus a tail bound) give lambda_max <= 1/4, hence alpha <= 9 beta, against the classical 18 beta. Dobrushin uniqueness, the Foellmer covariance estimate and reflection positivity (named) give a transfer gap of at least -log(9 beta) per lattice unit for beta < 1/9; fundamental activity u(1/9) = 0.027764. tests/test_ym4_strong_end_import.py pins the files, checks the port against the source hash, replays the receipt byte for byte, runs the 22 source unit tests and rederives the geometry and the Lemma A closed form independently. AI-authored; no external human review.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "dependencies": [
+        "YM4-11",
+        "YM4-04"
+      ],
+      "point": [
+        4,
+        7,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-STRONG-R1",
+      "title": "Strong end, rank 1: exact quarter decimation, Wilson mixing for beta <= 23/125",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "4D SU(2) Wilson action on Z^4 after one exact decimation (a 2-periodic quarter of the links, one per site, meeting every plaquette once, integrated out); Dobrushin influence of the remaining links; volume-uniform; strong coupling only",
+      "result": "Integer certificate (source PR #15, predictions frozen at bef01a5), ported from Metatagging-data-for-a-Quantum-universe as an integer-only port (six integer powers rewritten as repeated multiplication and one helper defined locally; the test rebuilds the source file from the port and checks its SHA-256; receipt byte-identical), and replayed in this repository: perfect plaquette cover (96/96 on the 2^4 cell, 1536/1536 on the 4^4 torus); exact integration int exp(beta <u,x>) du = 2 I1(beta|x|)/(beta|x|) absorbs every plaquette; Lemmas H1 and H2 (closed-form Bessel coefficients) bound the effective two-staple interaction; alpha_R <= ((75/4) beta^2 + (693/8) beta^4) exp(9 beta^2), below 1 at 23/125 (<= 0.9955) and above 1 at 37/200 (>= 1.0112), where the certificate stops. Conditional independence of the decimated links carries the decay to the full Wilson measure; with reflection positivity (named) the transfer gap is at least -log(alpha_R)/2 per lattice unit; fundamental activity u(23/125) = 0.045936. The repository test rederives the cover, the H1/H2 closed forms and both threshold evaluations without the imported code. beta <= 23/125 is about 14 times below beta = 5/2, where the measured gap sits; ranks 2 and up and finite-box criteria are the next gates. AI-authored; no external human review.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "dependencies": [
+        "YM4-STRONG-R0"
+      ],
+      "point": [
+        5,
+        7,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-HARM-COUL-AVG",
+      "title": "Harmonic coefficient of the four-corner averaged form in the block-local Coulomb slice: 4.1442992 < C_h <= 22/5",
+      "status": "DRAFT_CHECKED",
+      "category": "harmonic",
+      "scope": "Leading-order harmonic coefficient in the block-local Coulomb slice (fluctuations in ker L with inner-link divergence zero at the 80 non-centre sites of each block, Dirichlet condition at the centre), with each plaquette's magnetic term averaged over its four starting corners (the centred commutator of plaquette-averaged link fields; the reference form is then the four-corner average of the covariant curl Grams). Every momentum and every colour pattern for the upper bound; one momentum and six rational colour vectors for the lower bound. Whether the VOL14 chain can be run with that reference in this slice is OPEN",
+      "result": "Upper bound: plane-local integer Gram certificate at C = 22/5 against the exact integer symbol (2^22 x (8 x reduced Coulomb H0, 2 x the sum of the four corner forms)); independent checker PASS (folds exact on 63 + 54 offsets, all seven blocks positive definite, worst row residual below 2^53); tamper controls rejected (GitRAM 3 1e728e9, certificates/review65/avg). Lower bound: C_h is the supremum over independent unit colour vectors, one per plane; at k = (0,0,0,pi) six exact rational unit vectors and an integer 240 x 3 witness give the Rayleigh quotient 4.1442992296... exactly in Python integers, so C_h > 4.1442992 (control thresholds above R rejected; flipping one colour lowers R) (GitRAM 3 c2122fa, certificates/review65/colour). This corrects the earlier aligned-colour value 3.64293, which was a valid but not tight lower bound. Harmonic floor at delta = 1/30 between 64/75 = 0.853 and 0.862. The four-corner split is exact for one plaquette (symbolic check, project review 65); the plane-local format stalls near C = 4.31 (measured), so 22/5 is close to this format's wall. Searches were floating point or untrusted fixed point; all claims are exact integer checks on GitRAM 3, not yet a repository CI replay.",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/README.md",
+      "repository": "JesseBrown1980/Gitram-3",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "dependencies": [
+        "YM4-HARM-COUL-UPPER",
+        "YM4-VOL14-D1",
+        "YM4-VOL14-D2S"
+      ],
+      "point": [
+        19,
+        8,
         9
       ],
       "views": [
@@ -14079,6 +14158,334 @@
       "ref": "9844999c3ead8f210c316ec727b312de7c28ec1e",
       "kind": "receipt",
       "source": "https://github.com/JesseBrown1980/Gitram-3/blob/9844999c3ead8f210c316ec727b312de7c28ec1e/certificates/review65/symbol_exact.npz.sha256"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "8ec842637629c4752275ab5984d5e78b4d14ef74",
+      "origin": "main_reconciled_2026_12_21",
+      "ref": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/19f8f7198866a6e8ce104c2fe05e4b1178adec0c/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "30f85f833511bb0472aa0dd489b620eb451a6bbb",
+      "origin": "main_reconciled_2026_12_21",
+      "ref": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/19f8f7198866a6e8ce104c2fe05e4b1178adec0c/README.md"
+    },
+    {
+      "path": "docs/certificate-atlas/BRIDGE-LEDGER.md",
+      "blob": "20d60e149aceacdb608208f433791a45687f6305",
+      "origin": "main_reconciled_2026_12_21",
+      "ref": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/19f8f7198866a6e8ce104c2fe05e4b1178adec0c/docs/certificate-atlas/BRIDGE-LEDGER.md"
+    },
+    {
+      "path": "docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json",
+      "blob": "3c4ade38ac9f47b278c68ac059eaad9c68cf7b1a",
+      "origin": "main_reconciled_2026_12_21",
+      "ref": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/19f8f7198866a6e8ce104c2fe05e4b1178adec0c/docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "dc425dd0458304a3c8eca3df3f6d94f72f12b482",
+      "origin": "main_reconciled_2026_12_21",
+      "ref": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/19f8f7198866a6e8ce104c2fe05e4b1178adec0c/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "5eb9e6fca2dd3fbab993ef28d063df5d2e3b60e0",
+      "origin": "main_reconciled_2026_12_21",
+      "ref": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/19f8f7198866a6e8ce104c2fe05e4b1178adec0c/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/avg/README.md",
+      "blob": "95858e749676684aced417eb19538348289f1b0b",
+      "origin": "GitRAM3_certificates",
+      "ref": "1e728e99181cd9b8c0db9e6498bc6df7c453d0f5",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1e728e99181cd9b8c0db9e6498bc6df7c453d0f5/certificates/review65/avg/README.md"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/avg/cert_C22_5_A.npz.sha256",
+      "blob": "65a9e47d3a6117cc1b74db0e6d9204ebd60f2a2b",
+      "origin": "GitRAM3_certificates",
+      "ref": "1e728e99181cd9b8c0db9e6498bc6df7c453d0f5",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1e728e99181cd9b8c0db9e6498bc6df7c453d0f5/certificates/review65/avg/cert_C22_5_A.npz.sha256"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/avg/indep63.py",
+      "blob": "b52febce529425cb98ef0e689c711e9c5438bd7d",
+      "origin": "GitRAM3_certificates",
+      "ref": "1e728e99181cd9b8c0db9e6498bc6df7c453d0f5",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1e728e99181cd9b8c0db9e6498bc6df7c453d0f5/certificates/review65/avg/indep63.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/avg/pd63.c",
+      "blob": "145aaa01cf3c70fd55a3d5a7a7bdc2420312d7c5",
+      "origin": "GitRAM3_certificates",
+      "ref": "1e728e99181cd9b8c0db9e6498bc6df7c453d0f5",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1e728e99181cd9b8c0db9e6498bc6df7c453d0f5/certificates/review65/avg/pd63.c"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/avg/scale_cert.py",
+      "blob": "e9e45df07315f5334fe2259ddab449cf7b259219",
+      "origin": "GitRAM3_certificates",
+      "ref": "1e728e99181cd9b8c0db9e6498bc6df7c453d0f5",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1e728e99181cd9b8c0db9e6498bc6df7c453d0f5/certificates/review65/avg/scale_cert.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/avg/symbol_exact.npz.sha256",
+      "blob": "fc5945bae1bcd6829417382ea734081361a2ba0d",
+      "origin": "GitRAM3_certificates",
+      "ref": "1e728e99181cd9b8c0db9e6498bc6df7c453d0f5",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/1e728e99181cd9b8c0db9e6498bc6df7c453d0f5/certificates/review65/avg/symbol_exact.npz.sha256"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/README.md",
+      "blob": "8f5e1ffbb5bbe80d43ee6f428aefa924ed6290ec",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/README.md"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/RECEIPT-AVG.hbp",
+      "blob": "a817b13ddd813dd65d4aa51b4fa975d8f5058f0b",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/RECEIPT-AVG.hbp"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/RECEIPT-CORNER0.hbp",
+      "blob": "e4ba8e40a2378ca559d3bc90b4e5d24c984835ff",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/RECEIPT-CORNER0.hbp"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/SHA256SUMS",
+      "blob": "1e90f84b3f6e36f138a532320542f7f0cfa637f0",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/SHA256SUMS"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/anchor65_build.py",
+      "blob": "14cfe894ad9e79789ecff6c372a4ce4e0f743532",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/anchor65_build.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/colour_lower65.py",
+      "blob": "1779f18753dfff376ac3775f50d9c4a7a06dd53f",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/colour_lower65.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/colour_witness65.py",
+      "blob": "17d333d9cd4e229d404f67c1e7b0635a55e2b714",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/colour_witness65.py"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/witness_avg.txt",
+      "blob": "5d4b155aabab85f08dc6212bdf5e52401a412c0d",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/witness_avg.txt"
+    },
+    {
+      "path": "Gitram-3:certificates/review65/colour/witness_corner0.txt",
+      "blob": "382500cb2366ca06f386bb88818d874c6951250c",
+      "origin": "GitRAM3_certificates",
+      "ref": "c2122faf09ce7c204031a08af9aaac659cd02dc4",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/witness_corner0.txt"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "95cf5cb63fab17310c9864fd63bb89778fd15300",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-strong-end-import.yml",
+      "blob": "ca9b22e5c42e39cdeecad5a00090899c0a3702ce",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/.github/workflows/ym4-strong-end-import.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "056a08850d9efb66575a098bf4bf6a9d1426ec14",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/README.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "28ef241b6bcd390d48e84141eb22dfe40508e068",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/BRIDGE-LEDGER.md",
+      "blob": "d369b98c0c2ce80c7f5619e1955728af0d254290",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/BRIDGE-LEDGER.md"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-STRONG-END-DECIMATION-V1-20261220.hbp",
+      "blob": "1f2011055c5c25c75b3bf6cba9454c0ff6168060",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/EXPECTED-YM4-STRONG-END-DECIMATION-V1-20261220.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-STRONG-END-DOBRUSHIN-V1-20261220.hbp",
+      "blob": "1f7513ce822e3111e33942770f8d0380c0be4dea",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/EXPECTED-YM4-STRONG-END-DOBRUSHIN-V1-20261220.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-STRONG-END-IMPORT-20261221.hbp",
+      "blob": "a5cbfead4d2f255322c8f2da48274403bd4caad7",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/EXPECTED-YM4-STRONG-END-IMPORT-20261221.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json",
+      "blob": "f2080dc44d93636e8ccc8ab920ef0f017f3cba4e",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "data",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md",
+      "blob": "50adc1cbe141b0c493fdb2cee980c1b802cd5a18",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "cef502edec6351f5705c0b5f2d6fb9c8a6ee5660",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "tests/strong_end_import/PREDICTION-DECIMATION-V1.hbp",
+      "blob": "edbf4806c040915ee6e1bb9d50eac3ac2e359597",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/PREDICTION-DECIMATION-V1.hbp"
+    },
+    {
+      "path": "tests/strong_end_import/PREDICTION-DOBRUSHIN-V1.hbp",
+      "blob": "56613c5e4a8fbde7fd2d3b1e8ee63e347b59743f",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/PREDICTION-DOBRUSHIN-V1.hbp"
+    },
+    {
+      "path": "tests/strong_end_import/README.md",
+      "blob": "9134e16d72853e703ccde9df37b7905a9d26b06c",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/README.md"
+    },
+    {
+      "path": "tests/strong_end_import/strong_end_decimation_exact.py",
+      "blob": "5637fab90a8d70dfc65b3e45c11ac5fc1802e543",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/strong_end_decimation_exact.py"
+    },
+    {
+      "path": "tests/strong_end_import/strong_end_dobrushin_exact.py",
+      "blob": "b0f7d7b3fe088ffe1b511192e8908e8f893c8921",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/strong_end_dobrushin_exact.py"
+    },
+    {
+      "path": "tests/strong_end_import/tests/test_strong_end_decimation_exact.py",
+      "blob": "a3b638ff0eed2287b5565776780e8ba1be7ad7a6",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/tests/test_strong_end_decimation_exact.py"
+    },
+    {
+      "path": "tests/strong_end_import/tests/test_strong_end_dobrushin_exact.py",
+      "blob": "55ffa9e43cf5df5c59f91d73734696b071ca087c",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/strong_end_import/tests/test_strong_end_dobrushin_exact.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "4099ec659225f18492c6bcb1852d898d4075237a",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_strong_end_import.py",
+      "blob": "d49ce6ce976fe298aa3aa2383e35821d1b578bfc",
+      "origin": "strong_end_import_2026_12_21",
+      "ref": "e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e891b8614f24d1f721b41c5e8f9d93af6ddc8f4e/tests/test_ym4_strong_end_import.py"
     }
   ],
   "pr_events": [
@@ -14089,7 +14496,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/1",
       "base": "main",
       "head_sha": "27f5f632fd5d6b5a2de6fad8f251321041e3df1b",
-      "merged_at": "2026-11-03T21:01:47Z"
+      "merged_at": "2026-11-03T21:01:47Z",
+      "merge_sha": "05282106c4e36e2048674482d06739ba3485c068",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 7,
@@ -14098,16 +14507,19 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/7",
       "base": "main",
       "head_sha": "aa4e6b73779ac7b127b296e1bad4fc31b96de5f5",
-      "merged_at": "2026-11-03T21:01:53Z"
+      "merged_at": "2026-11-03T21:01:53Z",
+      "merge_sha": "1a7c73835e7645bf93d46e6c2a42b6e9ea20aaa4",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 9,
       "title": "YM4-QNN-01: exact SU(2) trit bridge, HEB-C receipts, four-shard GitRAM CI",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/9",
       "base": "main",
       "head_sha": "c43cdaca6ec27d7587af3113fb274e73cae47028",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 10,
@@ -14116,7 +14528,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/10",
       "base": "main",
       "head_sha": "bff6043a1a5a2acdc6097e6d95cf2688d82f45af",
-      "merged_at": "2026-11-04T01:47:09Z"
+      "merged_at": "2026-11-04T01:47:09Z",
+      "merge_sha": "982b57f23819a89b44f6dcb66f29cd57a54fa8a8",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 11,
@@ -14125,7 +14539,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/11",
       "base": "main",
       "head_sha": "279dd26c24b69f678b52d1d20897ed170224f9be",
-      "merged_at": "2026-11-04T01:50:30Z"
+      "merged_at": "2026-11-04T01:50:30Z",
+      "merge_sha": "96e19a2579b7ebd903615caad745d4d3db099fd6",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 12,
@@ -14134,7 +14550,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/12",
       "base": "main",
       "head_sha": "3333cdb7b6aa427c1ba1d1fc0c5707ee2673c887",
-      "merged_at": "2026-11-03T21:20:07Z"
+      "merged_at": "2026-11-03T21:20:07Z",
+      "merge_sha": "080e16c4edcbb6f4e93eaae41bfbb72ba22a39b9",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 13,
@@ -14143,7 +14561,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/13",
       "base": "main",
       "head_sha": "a90a98d481019eefc6d52aaced692c29d3c1a977",
-      "merged_at": "2026-11-04T02:53:41Z"
+      "merged_at": "2026-11-04T02:53:41Z",
+      "merge_sha": "08f5361c85ee18c8eaf3860e976d09c080011b57",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 14,
@@ -14152,7 +14572,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/14",
       "base": "main",
       "head_sha": "8a16040999cb1e7b11fe42151f7286c9103412e1",
-      "merged_at": "2026-11-04T15:00:20Z"
+      "merged_at": "2026-11-04T15:00:20Z",
+      "merge_sha": "e7a12fce4a68c579600f8a07e707dce0eebf1f83",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 15,
@@ -14161,7 +14583,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/15",
       "base": "main",
       "head_sha": "8d4de9e4940b83579580ed158c0eaa02170d76f3",
-      "merged_at": "2026-11-04T05:17:50Z"
+      "merged_at": "2026-11-04T05:17:50Z",
+      "merge_sha": "1de55492b62511e256d52e801def77dd06ec405a",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 16,
@@ -14206,7 +14630,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/20",
       "base": "main",
       "head_sha": "95412d38e0ec20fc7d17de69b81d66ba14f912c9",
-      "merged_at": "2026-11-04T05:54:45Z"
+      "merged_at": "2026-11-04T05:54:45Z",
+      "merge_sha": "2bc1d3fb94bfc3c39d792bf7ad23ff97003a6217",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 21,
@@ -14215,7 +14641,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/21",
       "base": "main",
       "head_sha": "975311baa10a7c3bc39ca734d9982aec1feaeb64",
-      "merged_at": "2026-11-04T11:55:51Z"
+      "merged_at": "2026-11-04T11:55:51Z",
+      "merge_sha": "762925b652ea705e5e3669454b50502f8fe1e6ed",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 22,
@@ -14224,7 +14652,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/22",
       "base": "main",
       "head_sha": "8cf3e6f15cc2317e0cb3aada6e65ebf595234486",
-      "merged_at": "2026-11-04T16:48:15Z"
+      "merged_at": "2026-11-04T16:48:15Z",
+      "merge_sha": "5a65234a92833d9524b73ca5e2c8c3532ecfd3f5",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 23,
@@ -14233,7 +14663,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/23",
       "base": "main",
       "head_sha": "dd1782e6f60075a26bef9920b3dd3d9a4850a11d",
-      "merged_at": "2026-11-04T13:51:25Z"
+      "merged_at": "2026-11-04T13:51:25Z",
+      "merge_sha": "d42acfe3c41faa1aa3a82d057a4baac79f7813c4",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 24,
@@ -14242,7 +14674,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/24",
       "base": "main",
       "head_sha": "ba84b84a10c97c7bc7e14b6bc7a60f8e3c7eaa9d",
-      "merged_at": "2026-11-04T14:03:34Z"
+      "merged_at": "2026-11-04T14:03:34Z",
+      "merge_sha": "aab6536c289336cff685ed24275347c0a5518e19",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 25,
@@ -14251,7 +14685,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/25",
       "base": "main",
       "head_sha": "39c42acea425b8fb155405d6c15781ff1152daa7",
-      "merged_at": "2026-11-04T14:25:25Z"
+      "merged_at": "2026-11-04T14:25:25Z",
+      "merge_sha": "348f7927b6ddd36adfe64a9fdef0a6917db43a9b",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 26,
@@ -14260,7 +14696,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/26",
       "base": "main",
       "head_sha": "7ba462b874be8483377b4c761183b32d00ef7788",
-      "merged_at": "2026-11-04T23:06:03Z"
+      "merged_at": "2026-11-04T23:06:03Z",
+      "merge_sha": "c0900c8b91c77fe7483cff66df63e81e20d07756",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 27,
@@ -14269,16 +14707,19 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/27",
       "base": "main",
       "head_sha": "49ecddbee43905eff628869364e34c2b8dbb96b5",
-      "merged_at": "2026-11-04T23:19:22Z"
+      "merged_at": "2026-11-04T23:19:22Z",
+      "merge_sha": "b453fd6502728e6843aeb0ae7eb065e15822765b",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 28,
       "title": "YM4-03: factor-two continuous SU(2) Haar pushforward and certified one-block Wilson character action",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/28",
       "base": "main",
       "head_sha": "3c6d97f3bc52e88058e5a47827b9b102e51ba49a",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 29,
@@ -14287,7 +14728,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/29",
       "base": "main",
       "head_sha": "ab3aac1f338bb8321972ea868128ba5a810911d5",
-      "merged_at": "2026-11-06T00:42:32Z"
+      "merged_at": "2026-11-06T00:42:32Z",
+      "merge_sha": "35b3f42f8d79912a8424e91da24b076b084f0c86",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 30,
@@ -14296,7 +14739,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/30",
       "base": "main",
       "head_sha": "f4346085cfb780bd3961ca7eda2511d695fa4c8a",
-      "merged_at": "2026-11-05T21:11:32Z"
+      "merged_at": "2026-11-05T21:11:32Z",
+      "merge_sha": "665a81e3e19d25f5ab36634048cb1511882916b1",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 31,
@@ -14305,7 +14750,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/31",
       "base": "main",
       "head_sha": "f712c7405eb38bf9a6f2fe2f9b28871828d6b4d2",
-      "merged_at": "2026-11-06T16:16:30Z"
+      "merged_at": "2026-11-06T16:16:30Z",
+      "merge_sha": "21aad4fc0742aecad0b58da3b3d0d49f65edac32",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 32,
@@ -14314,25 +14761,29 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/32",
       "base": "main",
       "head_sha": "11ad22ee3ff8928d4a3fa7d8dff6be5e0f8051f6",
-      "merged_at": "2026-11-06T16:19:25Z"
+      "merged_at": "2026-11-06T16:19:25Z",
+      "merge_sha": "9e1cc061dc9545e77b3a9e6d3a90616fed8cef96",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 33,
       "title": "YM4-03b: frozen predictions and exact S3 three-scale ternary excitation test",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/33",
       "base": "main",
       "head_sha": "bad95ebf976975c08b8a663baf40f11d181b0d8d",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 34,
       "title": "YM4-04/06: triadic matrix-jump physical-gap criterion and exact continuum counterexample (predictions first)",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/34",
       "base": "main",
       "head_sha": "ae834525f3ce6f261ca748e38ec703ba81f00e0b",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 35,
@@ -14341,7 +14792,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/35",
       "base": "main",
       "head_sha": "acb82ec3d636eefc16795e28e78f325c4f95eeaa",
-      "merged_at": "2026-11-07T02:50:12Z"
+      "merged_at": "2026-11-07T02:50:12Z",
+      "merge_sha": "d6065dc2602b3f42adb9d727a1c5440b6a4d53e9",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 36,
@@ -14350,7 +14803,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/36",
       "base": "main",
       "head_sha": "78d970c3c8df734dd027e2c48f4a67ffde58f1de",
-      "merged_at": "2026-11-07T16:34:43Z"
+      "merged_at": "2026-11-07T16:34:43Z",
+      "merge_sha": "9f2ed54e7db39f50861c1d97ccf0e4efcbe62ed2",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 37,
@@ -14359,7 +14814,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/37",
       "base": "main",
       "head_sha": "623e28214e0ccfea7b050bd5009f511d7ce10bbd",
-      "merged_at": "2026-11-07T16:35:32Z"
+      "merged_at": "2026-11-07T16:35:32Z",
+      "merge_sha": "63a51b8119b8a31e015ba08d072543225c6503ee",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 38,
@@ -14368,16 +14825,19 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/38",
       "base": "main",
       "head_sha": "d60bf9594a14c8393d1c6eb0b69f6893a9a48d74",
-      "merged_at": "2026-11-07T16:49:41Z"
+      "merged_at": "2026-11-07T16:49:41Z",
+      "merge_sha": "dfd052b3943441d95f7a6b2d1a8df61a29ca586d",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 39,
       "title": "YM4-05A-Fast: eliminate duplicate full-repository scan; seconds-level exact replay gate",
-      "state": "open",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/39",
       "base": "main",
       "head_sha": "455d0acebe535a160751dddcabdd06890578c45f",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 40,
@@ -14386,7 +14846,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/40",
       "base": "main",
       "head_sha": "0bca13cd26ee7a4256357e253d1e102558eca851",
-      "merged_at": "2026-11-07T17:41:44Z"
+      "merged_at": "2026-11-07T17:41:44Z",
+      "merge_sha": "bf58ab272d2713c5e79d06005f6cfd1226763ed4",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 41,
@@ -14395,7 +14857,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/41",
       "base": "main",
       "head_sha": "0c289ed707af141465eb54fbdbcb86960763c27b",
-      "merged_at": "2026-11-08T15:28:12Z"
+      "merged_at": "2026-11-08T15:28:12Z",
+      "merge_sha": "35a2ac2dff409f92344fd7961225a263b3687e68",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 42,
@@ -14404,7 +14868,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/42",
       "base": "main",
       "head_sha": "51ba999f842dc8cdba65c0f19acc3f661db9862e",
-      "merged_at": "2026-11-08T15:32:02Z"
+      "merged_at": "2026-11-08T15:32:02Z",
+      "merge_sha": "2c204bc2f00df426edd67e9a2ea6aeed60cff944",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 43,
@@ -14413,7 +14879,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/43",
       "base": "main",
       "head_sha": "1b543ba2eff86ade9fb448e2ed0f44fec0914c7b",
-      "merged_at": "2026-11-08T17:35:58Z"
+      "merged_at": "2026-11-08T17:35:58Z",
+      "merge_sha": "fca2aaece367abfa1ac16384cd50e7d4b2f2f306",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 44,
@@ -14422,25 +14890,29 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/44",
       "base": "main",
       "head_sha": "58755f5fd85db31af6229d5a06048c74067291b0",
-      "merged_at": "2026-11-08T17:38:20Z"
+      "merged_at": "2026-11-08T17:38:20Z",
+      "merge_sha": "830fd3fd423a55e60ed662f9b789c7e0e0d121f2",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 45,
       "title": "YM4-04C evidence: pre-freeze scratch kept verbatim, with two FLOAT-EVIDENCE folder rows",
-      "state": "open",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/45",
       "base": "main",
       "head_sha": "dfe0859b047b3b0aada3b9b322548524c26c7c2a",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 46,
       "title": "YM4-04C G_attack filed: 7/7 checks and 62/62 steps reproduced, two clarification rows",
-      "state": "open",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/46",
       "base": "cloud-seat-ym4-04c-freeze-20261109",
       "head_sha": "d073f8882af4f59023235617c444c6feec7cb87e",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 47,
@@ -14449,7 +14921,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/47",
       "base": "main",
       "head_sha": "2a2f5989aec79c556bbab0d6bab9c3ad1a145721",
-      "merged_at": "2026-11-10T14:05:39Z"
+      "merged_at": "2026-11-10T14:05:39Z",
+      "merge_sha": "2616622dcc1a0775c4fc1a01da072560e3916cca",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 48,
@@ -14458,214 +14932,239 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/48",
       "base": "main",
       "head_sha": "c27bc4365496ced03a8f21082d6cc5b4ad583f72",
-      "merged_at": "2026-11-11T11:08:04Z"
+      "merged_at": "2026-11-11T11:08:04Z",
+      "merge_sha": "05de0ff7c8d13409fbf1bb9ef71e7ae23831b056",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 49,
       "title": "YM4-06B: two independent finite 3D S3 gap bounds, frozen before hosted verification",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/49",
       "base": "main",
       "head_sha": "cf5a993d97fbfc48024ffbaa73656feb88f2f538",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 50,
       "title": "Independent YM4-06B Rust affine S3 verifier (48/21 sectors, 53,676 moves, electric polynomial)",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/50",
       "base": "main",
       "head_sha": "7ccd3386806d075036fd819b2f488b528d9339e8",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 51,
       "title": "DRAFT for correction: YM4-06D, the global lock under slice refinement (not frozen, nothing computed)",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/51",
       "base": "main",
       "head_sha": "aee91ac11b3c32293b5284a1165177d433dbe7db",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 52,
       "title": "YM4-06D: execute frozen SU2 Wilson spectral, ternary gauge-cutoff and global-hash controls",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/52",
       "base": "local-opus55-ym4-06d-draft-20261111",
       "head_sha": "d8f6f603f909796b2bf3c80b0655e4f54998130a",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 53,
       "title": "YM4-06E: interacting gauge-invariant SU2 Wilson transfer gap and exact ternary cutoff errors",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/53",
       "base": "gpt6-ym4-06d-hosted-pilot-20261111",
       "head_sha": "819af72c00081b6d1274730345eb1ccd814f7105",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 54,
       "title": "YM4-06F: full gauge-invariant SU2 Wilson transfer spectrum on spatial 2×2×2 with ternary cutoff bounds",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/54",
       "base": "gpt6-ym4-06e-interacting-wilson-20261111",
       "head_sha": "54df2f3e44790c46b5ebfa91fddd071f398dfc4d",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 55,
       "title": "YM4-06G: volume-independent SU2 spatial Wilson heat-bath gap and pure-temporal transfer control across L=3..27",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/55",
       "base": "gpt6-ym4-06f-multisite-wilson-20261111",
       "head_sha": "0ceb00bf623715906bad4ae9d463032d76c1d8fd",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 56,
       "title": "YM4-06H: nonzero-coupling 4D SU2 Wilson volume-uniform transfer criterion via exact Dobrushin + OS",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/56",
       "base": "gpt6-ym4-06g-volume-uniform-local-20261111",
       "head_sha": "cc5fc2274d4200aab42d2ff9d6f52077782ab2e5",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 57,
       "title": "YM4-06I: halve SU(2) conditional-TV influence and extend uniform 4D Wilson transfer criterion to βt=1/10",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/57",
       "base": "gpt6-ym4-06h-4d-volume-uniform-transfer-20261111",
       "head_sha": "930723e8989fca56b7e77f2bc71a48d143f6ac2a",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 58,
       "title": "YM4-04C first engine stage: exact SU2 Haar L6 polymer-tail C04 with independent Catalan checker",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/58",
       "base": "local-opus55-ym4-04c-gattack-20261109",
       "head_sha": "e8c3a962bb8020199bbed594c4d70075aa9189e8",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 59,
       "title": "YM4-04C E0: independent exhaustive 4D off-link geometry and closed n=4 polymer census",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/59",
       "base": "gpt6-ym4-04c-e2g-polymer-pole-engine-20261111",
       "head_sha": "91645246653e3a8dc2ca8d2c65735ee5dbe29a48",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 60,
       "title": "YM4-04C E1/C03: exact 4D closed polymers n=4..12, two independent engines, two tori, all-set SHA receipts",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/60",
       "base": "gpt6-ym4-04c-e0-geometry-census-20261111",
       "head_sha": "270345ed57db42a410904d2cf85fc7016ee05693",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 61,
       "title": "YM4-04C E3: independent exact C05/C06/C14 KP coupling boundaries, convex NOT_MET, and true C04 tail falsifier",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/61",
       "base": "gpt6-ym4-04c-e1-c03-closed-polymer-n12-20261111",
       "head_sha": "717ac4dedf844a963be8ea58af416e4e8cbf489a",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 62,
       "title": "YM4-04C E4/E5: all-k cfin contraction, independently verified C15, G0/G1 proof repairs, rigorous weak-coupling KP barrier",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/62",
       "base": "gpt6-ym4-04c-e3-kp-certified-edges-20261111",
       "head_sha": "8559a6f22784eb4e4140e07f7d95f83a60e1790f",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 63,
       "title": "YM4-04C E5+: unique global polymer-tail pole via SU2 convex-tilt monotonicity",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/63",
       "base": "gpt6-ym4-04c-e4-e5-allstep-weak-barrier-20261111",
       "head_sha": "c610c92fd522882fc008c0bff881033d2f8c4a0e",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 64,
       "title": "YM4-07: Wilson weak-field density estimate and global-all-good no-go on SU2 one-loop slope",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/64",
       "base": "main",
       "head_sha": "300c0cf77eb665c8e459c15eb5d06a22bd0e946f",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 65,
       "title": "YM4-06B: exact PR #34 falsifier of triadic physical first-gap error budget",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/65",
       "base": "main",
       "head_sha": "049b267194dbe09fd435df3b0e1736330da21fda",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 66,
       "title": "YM4-06C: full-spectrum triadic transfer Schur bound and exact blocking-memory identity",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/66",
       "base": "main",
       "head_sha": "76a5de6df22b0f5cb2eb828a2400fd8bfe4837f4",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 67,
       "title": "YM4-06F: full finite 4D SU2 Wilson transfer spectral enclosure from a rigorous Fourier tail",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/67",
       "base": "main",
       "head_sha": "689fbc6de8da23301db7c2ff7c1979f3d046c69d",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 68,
       "title": "YM4-06I/J: actual isotropic SU2 L=2 first spectral gap and center-charged winding selection",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/68",
       "base": "gpt6-ym4-06f-full-wilson-temporal-fourier-20261111",
       "head_sha": "5ac0f4710ba2137ed45f4f0e2dc47a9c962b57f3",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 69,
       "title": "YM4-06K: genuine isotropic SU(2) center-neutral first spectral gap and all local Wilson decay bound",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/69",
       "base": "gpt6-ym4-06i-isotropic-l2-full-first-ratio-20261111",
       "head_sha": "f9096cbac33a04f95f2b3d24376ceb8aae9d767b",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 70,
       "title": "YM4-07A: prioritize β→∞ continuum mass-gap gate; all-β SU2 electric ordering and physical-time falsifiers",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/70",
       "base": "main",
       "head_sha": "1fc076afafba4ffe3f7145d7c7b19db057114eb1",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 71,
       "title": "Document external 4D Yang–Mills existence assessment and refocus continuum mass-gap obligations",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/71",
       "base": "main",
       "head_sha": "eb5f5fda1e31650ff2532d713290a5ef9e8be1a6",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 72,
@@ -14674,7 +15173,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/72",
       "base": "main",
       "head_sha": "8545cce74a773c354f1f8cc6b51ab5e6fb4120ed",
-      "merged_at": "2026-11-16T18:04:29Z"
+      "merged_at": "2026-11-16T18:04:29Z",
+      "merge_sha": "33ab820c77b2d9dea207a6f8d30bdbd4abe5fa0d",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 73,
@@ -14683,7 +15184,9 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/73",
       "base": "main",
       "head_sha": "c8f88af3cb30038109874b4a9d7393c0b14934f4",
-      "merged_at": "2026-11-16T18:23:09Z"
+      "merged_at": "2026-11-16T18:23:09Z",
+      "merge_sha": "181d4ae7a1f9b27bf18d82b151c9bb79029de851",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 74,
@@ -14692,61 +15195,69 @@
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/74",
       "base": "main",
       "head_sha": "891ff32e145c2414e503d1345b8daf9d6e1792e1",
-      "merged_at": "2026-11-21T01:28:16Z"
+      "merged_at": "2026-11-21T01:28:16Z",
+      "merge_sha": "b8f4260d2c74f93a0222a4a3de24d90131afd4a6",
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 75,
       "title": "YM4-07D: all-beta SU2 polynomial Wilson-source floor and complete local network control",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/75",
       "base": "main",
       "head_sha": "1816b01a594e209a2be450088af805951a17d4b4",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 76,
       "title": "YM4-07E: exact SU2 blocked Wilson source and cyclic physical-energy spectral projector",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/76",
       "base": "main",
       "head_sha": "772b4149a7393d77f24396c89f6205bc4c8b9b18",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 77,
       "title": "YM4-07F: small-Gram dark-spectrum trace certificate and continuous SU2 class calibration",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/77",
       "base": "cloud-seat-ym4-07e-exact-block-source-projector-20261120",
       "head_sha": "1499dfaa7bb209801444de768a992ba739df6892",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 78,
       "title": "YM4-07G: original 4D continuous SU2 transfer trace and positive-beta Wilson Gram certificate",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/78",
       "base": "cloud-seat-ym4-07f-dark-trace-budget-20261121",
       "head_sha": "dd58f261636f8cebdbb217bd9779df5e939b49d7",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 79,
       "title": "YM4-07H: all-finite-beta original 4D SU2 Peter-Weyl trace and Haar-cap Perron certificates",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/79",
       "base": "cloud-seat-ym4-07g-original4d-transfer-budget-20261121",
       "head_sha": "4b3ddea5ed71a169cdee7c4588037c37e8fdb6e8",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 80,
       "title": "YM4-07I: original 4D SU2 beta64 physical vacuum projector and Wilson correlator error",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/80",
       "base": "cloud-seat-ym4-07h-allbeta-peter-weyl-cap-20261121",
       "head_sha": "ed6851e499c98e351816e9134d15d52e500f2577",
-      "merged_at": null
+      "merged_at": null,
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 81,
@@ -14767,10 +15278,12 @@
     {
       "number": 83,
       "title": "Anaxia parity and coupling adapter",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/83",
       "merge_sha": null,
-      "origin": "GitHub_authoritative_PR_lookup_2026_11_22"
+      "origin": "live_GitHub_2026_12_21",
+      "head_sha": "1ef337719ca91440369a4b127bb872f05810ddcb",
+      "merged_at": null
     },
     {
       "number": 84,
@@ -14903,10 +15416,12 @@
     {
       "number": 100,
       "title": "YM4 VOL02 parity proof original audit PR",
-      "state": "superseded_rebased_candidate",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/100",
-      "origin": "GH_verified_20261122",
-      "merge_sha": null
+      "origin": "live_GitHub_2026_12_21",
+      "merge_sha": null,
+      "head_sha": "85c071f863b6461c7493ee87010af450c823bcc9",
+      "merged_at": null
     },
     {
       "number": 101,
@@ -15005,12 +15520,12 @@
     {
       "number": 113,
       "title": "YM4 VOL12–35: original SU2 spherical Wilson L8/L10 volume controls and exact evidence atlas",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/113",
       "base": "main",
       "head_sha": "672ce2ba84806029143368460423266ff9806568",
       "merged_at": null,
-      "origin": "live_GitHub_2026_12_04"
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 117,
@@ -15050,12 +15565,12 @@
     {
       "number": 121,
       "title": "YM4-VOL13: geometric crossing tails and reflection-compatible ternary blocking",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/121",
       "base": "main",
       "head_sha": "92dbe1a9b01d674f0839ebddcc27fdfba18ede7e",
       "merged_at": null,
-      "origin": "live_GitHub_2026_12_04"
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 122,
@@ -15112,12 +15627,12 @@
     {
       "number": 127,
       "title": "YM4-VOL14-D3A: covariant crossing lift and nonlinear constrained-Hessian interface",
-      "state": "draft",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/127",
       "base": "ym4/vol14d2-weighted-locality-20261125",
       "head_sha": "fd64d7dfc91cd7a757883047ae99a9fb6677b286",
       "merged_at": null,
-      "origin": "live_GitHub_2026_12_04"
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 128,
@@ -15988,12 +16503,12 @@
     {
       "number": 213,
       "title": "Review 49 / VOL14-D3Q: one correction rule, H_aug floor at both non-Abelian minimizers (Re(W H W^-1) >= 1/300 at t = 21/20)",
-      "state": "open",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/213",
       "base": "main",
       "head_sha": "0384d3321b3d14f2fab5ae935483b9e00264a700",
       "merged_at": null,
-      "origin": "live_GitHub_2026_12_19"
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 214,
@@ -16833,12 +17348,12 @@
     {
       "number": 290,
       "title": "Review 105: exact collective Fourier-nullspace jump lemma",
-      "state": "open",
+      "state": "closed_unmerged",
       "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/290",
       "base": "main",
       "head_sha": "1c8554764612ebe93e4c21224bbef645577e1099",
       "merged_at": null,
-      "origin": "live_GitHub_2026_12_19"
+      "origin": "live_GitHub_2026_12_21"
     },
     {
       "number": 291,
@@ -16861,6 +17376,17 @@
       "merged_at": "2026-12-20T00:11:39Z",
       "origin": "live_GitHub_2026_12_20",
       "merge_sha": "2cbb814509b493df1c16ae4ad3345b29b28707cf"
+    },
+    {
+      "number": 293,
+      "title": "Atlas: harmonic coefficient in the block-local Coulomb slice, 4.46813 <= C_h <= 5",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/293",
+      "base": "main",
+      "head_sha": "9c0e8ad466277faa59deeb1855e1faa86bc355b8",
+      "merged_at": "2026-12-20T13:55:14Z",
+      "origin": "live_GitHub_2026_12_21",
+      "merge_sha": "19f8f7198866a6e8ce104c2fe05e4b1178adec0c"
     }
   ],
   "cross_repository": [

@@ -4022,6 +4022,18 @@
       "target": "YM4-27S"
     },
     {
+      "id": "HARMONIC:COULOMB-SLICE-AVERAGE-BRACKET",
+      "source": "https://github.com/JesseBrown1980/Gitram-3/blob/c2122faf09ce7c204031a08af9aaac659cd02dc4/certificates/review65/colour/README.md",
+      "status": "INTEGER_COLOUR_WITNESS_C_H_GT_4.1442992_AND_INTEGER_GRAM_C_H_LE_22_5_FOUR_CORNER_AVERAGE_GITRAM3_CHAIN_IN_SLICE_OPEN",
+      "target": "YM4-27S"
+    },
+    {
+      "id": "STRONG-END:RANK0-RANK1-IMPORT",
+      "source": "docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md",
+      "status": "IMPORTED_INTEGER_CERTIFICATES_WILSON_MIXING_BETA_LT_1_9_AND_BETA_LE_23_125_REPOSITORY_CI_STRONG_COUPLING_ONLY",
+      "target": "YM4-Q07"
+    },
+    {
       "id": "HARMONIC:ANCHOR-FAMILY-NOGO-C11",
       "source": "docs/certificate-atlas/NOTE-HARMONIC-ANCHOR-FAMILY-NOGO-20261218.md",
       "status": "EXACT_INTEGER_DUAL_CERTIFICATE_ALL_ANCHOR_FAMILY_NEEDS_T_GT_11_AT_KQ_ORIGINAL_ANCHOR_AND_C11_OPEN",
@@ -4065,7 +4077,8 @@
     }
   ],
   "proof_promotion": "NONE",
-  "last_reconciled": "2026-12-20",
+  "last_reconciled": "2026-12-21",
   "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1206 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 11; no status promotion; continuum mass gap OPEN.",
-  "reconciliation_2026_12_20": "Atlas registers 2 new nodes (160 total), 1248 pinned resources and 279 PR events; block-local Coulomb slice bracket 4.46813 <= C_h <= 5 (tree slice 10.310612 <= C_h <= 11); no status promotion; continuum mass gap OPEN."
+  "reconciliation_2026_12_20": "Atlas registers 2 new nodes (160 total), 1248 pinned resources and 279 PR events; block-local Coulomb slice bracket 4.46813 <= C_h <= 5 (tree slice 10.310612 <= C_h <= 11); no status promotion; continuum mass gap OPEN.",
+  "reconciliation_2026_12_21": "Atlas registers 3 new nodes (163 total), 1289 pinned resources and 280 PR events; strong-end Wilson mixing for beta < 1/9 and beta <= 23/125 (imported integer certificates, CI replay); four-corner averaged Coulomb-slice bracket 4.1442992 < C_h <= 22/5; no status promotion; continuum mass gap OPEN."
 }
