@@ -34,7 +34,7 @@ This repository builds exact, integer-checked certificates for four-dimensional 
 
 ![Four-panel 4D certificate atlas](docs/certificate-atlas/overview.svg)
 
-Main inventory (reconciled 21 December 2026): **163 source-linked proof nodes, 1284 pinned evidence resources, 280 PR records, 12 camera views**, including the VOL14 blocking line (21 nodes, with D3Q), the harmonic-coefficient line (12 nodes), the strong end (2 nodes) and the December 14–15 lanes. Existence is an external import (not reviewed here); the mass gap (YM4-Q10) and its critical inputs remain OPEN.
+Main inventory (reconciled 21 December 2026): **163 source-linked proof nodes, 1289 pinned evidence resources, 280 PR records, 12 camera views**, including the VOL14 blocking line (21 nodes, with D3Q), the harmonic-coefficient line (12 nodes), the strong end (2 nodes) and the December 14–15 lanes. Existence is an external import (not reviewed here); the mass gap (YM4-Q10) and its critical inputs remain OPEN.
 
 **[▶ OPEN THE COMPANION FINITE S₃ CERTIFICATE ATLAS](https://raw.githack.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C/main/docs/certificate-atlas/atlas-current-20261120.html)** · [Finite Yang–Mills repository](https://github.com/JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C). The finite Wilson acceptance and 4D continuous SU(2) research are separately scoped.
 

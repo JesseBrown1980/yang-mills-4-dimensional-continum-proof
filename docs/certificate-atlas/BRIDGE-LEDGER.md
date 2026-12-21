@@ -12,7 +12,7 @@
 
 **Scope.** β ≤ 23/125 is strong coupling, about 14 times below β = 5/2 where the measured gap sits. The averaged harmonic bracket is leading order in one slice, and the chain in that slice is OPEN.
 
-**Inventory:** 163 nodes, 1284 pinned resources (adds the files changed on main since d7aa374, the strong-end import and the GitRAM 3 avg and colour folders) and 280 PR events (#293 added; #213 and #290 closed unmerged as superseded; drafts closed on 14 December and merge commits of earlier PRs recorded from GitHub).
+**Inventory:** 163 nodes, 1289 pinned resources (adds the files changed on main since d7aa374, the strong-end import and the GitRAM 3 avg and colour folders) and 280 PR events (#293 added; #213 and #290 closed unmerged as superseded; drafts closed on 14 December and merge commits of earlier PRs recorded from GitHub).
 
 ## December 20 — harmonic coefficient in the block-local Coulomb slice (160 nodes)
 

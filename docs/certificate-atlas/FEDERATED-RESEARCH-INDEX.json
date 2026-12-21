@@ -4080,5 +4080,5 @@
   "last_reconciled": "2026-12-21",
   "reconciliation_2026_12_19": "Atlas registers 17 new nodes (158 total), 1206 pinned resources and 278 PR events; harmonic coefficient bracket 10.310612 <= C_h <= 11; no status promotion; continuum mass gap OPEN.",
   "reconciliation_2026_12_20": "Atlas registers 2 new nodes (160 total), 1248 pinned resources and 279 PR events; block-local Coulomb slice bracket 4.46813 <= C_h <= 5 (tree slice 10.310612 <= C_h <= 11); no status promotion; continuum mass gap OPEN.",
-  "reconciliation_2026_12_21": "Atlas registers 3 new nodes (163 total), 1284 pinned resources and 280 PR events; strong-end Wilson mixing for beta < 1/9 and beta <= 23/125 (imported integer certificates, CI replay); four-corner averaged Coulomb-slice bracket 4.1442992 < C_h <= 22/5; no status promotion; continuum mass gap OPEN."
+  "reconciliation_2026_12_21": "Atlas registers 3 new nodes (163 total), 1289 pinned resources and 280 PR events; strong-end Wilson mixing for beta < 1/9 and beta <= 23/125 (imported integer certificates, CI replay); four-corner averaged Coulomb-slice bracket 4.1442992 < C_h <= 22/5; no status promotion; continuum mass gap OPEN."
 }

@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (21 December 2026)
 
-**163 nodes · 1284 pinned resources · 280 PR records · 12 camera views.**
+**163 nodes · 1289 pinned resources · 280 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -71,7 +71,7 @@ Tap a colored point to scroll directly to its source card. The original 4D notes
 
 ## Updating the atlas
 
-The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (163 nodes, 25 external candidates, 1284 resources, 280 PR records), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 45 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
+The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (163 nodes, 25 external candidates, 1289 resources, 280 PR records), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 45 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
 
 To add evidence, preserve prior pinned records, add a dated node, update the linked proof obligations and statuses, and keep a distinct machine or theorem acceptance gate. If an external paper addresses an OPEN node, mark **CANDIDATE** until its mathematical object and proof checker are compatible. Continuum existence is an external import (YM4-29, not reviewed here); the full physical mass gap remains **OPEN**.
 
@@ -80,7 +80,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 | Date | Change |
 |---|---|
 | 20 December | Two nodes for the block-local Coulomb slice: YM4-HARM-COUL-LOWER (integer witness, C_h ≥ 4.46813) and YM4-HARM-COUL-UPPER (integer Gram certificate, C_h ≤ 5), both on GitRAM 3 (`certificates/review65`); 42 resources pinned (files changed on `main` since 133629e and the GitRAM 3 folder); PR records refreshed from GitHub (#207, #210, #211 closed; #208, #288, #289, #291, #292 merged); test extended to 160 nodes and 43 negative controls. No status promotion. |
-| 21 December | Three nodes: YM4-STRONG-R0 and YM4-STRONG-R1 (strong-end integer certificates imported from the metatagging repository and replayed in CI by `tests/test_ym4_strong_end_import.py`) and YM4-HARM-COUL-AVG (four-corner averaged form, 4.1442992 < C_h ≤ 22/5, GitRAM 3); corner-0 lower bound corrected to 4.5897872 with independent colours; 1284 resources; PR records refreshed from GitHub (#213 and #290 closed unmerged; #293 merged; stale draft states corrected); test extended to 163 nodes and 45 negative controls. No status promotion. |
+| 21 December | Three nodes: YM4-STRONG-R0 and YM4-STRONG-R1 (strong-end integer certificates imported from the metatagging repository and replayed in CI by `tests/test_ym4_strong_end_import.py`) and YM4-HARM-COUL-AVG (four-corner averaged form, 4.1442992 < C_h ≤ 22/5, GitRAM 3); corner-0 lower bound corrected to 4.5897872 with independent colours; 1289 resources; PR records refreshed from GitHub (#213 and #290 closed unmerged; #293 merged; stale draft states corrected); test extended to 163 nodes and 45 negative controls. No status promotion. |
 | 19 December | Reconciliation: 17 nodes added (13 internal, 4 outside sources), every file added or changed on `main` since 9 December pinned as a resource, PR records #180–#291 added, harmonic and December 14–15 lanes shown in all viewer trays, test extended to 158 nodes and 41 negative controls. This guide reorganized; dated sections moved to [HISTORY.md](HISTORY.md). |
 | 16–18 December | Harmonic momentum-region cells and the joint Gram programme, Reviews 58–99 (see [HISTORY.md](HISTORY.md)). |
 | 14–15 December | Federated research index, frontier audit, Wilson supplement acceptance, CIPC and physical-slab research (see [HISTORY.md](HISTORY.md)). |
