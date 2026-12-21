@@ -38,7 +38,10 @@ At β = 37/200 the rank-1 bound exceeds 1 (≥ 1.0112), so the certificate stops
 
 ## What this repository checks (`tests/test_ym4_strong_end_import.py`, receipt `EXPECTED-YM4-STRONG-END-IMPORT-20261221.hbp`)
 
-- **Byte identity:** nine imported files and receipts pinned by SHA-256 to the source commit `ff2fa5e`. Each checker is run twice and compared byte for byte with its receipt, and the source repository's 22 unit tests are run.
+- **Provenance:** eight files and receipts pinned by SHA-256. The unit tests and predictions are byte-identical copies from the source commit `ff2fa5e`.
+  - The two certificate modules are integer-only ports: six integer powers `base ** exp` are rewritten as `int_power(base, exp)` (repeated multiplication, refusing negative exponents), and `need()` is defined locally instead of being imported from `frame_matrix_exact`.
+  - The test undoes exactly these seven edits and checks the SHA-256 of the source files at `ff2fa5e`. So each port is provably the source plus the listed edits.
+  - Each checker is run twice and compared byte for byte with its receipt, which is byte-identical to the source receipt. The source repository's 22 unit tests are also run.
 - **Independent rederivations** (no imported code):
   - link geometry on the 4⁴ torus (1024 links, each with 6 plaquettes and 18 neighbours);
   - the perfect cover from a literal copy of the table, and equality with the imported table;
@@ -47,7 +50,7 @@ At β = 37/200 the rank-1 bound exceeds 1 (≥ 1.0112), so the certificate stops
   - the rank-1 bound above 1 at 37/200 (≥ 1.0112), using an exponential lower bound;
   - the rank-1 bound below 9β at 111 points of (0, 1/9].
 - **Tamper controls:** a changed cover entry, a changed receipt and a changed pin are each rejected.
-- **No-float gate:** the three imported modules are listed in `scripts/FLOAT-EVIDENCE.txt`. Their findings are integer powers and one `dataclasses` import, and the reasons are given there.
+- **No-float gate:** the ports pass this repository's gate with no entry in `scripts/FLOAT-EVIDENCE.txt`. That was the reason for porting: the source's integer powers with variable exponents, and its `dataclasses` import via `frame_matrix_exact`, would otherwise need listed exceptions.
 
 ## Scope
 

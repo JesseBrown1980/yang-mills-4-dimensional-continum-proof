@@ -7,7 +7,6 @@ on:
       - 'tests/test_ym4_strong_end_import.py'
       - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-END-*.hbp'
       - 'docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md'
-      - 'scripts/FLOAT-EVIDENCE.txt'
       - '.github/workflows/ym4-strong-end-import.yml'
   pull_request:
     paths:
@@ -15,7 +14,6 @@ on:
       - 'tests/test_ym4_strong_end_import.py'
       - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-END-*.hbp'
       - 'docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md'
-      - 'scripts/FLOAT-EVIDENCE.txt'
       - '.github/workflows/ym4-strong-end-import.yml'
   workflow_dispatch:
 

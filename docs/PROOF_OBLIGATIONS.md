@@ -2,7 +2,7 @@
 
 ## December 21 — strong end ranks 0 and 1; averaged harmonic form
 
-[Strong-end note](certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md). Two imported integer certificates, byte-identical and replayed in CI with independent checks: the Wilson Dobrushin coefficient satisfies α ≤ 9β (mixing for β < 1/9), and after one exact quarter decimation the Wilson measure mixes for β ≤ 23/125. These are strong-coupling results (YM4-02e/04B scope), about 14 times below β = 5/2. In the block-local Coulomb slice the four-corner averaged harmonic form is bracketed 4.1442992 < C_h ≤ 22/5 with independent plane colours (GitRAM 3), and the corner-0 lower bound is corrected to 4.5897872. The chain in that slice, YM4-27S, YM4-27, Q07, Q08 and Q10 remain OPEN. No status promotion.
+[Strong-end note](certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md). Two imported integer certificates (integer-only ports whose source files are rebuilt and hash-checked; receipts byte-identical), replayed in CI with independent checks: the Wilson Dobrushin coefficient satisfies α ≤ 9β (mixing for β < 1/9), and after one exact quarter decimation the Wilson measure mixes for β ≤ 23/125. These are strong-coupling results (YM4-02e/04B scope), about 14 times below β = 5/2. In the block-local Coulomb slice the four-corner averaged harmonic form is bracketed 4.1442992 < C_h ≤ 22/5 with independent plane colours (GitRAM 3), and the corner-0 lower bound is corrected to 4.5897872. The chain in that slice, YM4-27S, YM4-27, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
 ## December 16 — scope of harmonic research
 

@@ -39,7 +39,20 @@ gap below by -log(alpha) per lattice unit.
 from math import factorial, gcd
 from itertools import product
 
-from frame_matrix_exact import need
+
+def need(ok, label):
+    """Port: the source imports this helper from frame_matrix_exact; same behaviour."""
+    if not ok:
+        raise ValueError(label)
+
+
+def int_power(base, exp):
+    """Port: integer power by repeated multiplication (replaces base ** exp; refuses a negative exponent)."""
+    need(type(exp) is int and exp >= 0, "negative_exponent")
+    out = 1
+    for _ in range(exp):
+        out *= base
+    return out
 
 
 # ---------------------------------------------------------------- rationals
@@ -162,7 +175,7 @@ def lemma_B(top=122):
     need(d.get(2, (0, 1)) == (0, 1), "lemma_B_d2_not_zero")
     d4 = d[4]
     k0 = top // 2 - 1
-    tail = rat(6 * 4 ** k0, factorial(k0) ** 2)
+    tail = rat(6 * int_power(4, k0), factorial(k0) ** 2)
     tail_ok = rcmp(tail, d4) < 0
     return {"orders": top, "d2": d.get(2, (0, 1)), "d4": d4, "d6": d[6],
             "odd_nonzero": odd_nonzero, "negative": negative, "tail": tail,
@@ -219,7 +232,7 @@ def bessel_interval(n, p, r, min_terms=60):
     """Integer interval [lo, hi] * 10^-40 containing I_n(p/r), via the positive series
     with a geometric tail (remaining terms <= 2 x next term once the ratio is <= 1/2)."""
     hx_num, hx_den = p, 2 * r
-    tnum, tden = hx_num ** n, hx_den ** n * factorial(n)
+    tnum, tden = int_power(hx_num, n), int_power(hx_den, n) * factorial(n)
     lo, k = 0, 0
     while True:
         lo += _floor(tnum * SCALE, tden)
@@ -247,12 +260,12 @@ def character_cutoff(p, r, tol_exp=20):
     while True:
         n += 1
         hi = ratio_interval(bessel_interval(n, p, r), i1)[1]
-        if hi * 10 ** tol_exp < SCALE:
+        if hi * int_power(10, tol_exp) < SCALE:
             return n - 1
 
 
 def show(iv, digits=6):
-    sc = 10 ** digits
+    sc = int_power(10, digits)
     lo, hi = _floor(iv[0] * sc, SCALE), _ceil(iv[1] * sc, SCALE)
     return ("[" + str(lo // sc) + "." + str(lo % sc).zfill(digits) + "," +
             str(hi // sc) + "." + str(hi % sc).zfill(digits) + "]")

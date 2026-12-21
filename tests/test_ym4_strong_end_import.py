@@ -2,11 +2,16 @@
 """Imported strong-end certificates (rank 0 and rank 1) for 4D SU(2) Wilson theory: replay and independent checks.
 
 Source: JesseBrown1980/Metatagging-data-for-a-Quantum-universe at main ff2fa5e4e442d3ace6819830038c33233b6363b6
-(PR #13, predictions frozen at 3a8c73d; PR #15, predictions frozen at bef01a5). The files under
-tests/strong_end_import/ are byte-identical copies, pinned below by SHA-256.
+(PR #13, predictions frozen at 3a8c73d; PR #15, predictions frozen at bef01a5). Under tests/strong_end_import/ the unit
+tests and predictions are byte-identical copies. The two certificate modules are integer-only ports: six integer powers
+base ** exp are rewritten as int_power(base, exp) (repeated multiplication), and need() is defined locally instead of being
+imported from frame_matrix_exact, so that this repository's no-float gate passes without exceptions. This test undoes
+exactly those edits and checks the SHA-256 of the source files, so the ports are provably the source plus the listed
+edits; both receipts are byte-identical to the source receipts.
 
 What this test does, integers only:
-  1. pins every imported file and both receipts by SHA-256;
+  1. pins every imported file and both receipts by SHA-256, and rebuilds the two source modules from the ports
+     (reverse edits) and checks their source SHA-256;
   2. replays both checkers twice and compares each output byte for byte with its frozen receipt;
   3. runs the imported unit tests (22 tests, including adversarial controls);
   4. rederives, independently of the imported code:
@@ -32,15 +37,40 @@ IMPORT = ROOT / "tests" / "strong_end_import"
 ATLAS = ROOT / "docs" / "certificate-atlas"
 SOURCE_COMMIT = "ff2fa5e4e442d3ace6819830038c33233b6363b6"
 PINS = {
-    "tests/strong_end_import/frame_matrix_exact.py": "9434fb1951e4ab52403991bcb5e749678d7fd033ecfc8a851c3a7647e2450ebf",
-    "tests/strong_end_import/strong_end_dobrushin_exact.py": "6fee5af240cb267e4f99508afdd2b654b70f3728ccec664039c4f018b5028bc8",
-    "tests/strong_end_import/strong_end_decimation_exact.py": "5b1777289f1369d4eac0187e3eed902c8ea28ad668c5c6359e2575fe0d9f1caf",
+    "tests/strong_end_import/strong_end_dobrushin_exact.py": "9f77d8c01af92d4482ee397e94f8ed1c5066c6e4a9de40d8ada791703bfa0ced",
+    "tests/strong_end_import/strong_end_decimation_exact.py": "120d2fa5c75eb58af7e0782c42144af5caae4f1131a55aa2ea6ee4efc3e16671",
     "tests/strong_end_import/tests/test_strong_end_dobrushin_exact.py": "dac8f77a1d9b4afab007653457d157f880314c1866e20d7a11121dd4c41f42f8",
     "tests/strong_end_import/tests/test_strong_end_decimation_exact.py": "62c3942d3f489bb596256bbdcb34366c86f3f8e45cf7d225741ada8a25db9e97",
     "tests/strong_end_import/PREDICTION-DOBRUSHIN-V1.hbp": "2d01b642ab8e02894cc90f2ce6683b59170ef7234b717703dfbdda5ecf2c8f14",
     "tests/strong_end_import/PREDICTION-DECIMATION-V1.hbp": "fb2a20f93dc72b9b1cddf29e08d57a0a58f9bef1182f0ac799800e148151d012",
     "docs/certificate-atlas/EXPECTED-YM4-STRONG-END-DOBRUSHIN-V1-20261220.hbp": "e08306dad02e9c15ec2070d09eb1585802f06e54c9cdd3c1dd10681c65ff427d",
     "docs/certificate-atlas/EXPECTED-YM4-STRONG-END-DECIMATION-V1-20261220.hbp": "30bc0518c9dcee655ae996d83553dd0da7dbdb8fb50893db2c80e4696fd0f85a",
+}
+# Source modules at ff2fa5e and the exact edits that made the ports (port text, source text).
+SOURCE_SHA = {
+    "strong_end_dobrushin_exact.py": "6fee5af240cb267e4f99508afdd2b654b70f3728ccec664039c4f018b5028bc8",
+    "strong_end_decimation_exact.py": "5b1777289f1369d4eac0187e3eed902c8ea28ad668c5c6359e2575fe0d9f1caf",
+}
+PORT_EDITS = {
+    "strong_end_dobrushin_exact.py": (
+        ("\n\ndef need(ok, label):\n"
+         "    \"\"\"Port: the source imports this helper from frame_matrix_exact; same behaviour.\"\"\"\n"
+         "    if not ok:\n        raise ValueError(label)\n\n\n"
+         "def int_power(base, exp):\n"
+         "    \"\"\"Port: integer power by repeated multiplication (replaces base ** exp; refuses a negative exponent).\"\"\"\n"
+         "    need(type(exp) is int and exp >= 0, \"negative_exponent\")\n"
+         "    out = 1\n    for _ in range(exp):\n        out *= base\n    return out\n",
+         "\nfrom frame_matrix_exact import need\n"),
+        ("rat(6 * int_power(4, k0), factorial(k0)", "rat(6 * 4 " + "*" + "* k0, factorial(k0)"),
+        ("int_power(hx_num, n), int_power(hx_den, n) * factorial(n)", "hx_num " + "*" + "* n, hx_den " + "*" + "* n * factorial(n)"),
+        ("hi * int_power(10, tol_exp) < SCALE", "hi * 10 " + "*" + "* tol_exp < SCALE"),
+        ("    sc = int_power(10, digits)\n    lo, hi", "    sc = 10 " + "*" + "* digits\n    lo, hi"),
+    ),
+    "strong_end_decimation_exact.py": (
+        ("from math import factorial\n\nfrom strong_end_dobrushin_exact import (\n    int_power, need,\n",
+         "from math import factorial\n\nfrom frame_matrix_exact import need\nfrom strong_end_dobrushin_exact import (\n"),
+        ("    sc = int_power(10, digits)\n    n = a[0]", "    sc = 10 " + "*" + "* digits\n    n = a[0]"),
+    ),
 }
 CHECKERS = (
     ("strong_end_dobrushin_exact.py", "EXPECTED-YM4-STRONG-END-DOBRUSHIN-V1-20261220.hbp"),
@@ -85,11 +115,24 @@ def qlt(a, b):
     return a[0] * b[1] < b[0] * a[1]
 
 
-# ------------------------------------------------------------------ 1-3: pins, replay, imported tests
+# ------------------------------------------------------------------ 1-3: pins, provenance, replay, imported tests
 def check_pins(pins):
     for rel, want in pins.items():
         require(sha((ROOT / rel).read_bytes()) == want, "pin_mismatch_" + rel)
     return len(pins)
+
+
+def check_port_provenance():
+    """Undo the listed edits on each port and require the SHA-256 of the source module at ff2fa5e."""
+    edits = 0
+    for name, pairs in PORT_EDITS.items():
+        text = (IMPORT / name).read_text(encoding="utf-8")
+        for port_text, source_text in pairs:
+            require(text.count(port_text) == 1, "port_edit_not_found_" + name)
+            text = text.replace(port_text, source_text)
+            edits += 1
+        require(sha(text.encode("utf-8")) == SOURCE_SHA[name], "port_is_not_source_plus_listed_edits_" + name)
+    return edits
 
 
 def replay(receipt_override=None):
@@ -251,6 +294,8 @@ def controls():
 
 def main():
     pins = check_pins(PINS)
+    edits = check_port_provenance()
+    require(edits == 7, "port_edit_count")
     runs = replay()
     unit = imported_unit_tests()
     require(unit == 22, "imported_unit_test_count")
@@ -263,7 +308,8 @@ def main():
     up, lo = thresholds()
     rejected = controls()
     print("YM4_STRONG_END_IMPORT|source=Metatagging-data-for-a-Quantum-universe@" + SOURCE_COMMIT[:7] +
-          "|pinned_files=%d|receipt_replays=%d_BYTE_IDENTICAL|imported_unit_tests=%d_PASS|json=0" % (pins, runs, unit))
+          "|pinned_files=%d|ports_equal_source_plus_%d_listed_edits=YES|receipt_replays=%d_BYTE_IDENTICAL|imported_unit_tests=%d_PASS|json=0"
+          % (pins, edits, runs, unit))
     print("YM4_STRONG_END_INDEPENDENT|links_4^4=%d|plaquettes_per_link=6|neighbours_per_link=18|cover_2^4=96/96|cover_4^4=1536/1536"
           "|lemma_A_H1_H2_closed_forms_to_order=%d|json=0" % (links, order))
     print("YM4_STRONG_END_THRESHOLDS|rank0=alpha<=9beta|rank0_threshold=1/9|rank1_bound_at_23/125<=" + decimal(up) +

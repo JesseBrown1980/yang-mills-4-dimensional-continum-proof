@@ -4,7 +4,7 @@
 
 | Node | Statement | Evidence | Status |
 |---|---|---|---|
-| YM4-STRONG-R0 | Wilson Dobrushin coefficient α ≤ 9β, so mixing for β < 1/9 (classical: 18β, β < 1/18) | integer certificate imported byte-identically from Metatagging-data-for-a-Quantum-universe (PR #13, predictions frozen first), replayed in this repository by `tests/test_ym4_strong_end_import.py` with independent geometry and Lemma A checks | DRAFT_CHECKED |
+| YM4-STRONG-R0 | Wilson Dobrushin coefficient α ≤ 9β, so mixing for β < 1/9 (classical: 18β, β < 1/18) | integer certificate from Metatagging-data-for-a-Quantum-universe (PR #13, predictions frozen first), ported integer-only (six powers rewritten as loops; the test rebuilds the source file and checks its SHA-256), replayed in this repository by `tests/test_ym4_strong_end_import.py` with independent geometry and Lemma A checks | DRAFT_CHECKED |
 | YM4-STRONG-R1 | after one exact quarter decimation, mixing for β ≤ 23/125 | imported integer certificate (PR #15, predictions frozen first): perfect plaquette cover, exact single-link integration, Lemmas H1/H2; bound ≤ 0.9955 at 23/125 and ≥ 1.0112 at 37/200, both rederived independently here | DRAFT_CHECKED |
 | YM4-HARM-COUL-AVG | four-corner averaged form in the block-local Coulomb slice: 4.1442992 < C_h ≤ 22/5 | upper: integer Gram certificate (GitRAM 3 `certificates/review65/avg`); lower: exact independent-colour witness at k = (0,0,0,π) (GitRAM 3 `certificates/review65/colour`) | DRAFT_CHECKED |
 

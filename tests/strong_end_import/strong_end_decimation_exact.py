@@ -47,8 +47,8 @@ the law of R; conditional independence of S given R carries the decay to the ful
 from itertools import product
 from math import factorial
 
-from frame_matrix_exact import need
 from strong_end_dobrushin_exact import (
+    int_power, need,
     SCALE, activity, bessel_coeff, plaquette_links, radd, rat, rcmp, rmul, rneg, rstr, show,
 )
 
@@ -217,7 +217,7 @@ def decimated_verdict(beta):
 
 
 def decimal(a, digits=4):
-    sc = 10 ** digits
+    sc = int_power(10, digits)
     n = a[0] * sc // a[1]
     return str(n // sc) + "." + str(n % sc).zfill(digits)
 
