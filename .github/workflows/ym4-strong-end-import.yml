@@ -1,0 +1,46 @@
+name: YM4 strong end, ranks 0 and 1 (imported certificates)
+
+on:
+  push:
+    paths:
+      - 'tests/strong_end_import/**'
+      - 'tests/test_ym4_strong_end_import.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-END-*.hbp'
+      - 'docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md'
+      - 'scripts/FLOAT-EVIDENCE.txt'
+      - '.github/workflows/ym4-strong-end-import.yml'
+  pull_request:
+    paths:
+      - 'tests/strong_end_import/**'
+      - 'tests/test_ym4_strong_end_import.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-END-*.hbp'
+      - 'docs/certificate-atlas/NOTE-YM4-STRONG-END-RANK0-RANK1-20261221.md'
+      - 'scripts/FLOAT-EVIDENCE.txt'
+      - '.github/workflows/ym4-strong-end-import.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  strong-end-import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: No-floating-point source gate
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py --selftest
+          python3 -I -X utf8 scripts/no_float_gate.py .
+      - name: Pins, byte replays, imported tests, independent checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end
+          python3 -I -B tests/test_ym4_strong_end_import.py > build/strong-end/FIRST.hbp
+          python3 -I -B tests/test_ym4_strong_end_import.py > build/strong-end/REPLAY.hbp
+          cmp build/strong-end/FIRST.hbp build/strong-end/REPLAY.hbp
+          cmp build/strong-end/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-STRONG-END-IMPORT-20261221.hbp
+          cat build/strong-end/FIRST.hbp

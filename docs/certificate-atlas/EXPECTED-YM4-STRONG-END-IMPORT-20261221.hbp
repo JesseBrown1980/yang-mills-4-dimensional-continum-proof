@@ -1,0 +1,4 @@
+YM4_STRONG_END_IMPORT|source=Metatagging-data-for-a-Quantum-universe@ff2fa5e|pinned_files=9|receipt_replays=4_BYTE_IDENTICAL|imported_unit_tests=22_PASS|json=0
+YM4_STRONG_END_INDEPENDENT|links_4^4=1024|plaquettes_per_link=6|neighbours_per_link=18|cover_2^4=96/96|cover_4^4=1536/1536|lemma_A_H1_H2_closed_forms_to_order=80|json=0
+YM4_STRONG_END_THRESHOLDS|rank0=alpha<=9beta|rank0_threshold=1/9|rank1_bound_at_23/125<=0.9955|rank1_bound_at_37/200>=1.0112|rank1_below_rank0_at_111_points=YES|json=0
+YM4_STRONG_END_SCOPE|Wilson_mixing_beta<=23/125=COMPUTED_PLUS_NAMED_THEOREMS|classical_threshold=1/18|transfer_gap=-log(alpha_R)/2_per_lattice_unit|tamper_controls=3_REJECTED|continuum_mass_gap=OPEN|json=0
