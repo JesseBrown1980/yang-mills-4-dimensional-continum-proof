@@ -12,7 +12,7 @@
 
 **Review.** Analysis AI-audited (project reviews 68–72). The repository owner read the rank-2 analysis and the Review 72 note and agrees. No external review.
 
-**Correction.** Page 6 of the Review 72 note writes the remainder coefficient as 125t²/384; since |P₀ + w| ≤ 6 it should be 150t²/384. Recomputed exactly, the variance budget is 0.0046712, 0.0049174, 0.0050611 and 0.0051240 at the four endpoints, all below the 0.0052 used, so no conclusion changes. `tests/test_ym4_strong_end_chain.py` prints the recomputed values.
+**Correction.** Page 6 of the Review 72 note writes the remainder coefficient as 125t²/384; since |P₀ + w| ≤ 6 it should be 150t²/384. Recomputed exactly, the variance budget is 0.0046712, 0.0049174, 0.0050611 and 0.0051240 at the four endpoints, all below the 0.0052 used, so no conclusion changes. `tests/test_ym4_strong_end_chain.py` prints the recomputed values. The outside AI's [corrected edition](YM4-COMPARISON72-CORRECTED-20261222.pdf) uses 150; its `verify_page6.py` and the corrected range checker are replayed in CI with expected outputs frozen first ([targets](TARGETS-YM4-STRONG-R72-PAGE6-20261222.md)), and only the four variance ceilings change.
 
 **Scope.** Strong coupling at fixed lattice spacing. β ≤ 17/50 is 7.4 times below β = 5/2, where the measured gap sits. The physical gap m(β)/a along a → 0 needs β → ∞, which nothing here controls.
 
