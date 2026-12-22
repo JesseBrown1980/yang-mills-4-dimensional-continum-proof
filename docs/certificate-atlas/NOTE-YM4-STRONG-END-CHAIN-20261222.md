@@ -46,16 +46,21 @@ This makes explicit, with integer-checked constants, the classical fact that str
 
 ## Evidence in this repository
 
-- **Checkers.** `tests/strong_end_chain/` holds nine integer-only scripts, byte-identical to Metatagging-data-for-a-Quantum-universe main `5a23dc5` (PRs #20–#23). In each of those PRs the replication targets were frozen and pushed before the import, and are marked post-exploration. No file is ported, and the no-float gate passes without exceptions.
+- **Checkers.** `tests/strong_end_chain/` holds eleven integer-only scripts, byte-identical to Metatagging-data-for-a-Quantum-universe main `aac1b10` (PRs #20–#24). In each of those PRs the replication targets were frozen and pushed before the import, and are marked post-exploration. No file is ported, and the no-float gate passes without exceptions.
 - **Receipts.** `EXPECTED-YM4-STRONG-R*-20261222.hbp` are byte-identical to the source receipts.
 - **`tests/test_ym4_strong_end_chain.py`** (receipt `EXPECTED-YM4-STRONG-END-CHAIN-20261222.hbp`, CI `ym4-strong-end-chain.yml`):
   - pins every file;
-  - replays six checkers normally and with `-O`, plus two `--base` modes;
+  - replays eight checkers normally and with `-O`, plus two `--base` modes;
   - runs `compare72.py` (8 matrices, 253 472 entries, 1424 weights, 0 mismatches) and `spacetime72.py` (182 272 physical time-weighted rows, 0 mismatches);
   - checks that the independent orbit construction gives the lattice checkers' peak fractions exactly, 8 of 8;
   - recomputes the lift arithmetic, the survivor inverse gap at 17/50 and the transfer rate floors;
-  - rejects four tamper controls.
-- **A correction.** The Review 72 note writes 125t²/384 in its page 6 variance budget; the correct coefficient is 150t²/384. The test recomputes the budget with 150: 0.0046712, 0.0049174, 0.0050611 and 0.0051240 at the four endpoints, all below 52/10000. So the constant H and every matrix are unchanged.
+  - rejects six tamper controls.
+- **A correction, now in the source.** The first edition of the Review 72 note wrote 125t²/384 in its page 6 variance budget. The correct coefficient is 150t²/384, because the Taylor factor is B²(1 + B) at B = 5.
+  - The outside AI issued a [corrected edition](YM4-COMPARISON72-CORRECTED-20261222.pdf) the same day. It changes only page 6, the status paragraph on page 1, the record on page 14 and the footers.
+  - Its checker `verify_page6.py` and `ym4_range72_corrected.py` were added with their expected outputs frozen first ([targets](TARGETS-YM4-STRONG-R72-PAGE6-20261222.md)). `ym4_range72_corrected.py` is `ym4_range71.py` with that one coefficient changed.
+  - Three separate computations agree on the budget, all below 52/10000: this test, `verify_page6.py` and the corrected range checker. The values are 0.0046712, 0.0049174, 0.0050611 and 0.0051240 at the four endpoints.
+  - The corrected receipt differs from the first in the four variance ceilings only (4524 → 4672, 4754 → 4918, 4888 → 5062, 4947 → 5124, in units of 10⁻⁶). So the constant H and every matrix are unchanged.
+  - Control: a cap of 0.0051 rejects the corrected checker but not the first one.
 
 ## Review status
 

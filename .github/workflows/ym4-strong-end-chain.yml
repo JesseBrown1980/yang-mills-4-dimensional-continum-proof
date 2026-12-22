@@ -8,6 +8,8 @@ on:
       - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-R*-20261222.hbp'
       - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-END-CHAIN-20261222.hbp'
       - 'docs/certificate-atlas/NOTE-YM4-STRONG-END-CHAIN-20261222.md'
+      - 'docs/certificate-atlas/TARGETS-YM4-STRONG-R72-PAGE6-20261222.md'
+      - 'docs/certificate-atlas/YM4-COMPARISON72-CORRECTED-20261222.pdf'
       - '.github/workflows/ym4-strong-end-chain.yml'
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-R*-20261222.hbp'
       - 'docs/certificate-atlas/EXPECTED-YM4-STRONG-END-CHAIN-20261222.hbp'
       - 'docs/certificate-atlas/NOTE-YM4-STRONG-END-CHAIN-20261222.md'
+      - 'docs/certificate-atlas/TARGETS-YM4-STRONG-R72-PAGE6-20261222.md'
+      - 'docs/certificate-atlas/YM4-COMPARISON72-CORRECTED-20261222.pdf'
       - '.github/workflows/ym4-strong-end-chain.yml'
   workflow_dispatch:
 
@@ -30,6 +34,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs for the corrected edition were frozen before its import
+        run: |
+          set -euo pipefail
+          PIN=207e689c223236b23691391df25a91d8be66e225
+          A=docs/certificate-atlas
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$A/TARGETS-YM4-STRONG-R72-PAGE6-20261222.md" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$A/TARGETS-YM4-STRONG-R72-PAGE6-20261222.md" \
+            "$A/EXPECTED-YM4-STRONG-R72-PAGE6-20261222.hbp" "$A/EXPECTED-YM4-STRONG-R72-CORRECTED-RANGE-20261222.hbp"
+          for f in tests/strong_end_chain/verify_page6.py tests/strong_end_chain/ym4_range72_corrected.py \
+                   "$A/YM4-COMPARISON72-CORRECTED-20261222.pdf"; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$A/TARGETS-YM4-STRONG-R72-PAGE6-20261222.md" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          git show "$PIN:$A/TARGETS-YM4-STRONG-R72-PAGE6-20261222.md" \
+            | grep -Fq "$(sha256sum "$A/EXPECTED-YM4-STRONG-END-CHAIN-20261222.hbp" | cut -d' ' -f1)"
       - name: No-floating-point source gate
         run: |
           set -euo pipefail

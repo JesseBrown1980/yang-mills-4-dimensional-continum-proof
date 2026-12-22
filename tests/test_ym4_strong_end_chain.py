@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Strong-end chain for 4D SU(2) Wilson theory, ranks 2-3 and the revised comparison: replay and independent checks.
 
-Source: JesseBrown1980/Metatagging-data-for-a-Quantum-universe at main 5a23dc59e7cbf11c65de2e78e9da448bf7ac4c0b
-(PRs #20, #21, #22 and #23; each with replication targets frozen before its import and marked post-exploration).
+Source: JesseBrown1980/Metatagging-data-for-a-Quantum-universe at main aac1b108287cf576aaf63f667dbcbccda35df2d1
+(PRs #20, #21, #22, #23 and #24; each with replication targets frozen before its import and marked post-exploration).
+PR #24 adds the corrected edition of Review 72: verify_page6.py, kept byte for byte, and ym4_range72_corrected.py,
+which is ym4_range71.py with one coefficient changed from 125 to 150, as the forwarded replay.sh defines it.
 Every file under tests/strong_end_chain/ is byte-identical to that source; pr22.py is a byte-identical copy of
 ym4_rank3.py under the module name the two cross-check scripts import. Every receipt is byte-identical to the
 source receipt. No file is ported or edited, and the no-float gate passes on all of them without exceptions.
 
 What this test does, integers only:
   1. pins every checker and receipt by SHA-256;
-  2. replays the six standalone checkers, normally and with -O, and compares each output byte for byte with its
+  2. replays the eight standalone checkers, normally and with -O, and compares each output byte for byte with its
      receipt; replays the two --base modes (which rehash and replay the rank-2 checker beside them);
   3. runs the two cross-check scripts: compare72.py (the independent orbit construction against both lattice
      builders, 8 matrices) and spacetime72.py (182,272 physical time-weighted rows on the 8^4 torus);
@@ -19,10 +21,14 @@ What this test does, integers only:
      - the rank-2 lift arithmetic 1 + 76*18*1000/3 = 456001 and 1 + 18*50*456001 = 410400901;
      - the survivor inverse gap 1/(1 - q) at 17/50 from the printed peak fraction;
      - the transfer rate floors 2(z - 1)/(z + 1) from the time weights z;
-     - the Review 72 page 6 variance budget with the corrected coefficient 150 t^2/384 (the draft prints 125),
-       below 52/10000 at all four endpoints, so the constant H and every matrix are unchanged;
-  5. rejects tampered inputs: a changed receipt byte, a changed pin, a mutated checker endpoint, and the variance
-     budget with a coefficient large enough to break it.
+     - the Review 72 page 6 variance budget with the corrected coefficient 150 t^2/384 (the first edition printed
+       125), below 52/10000 at all four endpoints, so the constant H and every matrix are unchanged;
+     - that this budget equals verify_page6.py's and the corrected range checker's ceilings at every endpoint, that
+       the corrected checker differs from ym4_range71.py in that one coefficient only, and that its receipt differs
+       from the Review 72 receipt in the four variance ceilings only;
+  5. rejects tampered inputs: a changed receipt byte, a changed pin, a mutated checker endpoint, the variance
+     budget with a coefficient large enough to break it, verify_page6.py with the B = 4 coefficient, and the
+     corrected checker with the cap lowered to 51/10000 (the uncorrected checker passes that cap).
 The analysis behind these checkers is a written proof: AI-read throughout, and read by the user for rank 2 and for
 the Review 72 note. It holds at fixed lattice spacing and says nothing about the continuum mass gap, which is OPEN.
 """
@@ -35,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHAIN = ROOT / "tests" / "strong_end_chain"
 ATLAS = ROOT / "docs" / "certificate-atlas"
-SOURCE_COMMIT = "5a23dc59e7cbf11c65de2e78e9da448bf7ac4c0b"
+SOURCE_COMMIT = "aac1b108287cf576aaf63f667dbcbccda35df2d1"
 CHECKERS = {
     "ym4_rank2.py": "8d493539b858d43a3a55765fd1e81943629e8304c16ffdde114391a8caaf127a",
     "ym4_followup69.py": "10cea6828d6982ffde62ae735d33d1efea51c2ce7cc6305ee153e00f25145bd6",
@@ -46,6 +52,8 @@ CHECKERS = {
     "ym4_bridge72.py": "08b8e3da7d4536ccee6f72e74f2c369936d155910638977909cdd7ea600009d9",
     "compare72.py": "c6d693b7dcf91720d292942a79a320c989bf78d9115b0ac2269bd46b10cced22",
     "spacetime72.py": "1966448f3e6d2e69748fb46e87eede563a1c0ba0c8439ccf960a2017c048f7f0",
+    "verify_page6.py": "00b22d3befb466580cb6874f4ab21e1237ddc6e4e7b9eff4d29a4346abde53a8",
+    "ym4_range72_corrected.py": "404a627af1a88c32195ba8eb2225ec75898d189459b7ef88b5178194d9fb5f1a",
 }
 RECEIPTS = {
     "R2": ("EXPECTED-YM4-STRONG-R2-20261222.hbp", "2bf3f4566d2fd61fd28c798e00dec3cae64f0e77c17c64e6af3a7b21b4b08c3e"),
@@ -56,9 +64,12 @@ RECEIPTS = {
     "BRIDGE": ("EXPECTED-YM4-STRONG-R72-BRIDGE-20261222.hbp", "de44ab51f736a6e4fa7d9c28ad007be337b8ba42e4ff35f05ced479da502e7d2"),
     "COMPARE": ("EXPECTED-YM4-STRONG-R72-COMPARE-20261222.hbp", "059e2198914baeead1da8913e9e49d6bfb63c762111f4f08b365424ac7ebb739"),
     "SPACETIME": ("EXPECTED-YM4-STRONG-R72-SPACETIME-20261222.hbp", "abbded6b0d89f0ab3c9e23e026601bf16336eaed6c4da999a28f726d26372b20"),
+    "PAGE6": ("EXPECTED-YM4-STRONG-R72-PAGE6-20261222.hbp", "9867939727b3827020c291410c8ce34daab0c1ee6ca503563922b070ee71682d"),
+    "R72C": ("EXPECTED-YM4-STRONG-R72-CORRECTED-RANGE-20261222.hbp", "24bdfc8f86a7d4d40d5c4143c101ec8854a72df0e44a620108d2ca9df4e92f8c"),
 }
 REPLAYS = (("ym4_rank2.py", "R2"), ("ym4_followup69.py", "R69"), ("ym4_projection_lift.py", "LIFT"),
-           ("ym4_rank3.py", "R3"), ("ym4_range71.py", "R72"), ("ym4_bridge72.py", "BRIDGE"))
+           ("ym4_rank3.py", "R3"), ("ym4_range71.py", "R72"), ("ym4_bridge72.py", "BRIDGE"),
+           ("verify_page6.py", "PAGE6"), ("ym4_range72_corrected.py", "R72C"))
 
 
 def need(ok, label):
@@ -171,7 +182,7 @@ def main():
          "followup base replay")
     code, out, _ = run(CHAIN / "ym4_projection_lift.py", ["--base"])
     need(code == 0 and out == b"BASE|checker_and_weights=PASS\n" + receipt("LIFT"), "lift base replay")
-    print("STRONG_CHAIN_REPLAY|checkers=6|modes=normal,optimized|base_modes=2|receipts_byte_identical=YES|json=0")
+    print("STRONG_CHAIN_REPLAY|checkers=8|modes=normal,optimized|base_modes=2|receipts_byte_identical=YES|json=0")
 
     # 3. cross-check scripts (they import their siblings, so run with the script folder on the path)
     for script, key in (("compare72.py", "COMPARE"), ("spacetime72.py", "SPACETIME")):
@@ -227,6 +238,32 @@ def main():
     print("STRONG_CHAIN_CORRECTION|review72_page6_coefficient=125_to_150|budget_ceil_1e7=%s|cap=52/10000|H_unchanged=YES|json=0"
           % ",".join(map(str, budgets)))
 
+    # the corrected edition: three computations of the same budget, and a one-coefficient change
+    page6 = receipt("PAGE6").decode()
+    rows6 = [fields(x) for x in tagged(page6, "PAGE6")]
+    need([x["beta"] for x in rows6] == ["13/40", "1/3", "169/500", "17/50"], "page 6 endpoints")
+    need([int(x["ceil_1e7"]) for x in rows6] == budgets, "page 6 checker equals this test")
+    need(all(x["coefficient"] == "150" for x in rows6), "page 6 coefficient")
+    need(page6.endswith("PASS|endpoints=4|inflated_300=REJECT|integer_arithmetic=YES\n"), "page 6 pass line")
+    old_src, new_src = (CHAIN / "ym4_range71.py").read_bytes(), (CHAIN / "ym4_range72_corrected.py").read_bytes()
+    need(old_src.count(b"125*sq(t)*R(1,384)") == 1
+         and old_src.replace(b"125*sq(t)*R(1,384)", b"150*sq(t)*R(1,384)") == new_src, "one coefficient changed")
+    first, second = receipt("R72"), receipt("R72C")
+    olds = [int(fields(x)["delta_var_ceil"]) for x in tagged(first.decode(), "RANGE")]
+    news = [int(fields(x)["delta_var_ceil"]) for x in tagged(second.decode(), "RANGE")]
+    need(news == [-((-b) // 10) for b in budgets], "corrected ceilings equal this test")
+    patched = first
+    for a, b in zip(olds, news):
+        token = b"|delta_var_ceil=%d|" % a
+        need(patched.count(token) == 1, "variance token")
+        patched = patched.replace(token, b"|delta_var_ceil=%d|" % b)
+    need(patched == second, "only the variance ceilings change")
+    changed = sum(x != y for x, y in zip(first.split(b"\n"), second.split(b"\n")))
+    need(changed == 4 and len(first.split(b"\n")) == len(second.split(b"\n")), "four lines changed")
+    print("STRONG_CHAIN_PAGE6|corrected_edition=YES|budget_three_ways=EQUAL|delta_var_ceil_1e6=%s|was=%s"
+          "|checker_diff=one_coefficient|receipt_diff=4_lines|matrices_unchanged=YES|json=0"
+          % (",".join(map(str, news)), ",".join(map(str, olds))))
+
     # 5. tamper controls
     rejected = 0
     bad = bytearray(receipt("R72"))
@@ -242,9 +279,28 @@ def main():
         mutant.write_text(source.replace(anchor, anchor.replace("999", "998")))
         code, _, err = run(mutant)
         rejected += code != 0 and err.strip().endswith(b"ValueError: selected target")
-    need(rejected == 4, "tamper controls")
+        page6_src = (CHAIN / "verify_page6.py").read_text()
+        anchor = "coefficient = 5*5*(1+5)"
+        need(page6_src.count(anchor) == 1, "page 6 anchor")
+        mutant = Path(tmp) / "verify_page6.py"
+        mutant.write_text(page6_src.replace(anchor, "coefficient = 5*5*(1+4)"))
+        code, _, err = run(mutant)
+        rejected += code != 0 and err.strip().endswith(b"ArithmeticError: Taylor bound at B=5")
+        cap_ok = 0
+        for name in ("ym4_range72_corrected.py", "ym4_range71.py"):
+            text = (CHAIN / name).read_text()
+            need(text.count("DG=R(52,10000)") == 1, "cap anchor")
+            mutant = Path(tmp) / name
+            mutant.write_text(text.replace("DG=R(52,10000)", "DG=R(51,10000)"))
+            code, _, err = run(mutant)
+            if name == "ym4_range72_corrected.py":
+                rejected += code != 0 and err.strip().endswith(b"ValueError: variance budget")
+            else:
+                cap_ok += code == 0
+        need(cap_ok == 1, "uncorrected checker passes the lowered cap")
+    need(rejected == 6, "tamper controls")
     print("STRONG_CHAIN_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|budget_300=REJECTED|endpoint_998=REJECTED"
-          "|rejected=4/4|json=0")
+          "|page6_coefficient_B4=REJECTED|corrected_cap_51=REJECTED|uncorrected_cap_51=PASSES|rejected=6/6|json=0")
     print("STRONG_CHAIN_SCOPE|integer_checks=PASS|analysis=WRITTEN_PROOF|human_read=rank2,review72_note"
           "|external_review=NONE|lattice_spacing=FIXED|continuum_mass_gap=OPEN|json=0")
 

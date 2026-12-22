@@ -1,8 +1,9 @@
-STRONG_CHAIN_PINS|source=Metatagging-data-for-a-Quantum-universe@5a23dc59e7cb|checkers=9|receipts=8|byte_identical_to_source=YES|ported=NONE|json=0
-STRONG_CHAIN_REPLAY|checkers=6|modes=normal,optimized|base_modes=2|receipts_byte_identical=YES|json=0
+STRONG_CHAIN_PINS|source=Metatagging-data-for-a-Quantum-universe@aac1b108287c|checkers=11|receipts=10|byte_identical_to_source=YES|ported=NONE|json=0
+STRONG_CHAIN_REPLAY|checkers=8|modes=normal,optimized|base_modes=2|receipts_byte_identical=YES|json=0
 STRONG_CHAIN_CROSSCHECK|matrices=8|entries=253472|weights=1424|physical_time_rows=182272|mismatches=0|json=0
 STRONG_CHAIN_BOARD|classical=1/18|rank0=1/9|rank1=23/125|rank2=13/40|individual_costs=163/500|rank3=1/3|revised=17/50|peaks_below_one=YES|orbit_equals_lattice=8/8|json=0
 STRONG_CHAIN_GAPS|rank2_full_inverse_lt=410400901|revised_full_inverse_lt=32,65,192,1648|survivor_inverse_17_50_matches=YES|transfer_floor_log_z_gt=2/3,14/27,2/7,2/21|json=0
 STRONG_CHAIN_CORRECTION|review72_page6_coefficient=125_to_150|budget_ceil_1e7=46712,49174,50611,51240|cap=52/10000|H_unchanged=YES|json=0
-STRONG_CHAIN_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|budget_300=REJECTED|endpoint_998=REJECTED|rejected=4/4|json=0
+STRONG_CHAIN_PAGE6|corrected_edition=YES|budget_three_ways=EQUAL|delta_var_ceil_1e6=4672,4918,5062,5124|was=4524,4754,4888,4947|checker_diff=one_coefficient|receipt_diff=4_lines|matrices_unchanged=YES|json=0
+STRONG_CHAIN_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|budget_300=REJECTED|endpoint_998=REJECTED|page6_coefficient_B4=REJECTED|corrected_cap_51=REJECTED|uncorrected_cap_51=PASSES|rejected=6/6|json=0
 STRONG_CHAIN_SCOPE|integer_checks=PASS|analysis=WRITTEN_PROOF|human_read=rank2,review72_note|external_review=NONE|lattice_spacing=FIXED|continuum_mass_gap=OPEN|json=0
