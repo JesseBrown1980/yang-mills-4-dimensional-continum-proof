@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (22 December 2026)
 
-**168 nodes · 1371 pinned resources · 281 PR records · 12 camera views.**
+**168 nodes · 1401 pinned resources · 282 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -82,6 +82,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 | 20 December | Two nodes for the block-local Coulomb slice: YM4-HARM-COUL-LOWER (integer witness, C_h ≥ 4.46813) and YM4-HARM-COUL-UPPER (integer Gram certificate, C_h ≤ 5), both on GitRAM 3 (`certificates/review65`); 42 resources pinned (files changed on `main` since 133629e and the GitRAM 3 folder); PR records refreshed from GitHub (#207, #210, #211 closed; #208, #288, #289, #291, #292 merged); test extended to 160 nodes and 43 negative controls. No status promotion. |
 | 21 December | Three nodes: YM4-STRONG-R0 and YM4-STRONG-R1 (strong-end integer certificates imported from the metatagging repository and replayed in CI by `tests/test_ym4_strong_end_import.py`) and YM4-HARM-COUL-AVG (four-corner averaged form, 4.1442992 < C_h ≤ 22/5, GitRAM 3); corner-0 lower bound corrected to 4.5897872 with independent colours; 1289 resources; PR records refreshed from GitHub (#213 and #290 closed unmerged; #293 merged; stale draft states corrected); test extended to 163 nodes and 45 negative controls. No status promotion. |
 | 22 December | Five nodes for the strong-end chain: YM4-STRONG-R2 (β ≤ 13/40), YM4-STRONG-R69 (163/500), YM4-STRONG-R3 (1/3), YM4-STRONG-R72 (17/50) and YM4-TRANSFER-R72 (m_lat ≥ log z at fixed spacing), all DRAFT_CHECKED; nine checkers imported byte-identical from the metatagging repository (PRs #20–#23 at 5a23dc5) and replayed in CI by `tests/test_ym4_strong_end_chain.py`; 82 resources pinned (files changed on `main` since 19f8f71, the import commit and the metatagging sources); PR #294 recorded; new "Strong end · Dec 22" row in all viewer trays; test extended to 168 nodes and 47 negative controls. See [NOTE-YM4-STRONG-END-CHAIN-20261222.md](NOTE-YM4-STRONG-END-CHAIN-20261222.md). |
+| 22 December (later) | Review 72 corrected edition: the outside AI's [corrected PDF](YM4-COMPARISON72-CORRECTED-20261222.pdf) (page 6 coefficient 150), `verify_page6.py` and `ym4_range72_corrected.py` imported byte-identical from metatagging PR #24 with expected outputs frozen first ([targets](TARGETS-YM4-STRONG-R72-PAGE6-20261222.md)) and replayed by `tests/test_ym4_strong_end_chain.py`; YM4-STRONG-R72 text updated; 30 resources pinned; PR #295 recorded. No new node, no status change. |
 | 19 December | Reconciliation: 17 nodes added (13 internal, 4 outside sources), every file added or changed on `main` since 9 December pinned as a resource, PR records #180–#291 added, harmonic and December 14–15 lanes shown in all viewer trays, test extended to 158 nodes and 41 negative controls. This guide reorganized; dated sections moved to [HISTORY.md](HISTORY.md). |
 | 16–18 December | Harmonic momentum-region cells and the joint Gram programme, Reviews 58–99 (see [HISTORY.md](HISTORY.md)). |
 | 14–15 December | Federated research index, frontier audit, Wilson supplement acceptance, CIPC and physical-slab research (see [HISTORY.md](HISTORY.md)). |
