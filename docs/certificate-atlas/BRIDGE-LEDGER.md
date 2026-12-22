@@ -1,4 +1,4 @@
-## December 22 — strong end to β ≤ 17/50 and a lattice transfer bound (168 nodes)
+## December 22 — strong end to β ≤ 17/50, a lattice transfer bound and the Wilson frame (169 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status.
 
@@ -9,6 +9,7 @@
 | YM4-STRONG-R3 | direct third elimination (178 survivors): mixing for β ≤ 1/3; heat-bath gap > 1/47 at 13/40, > 1/522 at 1/3 | `ym4_rank3.py` (PR #22): maxima 0.936668669 → 0.994660854; ablations above 1; unwrapped and physical rechecks, 0 mismatches | DRAFT_CHECKED |
 | YM4-STRONG-R72 | revised comparison: mixing for β ≤ 17/50; heat-bath gap > 1/32 at 13/40, > 1/1648 at 17/50 | `ym4_range71.py`, `ym4_bridge72.py`, `compare72.py` (PR #23): designated-cut maximum 0.998257728 at 17/50 (other four cuts fail); independent orbit construction reproduces 253,472 entries; controls 1.0086 and 1.0362 | DRAFT_CHECKED |
 | YM4-TRANSFER-R72 | m_lat ≥ log z > 2(z−1)/(z+1): 2/3, 14/27, 2/7, 2/21 at β = 13/40, 1/3, 169/500, 17/50; fixed spacing, uniform in spatial volume | `ym4_bridge72.py` (signed legs, z and 1/z), `spacetime72.py` (182,272 physical rows, 0 mismatches); unsigned control 1.0366; spectral step via Lüscher 1977 (YM4-04) | DRAFT_CHECKED |
+| YM4-FRAME-L2 | Wilson frame on the spatial 2³ torus: e^(−48β)κ₁² ≤ λ₁/λ₀ ≤ e^(24β)κ₁²; consistent with 9β and 18β; no preferred time axis | `wilson_frame_exact.py` (metatagging PR #26, prospective predictions), `tests/test_ym4_wilson_frame.py` (independent termwise proof of κ₁ < β/4; 4⁴ symmetry in a second representation) | DRAFT_CHECKED |
 
 **Review.** Analysis AI-audited (project reviews 68–72). The repository owner read the rank-2 analysis and the Review 72 note and agrees. No external review.
 
