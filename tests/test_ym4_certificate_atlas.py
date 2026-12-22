@@ -166,6 +166,11 @@ DECEMBER_20_INTERNAL = ("YM4-HARM-COUL-LOWER", "YM4-HARM-COUL-UPPER")
 # four-corner averaged harmonic form in the Coulomb slice. Strong coupling and
 # single-scale evidence only; none of them closes YM4-27S, Q07, Q08 or Q10.
 DECEMBER_21_INTERNAL = ("YM4-STRONG-R0", "YM4-STRONG-R1", "YM4-HARM-COUL-AVG")
+# December 22: the strong-end chain to beta <= 17/50 and the signed-time lattice
+# transfer bound at fixed spacing. Strong coupling only; none of them closes
+# YM4-27S, YM4-27, Q07, Q08 or Q10.
+DECEMBER_22_INTERNAL = ("YM4-STRONG-R2", "YM4-STRONG-R69", "YM4-STRONG-R3",
+                        "YM4-STRONG-R72", "YM4-TRANSFER-R72")
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
 GATE_STATUS = {
@@ -213,7 +218,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 163, "atlas_expected_nodes")
+    require(len(rows) == 168, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -331,6 +336,14 @@ def hbp_nodes(text):
     require("C_h_avg=4.1442992_to_22/5" in text
             and "independent_colours=YES" in text,
             "coulomb_average_summary_missing")
+    for uid in DECEMBER_22_INTERNAL:
+        require(rows[uid]["status"] == "DRAFT_CHECKED",
+                "december_22_node_premature_promotion_" + uid)
+    require("revised=beta_le_17/50" in text
+            and "transfer=m_lat_ge_log_z_fixed_spacing" in text
+            and "crossover_beta=5/2_OPEN" in text
+            and "continuum_mass_gap=OPEN|json=0" in text,
+            "strong_end_chain_summary_missing")
     return rows
 
 
@@ -434,7 +447,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 163,
+    require(page.count('<article class="entry" id="') == 168,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -474,9 +487,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 163' in manifest
-            and '"resource_files": 1289' in manifest
-            and '"pr_events": 280' in manifest,
+    require('"curated_records": 168' in manifest
+            and '"resource_files": 1371' in manifest
+            and '"pr_events": 281' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -807,6 +820,9 @@ def atlas_provenance():
         hbp.replace("id=YM4-STRONG-R1|status=DRAFT_CHECKED",
                     "id=YM4-STRONG-R1|status=FINITE_PASS"),
         hbp.replace("crossover=OPEN", "crossover=CLOSED"),
+        hbp.replace("id=YM4-TRANSFER-R72|status=DRAFT_CHECKED",
+                    "id=YM4-TRANSFER-R72|status=FINITE_PASS"),
+        hbp.replace("crossover_beta=5/2_OPEN", "crossover_beta=5/2_CLOSED"),
     ):
         try:
             hbp_nodes(bad)
@@ -822,13 +838,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 45, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=163|subgates=11|critical_open=3"
+    require(failures == 47, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=168|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=163|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=45_REJECTED"
+          "|script_free=YES|source_cards=168|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=47_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

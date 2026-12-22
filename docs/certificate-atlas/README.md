@@ -1,15 +1,15 @@
 # Four-dimensional Yang–Mills Certificate Atlas
 
-A source-pinned index of every certificate, receipt and open obligation in the four-dimensional SU(2) programme, with a script-free 3D viewer. The atlas is navigation, not proof: each node links to its immutable source, and no node is ever promoted by the atlas itself. **Reconciled 21 December 2026.** Dated history: [HISTORY.md](HISTORY.md).
+A source-pinned index of every certificate, receipt and open obligation in the four-dimensional SU(2) programme, with a script-free 3D viewer. The atlas is navigation, not proof: each node links to its immutable source, and no node is ever promoted by the atlas itself. **Reconciled 22 December 2026.** Dated history: [HISTORY.md](HISTORY.md).
 
-## Current inventory (21 December 2026)
+## Current inventory (22 December 2026)
 
-**163 nodes · 1289 pinned resources · 280 PR records · 12 camera views.**
+**168 nodes · 1371 pinned resources · 281 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
 | FINITE_PASS | 30 | Exact finite-lattice or Haar result with an accepted checker |
-| DRAFT_CHECKED | 72 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
+| DRAFT_CHECKED | 77 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
 | CONDITIONAL | 8 | An implication whose hypothesis is open |
 | OPEN | 14 | Missing mathematics, including the gates YM4-Q01–Q10 (Q09 external) |
 | HOLD | 2 | A certificate gate failed by the current envelopes |
@@ -27,7 +27,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Foundations and finite lattice | YM4-01 – YM4-24, sample nodes S-* | Gauge invariance, Haar moments, reflection positivity and transfer, exact finite-volume spectra | FINITE_PASS and DRAFT_CHECKED; YM4-08, 14, 15 CONDITIONAL; two sample nodes HOLD |
 | Wilson, spatial L = 2 | YM4-WT01, WC01, WV01, WG01–WG09 | Exact transfer, moments, centre sectors, first-excitation order, neutral 42-band | FINITE_PASS |
 | Strong coupling and volume | YM4-VOL01 – VOL07 | Selection rules, cube Haar 1/16, fourth-order coefficient, volume-uniform gap for β < 1/18 (VOL06), conditional physical-block rate (VOL07) | DRAFT_CHECKED; VOL05–07 CONDITIONAL; VOL04-AUDIT and VOL05-GEOM FINITE_PASS |
-| Strong end (imported, CI replay) | YM4-STRONG-R0, -R1 | Wilson mixing for β < 1/9 (α ≤ 9β) and, after one exact quarter decimation, for β ≤ 23/125; strong coupling only | DRAFT_CHECKED |
+| Strong end (imported, CI replay) | YM4-STRONG-R0, -R1, -R2, -R69, -R3, -R72, YM4-TRANSFER-R72 | Wilson mixing for β < 1/9, then β ≤ 23/125, 13/40, 163/500, 1/3 and **17/50** by exact decimations and sharper comparisons; heat-bath gap > 1/1648 at 17/50; lattice transfer bound m_lat ≥ log z (> 2/21 at 17/50, > 2/3 at 13/40), fixed spacing, uniform in spatial volume; strong coupling only | DRAFT_CHECKED |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
 | Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM, -COUL-LOWER, -COUL-UPPER, -COUL-AVG | **10.310612 ≤ C_h ≤ 11 at every momentum** in the tree slice; **4.5897872 < C_h ≤ 5** (corner 0) and **4.1442992 < C_h ≤ 22/5** (four-corner average) in the block-local Coulomb slice (whether the chain can use that slice is OPEN); format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
@@ -81,6 +81,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 |---|---|
 | 20 December | Two nodes for the block-local Coulomb slice: YM4-HARM-COUL-LOWER (integer witness, C_h ≥ 4.46813) and YM4-HARM-COUL-UPPER (integer Gram certificate, C_h ≤ 5), both on GitRAM 3 (`certificates/review65`); 42 resources pinned (files changed on `main` since 133629e and the GitRAM 3 folder); PR records refreshed from GitHub (#207, #210, #211 closed; #208, #288, #289, #291, #292 merged); test extended to 160 nodes and 43 negative controls. No status promotion. |
 | 21 December | Three nodes: YM4-STRONG-R0 and YM4-STRONG-R1 (strong-end integer certificates imported from the metatagging repository and replayed in CI by `tests/test_ym4_strong_end_import.py`) and YM4-HARM-COUL-AVG (four-corner averaged form, 4.1442992 < C_h ≤ 22/5, GitRAM 3); corner-0 lower bound corrected to 4.5897872 with independent colours; 1289 resources; PR records refreshed from GitHub (#213 and #290 closed unmerged; #293 merged; stale draft states corrected); test extended to 163 nodes and 45 negative controls. No status promotion. |
+| 22 December | Five nodes for the strong-end chain: YM4-STRONG-R2 (β ≤ 13/40), YM4-STRONG-R69 (163/500), YM4-STRONG-R3 (1/3), YM4-STRONG-R72 (17/50) and YM4-TRANSFER-R72 (m_lat ≥ log z at fixed spacing), all DRAFT_CHECKED; nine checkers imported byte-identical from the metatagging repository (PRs #20–#23 at 5a23dc5) and replayed in CI by `tests/test_ym4_strong_end_chain.py`; 82 resources pinned (files changed on `main` since 19f8f71, the import commit and the metatagging sources); PR #294 recorded; new "Strong end · Dec 22" row in all viewer trays; test extended to 168 nodes and 47 negative controls. See [NOTE-YM4-STRONG-END-CHAIN-20261222.md](NOTE-YM4-STRONG-END-CHAIN-20261222.md). |
 | 19 December | Reconciliation: 17 nodes added (13 internal, 4 outside sources), every file added or changed on `main` since 9 December pinned as a resource, PR records #180–#291 added, harmonic and December 14–15 lanes shown in all viewer trays, test extended to 158 nodes and 41 negative controls. This guide reorganized; dated sections moved to [HISTORY.md](HISTORY.md). |
 | 16–18 December | Harmonic momentum-region cells and the joint Gram programme, Reviews 58–99 (see [HISTORY.md](HISTORY.md)). |
 | 14–15 December | Federated research index, frontier audit, Wilson supplement acceptance, CIPC and physical-slab research (see [HISTORY.md](HISTORY.md)). |
