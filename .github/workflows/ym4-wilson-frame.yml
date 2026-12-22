@@ -1,0 +1,71 @@
+name: YM4 Wilson frame on the spatial 2^3 torus (imported, CI replay)
+
+on:
+  push:
+    paths:
+      - 'tests/wilson_frame/**'
+      - 'tests/test_ym4_wilson_frame.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-*-20261222.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-WILSON-FRAME-L2-20261222.md'
+      - 'docs/certificate-atlas/NOTE-YM4-WILSON-FRAME-L2-20261222.md'
+      - '.github/workflows/ym4-wilson-frame.yml'
+  pull_request:
+    paths:
+      - 'tests/wilson_frame/**'
+      - 'tests/test_ym4_wilson_frame.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-*-20261222.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-WILSON-FRAME-L2-20261222.md'
+      - 'docs/certificate-atlas/NOTE-YM4-WILSON-FRAME-L2-20261222.md'
+      - '.github/workflows/ym4-wilson-frame.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wilson-frame:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs frozen before the import
+        run: |
+          set -euo pipefail
+          PIN=58d0f0cdd491c78dd2ab694a31d767ff56e75558
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-WILSON-FRAME-L2-20261222.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-WILSON-FRAME-L2-20261222.hbp"
+          for f in tests/wilson_frame/wilson_frame_exact.py tests/test_ym4_wilson_frame.py \
+                   "$A/EXPECTED-YM4-WILSON-FRAME-TEST-20261222.hbp"; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+          done
+          git show "$PIN:$T" | grep -Fq "$(sha256sum tests/wilson_frame/wilson_frame_exact.py | cut -d' ' -f1)"
+          git show "$PIN:$T" | grep -Fq "$(sha256sum "$A/EXPECTED-YM4-WILSON-FRAME-TEST-20261222.hbp" | cut -d' ' -f1)"
+      - name: No-floating-point source gate
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py --selftest
+          python3 -I -X utf8 scripts/no_float_gate.py .
+      - name: Replay, independent checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/wilson-frame
+          python3 -I -B tests/test_ym4_wilson_frame.py > build/wilson-frame/FIRST.hbp
+          python3 -I -B -O tests/test_ym4_wilson_frame.py > build/wilson-frame/OPTIMIZED.hbp
+          cmp build/wilson-frame/FIRST.hbp build/wilson-frame/OPTIMIZED.hbp
+          cmp build/wilson-frame/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-TEST-20261222.hbp
+          cat build/wilson-frame/FIRST.hbp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ym4-wilson-frame
+          path: build/wilson-frame/
+          retention-days: 90
+          if-no-files-found: warn

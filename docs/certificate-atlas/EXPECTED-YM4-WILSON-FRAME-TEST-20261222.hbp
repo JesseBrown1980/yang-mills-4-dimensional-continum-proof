@@ -1,0 +1,7 @@
+WILSON_FRAME_PINS|source=Metatagging-data-for-a-Quantum-universe@fba92512ed9c|module=1|receipt=1|byte_identical_to_source=YES|json=0
+WILSON_FRAME_REPLAY|modes=normal,optimized|receipt_byte_identical=YES|json=0
+WILSON_FRAME_INDEPENDENT|kappa1_lt_beta_over_4=PROVED_TERMWISE|lower_edge_lt_beta^2/16_lt_9beta=YES|rank0_consistency_independent=YES|json=0
+WILSON_FRAME_LOOSENESS|beta=1/10|exp_24beta_lt=1103/100|kappa1_sq_lt=1/1600|upper_edge_lt=1103/160000|proved_bound=9/10|factor_at_least=130|json=0
+WILSON_FRAME_AXES|torus=4^4|signed_permutations=384|unit_squares=1536|invariant=YES|second_representation=sites|preferred_time_axis=NONE|json=0
+WILSON_FRAME_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|orientation_rule=REJECTED|rejected=3/3|json=0
+WILSON_FRAME_SCOPE|torus=spatial_2^3|window=WG03_sandwich_and_Jensen|R72_on_2^3=NOT_CLAIMED|lattice_spacing=FIXED|continuum_mass_gap=OPEN|json=0
