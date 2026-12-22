@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "bfded556babd3376b8c22184a383e6594cb977eb",
+    "latest_reconciled_main_commit": "148de257c01367fb1d13eebaffc665f629ca832f",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -85,18 +85,19 @@
     "strong_end_line": "7 nodes YM4-STRONG-R0/R1/R2/R69/R3/R72 and YM4-TRANSFER-R72: Wilson Dobrushin mixing for beta < 1/9, 23/125, 13/40, 163/500, 1/3 and 17/50; full heat-bath gap > 1/1648 at 17/50 and > 1/32 at 13/40; lattice transfer bound m_lat >= log z (> 2/21 at 17/50, > 2/3 at 13/40) at fixed spacing, uniform in spatial volume; integer checkers replayed in repository CI (tests/test_ym4_strong_end_import.py, tests/test_ym4_strong_end_chain.py); analysis written proof, AI-audited, rank 2 and the Review 72 note read by the repository owner; no external review. Classical threshold 1/18. Strong coupling only; the crossover to beta = 5/2 and the continuum mass gap remain OPEN.",
     "reconciliation_2026_12_21": "Adds 3 nodes (YM4-STRONG-R0, YM4-STRONG-R1, YM4-HARM-COUL-AVG, DRAFT_CHECKED), 41 pinned resources (files changed on main since d7aa374, the strong-end import files and the GitRAM 3 review65 avg and colour folders) and 1 PR events; refreshes 77 PR states from live GitHub (#213 and #290 closed unmerged as superseded). No status promotion; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_22": "Adds 5 nodes (YM4-STRONG-R2, YM4-STRONG-R69, YM4-STRONG-R3, YM4-STRONG-R72, YM4-TRANSFER-R72, DRAFT_CHECKED), 82 pinned resources (files changed on main since 19f8f71, the strong-end chain import and the metatagging source files of PRs #19-#23 at 5a23dc5) and 1 PR events; refreshes 0 PR states from live GitHub. No status promotion; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_22_corrected_edition": "Review 72 corrected edition: 30 pinned resources added (the PR #295 atlas commit at its merge, the corrected-edition import, and metatagging PR #24 at aac1b10) and 1 PR events; YM4-STRONG-R72 notes the corrected page 6. No new node, no status change; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_22_corrected_edition": "Review 72 corrected edition: 30 pinned resources added (the PR #295 atlas commit at its merge, the corrected-edition import, and metatagging PR #24 at aac1b10) and 1 PR events; YM4-STRONG-R72 notes the corrected page 6. No new node, no status change; the continuum mass gap remains OPEN.",
+    "reconciliation_2026_12_22_wilson_frame": "Adds YM4-FRAME-L2 (DRAFT_CHECKED): the Wilson frame operator on the spatial 2^3 torus, an exact window for lambda_1/lambda_0 consistent with the strong-end bounds, and no preferred time axis; 14 pinned resources (the import and metatagging PRs #25-#26 at fba9251) and 1 PR events. No status promotion; continuum OPEN."
   },
   "summary": {
-    "curated_records": 168,
+    "curated_records": 169,
     "physical_gap_claims": 0,
-    "resource_files": 1401,
-    "pr_events": 282,
+    "resource_files": 1415,
+    "pr_events": 283,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 8,
-      "DRAFT_CHECKED": 77,
+      "DRAFT_CHECKED": 78,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -104,7 +105,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 1401,
+    "linked_resources": 1415,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -135,7 +136,7 @@
     "december_20_nodes": 2,
     "december_21_nodes": 3,
     "strong_end_nodes": 7,
-    "december_22_nodes": 5
+    "december_22_nodes": 6
   },
   "records": [
     {
@@ -4288,6 +4289,32 @@
       ],
       "point": [
         10,
+        8,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-FRAME-L2",
+      "title": "Wilson frame operator on the spatial 2^3 torus: exact window for lambda_1/lambda_0, consistent with the strong-end bounds; no preferred time axis",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "Spatial periodic 2^3 torus with 24 links, all 24 spatial plaquettes and the full Gauss projection; one-link Wilson frame on class functions; signed axis permutations of the 2^4 and 4^4 tori; fixed lattice spacing; strong coupling; a consistency test, not a continuum statement",
+      "result": "Integer module wilson_frame_exact.py (metatagging PR #26; prospective predictions W1-W7 frozen before it existed), byte-identical here and replayed by tests/test_ym4_wilson_frame.py. The frame operator the Wilson action defines is positive: one-link eigenvalues kappa_r = I_(r+1)/I_1 with 1 > kappa_1 > ... > kappa_4 > 0 at nine couplings, and kappa_1 < beta/4 for every beta (proved termwise). On the 2^3 torus, WG03's sandwich, min-max and a Jensen vacuum floor give exp(-48 beta) kappa_1^2 <= lambda_1/lambda_0 <= exp(24 beta) kappa_1^2 (24/24 links with distinct endpoints; 12 winding loops reach kappa_1^2). This never contradicts the proved bounds 9 beta (rank 0) and 18 beta (VOL06); at beta = 1/10 the true ratio is at least 130 times below 9 beta. The window is uninformative from between 1/5 and 13/40; the R72 bound (sides divisible by 8) is not claimed on 2^3. All 384 signed axis permutations preserve the plaquette set (2^4, 4^4), so every strong-end bound, including m_lat >= log z, holds with any axis as time: no preferred frame direction. AI-authored written steps; no human or external review. Continuum OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/docs/certificate-atlas/NOTE-YM4-WILSON-FRAME-L2-20261222.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "dependencies": [
+        "YM4-WG03",
+        "YM4-STRONG-R0",
+        "YM4-04"
+      ],
+      "point": [
+        11,
         8,
         7
       ],
@@ -15506,6 +15533,118 @@
       "ref": "aac1b108287cf576aaf63f667dbcbccda35df2d1",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/aac1b108287cf576aaf63f667dbcbccda35df2d1/ym4_range72_corrected.py"
+    },
+    {
+      "path": ".github/workflows/ym4-wilson-frame.yml",
+      "blob": "3384277d95978f3dfaf4b02c0a850aaf45611c24",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/.github/workflows/ym4-wilson-frame.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-L2-20261222.hbp",
+      "blob": "c5e4bba6140f9f961354c8a1f7318adb9c143283",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-L2-20261222.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-TEST-20261222.hbp",
+      "blob": "829879f119dbafd7d3a8ab9c12728653b75af85e",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-TEST-20261222.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-WILSON-FRAME-L2-20261222.md",
+      "blob": "cf92b092b77061647a2cc91e458a11134a8f9213",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/docs/certificate-atlas/NOTE-YM4-WILSON-FRAME-L2-20261222.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-WILSON-FRAME-L2-20261222.md",
+      "blob": "1d63ce24dd3910544b5ce6b88eb72b36ca007d4f",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/docs/certificate-atlas/TARGETS-YM4-WILSON-FRAME-L2-20261222.md"
+    },
+    {
+      "path": "tests/test_ym4_wilson_frame.py",
+      "blob": "f7ee03882341e6d953bed10b8e3449dc8621fec7",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/tests/test_ym4_wilson_frame.py"
+    },
+    {
+      "path": "tests/wilson_frame/wilson_frame_exact.py",
+      "blob": "6cbe776f58052ef27d75525c184353fb03b5cfbf",
+      "origin": "wilson_frame_l2_2026_12_22",
+      "ref": "3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3e4c6753570b2ae27ac2b34c9170b2dffc1a54c2/tests/wilson_frame/wilson_frame_exact.py"
+    },
+    {
+      "path": "Metatagging:.github/workflows/wilson-frame-v1.yml",
+      "blob": "f7319f14e6c5c5a8c195c9e5fa56d068bdfa543c",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/.github/workflows/wilson-frame-v1.yml"
+    },
+    {
+      "path": "Metatagging:README.md",
+      "blob": "5f00a071ab7ed72e960e0cd440cea4495ae06b4d",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/README.md"
+    },
+    {
+      "path": "Metatagging:docs/WILSON-FRAME-V1-PREDICTION.hbp",
+      "blob": "2b83fda582604ac07d63e715e9e9b9f5f7856544",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/docs/WILSON-FRAME-V1-PREDICTION.hbp"
+    },
+    {
+      "path": "Metatagging:docs/WILSON-FRAME-V1-RECEIPT.hbp",
+      "blob": "c5e4bba6140f9f961354c8a1f7318adb9c143283",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/docs/WILSON-FRAME-V1-RECEIPT.hbp"
+    },
+    {
+      "path": "Metatagging:docs/WILSON-FRAME-V1.md",
+      "blob": "2ce62b83db3d031a847f632a6adbc7618c02c925",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/docs/WILSON-FRAME-V1.md"
+    },
+    {
+      "path": "Metatagging:tests/test_wilson_frame_exact.py",
+      "blob": "96e09da9e69c2daff1d65e966cabbe58ce9007d1",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/tests/test_wilson_frame_exact.py"
+    },
+    {
+      "path": "Metatagging:wilson_frame_exact.py",
+      "blob": "6cbe776f58052ef27d75525c184353fb03b5cfbf",
+      "origin": "metatagging_wilson_frame_sources",
+      "ref": "fba92512ed9cd897823db50e1878285e4f38ff39",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/fba92512ed9cd897823db50e1878285e4f38ff39/wilson_frame_exact.py"
     }
   ],
   "pr_events": [
@@ -18429,6 +18568,17 @@
       "merged_at": "2026-12-22T18:57:40Z",
       "origin": "live_GitHub_2026_12_22",
       "merge_sha": "bfded556babd3376b8c22184a383e6594cb977eb"
+    },
+    {
+      "number": 296,
+      "title": "Strong end: Review 72 corrected edition (page 6 coefficient 150), checkers imported with expected outputs frozen first",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/296",
+      "base": "main",
+      "head_sha": "e10601be6fcdd68dad25ab7a547fe04f5cd3e212",
+      "merged_at": "2026-12-22T20:02:11Z",
+      "origin": "live_GitHub_2026_12_22",
+      "merge_sha": "148de257c01367fb1d13eebaffc665f629ca832f"
     }
   ],
   "cross_repository": [
