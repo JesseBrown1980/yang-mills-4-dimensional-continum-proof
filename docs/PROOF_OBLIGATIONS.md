@@ -1,5 +1,14 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — Review 76
+
+One DRAFT_CHECKED node, imported byte-identical from metatagging PR #28 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review76.py`.
+
+- **Special periodic models A and B, not homogeneous Yang–Mills** ([note](certificate-atlas/NOTE-YM4-PERIODIC-R76-20261223.md)): YM4-PERIODIC-R76 discharges no obligation in this ledger.
+- **Local diagnostic** ([note](certificate-atlas/NOTE-YM4-R76-WALL-DIAGNOSTIC-20261223.md)): one shared wall at β = 5/2 with a prescribed exterior. A bound that holds for every exterior has to pay at least 0.518768 at the junction. It discharges no obligation either.
+
+The homogeneous record stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 23 — Review 75
 
 Three DRAFT_CHECKED nodes, imported byte-identical from metatagging PR #27 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review75.py`.

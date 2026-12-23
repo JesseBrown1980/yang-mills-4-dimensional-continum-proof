@@ -1,0 +1,8 @@
+R76_PINS|source=Metatagging-data-for-a-Quantum-universe@9c661ac85f13|programs=3|receipts=3|weights=BY_HASH|byte_identical_to_source=YES|json=0
+R76_REPLAY|outputs=4|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R76_PERIODIC_MODEL|class=SPECIAL_PERIODIC_MODEL|homogeneous_yang_mills=NO|model=A|large=5/2|small=1/1600|peak_ceil_1e12=955522993894|time_weight=3/2|physical_rows=433440|json=0
+R76_PERIODIC_MODEL|class=SPECIAL_PERIODIC_MODEL|homogeneous_yang_mills=NO|model=B|large=5/2|small=1/3500|peak_ceil_1e12=970504688817|time_weight=3/2|physical_rows=401472|json=0
+R76_PERIODIC_CELLS|per_period=6^4|plaquettes=7776|strong_R75,A,B=3936,4096,4256|unit_cubes=0,192,384|unit_4cubes=0,32,64|side3_cubes=64,64,64|keeps_R75=YES|reflections=4_axes|json=0
+R76_WALL_DIAGNOSTIC|class=LOCAL_DIAGNOSTIC|beta=5/2|exterior=ALIGNED_PRESCRIBED|middle_contrast_floor_1e12=102737813148|junction_contrast_floor_1e12=518768957628|middle_tv_floor_1e12=43642928669|junction_tv_floor_1e12=232313742018|bound_over_exteriors=NO|json=0
+R76_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|wall_endpoint=REJECTED|panel_budget=REJECTED|no_averaging=REJECTED|physical_price=REJECTED|rejected=6/6|json=0
+R76_SCOPE|homogeneous_record=17/50_UNCHANGED|periodic_models=SEPARATE_CLASS|wall=LOCAL_DIAGNOSTIC|analysis=WRITTEN_PROOF_AI_AUDITED|owner_read=NOT_RECORDED|external_review=NONE|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0
