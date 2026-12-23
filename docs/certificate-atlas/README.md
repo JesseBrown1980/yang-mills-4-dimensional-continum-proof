@@ -4,12 +4,12 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (23 December 2026)
 
-**174 nodes · 1515 pinned resources · 287 PR records · 12 camera views.**
+**175 nodes · 1550 pinned resources · 288 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
 | FINITE_PASS | 30 | Exact finite-lattice or Haar result with an accepted checker |
-| DRAFT_CHECKED | 83 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
+| DRAFT_CHECKED | 84 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
 | CONDITIONAL | 8 | An implication whose hypothesis is open |
 | OPEN | 14 | Missing mathematics, including the gates YM4-Q01–Q10 (Q09 external) |
 | HOLD | 2 | A certificate gate failed by the current envelopes |
@@ -29,7 +29,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Strong coupling and volume | YM4-VOL01 – VOL07 | Selection rules, cube Haar 1/16, fourth-order coefficient, volume-uniform gap for β < 1/18 (VOL06), conditional physical-block rate (VOL07) | DRAFT_CHECKED; VOL05–07 CONDITIONAL; VOL04-AUDIT and VOL05-GEOM FINITE_PASS |
 | Strong end (imported, CI replay) | YM4-STRONG-R0, -R1, -R2, -R69, -R3, -R72, YM4-TRANSFER-R72, YM4-FRAME-L2 | Wilson mixing for β < 1/9, then β ≤ 23/125, 13/40, 163/500, 1/3 and **17/50** by exact decimations and sharper comparisons; heat-bath gap > 1/1648 at 17/50; lattice transfer bound m_lat ≥ log z (> 2/21 at 17/50, > 2/3 at 13/40), fixed spacing, uniform in spatial volume; strong coupling only | DRAFT_CHECKED |
 | Homogeneous action, Review 75 | YM4-FRAME-L2-R75, YM4-CURVATURE-R75 | Sharper window on one spatial 2³ torus (0.005369 to 0.037444 at β = 17/50); everywhere-positive curvature fails for β > 1/8 | DRAFT_CHECKED |
-| **Proof candidate, homogeneous action** | YM4-BOX-R82 | λ₁ ≤ 0.835·λ₀ for 0 < β ≤ 1/2 on every even cubic slice, from one box number bounded on a 2⁴ torus. AI-reviewed only: no other node may depend on it, and the checked endpoint stays at 17/50; the atlas test enforces both | DRAFT_CHECKED |
+| **Proof candidates, homogeneous action** | YM4-BOX-R82, YM4-BOX-R85 | On every even cubic slice, from one box number: λ₁ ≤ 0.835·λ₀ for 0 < β ≤ 1/2 (R82) and up to 14/25 (R85), λ₁ ≤ 0.91·λ₀ up to **57/100** (R85). Re-derived by a second AI reviewer; R85 also read by the repository owner; no external review. R85 builds on R82; no other node may depend on either, and the checked endpoint stays at 17/50; the atlas test enforces both | DRAFT_CHECKED |
 | **Special periodic models (separate class, not homogeneous Yang–Mills)** | YM4-PERIODIC-R75, YM4-PERIODIC-R76 | R75: β = 5/2 on 246 of 486 plaquettes per cell and 1/5000 on 240. R76: β = 5/2 on 4,096 (A) or 4,256 (B) of 7,776 per period and 1/1600 or 1/3500 on the rest. m ≥ log(3/2)/3 for those measures only. No node outside the class may depend on it; the atlas test enforces this | DRAFT_CHECKED |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
@@ -90,6 +90,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 | 23 December | Three nodes from Review 75: YM4-PERIODIC-R75 in the new class of special periodic models (own tray row), and YM4-FRAME-L2-R75 and YM4-CURVATURE-R75 for the homogeneous action. Imported byte-identical from metatagging PR #27 with expected outputs frozen first ([targets](TARGETS-YM4-R75-20261223.md)), replayed by `tests/test_ym4_review75.py`; 40 resources pinned; PR #297 recorded; atlas test at 172 nodes and 51 negative controls, four of them for the class separation. No status promotion. |
 | 23 December (Review 76) | One node: YM4-PERIODIC-R76 (models A and B) in the class of special periodic models. The shared-wall calculation of the same source is a [local diagnostic](NOTE-YM4-R76-WALL-DIAGNOSTIC-20261223.md) without a node. Imported byte-identical from metatagging PR #28 with expected outputs frozen first ([targets](TARGETS-YM4-R76-20261223.md)), replayed by `tests/test_ym4_review76.py`; 33 resources pinned; PR #298 recorded; atlas test at 173 nodes and 54 negative controls. No status promotion. |
 | 23 December (Review 82) | One node: YM4-BOX-R82, a proof candidate for the homogeneous action (0 < β ≤ 1/2, even cubic slices). Imported from metatagging PR #30 with expected outputs frozen first ([targets](TARGETS-YM4-R82-20261223.md)), replayed by `tests/test_ym4_review82.py`; powers written with a guarded integer helper, outputs byte-identical; 27 resources pinned; PRs #299 and #300 recorded; atlas test at 174 nodes and 58 negative controls. No status promotion. |
+| 23 December (Review 85) | One node: YM4-BOX-R85, a second proof candidate for the homogeneous action (1/2 ≤ β ≤ 57/100, even cubic slices), built on YM4-BOX-R82. Imported from metatagging PR #31 with expected outputs frozen first ([targets](TARGETS-YM4-R85-20261223.md)), replayed by `tests/test_ym4_review85.py`; three changes of form for the no-floating-point gate, outputs byte-identical; 35 resources pinned; PR #301 recorded; owner read recorded. The rule for candidates is made precise: only another proof candidate may depend on one. Atlas test at 175 nodes and 62 negative controls. No status promotion. |
 | 19 December | Reconciliation: 17 nodes added (13 internal, 4 outside sources), every file added or changed on `main` since 9 December pinned as a resource, PR records #180–#291 added, harmonic and December 14–15 lanes shown in all viewer trays, test extended to 158 nodes and 41 negative controls. This guide reorganized; dated sections moved to [HISTORY.md](HISTORY.md). |
 | 16–18 December | Harmonic momentum-region cells and the joint Gram programme, Reviews 58–99 (see [HISTORY.md](HISTORY.md)). |
 | 14–15 December | Federated research index, frontier audit, Wilson supplement acceptance, CIPC and physical-slab research (see [HISTORY.md](HISTORY.md)). |

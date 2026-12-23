@@ -1,3 +1,15 @@
+## December 23 — Review 85: a second proof candidate, up to β = 57/100 (175 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R85 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 1/2 ≤ β ≤ 14/25 and λ₁ ≤ (91/100)·λ₀ for 14/25 ≤ β ≤ 57/100 | `reach85.py`: the box number on 18 cells and the rounds to all even sides; `recon85.py`: the same numbers from separate code on 20 cells, with the state sums derived; the three new steps exact in 3D Z₂ gauge theory; written proof in the [note](NOTE-YM4-BOX-R85-20261223.md) | DRAFT_CHECKED, **proof candidate** |
+
+**What it does not do.** Periodic cubic slices only, strong coupling at fixed spacing. The margin at 57/100 is thin and this version of the estimates stops there. It builds on YM4-BOX-R82; no other node depends on either.
+
+**Review.** Written by an AI. A second AI reviewer that started without knowledge of the work re-derived every inequality and found three small gaps, all closed; no number changed (project review 86). The repository owner reviewed project reviews 85 and 86 on 23 December 2026 and agrees. No external review.
+
 ## December 23 — Review 82: a proof candidate for the homogeneous action (174 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
