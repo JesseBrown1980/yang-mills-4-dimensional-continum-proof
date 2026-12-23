@@ -1,0 +1,73 @@
+name: YM4 Review 82 (gap for beta up to 1/2 from one small torus; proof candidate)
+
+on:
+  push:
+    paths:
+      - 'tests/review82/**'
+      - 'tests/test_ym4_review82.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R82-*-20261223.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-R82-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-BOX-R82-20261223.md'
+      - '.github/workflows/ym4-review82.yml'
+  pull_request:
+    paths:
+      - 'tests/review82/**'
+      - 'tests/test_ym4_review82.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R82-*-20261223.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-R82-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-BOX-R82-20261223.md'
+      - '.github/workflows/ym4-review82.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review82:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=76ac046199c4232c3290f48431a457fb381a7401
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R82-20261223.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R82-HALF-20261223.hbp" \
+            "$A/EXPECTED-YM4-R82-RECON-20261223.hbp"
+          for f in tests/review82/half82.py tests/review82/recon82.py \
+                   "$A/EXPECTED-YM4-R82-TEST-20261223.hbp"; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          if git cat-file -e "$PIN:tests/test_ym4_review82.py" 2>/dev/null; then exit 1; fi
+      - name: No-floating-point source gate
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py --selftest
+          python3 -I -X utf8 scripts/no_float_gate.py .
+      - name: Replay, independent checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/review82
+          python3 -I -B tests/test_ym4_review82.py > build/review82/FIRST.hbp
+          python3 -I -B -O tests/test_ym4_review82.py > build/review82/OPTIMIZED.hbp
+          cmp build/review82/FIRST.hbp build/review82/OPTIMIZED.hbp
+          cmp build/review82/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-R82-TEST-20261223.hbp
+          cat build/review82/FIRST.hbp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ym4-review82
+          path: build/review82/
+          retention-days: 90
+          if-no-files-found: warn
