@@ -1,5 +1,14 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — Review 82, a proof candidate
+
+One DRAFT_CHECKED node, YM4-BOX-R82 ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R82-20261223.md)), imported from metatagging PR #30 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review82.py`: a transfer gap for 0 < β ≤ 1/2 on every even cubic slice, homogeneous action, fixed spacing.
+
+- **Obligations of the candidate itself:** a human reading of sections 2 to 7 of the note, above all the kernel bound (Hölder and convexity), the insertion bounds and the flux argument for weights of unknown sign.
+- **Next step beyond it:** a lower bound of Z(4;4,4,4) from small open boxes; with the trivial bound 1 the method stops near β = 0.54.
+
+It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 23 — outside results and direction
 
 [Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46 and 0.56, beyond the 17/50 here. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.

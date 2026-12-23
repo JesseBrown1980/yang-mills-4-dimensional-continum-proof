@@ -1,0 +1,7 @@
+R82_PINS|source=Metatagging-data-for-a-Quantum-universe@5177f0750e19|programs=2|receipts=2|receipts_byte_identical_to_source=YES|program_change=GUARDED_POWERS_ONLY|json=0
+R82_REPLAY|outputs=4|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R82_BOX|class=PROOF_CANDIDATE|action=HOMOGENEOUS_WILSON|beta=0<beta<=1/2|e(2)<=359/10000|cells=23,30|largest_exp_minus_1_1e9=36500761,36370006|json=0
+R82_DOUBLING|model=Z2_GAUGE_3D_EXACT|cases=96|violations=0|violations_without_flux_term=18|json=0
+R82_GAP|lambda1/lambda0<=835/1000|slices=CUBIC_EVEN_SIDE_GE_4|single_rounds_to=63|then=DOUBLINGS|spacing=FIXED|json=0
+R82_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|smaller_box_number=REJECTED|beta_53/100=REJECTED|rate_800/1000=REJECTED|hole_in_cover=REJECTED|missing_state=REJECTED|rejected=7/7|json=0
+R82_SCOPE|checked_endpoint=17/50_UNCHANGED|class=PROOF_CANDIDATE|analysis=WRITTEN_PROOF_AI_REVIEWED|owner_read=NOT_RECORDED|external_review=NONE|other_boundary_conditions=NOT_CLAIMED|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0

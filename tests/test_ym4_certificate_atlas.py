@@ -179,7 +179,12 @@ DECEMBER_22_INTERNAL = ("YM4-STRONG-R2", "YM4-STRONG-R69", "YM4-STRONG-R3",
 SPECIAL_PERIODIC_PREFIX = "YM4-PERIODIC-"
 SPECIAL_PERIODIC_SCOPE = "SPECIAL PERIODIC MODEL, not homogeneous Yang-Mills"
 DECEMBER_23_INTERNAL = ("YM4-PERIODIC-R75", "YM4-FRAME-L2-R75", "YM4-CURVATURE-R75",
-                        "YM4-PERIODIC-R76")
+                        "YM4-PERIODIC-R76", "YM4-BOX-R82")
+# Review 82: a proof candidate has exact numbers and a written proof that only AI has
+# reviewed. Its scope says PROOF CANDIDATE first, no other node may depend on it, and the
+# checked homogeneous endpoint stays 17/50 until an owner read or an external review.
+PROOF_CANDIDATES = ("YM4-BOX-R82",)
+PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
 GATE_STATUS = {
@@ -227,7 +232,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 173, "atlas_expected_nodes")
+    require(len(rows) == 174, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -376,6 +381,19 @@ def hbp_nodes(text):
             and "REVIEW76_WALL|date=2026-12-23|class=LOCAL_DIAGNOSTIC|node=NONE" in text
             and "bound_over_exteriors=NO" in text,
             "review_76_summary_missing")
+    for uid, row in rows.items():
+        inside = uid in PROOF_CANDIDATES
+        require(row.get("scope", "").startswith("PROOF CANDIDATE") == inside,
+                "proof_candidate_scope_" + uid)
+        require(not inside or row["scope"].startswith(PROOF_CANDIDATE_SCOPE),
+                "proof_candidate_class_" + uid)
+        require(not any(d in PROOF_CANDIDATES
+                        for d in row.get("dependencies", "NONE").split(",")),
+                "node_depends_on_proof_candidate_" + uid)
+    require("REVIEW82_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
+            and "review=AI_ONLY|owner_read=NOT_RECORDED|external_review=NONE" in text
+            and "checked_endpoint=17/50_UNCHANGED" in text,
+            "review_82_summary_missing")
     return rows
 
 
@@ -479,7 +497,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 173,
+    require(page.count('<article class="entry" id="') == 174,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -519,9 +537,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 173' in manifest
-            and '"resource_files": 1488' in manifest
-            and '"pr_events": 285' in manifest,
+    require('"curated_records": 174' in manifest
+            and '"resource_files": 1515' in manifest
+            and '"pr_events": 287' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -868,6 +886,13 @@ def atlas_provenance():
         hbp.replace("class=LOCAL_DIAGNOSTIC|node=NONE",
                     "class=PROOF|node=YM4-WALL-R76"),
         hbp.replace("bound_over_exteriors=NO", "bound_over_exteriors=YES"),
+        hbp.replace("id=YM4-BOX-R82|status=DRAFT_CHECKED",
+                    "id=YM4-BOX-R82|status=FINITE_PASS"),
+        hbp.replace("scope=PROOF CANDIDATE: homogeneous", "scope=Homogeneous"),
+        hbp.replace("dependencies=YM4-FRAME-L2|",
+                    "dependencies=YM4-FRAME-L2,YM4-BOX-R82|"),
+        hbp.replace("checked_endpoint=17/50_UNCHANGED",
+                    "checked_endpoint=1/2"),
     ):
         try:
             hbp_nodes(bad)
@@ -883,13 +908,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 54, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=173|subgates=11|critical_open=3"
+    require(failures == 58, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=174|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=173|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=54_REJECTED"
+          "|script_free=YES|source_cards=174|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=58_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
