@@ -1,0 +1,9 @@
+R75_PINS|source=Metatagging-data-for-a-Quantum-universe@32a3e61d0fc9|programs=4|receipts=5|byte_identical_to_source=YES|json=0
+R75_REPLAY|outputs=5|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R75_PERIODIC_MODEL|class=SPECIAL_PERIODIC_MODEL|homogeneous_yang_mills=NO|large=5/2_on_246|small=1/5000_on_240|peak_ceil_1e12=984100014705|time_weight=3/2|physical_rows=147258|fails_at=gamma_1/4000,z_2|json=0
+R75_PERIODIC_CUBES|unit_closed=0/26244|side3_closed=324/324|gamma_zero=INTERACTING_COARSE_4D_THEORY|coarse_first_character_lt=23/10000|below_character_at_beta=1/100|json=0
+R75_HOMOGENEOUS_CURVATURE|quotient=2-16beta|zero_at=1/8|tori=2^4,4^4|directions=4|second_representation=corners|excludes=everywhere_positive_only|json=0
+R75_HOMOGENEOUS_WINDOW|torus=spatial_2^3|beta=17/50|floor_1e12=5369071267|ceil_1e12=37443282659|informative_through=11/20|inside_frame_V1_window_at=1/10|volume_uniform=NO|json=0
+R75_HOMOGENEOUS_TWO_CUBES|beta=5/2|side=3|cov_floor_1e18=2626218513|cov_ceil_1e18=2626218514|isolated_geometry_only=YES|json=0
+R75_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|fresh_link=REJECTED|horizontal=REJECTED|disk_upper=REJECTED|physical_row=REJECTED|rejected=6/6|json=0
+R75_SCOPE|homogeneous_record=17/50_UNCHANGED|periodic_model=SEPARATE_CLASS|analysis=WRITTEN_PROOF_AI_AUDITED|owner_read=NOT_RECORDED|external_review=NONE|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0
