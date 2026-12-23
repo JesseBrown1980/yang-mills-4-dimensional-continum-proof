@@ -1,5 +1,9 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — outside results and direction
+
+[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46 and 0.56, beyond the 17/50 here. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
+
 ## December 23 — Review 76
 
 One DRAFT_CHECKED node, imported byte-identical from metatagging PR #28 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review76.py`.
