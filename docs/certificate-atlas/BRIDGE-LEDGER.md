@@ -1,3 +1,15 @@
+## December 23 — Review 82: a proof candidate for the homogeneous action (174 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R82 | λ₁ ≤ (835/1000)·λ₀ for 0 < β ≤ 1/2 on every periodic slice (2n)³, n ≥ 2, at fixed spacing | `half82.py`: e(2) ≤ 359/10000 on 23 cells and the rounds to all even sides; `recon82.py`: the same number from separate code on 30 cells; doubling step exact in 3D Z₂ gauge theory; written proof in the [note](NOTE-YM4-BOX-R82-20261223.md) | DRAFT_CHECKED, **proof candidate** |
+
+**What it does not do.** It covers periodic cubic slices only, it is strong coupling at fixed spacing, and it stops near β = 0.54 unless Z(4;4,4,4) gets a better lower bound than 1. No other node depends on it.
+
+**Review.** Written by an AI; re-derived by a second AI reviewer that started without knowledge of the work (project reviews 82 to 84). No owner read of Review 82 is recorded. No external review.
+
 ## December 23 — Review 76: two more special periodic models and a wall diagnostic (173 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The homogeneous volume-uniform record stays at β ≤ 17/50.

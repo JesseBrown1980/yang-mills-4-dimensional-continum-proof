@@ -35,7 +35,7 @@ The method is the **purity bootstrap**: OpenAI's Haldane-gap proof, extended to 
 
 e(s) = 2·log Z(s; 2s, …, 2s) − log Z(2s; 2s, …, 2s),
 
-controls every larger box, because Z is a trace of powers of a positive transfer matrix in every direction. We have not found this used in four dimensions beyond strong coupling.
+controls every larger box, because Z is a trace of powers of a positive transfer matrix in every direction. **Addition, same day:** four-dimensional versions of the criterion exist. Grover states the test for any number of space dimensions (Eq. 14); Francescato's repository contains a four-dimensional doubling lemma; an unrefereed preprint by K. Rémondière treats "the doubling test in dimensions four and three"; and the preprint 202611.1282 above reduces the four-dimensional gap to one inequality between two finite tori. We have not found it used in four dimensions beyond strong coupling. Our own use up to β = 1/2 is the proof candidate [YM4-BOX-R82](certificate-atlas/NOTE-YM4-BOX-R82-20261223.md).
 
 ## 3. Measurements of 23 December (measured, outside this repository)
 
