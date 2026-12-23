@@ -1,0 +1,80 @@
+name: YM4 Review 75 (special periodic model kept separate from the homogeneous action)
+
+on:
+  push:
+    paths:
+      - 'tests/review75/**'
+      - 'tests/test_ym4_review75.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R75-*-20261223.hbp'
+      - 'docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-L2-20261222.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-R75-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-PERIODIC-R75-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-R75-HOMOGENEOUS-20261223.md'
+      - 'docs/certificate-atlas/YM4-TERNARY75-20261222.pdf'
+      - '.github/workflows/ym4-review75.yml'
+  pull_request:
+    paths:
+      - 'tests/review75/**'
+      - 'tests/test_ym4_review75.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R75-*-20261223.hbp'
+      - 'docs/certificate-atlas/EXPECTED-YM4-WILSON-FRAME-L2-20261222.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-R75-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-PERIODIC-R75-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-R75-HOMOGENEOUS-20261223.md'
+      - 'docs/certificate-atlas/YM4-TERNARY75-20261222.pdf'
+      - '.github/workflows/ym4-review75.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review75:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=aed18c7d32f48f146f72598081908b08b9b294fa
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R75-20261223.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" tests/review75/periodic75-weights.hbp \
+            "$A/EXPECTED-YM4-R75-PERIODIC-MODEL-20261223.hbp" "$A/EXPECTED-YM4-R75-PERIODIC-MODEL-PHYSICAL-20261223.hbp" \
+            "$A/EXPECTED-YM4-R75-HOMOGENEOUS-SLICE-20261223.hbp" "$A/EXPECTED-YM4-R75-HOMOGENEOUS-TWO-CUBES-20261223.hbp"
+          for f in tests/review75/periodic75.py tests/review75/physical75.py tests/review75/transfer75.py \
+                   tests/review75/join75.py "$A/YM4-TERNARY75-20261222.pdf" "$A/EXPECTED-YM4-R75-TEST-20261223.hbp"; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          if git cat-file -e "$PIN:tests/test_ym4_review75.py" 2>/dev/null; then exit 1; fi
+      - name: No-floating-point source gate
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py --selftest
+          python3 -I -X utf8 scripts/no_float_gate.py .
+      - name: Replay, independent checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/review75
+          python3 -I -B tests/test_ym4_review75.py > build/review75/FIRST.hbp
+          python3 -I -B -O tests/test_ym4_review75.py > build/review75/OPTIMIZED.hbp
+          cmp build/review75/FIRST.hbp build/review75/OPTIMIZED.hbp
+          cmp build/review75/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-R75-TEST-20261223.hbp
+          cat build/review75/FIRST.hbp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ym4-review75
+          path: build/review75/
+          retention-days: 90
+          if-no-files-found: warn

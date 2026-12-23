@@ -171,6 +171,12 @@ DECEMBER_21_INTERNAL = ("YM4-STRONG-R0", "YM4-STRONG-R1", "YM4-HARM-COUL-AVG")
 # YM4-27S, YM4-27, Q07, Q08 or Q10.
 DECEMBER_22_INTERNAL = ("YM4-STRONG-R2", "YM4-STRONG-R69", "YM4-STRONG-R3",
                         "YM4-STRONG-R72", "YM4-TRANSFER-R72", "YM4-FRAME-L2")
+# December 23: Review 75. The special periodic model is a separate class: it is not
+# homogeneous Yang-Mills at any coupling, its scope says so first, and no node outside
+# the class may depend on it. The other two nodes concern the homogeneous action.
+SPECIAL_PERIODIC_PREFIX = "YM4-PERIODIC-"
+SPECIAL_PERIODIC_SCOPE = "SPECIAL PERIODIC MODEL, not homogeneous Yang-Mills"
+DECEMBER_23_INTERNAL = ("YM4-PERIODIC-R75", "YM4-FRAME-L2-R75", "YM4-CURVATURE-R75")
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
 GATE_STATUS = {
@@ -218,7 +224,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 169, "atlas_expected_nodes")
+    require(len(rows) == 172, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -344,6 +350,24 @@ def hbp_nodes(text):
             and "crossover_beta=5/2_OPEN" in text
             and "continuum_mass_gap=OPEN|json=0" in text,
             "strong_end_chain_summary_missing")
+    for uid in DECEMBER_23_INTERNAL:
+        require(rows[uid]["status"] == "DRAFT_CHECKED",
+                "december_23_node_premature_promotion_" + uid)
+    periodic = [uid for uid in rows if uid.startswith(SPECIAL_PERIODIC_PREFIX)]
+    require(periodic, "special_periodic_model_missing")
+    for uid, row in rows.items():
+        inside = uid in periodic
+        require(row.get("scope", "").startswith(SPECIAL_PERIODIC_SCOPE) == inside,
+                "special_periodic_model_scope_" + uid)
+        leaks = [d for d in row.get("dependencies", "NONE").split(",")
+                 if d.startswith(SPECIAL_PERIODIC_PREFIX)]
+        require(inside or not leaks,
+                "homogeneous_node_depends_on_periodic_model_" + uid)
+    require("SPECIAL_PERIODIC_MODEL|date=2026-12-23|class=SEPARATE"
+            "|homogeneous_yang_mills=NO" in text
+            and "homogeneous_record=17/50_UNCHANGED" in text
+            and "homogeneous_beta_5/2=OPEN" in text,
+            "special_periodic_model_summary_missing")
     return rows
 
 
@@ -447,7 +471,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 169,
+    require(page.count('<article class="entry" id="') == 172,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -487,9 +511,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 169' in manifest
-            and '"resource_files": 1415' in manifest
-            and '"pr_events": 283' in manifest,
+    require('"curated_records": 172' in manifest
+            and '"resource_files": 1455' in manifest
+            and '"pr_events": 284' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -823,6 +847,14 @@ def atlas_provenance():
         hbp.replace("id=YM4-TRANSFER-R72|status=DRAFT_CHECKED",
                     "id=YM4-TRANSFER-R72|status=FINITE_PASS"),
         hbp.replace("crossover_beta=5/2_OPEN", "crossover_beta=5/2_CLOSED"),
+        hbp.replace("id=YM4-PERIODIC-R75|status=DRAFT_CHECKED",
+                    "id=YM4-PERIODIC-R75|status=FINITE_PASS"),
+        hbp.replace("scope=SPECIAL PERIODIC MODEL, not homogeneous Yang-Mills",
+                    "scope=Homogeneous Yang-Mills"),
+        hbp.replace("dependencies=YM4-STRONG-R3|",
+                    "dependencies=YM4-STRONG-R3,YM4-PERIODIC-R75|"),
+        hbp.replace("homogeneous_record=17/50_UNCHANGED",
+                    "homogeneous_record=5/2"),
     ):
         try:
             hbp_nodes(bad)
@@ -838,13 +870,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 47, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=169|subgates=11|critical_open=3"
+    require(failures == 51, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=172|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=169|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=47_REJECTED"
+          "|script_free=YES|source_cards=172|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=51_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

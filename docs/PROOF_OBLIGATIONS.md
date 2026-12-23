@@ -1,5 +1,14 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — Review 75
+
+Three DRAFT_CHECKED nodes, imported byte-identical from metatagging PR #27 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review75.py`.
+
+- **Homogeneous action** ([note](certificate-atlas/NOTE-YM4-R75-HOMOGENEOUS-20261223.md)): YM4-CURVATURE-R75 rules out curvature arguments that need positivity at every configuration for β > 1/8. YM4-FRAME-L2-R75 sharpens the window on one spatial 2³ torus.
+- **Special periodic model, not homogeneous Yang–Mills** ([note](certificate-atlas/NOTE-YM4-PERIODIC-R75-20261223.md)): YM4-PERIODIC-R75 discharges no obligation in this ledger.
+
+The homogeneous record stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 22 — strong end to β ≤ 17/50 and a lattice transfer bound
 
 [Strong-end chain note](certificate-atlas/NOTE-YM4-STRONG-END-CHAIN-20261222.md). Five DRAFT_CHECKED nodes. Integer checkers imported byte-identical from the metatagging repository (PRs #20–#23, targets frozen before each import, post-exploration) and replayed in CI by `tests/test_ym4_strong_end_chain.py`: Wilson mixing for β ≤ 13/40 (second exact decimation), β ≤ 163/500 (individual density costs), β ≤ 1/3 (direct third elimination) and β ≤ 17/50 (revised comparison); full heat-bath gap > 1/1648 at 17/50 and > 1/32 at 13/40. A signed-time comparison with leg weight z^Δτ, together with Lüscher's positive transfer operator (YM4-02c, YM4-04), gives the lattice transfer bound m_lat ≥ log z: above 2/21 per time step at β = 17/50 and above 2/3 at 13/40, uniform in spatial volume (sides divisible by 8). This makes the classical strong-coupling lattice gap explicit with integer-checked constants; it holds at fixed lattice spacing, and 17/50 is still 7.4 times below β = 5/2. The analysis is a written proof, AI-audited (project reviews 68–72); the repository owner read rank 2 and the Review 72 note and agrees. One slip in the Review 72 note (125t²/384 for 150t²/384) is fixed in the outside AI's corrected edition, whose page 6 checker is replayed in CI; the budget stays below 0.0052. Also YM4-FRAME-L2 ([note](certificate-atlas/NOTE-YM4-WILSON-FRAME-L2-20261222.md)): the frame operator the Wilson action defines, with an exact window for λ₁/λ₀ on the spatial 2³ torus that is consistent with the proved bounds, and no preferred time axis. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
