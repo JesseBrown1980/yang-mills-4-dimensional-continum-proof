@@ -4,12 +4,12 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (23 December 2026)
 
-**172 nodes · 1455 pinned resources · 284 PR records · 12 camera views.**
+**173 nodes · 1488 pinned resources · 285 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
 | FINITE_PASS | 30 | Exact finite-lattice or Haar result with an accepted checker |
-| DRAFT_CHECKED | 81 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
+| DRAFT_CHECKED | 82 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
 | CONDITIONAL | 8 | An implication whose hypothesis is open |
 | OPEN | 14 | Missing mathematics, including the gates YM4-Q01–Q10 (Q09 external) |
 | HOLD | 2 | A certificate gate failed by the current envelopes |
@@ -29,7 +29,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Strong coupling and volume | YM4-VOL01 – VOL07 | Selection rules, cube Haar 1/16, fourth-order coefficient, volume-uniform gap for β < 1/18 (VOL06), conditional physical-block rate (VOL07) | DRAFT_CHECKED; VOL05–07 CONDITIONAL; VOL04-AUDIT and VOL05-GEOM FINITE_PASS |
 | Strong end (imported, CI replay) | YM4-STRONG-R0, -R1, -R2, -R69, -R3, -R72, YM4-TRANSFER-R72, YM4-FRAME-L2 | Wilson mixing for β < 1/9, then β ≤ 23/125, 13/40, 163/500, 1/3 and **17/50** by exact decimations and sharper comparisons; heat-bath gap > 1/1648 at 17/50; lattice transfer bound m_lat ≥ log z (> 2/21 at 17/50, > 2/3 at 13/40), fixed spacing, uniform in spatial volume; strong coupling only | DRAFT_CHECKED |
 | Homogeneous action, Review 75 | YM4-FRAME-L2-R75, YM4-CURVATURE-R75 | Sharper window on one spatial 2³ torus (0.005369 to 0.037444 at β = 17/50); everywhere-positive curvature fails for β > 1/8 | DRAFT_CHECKED |
-| **Special periodic models (separate class, not homogeneous Yang–Mills)** | YM4-PERIODIC-R75 | β = 5/2 on 246 of 486 plaquettes per cell and 1/5000 on 240; m ≥ log(3/2)/3 for that measure. No node outside the class may depend on it; the atlas test enforces this | DRAFT_CHECKED |
+| **Special periodic models (separate class, not homogeneous Yang–Mills)** | YM4-PERIODIC-R75, YM4-PERIODIC-R76 | R75: β = 5/2 on 246 of 486 plaquettes per cell and 1/5000 on 240. R76: β = 5/2 on 4,096 (A) or 4,256 (B) of 7,776 per period and 1/1600 or 1/3500 on the rest. m ≥ log(3/2)/3 for those measures only. No node outside the class may depend on it; the atlas test enforces this | DRAFT_CHECKED |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
 | Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM, -COUL-LOWER, -COUL-UPPER, -COUL-AVG | **10.310612 ≤ C_h ≤ 11 at every momentum** in the tree slice; **4.5897872 < C_h ≤ 5** (corner 0) and **4.1442992 < C_h ≤ 22/5** (four-corner average) in the block-local Coulomb slice (whether the chain can use that slice is OPEN); format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
@@ -87,6 +87,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 | 22 December (later) | Review 72 corrected edition: the outside AI's [corrected PDF](YM4-COMPARISON72-CORRECTED-20261222.pdf) (page 6 coefficient 150), `verify_page6.py` and `ym4_range72_corrected.py` imported byte-identical from metatagging PR #24 with expected outputs frozen first ([targets](TARGETS-YM4-STRONG-R72-PAGE6-20261222.md)) and replayed by `tests/test_ym4_strong_end_chain.py`; YM4-STRONG-R72 text updated; 30 resources pinned; PR #295 recorded. No new node, no status change. |
 | 22 December (frame) | One node: YM4-FRAME-L2, the Wilson frame operator on the spatial 2³ torus, with an exact window for λ₁/λ₀ consistent with the strong-end bounds and no preferred time axis ([note](NOTE-YM4-WILSON-FRAME-L2-20261222.md), `tests/test_ym4_wilson_frame.py`); imported from metatagging PR #26 with expected outputs frozen first; tray item FRAME-L2 in the "Strong end · Dec 22" row; test at 169 nodes. No status promotion. |
 | 23 December | Three nodes from Review 75: YM4-PERIODIC-R75 in the new class of special periodic models (own tray row), and YM4-FRAME-L2-R75 and YM4-CURVATURE-R75 for the homogeneous action. Imported byte-identical from metatagging PR #27 with expected outputs frozen first ([targets](TARGETS-YM4-R75-20261223.md)), replayed by `tests/test_ym4_review75.py`; 40 resources pinned; PR #297 recorded; atlas test at 172 nodes and 51 negative controls, four of them for the class separation. No status promotion. |
+| 23 December (Review 76) | One node: YM4-PERIODIC-R76 (models A and B) in the class of special periodic models. The shared-wall calculation of the same source is a [local diagnostic](NOTE-YM4-R76-WALL-DIAGNOSTIC-20261223.md) without a node. Imported byte-identical from metatagging PR #28 with expected outputs frozen first ([targets](TARGETS-YM4-R76-20261223.md)), replayed by `tests/test_ym4_review76.py`; 33 resources pinned; PR #298 recorded; atlas test at 173 nodes and 54 negative controls. No status promotion. |
 | 19 December | Reconciliation: 17 nodes added (13 internal, 4 outside sources), every file added or changed on `main` since 9 December pinned as a resource, PR records #180–#291 added, harmonic and December 14–15 lanes shown in all viewer trays, test extended to 158 nodes and 41 negative controls. This guide reorganized; dated sections moved to [HISTORY.md](HISTORY.md). |
 | 16–18 December | Harmonic momentum-region cells and the joint Gram programme, Reviews 58–99 (see [HISTORY.md](HISTORY.md)). |
 | 14–15 December | Federated research index, frontier audit, Wilson supplement acceptance, CIPC and physical-slab research (see [HISTORY.md](HISTORY.md)). |

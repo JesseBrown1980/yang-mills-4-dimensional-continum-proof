@@ -1,3 +1,19 @@
+## December 23 — Review 76: two more special periodic models and a wall diagnostic (173 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The homogeneous volume-uniform record stays at β ≤ 17/50.
+
+**Special periodic models (separate class, not homogeneous Yang–Mills)**
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-PERIODIC-R76 | A: β = 5/2 on 4,096 of 7,776 plaquettes per 6⁴ period, 1/1600 on the rest. B: 4,256 and 1/3500. Transfer norm ≤ 2/3 per three layers, m ≥ log(3/2)/3 > 2/15 at fixed spacing | `cells76.py`, `physical76.py` (metatagging PR #28): row maxima below 0.955523 (A) and 0.970505 (B) with time weight 3/2; 433,440 and 401,472 rows, 0 mismatches | DRAFT_CHECKED |
+
+Closed cells per period: 192 (A) and 384 (B) of 5,184 unit cubes, 32 and 64 of 1,296 unit 4-cubes. The gain over YM4-PERIODIC-R75 comes from averaging the weak plaquettes over hidden variables; without that rule both comparisons fail. Raising the small coupling to 5/2, a factor of 4,000 or 8,750, is not justified by anything here.
+
+**Local diagnostic, no node.** One wall between two 3×3 panels at β = 5/2, 27 links integrated, prescribed exterior ([note](NOTE-YM4-R76-WALL-DIAGNOSTIC-20261223.md)): with an aligned exterior the contrast is at least 0.102737 for middle links and 0.518768 at the junction. It does not bound the contrast over all exteriors.
+
+**Review.** AI-audited (project review 76). No owner read of Review 76 is recorded. No external review.
+
 ## December 23 — Review 75: a special periodic model and two homogeneous results (172 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The homogeneous volume-uniform record stays at β ≤ 17/50.
