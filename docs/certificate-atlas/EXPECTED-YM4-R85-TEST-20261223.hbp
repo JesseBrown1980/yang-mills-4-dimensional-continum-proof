@@ -1,0 +1,7 @@
+R85_PINS|source=Metatagging-data-for-a-Quantum-universe@5b3a080a4531|programs=2|base_programs=2|receipts=2|receipts_byte_identical_to_source=YES|program_change=FORM_ONLY_FOR_THE_GATE|json=0
+R85_REPLAY|outputs=4|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R85_BOX|class=PROOF_CANDIDATE|action=HOMOGENEOUS_WILSON|beta=1/2..14/25:e(2)<=359/10000,14/25..57/100:e(2)<=408/10000|cells=18,20|largest_exp_minus_1_1e6=34358,41584|reconstruction_1e9=34484397,41434071|json=0
+R85_MODEL|model=Z2_GAUGE_3D_EXACT|steps=LOWER_HALF,SLAB,FLUX_FREE_WEIGHTS|cases=18|violations=0|over_subtraction_detected=2|json=0
+R85_GAP|beta<=14/25:lambda1/lambda0<=835/1000|beta<=57/100:lambda1/lambda0<=91/100|slices=CUBIC_EVEN_SIDE_GE_4|single_rounds_to=63,124|then=DOUBLINGS|spacing=FIXED|json=0
+R85_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|smaller_box_number=REJECTED|beta_913/1600=REJECTED|rate_87/100=REJECTED|hole_in_cover=REJECTED|hypercube_without_sides=REJECTED|trivial_flux_free=REJECTED|wrong_factor=REJECTED|wrong_supremum=REJECTED|rejected=10/10|json=0
+R85_SCOPE|checked_endpoint=17/50_UNCHANGED|class=PROOF_CANDIDATE|builds_on=REVIEW82|analysis=WRITTEN_PROOF_AI_REVIEWED|owner_read=RECORDED_20261223|external_review=NONE|other_boundary_conditions=NOT_CLAIMED|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0
