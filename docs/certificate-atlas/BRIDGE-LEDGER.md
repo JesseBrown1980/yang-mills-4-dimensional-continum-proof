@@ -1,3 +1,24 @@
+## December 23 — Review 75: a special periodic model and two homogeneous results (172 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The homogeneous volume-uniform record stays at β ≤ 17/50.
+
+**Special periodic model (separate class, not homogeneous Yang–Mills)**
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-PERIODIC-R75 | β = 5/2 on 246 of 486 plaquettes per 3⁴ cell, 1/5000 on 240: transfer norm ≤ 2/3 per three layers, m ≥ log(3/2)/3 > 2/15 at fixed spacing | `periodic75.py`, `physical75.py` (metatagging PR #27): row maxima 0.964415 untilted, ≤ 0.984101 tilted; 147,258 rows, 0 mismatches; fails at γ = 1/4000 | DRAFT_CHECKED |
+
+The strong plaquettes close 0 of 26,244 unit cubes and 324 of 324 aligned side-3 cubes. With the small coupling off, an interacting coarse four-dimensional theory remains, deep in strong coupling. Raising the small coupling to 5/2, a factor of 12,500, is not justified by anything here.
+
+**Homogeneous action**
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-FRAME-L2-R75 | spatial 2³ torus: 0.005369 < λ₁/λ₀ < 0.037444 at β = 17/50; informative through 11/20; one volume only | `transfer75.py`: integer intervals; inside the YM4-FRAME-L2 window at 1/10 | DRAFT_CHECKED |
+| YM4-CURVATURE-R75 | Bakry–Émery quotient exactly 2 − 16β at the all-negative field: everywhere-positive curvature fails for β > 1/8 | `transfer75.py` on sides 2, 4, 6, 8; second representation in `tests/test_ym4_review75.py` | DRAFT_CHECKED |
+
+**Review.** AI-audited (project reviews 75 and 76). No owner read of Review 75 is recorded. No external review.
+
 ## December 22 — strong end to β ≤ 17/50, a lattice transfer bound and the Wilson frame (169 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status.
