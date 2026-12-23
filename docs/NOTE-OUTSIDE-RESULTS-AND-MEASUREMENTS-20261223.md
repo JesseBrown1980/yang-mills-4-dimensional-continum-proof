@@ -1,0 +1,63 @@
+# Outside results, new measurements, and what they change (23 December 2026)
+
+Labels: **claimed** = stated in an unrefereed source, not checked here; **measured** = floating-point simulation, untrusted; **exact** = exact arithmetic or a closed formula. Nothing on this page is a certificate of this repository, and no atlas status changes.
+
+## 1. Our strong-coupling range is not a record
+
+Same convention everywhere: weight exp(β·½Tr U_p) per plaquette, four dimensions, SU(2), fixed lattice spacing, uniform in the volume.
+
+| Source | Date | Range | Gap stated | Status |
+|---|---|---|---|---|
+| This repository, YM4-STRONG-R72 and YM4-TRANSFER-R72 | 22 Dec 2026 | β ≤ 17/50 = 0.34 | > 2/21 at 0.34 | DRAFT_CHECKED, AI-audited |
+| Bhattacharjee, Bhattacharya, Lockwood, Romanov, forest gauge ([repository](https://github.com/romanov360/4Y-M), [10.5281/zenodo.23444338](https://doi.org/10.5281/zenodo.23444338)) | Oct–Dec 2026 | β ≤ 0.348 | explicit | claimed |
+| [Preprints.org 202611.1282](https://www.preprints.org/manuscript/202611.1282/v4) | 8 Dec 2026 | β ≤ 0.3626 | explicit | claimed |
+| H. T. Rajabu, [10.5281/zenodo.23691339](https://doi.org/10.5281/zenodo.23691339) | Oct 2026 | β ≤ 0.419 | 0.68 at 0.4 | claimed |
+| H. T. Rajabu, [10.5281/zenodo.25433563](https://doi.org/10.5281/zenodo.25433563) | 19 Dec 2026 | β ≤ 0.46 | > 0.23, spatial sides ≥ 5 | claimed |
+| D. Kang, [su2-wilson-transfer-gap](https://github.com/d3741141-arch/su2-wilson-transfer-gap) v0.3.2 | 20 Dec 2026 | β ≤ 0.56 | > 5.27·10⁻⁵, even spatial sides ≥ 32 | claimed; its numbers were rerun by [one outside reader](https://github.com/jpbruneton/open_quantum_problems/issues/171), who asks for human review of a step with margin 0.001. **Not replayed here** |
+
+**How Rajabu's first result compares with ours** (from the abstract and from the description in [this survey](https://www.alphaxiv.org/abs/2612.dobrushin-criterion-su2-lattice-yang-mills); the paper itself was not available to us):
+
+| | Rajabu | This repository |
+|---|---|---|
+| Gauge fixed first (removes a quarter of the links) | yes | no |
+| Neighbours per link before any integration | 12 | 18 |
+| Rounds of exact link integration | 1 | 3 |
+| Influence per neighbour, Wasserstein form | β/4 (chordal), β/(2√3) (geodesic) | β/(2√3) (geodesic, metatagging PR #16) |
+| Threshold before any integration | 1/3 and 1/(2√3) ≈ 0.289 | 1/(3√3) ≈ 0.192 |
+
+His work predates ours. Our three-round elimination without gauge fixing was not found elsewhere, but it does not reach as far.
+
+## 2. In three dimensions a different idea passes through intermediate coupling
+
+A. Francescato ([su2-3d-gap-area-law](https://github.com/altair-veyr/su2-3d-gap-area-law), hexagon 2612.00919) claims, for 3D SU(2) and every β ≤ 2, a gap above 0.385 on every slice with sides ≥ 8. The evidence is computer-assisted, with stated hypotheses on floating-point kernels, and reviewed by language models only.
+
+The method is the **purity bootstrap**: OpenAI's Haldane-gap proof, extended to higher dimensions by T. Grover ([arXiv 2611.07400](https://arxiv.org/abs/2611.07400)) and used for lattice gauge theory by Sussman and Alpöge. One number on one small box,
+
+e(s) = 2·log Z(s; 2s, …, 2s) − log Z(2s; 2s, …, 2s),
+
+controls every larger box, because Z is a trace of powers of a positive transfer matrix in every direction. We have not found this used in four dimensions beyond strong coupling.
+
+## 3. Measurements of 23 December (measured, outside this repository)
+
+**Question:** how much of a signal survives across three columns when the surroundings are frozen at a typical field?
+
+| Cross-section | Free massless field (exact) | U(1), β = 1.1 (no gap) | SU(2), β = 4 | SU(2), β = 2.5 | SU(2), β = 2.3 |
+|---|---|---|---|---|---|
+| 9 × 9 × 9 | 0.222 | 0.226 ± 0.006 | 0.185 ± 0.004 | **0.106 ± 0.004** | < 0.022 |
+| 3 × 9 × 9 | 0.222 | 0.220 ± 0.002 | 0.192 ± 0.002 | 0.179 ± 0.003 | 0.128 ± 0.003 |
+
+- A flat strip with frozen surroundings attenuates in every theory, including massless U(1). That attenuation is not evidence for a gap.
+- The excess at β = 2.5 appears only when all three transverse directions are open.
+- With a perfectly smooth boundary the values at β = 2.5 and 2.3 rise to 0.150 and 0.112, so a bound over all exteriors is much harder than a typical one.
+- One observable was measured. Small values are not upper bounds for others.
+
+**Rule for this repository:** a proposed criterion is tried first on U(1) at β = 1.1 and on SU(2) at β = 4. If it reports a gap there, it is wrong.
+
+Programs and raw records are kept with the project reviews 77–79, outside the certificate path.
+
+## 4. Consequence for the programme
+
+- Extending the strong-coupling range by better one-link estimates is now well covered by others.
+- The open place with a finite target is the box number e(s) in four dimensions at intermediate β.
+
+**The continuum mass gap (YM4-Q10) remains OPEN.**
