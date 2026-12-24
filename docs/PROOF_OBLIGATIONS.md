@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 96
+
+- **YM4-MATRIX-R96**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-MATRIX-R96-20261224.md)): the matrix laws around the cores certified by YM4-CERT-R95. **It discharges no obligation**, and three of its six laws are checked on instances only.
+- Its own obligations: proofs, or certificates, for the three laws that are only checked; and an independent reading of whether each law as stated is the one the notes use.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 24 — Review 95
 
 - **YM4-CERT-R95**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-CERT-R95-20261224.md)): integer certificates for the polynomial cores of Lemmas 1, 2 and 3 of YM4-BOX-R82 and of Lemma 4 and the sum in Theorem A of YM4-BRIDGE-R89. **It discharges no obligation.** It narrows one: the part of those lemmas that a program can check is now checked, so what remains for a reviewer is the reduction of each lemma to its core.
