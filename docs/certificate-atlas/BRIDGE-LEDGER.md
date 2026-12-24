@@ -1,3 +1,19 @@
+## December 24 — Review 96: the matrix laws around the lemmas (183 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-MATRIX-R96 | Six steps about matrices and operators used by YM4-BOX-R82, YM4-BRIDGE-R89 and YM4-BOX-R93: Gram positivity, Bessel, Cauchy–Schwarz for traces, power sums, Hölder, and the convexity step of Theorem B | `matrix96.py`: 4664 exact integer instances, positive definiteness by Sylvester's criterion with fraction-free determinants, six controls; replayed by `tests/test_ym4_review96.py` with ten more | DRAFT_CHECKED, **matrix laws** |
+
+**What it covers.** Three laws are certified per instance by an integer positivity test: every Gram matrix is positive semidefinite, Bessel with the denominators cleared, and Cauchy–Schwarz for traces as a 2×2 Gram determinant. The arithmetic–geometric mean step, which is both the core of the convexity law and the pairing step of Lemma E, is certified as a polynomial identity.
+
+**What it does not cover.** Power sums, the Hölder step and the trace convexity law are **checked on instances only and are not proved here**; their proofs are in the notes. **Instances are not a proof of a general law.** Theorem B of YM4-BRIDGE-R89 as a whole, the estimates of YM4-BOX-R85, -R88, -R90, -R91 and -R93, and Theorem D of YM4-LANDING-R94 are outside this node. **No status promotion.**
+
+**Method.** Integer certificates, no floating point, no division, no solver, following [The matrix law essentials](https://github.com/JesseBrown1980/The-matrix-law-essentials). The integer-only auditor of that repository, written for another project, reports 0 violations across the ten programs of this chain. That checks arithmetic discipline, not mathematics.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 95: certificates for the core inequalities (182 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

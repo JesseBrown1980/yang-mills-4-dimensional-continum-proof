@@ -1,0 +1,5 @@
+R96_PINS|source=Metatagging-data-for-a-Quantum-universe#40,merge=d1046b261ccf|programs=1|receipts=1|receipt_byte_identical_to_source=YES|program_change=ONE_HELPER_FOR_COMPUTED_EXPONENTS|method_from=The-matrix-law-essentials|solver=NONE|json=0
+R96_REPLAY|outputs=2|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R96_LAWS|certified_per_instance=M1_GRAM,M1B_BESSEL,M2_TRACE_CAUCHY_SCHWARZ,CORE_AM_GM|checked_on_instances_only=M3_POWER_SUMS,M4_HOLDER,M5_TRACE_CONVEXITY|total_instances=4664|violations=0|instances_are_not_a_proof=YES|json=0
+R96_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|semidefinite_as_definite=REJECTED|strict_cauchy_schwarz=REJECTED|reversed_power_sums=REJECTED|reversed_holder=REJECTED|reversed_convexity=REJECTED|changed_seed=REJECTED|changed_stream=REJECTED|rejected=9/9|json=0
+R96_SCOPE|class=MATRIX_LAWS|node=YM4-MATRIX-R96|covers=THE_MATRIX_STEPS_AROUND_THE_LEMMAS|not_covered=R89_THEOREM_B_AS_A_WHOLE,R85,R88,R90,R91,R93_ESTIMATES,R94_THEOREM_D|three_laws_checked_not_proved=M3,M4,M5|second_reviewer=NONE|human_review=NONE|external_review=NONE|status_promotion=NONE|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0
