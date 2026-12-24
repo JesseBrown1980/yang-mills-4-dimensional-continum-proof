@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 187, "atlas_expected_nodes")
+    require(len(rows) == 188, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -532,6 +532,23 @@ def hbp_nodes(text):
             and "what_is_needed=A_BOUND_ON_THE_BOX_NUMBER_ERROR_OF_A_TRUNCATED_LOCAL_FIT" in text
             and "landing_reading_of_YM4-LANDING-COST-R97=STAYS_WITHDRAWN" in text,
             "review_100_summary_missing")
+    # Review 101: the error bound. Its scope has to keep both hypotheses and the open quantity, so that
+    # a bound conditional on them is never read as a bound.
+    bound = rows["YM4-BOUND-R101"]
+    require(bound["status"] == "DRAFT_CHECKED"
+            and bound["scope"].startswith("ERROR BOUND: ")
+            and "THE BOUND DOES NOT GROW WITH THE VOLUME OF A TIME SLICE" in bound["scope"]
+            and "NEEDS A TIME-LOCAL TRANSFER REPRESENTATION AND POSITIVITY" in bound["scope"]
+            and "WHAT REMAINS OPEN IS A BOUND ON THE OPERATOR NORM" in bound["scope"]
+            and bound["dependencies"] == "YM4-04",
+            "error_bound_scope")
+    require(not any("YM4-BOUND-R101" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_error_bound")
+    require("REVIEW101_BOUND|date=2026-12-24|class=ERROR_BOUND" in text
+            and "eigenvalues=NONE" in text
+            and "still_open=A_BOUND_ON_THE_OPERATOR_NORM_OF_THE_UNEXPLAINED_PART_OF_THE_BLOCKED_ACTION" in text,
+            "review_101_summary_missing")
     require("REVIEW98_LAWS|date=2026-12-24|class=LAWS_CLOSED" in text
             and "M5_odd_first_exponent=NOT_COVERED" in text
             and "YM4-MATRIX-R96_scope_unchanged=YES" in text,
@@ -697,7 +714,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 187,
+    require(page.count('<article class="entry" id="') == 188,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -737,9 +754,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 187' in manifest
-            and '"resource_files": 1925' in manifest
-            and '"pr_events": 300' in manifest,
+    require('"curated_records": 188' in manifest
+            and '"resource_files": 1954' in manifest
+            and '"pr_events": 301' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1139,6 +1156,10 @@ def atlas_provenance():
                     "id=YM4-CORRECTION-R99|status=FINITE_PASS"),
         hbp.replace("id=YM4-MODEL-R100|status=DRAFT_CHECKED",
                     "id=YM4-MODEL-R100|status=FINITE_PASS"),
+        hbp.replace("id=YM4-BOUND-R101|status=DRAFT_CHECKED",
+                    "id=YM4-BOUND-R101|status=FINITE_PASS"),
+        hbp.replace("still_open=A_BOUND_ON_THE_OPERATOR_NORM_OF_THE_UNEXPLAINED_PART_OF_THE_BLOCKED_ACTION",
+                    "still_open=NOTHING"),
         hbp.replace("landing_reading_of_YM4-LANDING-COST-R97=STAYS_WITHDRAWN",
                     "landing_reading_of_YM4-LANDING-COST-R97=RESTORED"),
         hbp.replace("withdrawn=THE_LANDING_READING",
@@ -1186,13 +1207,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 98, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=187|subgates=11|critical_open=3"
+    require(failures == 100, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=188|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=187|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=98_REJECTED"
+          "|script_free=YES|source_cards=188|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=100_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

@@ -1,3 +1,19 @@
+## December 24 — Review 101: the box-number error bounded (188 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOUND-R101 | Theorem H: if `(1−d) B ⪯ A ⪯ (1+d) B` in the order of quadratic forms then `r⁻⁴ exp(e_B) ≤ exp(e_A) ≤ r⁴ exp(e_B)` with `r = (1+d)/(1−d)`, so the box numbers differ by at most `8d/(1−d)` | 168 certified integer instances over sizes 2 to 6, the smallest admissible `d` found first on an exact rational grid; 672 trace bounds; 6 controls in the program, 8 in the test; the order of quadratic forms certified by the decomposition of YM4-LAWS-R98, **no eigenvalues computed** | DRAFT_CHECKED, **error bound** |
+
+**What it settles.** YM4-MODEL-R100 ended with one question: how far the box number of a fitted model can be from the box number of the weight it was fitted to. The answer is `8d/(1−d)` in the relative operator distance, and **the bound carries no factor of the volume**. The reason is structural: for a time-local weight the box number is `(Tr A²)² / Tr A⁴`, in which the scale of `A` cancels. That cancellation *is* the cancellation of the bulk — exact, with no expansion and no estimate — which is why a fit error proportional to the volume could never have mattered and why the quantity that does matter is relative.
+
+**What it does not settle.** Three things. The time-local transfer representation and the positivity of the transfer operator are both hypotheses of YM4-LANDING-R94 and are not established for the real blocking. And the live one: **a bound on the operator norm, on one time slice, of the part of the blocked action the fit does not explain.** By the crude triangle inequality over a slice of 192 plaquettes, the budget `397/10⁴` would need about `2.5 × 10⁻⁵` per plaquette. The note states this and does **not** claim it is attainable; a cluster expansion would pay far less than the triangle inequality, and that is the same tool the other route needs.
+
+**Also recorded.** `(Tr A²)² ≥ Tr A⁴` for every symmetric `A`, so every box number is at least zero — the transfer-operator form of the purity step YM4-BOX-R82 proves by hand.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 100: a correction to Review 99 (187 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
