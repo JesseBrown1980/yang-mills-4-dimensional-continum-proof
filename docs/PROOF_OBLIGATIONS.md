@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — Reviews 89 and 90
+
+- **YM4-BOX-R90**, DRAFT_CHECKED, a fourth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R90-20261223.md)): a transfer gap for 16/25 ≤ β ≤ 33/50 on every even cubic slice, homogeneous action, fixed spacing. **Obligation of the candidate itself:** an independent review, together with Review 88.
+- **YM4-BRIDGE-R89**, CONDITIONAL ([note](certificate-atlas/NOTE-YM4-BRIDGE-R89-20261223.md)). Its hypothesis is a new way to state what is missing: e(s) ≤ 1/25 for one box of fixed physical size, for all small spacings. **OPEN.** Still to check as well: that the outside existence result (YM4-29) provides the limits in the form used there.
+
+Both were imported from metatagging PR #33 with expected outputs frozen first and are replayed in CI by `tests/test_ym4_review90.py`. They discharge no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 23 — Review 88, a third proof candidate
 
 One DRAFT_CHECKED node, YM4-BOX-R88 ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R88-20261223.md)), imported from metatagging PR #32 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review88.py`: a transfer gap for 14/25 ≤ β ≤ 13/20 on every even cubic slice, homogeneous action, fixed spacing. It takes the next step named under Review 85.
@@ -29,7 +36,7 @@ It discharges no obligation in this ledger. The checked homogeneous endpoint sta
 
 ## December 23 — outside results and direction
 
-[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46 and 0.56, beyond the 17/50 here. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
+[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46 and 0.56, beyond the 17/50 here. One text claims up to 0.79 and is not supported as it stands. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
 
 ## December 23 — Review 76
 

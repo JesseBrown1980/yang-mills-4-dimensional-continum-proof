@@ -1,0 +1,9 @@
+R90_PINS|source=Metatagging-data-for-a-Quantum-universe@b84a664fce32|programs=4|base_programs=6|receipts=4|programs_and_receipts_byte_identical_to_source=YES|json=0
+R90_REPLAY|outputs=8|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R90_BOX|class=PROOF_CANDIDATE|action=HOMOGENEOUS_WILSON|beta=16/25..13/20:e(2)<=359/10000,13/20..33/50:e(2)<=408/10000|cells=8,10|largest_exp_minus_1_1e6=33921,41522|reconstruction_1e9=32989967,40769554|json=0
+R90_MODEL|model=Z2_GAUGE_4x2x2_EXACT|activities=1/20,4/25,1/4|twists=8|insertions=288|violations=0|violations_without_twist_factors=144|bounds_w_and_v=HOLD|json=0
+R90_GAP|beta<=13/20:lambda1/lambda0<=835/1000|beta<=33/50:lambda1/lambda0<=91/100|slices=CUBIC_EVEN_SIDE_GE_4|single_rounds_to=63,124|then=DOUBLINGS|spacing=FIXED|json=0
+R90_SURFACES|closed_surfaces_through_a_plaquette=6:4,10:60,12:320|product_rule_without_common_plaquette=FAILS_FOR_SU2|outside_claim_0.79=NOT_SUPPORTED_AS_IT_STANDS|used_here=NO|json=0
+R89_BRIDGE|class=CONDITIONAL|if=box_number_le_1/25_at_one_physical_size_l_for_all_small_spacings|then=unique_vacuum_and_gap_ge_1/(5l)|trace_inequalities=6000|violations=0|hypothesis=OPEN|json=0
+R90_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|old_torus_bound=REJECTED|smaller_box_number=REJECTED|missing_start=REJECTED|rate_87/100=REJECTED|wrong_plaquette_count=REJECTED|wrong_haar_integral=REJECTED|smaller_tau=REJECTED|smaller_radius=REJECTED|rejected=10/10|json=0
+R90_SCOPE|checked_endpoint=17/50_UNCHANGED|class=PROOF_CANDIDATE|builds_on=REVIEW82,REVIEW85,REVIEW88|review89=CONDITIONAL|analysis=WRITTEN_PROOF_SELF_CHECKED_BY_ITS_AI_AUTHOR|second_reviewer=NONE|owner_read=NOT_RECORDED|external_review=NONE|other_boundary_conditions=NOT_CLAIMED|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0
