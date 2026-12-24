@@ -1,0 +1,85 @@
+name: YM4 Reviews 89 and 90 (conditional bridge; gap for beta up to 33/50, proof candidate)
+
+on:
+  push:
+    paths:
+      - 'tests/review82/**'
+      - 'tests/review85/**'
+      - 'tests/review88/**'
+      - 'tests/review89/**'
+      - 'tests/review90/**'
+      - 'tests/test_ym4_review90.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R89-*-20261223.hbp'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R90-*-20261223.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-R90-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-BRIDGE-R89-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md'
+      - '.github/workflows/ym4-review90.yml'
+  pull_request:
+    paths:
+      - 'tests/review82/**'
+      - 'tests/review85/**'
+      - 'tests/review88/**'
+      - 'tests/review89/**'
+      - 'tests/review90/**'
+      - 'tests/test_ym4_review90.py'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R89-*-20261223.hbp'
+      - 'docs/certificate-atlas/EXPECTED-YM4-R90-*-20261223.hbp'
+      - 'docs/certificate-atlas/TARGETS-YM4-R90-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-BRIDGE-R89-20261223.md'
+      - 'docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md'
+      - '.github/workflows/ym4-review90.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review90:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=d45a58c8b2d8d6ca8380c0d7fdc1df7d02f20092
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R90-20261223.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R89-BRIDGE-20261223.hbp" \
+            "$A/EXPECTED-YM4-R90-REACH-20261223.hbp" "$A/EXPECTED-YM4-R90-RECON-20261223.hbp" "$A/EXPECTED-YM4-R90-SURFACES-20261223.hbp"
+          for f in tests/review89/bridge89.py tests/review90/reach90.py tests/review90/recon90.py tests/review90/surfaces90.py \
+                   "$A/EXPECTED-YM4-R90-TEST-20261223.hbp"; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          if git cat-file -e "$PIN:tests/test_ym4_review90.py" 2>/dev/null; then exit 1; fi
+      - name: No-floating-point source gate
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py --selftest
+          python3 -I -X utf8 scripts/no_float_gate.py .
+      - name: Replay, independent checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/review90
+          python3 -I -B tests/test_ym4_review90.py > build/review90/FIRST.hbp
+          python3 -I -B -O tests/test_ym4_review90.py > build/review90/OPTIMIZED.hbp
+          cmp build/review90/FIRST.hbp build/review90/OPTIMIZED.hbp
+          cmp build/review90/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-R90-TEST-20261223.hbp
+          cat build/review90/FIRST.hbp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ym4-review90
+          path: build/review90/
+          retention-days: 90
+          if-no-files-found: warn
