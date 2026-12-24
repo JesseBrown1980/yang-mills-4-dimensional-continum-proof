@@ -1,5 +1,14 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — Review 88, a third proof candidate
+
+One DRAFT_CHECKED node, YM4-BOX-R88 ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R88-20261223.md)), imported from metatagging PR #32 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review88.py`: a transfer gap for 14/25 ≤ β ≤ 13/20 on every even cubic slice, homogeneous action, fixed spacing. It takes the next step named under Review 85.
+
+- **Obligations of the candidate itself:** an independent review. So far only its AI author has checked it. After that an external reading of the notes for Reviews 82, 85 and 88 together.
+- **What it does not approach:** β = 5/2 needs a box of side about 10 (estimate). The size-2 box ends near β = 0.9 even with perfect weights (measured).
+
+It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 23 — Review 85, a second proof candidate
 
 One DRAFT_CHECKED node, YM4-BOX-R85 ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R85-20261223.md)), imported from metatagging PR #31 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review85.py`: a transfer gap for 1/2 ≤ β ≤ 57/100 on every even cubic slice, homogeneous action, fixed spacing. It takes the next step named under Review 82.
