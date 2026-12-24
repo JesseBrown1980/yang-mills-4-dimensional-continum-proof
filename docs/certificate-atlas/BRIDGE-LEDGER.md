@@ -1,3 +1,15 @@
+## December 23 — Review 88: a third proof candidate, up to β = 13/20 (176 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R88 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 14/25 ≤ β ≤ 16/25 and λ₁ ≤ (91/100)·λ₀ for 16/25 ≤ β ≤ 13/20 | `reach88.py`: the box number on 17 cells and the rounds to all even sides; `recon88.py`: the same numbers from separate code on 18 cells, with states and regions derived; both lemmas exact in Z₂ gauge theory; written proof in the [note](NOTE-YM4-BOX-R88-20261223.md) | DRAFT_CHECKED, **proof candidate** |
+
+**What it does not do.** Periodic cubic slices only, strong coupling at fixed spacing. The margin at 13/20 is thin and this version of the estimates stops there. It builds on YM4-BOX-R82 and YM4-BOX-R85; no other node depends on them.
+
+**Review.** Written by an AI. At the owner's request the same AI re-derived every step, wrote a second program and tested both lemmas in an exactly solvable model. That is a self-check. No second reviewer, no owner read and no external review of Review 88 are recorded.
+
 ## December 23 — Review 85: a second proof candidate, up to β = 57/100 (175 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
