@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 98
+
+- **YM4-LAWS-R98**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-LAWS-R98-20261224.md)): the three laws that YM4-MATRIX-R96 could only check are now proved. **It discharges the obligation that Review 96 raised against itself** — proofs, or certificates, for M3, M4 and M5 — except for an odd first exponent of the convexity law.
+- Its own obligations: the odd first exponent of M5; and the reading, by someone other than the author, of whether each law as now stated is the one the notes of Reviews 82, 89 and 93 actually use.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 97
 
 - **YM4-LANDING-COST-R97**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-LANDING-COST-R97-20261224.md)): Theorem E, proved — the loss of Theorem D of YM4-LANDING-R94 is exactly the four-slice mean gap. **It discharges no obligation.** It does retire one line of work: there is no longer any point in looking for the loss on the two-slice torus, or in tuning the constant `c_T`.
