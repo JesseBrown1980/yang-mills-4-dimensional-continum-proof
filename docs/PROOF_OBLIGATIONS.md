@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 95
+
+- **YM4-CERT-R95**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-CERT-R95-20261224.md)): integer certificates for the polynomial cores of Lemmas 1, 2 and 3 of YM4-BOX-R82 and of Lemma 4 and the sum in Theorem A of YM4-BRIDGE-R89. **It discharges no obligation.** It narrows one: the part of those lemmas that a program can check is now checked, so what remains for a reviewer is the reduction of each lemma to its core.
+- Its own obligation: an independent reading of those reductions, and of the three facts about logarithms taken as hypotheses.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 24 — Review 94
 
 - **YM4-LANDING-R94**, CONDITIONAL ([note](certificate-atlas/NOTE-YM4-LANDING-R94-20261224.md)): the hypothesis H(ℓ) of YM4-BRIDGE-R89 can be carried to a lattice with 4 sites per side, where the proof candidates apply. **It discharges nothing.** Its own obligations: a convergent expansion for the error of the blocked action, which is the open core; and an independent review of Lemma 1 and Theorem D.
