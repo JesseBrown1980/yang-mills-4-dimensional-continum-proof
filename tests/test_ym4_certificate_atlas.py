@@ -180,13 +180,16 @@ SPECIAL_PERIODIC_PREFIX = "YM4-PERIODIC-"
 SPECIAL_PERIODIC_SCOPE = "SPECIAL PERIODIC MODEL, not homogeneous Yang-Mills"
 DECEMBER_23_INTERNAL = ("YM4-PERIODIC-R75", "YM4-FRAME-L2-R75", "YM4-CURVATURE-R75",
                         "YM4-PERIODIC-R76", "YM4-BOX-R82", "YM4-BOX-R85",
-                        "YM4-BOX-R88")
-# Reviews 82, 85 and 88: a proof candidate has exact numbers and a written proof by an AI.
+                        "YM4-BOX-R88", "YM4-BOX-R90")
+# Reviews 82, 85, 88 and 90: a proof candidate has exact numbers and a written proof by an AI.
 # Its scope says PROOF CANDIDATE first, only another proof candidate may depend on it, and
 # it does not move the checked homogeneous endpoint 17/50. A second AI reviewer re-derived
-# Reviews 82 and 85 and the owner has read Review 85; Review 88 was checked only by its AI
-# author, and its scope has to say so. No external review exists.
-PROOF_CANDIDATES = ("YM4-BOX-R82", "YM4-BOX-R85", "YM4-BOX-R88")
+# Reviews 82 and 85 and the owner has read Review 85; Reviews 88 and 90 were checked only by
+# their AI author, and their scope has to say so. No external review exists.
+PROOF_CANDIDATES = ("YM4-BOX-R82", "YM4-BOX-R85", "YM4-BOX-R88", "YM4-BOX-R90")
+# Review 89: an implication whose hypothesis is OPEN. It is CONDITIONAL, says so first, uses
+# no proof candidate, and no node may depend on it.
+CONDITIONAL_BRIDGE = "YM4-BRIDGE-R89"
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -235,7 +238,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 176, "atlas_expected_nodes")
+    require(len(rows) == 178, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -401,6 +404,22 @@ def hbp_nodes(text):
     require("self-checked by its AI author, no second reviewer"
             in rows["YM4-BOX-R88"]["scope"],
             "third_proof_candidate_review_level")
+    require(rows["YM4-BOX-R90"]["dependencies"]
+            == "YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88",
+            "fourth_proof_candidate_builds_on_the_others")
+    require("self-checked by its AI author, no second reviewer"
+            in rows["YM4-BOX-R90"]["scope"],
+            "fourth_proof_candidate_review_level")
+    bridge = rows[CONDITIONAL_BRIDGE]
+    require(bridge["status"] == "CONDITIONAL"
+            and bridge["scope"].startswith("CONDITIONAL: if ")
+            and "the hypothesis is OPEN; not a proof of the mass gap"
+                in bridge["scope"]
+            and bridge["dependencies"] == "YM4-04",
+            "conditional_bridge_scope")
+    require(not any(CONDITIONAL_BRIDGE in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_conditional_bridge")
     require("REVIEW82_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
             and "review=AI_ONLY|owner_read=NOT_RECORDED|external_review=NONE" in text
             and "checked_endpoint=17/50_UNCHANGED" in text,
@@ -413,6 +432,14 @@ def hbp_nodes(text):
             and "review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE"
                 "|owner_read=NOT_RECORDED|external_review=NONE" in text,
             "review_88_summary_missing")
+    require("REVIEW90_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
+            and "builds_on=YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88" in text
+            and text.count("review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE"
+                           "|owner_read=NOT_RECORDED|external_review=NONE") == 3,
+            "review_90_summary_missing")
+    require("REVIEW89_BRIDGE|date=2026-12-23|class=CONDITIONAL" in text
+            and "node=YM4-BRIDGE-R89|hypothesis=OPEN" in text,
+            "review_89_summary_missing")
     return rows
 
 
@@ -516,7 +543,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 176,
+    require(page.count('<article class="entry" id="') == 178,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -556,9 +583,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 176' in manifest
-            and '"resource_files": 1585' in manifest
-            and '"pr_events": 289' in manifest,
+    require('"curated_records": 178' in manifest
+            and '"resource_files": 1634' in manifest
+            and '"pr_events": 290' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -926,6 +953,20 @@ def atlas_provenance():
                     "independently reviewed"),
         hbp.replace("review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE",
                     "review=INDEPENDENT|second_reviewer=PASSED"),
+        hbp.replace("id=YM4-BOX-R90|status=DRAFT_CHECKED",
+                    "id=YM4-BOX-R90|status=FINITE_PASS"),
+        hbp.replace("dependencies=YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88|",
+                    "dependencies=YM4-04|"),
+        hbp.replace("id=YM4-BRIDGE-R89|status=CONDITIONAL",
+                    "id=YM4-BRIDGE-R89|status=DRAFT_CHECKED"),
+        hbp.replace("the hypothesis is OPEN; not a proof of the mass gap",
+                    "the hypothesis is proved"),
+        hbp.replace("node=YM4-BRIDGE-R89|hypothesis=OPEN",
+                    "node=YM4-BRIDGE-R89|hypothesis=PROVED"),
+        hbp.replace("dependencies=YM4-29,YM4-28,YM4-Q07|",
+                    "dependencies=YM4-29,YM4-28,YM4-Q07,YM4-BRIDGE-R89|"),
+        hbp.replace("class=CONDITIONAL|node=YM4-BRIDGE-R89",
+                    "class=PROVED|node=YM4-BRIDGE-R89"),
     ):
         try:
             hbp_nodes(bad)
@@ -941,13 +982,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 66, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=176|subgates=11|critical_open=3"
+    require(failures == 73, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=178|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=176|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=66_REJECTED"
+          "|script_free=YES|source_cards=178|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=73_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

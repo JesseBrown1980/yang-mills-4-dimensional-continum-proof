@@ -1,3 +1,18 @@
+## December 23 — Reviews 89 and 90: a conditional bridge, and a fourth proof candidate up to β = 33/50 (178 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R90 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 16/25 ≤ β ≤ 13/20 and λ₁ ≤ (91/100)·λ₀ for 13/20 ≤ β ≤ 33/50 | `reach90.py`: the box number on 8 cells and the rounds to all even sides; `recon90.py`: the same numbers from separate code on 10 cells; the new lemma exact in Z₂ gauge theory; written proof in the [note](NOTE-YM4-BOX-R90-20261223.md) | DRAFT_CHECKED, **proof candidate** |
+| YM4-BRIDGE-R89 | If e(s) ≤ 1/25 for one box of fixed physical size ℓ at all small spacings, every continuum limit has a unique vacuum and a mass gap of at least 1/(5ℓ) | `bridge89.py`: the constants; trace estimates on 2000 integer examples; written proof in the [note](NOTE-YM4-BRIDGE-R89-20261223.md) | **CONDITIONAL**, hypothesis OPEN |
+
+**What the bridge changes for the open gates.** It gives one more sufficient condition for YM4-Q10, in the form of one inequality between partition functions. It does not make that inequality easier at small spacing, and similar reductions exist outside this repository. Pushing β up step by step at fixed box size never reaches the hypothesis by itself.
+
+**Corrected comparison.** Outside claims go up to 0.79. That text is not supported as it stands (section 6 of the note for YM4-BOX-R90).
+
+**Review.** Both were written and checked by the same AI. No second reviewer, no owner read and no external review are recorded.
+
 ## December 23 — Review 88: a third proof candidate, up to β = 13/20 (176 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

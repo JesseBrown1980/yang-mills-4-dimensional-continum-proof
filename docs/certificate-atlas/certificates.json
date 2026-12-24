@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "872b27338dbb37ed8290a29ab3891a2297462ed3",
+    "latest_reconciled_main_commit": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -90,21 +90,22 @@
     "special_periodic_models": "Separate class, node ids YM4-PERIODIC-*: inhomogeneous measures with a large coupling on some plaquettes and a tiny one on the rest. Not homogeneous Yang-Mills at any coupling. No node outside the class may depend on them (enforced by tests/test_ym4_certificate_atlas.py). They do not change the homogeneous record beta <= 17/50.",
     "reconciliation_2026_12_23": "Review 75: YM4-PERIODIC-R75 (special periodic model, separate class), YM4-FRAME-L2-R75 and YM4-CURVATURE-R75 (homogeneous action), all DRAFT_CHECKED; 40 pinned resources and 1 PR events added. No status promotion; the homogeneous record stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_23_review76": "Review 76: YM4-PERIODIC-R76 (special periodic models A and B, separate class), DRAFT_CHECKED; the shared-wall calculation of the same source is a local diagnostic without a node; 33 pinned resources and 1 PR events added. No status promotion; the homogeneous record stays 17/50; the continuum mass gap remains OPEN.",
-    "proof_candidates": "Nodes whose scope begins with PROOF CANDIDATE: exact numbers and a written proof by an AI. Only another proof candidate may depend on them, and they do not move the checked homogeneous endpoint beta <= 17/50 (both enforced by tests/test_ym4_certificate_atlas.py). YM4-BOX-R82 and YM4-BOX-R85 were re-derived by a second AI reviewer, YM4-BOX-R88 only by its AI author. Owner read recorded for YM4-BOX-R85 (23 December 2026) only. No external review.",
+    "proof_candidates": "Nodes whose scope begins with PROOF CANDIDATE: exact numbers and a written proof by an AI. Only another proof candidate may depend on them, and they do not move the checked homogeneous endpoint beta <= 17/50 (both enforced by tests/test_ym4_certificate_atlas.py). YM4-BOX-R82 and YM4-BOX-R85 were re-derived by a second AI reviewer, YM4-BOX-R88 and YM4-BOX-R90 only by their AI author. Owner read recorded for YM4-BOX-R85 (23 December 2026) only. No external review.",
     "reconciliation_2026_12_23_review82": "Review 82: YM4-BOX-R82 (proof candidate, homogeneous action, 0 < beta <= 1/2, even cubic slices), DRAFT_CHECKED; 27 pinned resources and 2 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_23_review85": "Review 85: YM4-BOX-R85 (proof candidate, homogeneous action, 1/2 <= beta <= 57/100, even cubic slices), DRAFT_CHECKED, builds on YM4-BOX-R82; 35 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_23_review88": "Review 88: YM4-BOX-R88 (proof candidate, homogeneous action, 14/25 <= beta <= 13/20, even cubic slices), DRAFT_CHECKED, builds on YM4-BOX-R82 and YM4-BOX-R85; 35 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_23_review88": "Review 88: YM4-BOX-R88 (proof candidate, homogeneous action, 14/25 <= beta <= 13/20, even cubic slices), DRAFT_CHECKED, builds on YM4-BOX-R82 and YM4-BOX-R85; 35 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
+    "reconciliation_2026_12_23_review90": "Review 90: YM4-BOX-R90 (proof candidate, homogeneous action, 16/25 <= beta <= 33/50, even cubic slices), DRAFT_CHECKED, builds on YM4-BOX-R82, -R85 and -R88. Review 89: YM4-BRIDGE-R89, CONDITIONAL, hypothesis OPEN; no node may depend on it (enforced by the atlas test). 49 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 176,
+    "curated_records": 178,
     "physical_gap_claims": 0,
-    "resource_files": 1585,
-    "pr_events": 289,
+    "resource_files": 1634,
+    "pr_events": 290,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
-      "CONDITIONAL": 8,
-      "DRAFT_CHECKED": 85,
+      "CONDITIONAL": 9,
+      "DRAFT_CHECKED": 86,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -112,7 +113,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 1585,
+    "linked_resources": 1634,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -144,9 +145,10 @@
     "december_21_nodes": 3,
     "strong_end_nodes": 7,
     "december_22_nodes": 6,
-    "december_23_nodes": 7,
+    "december_23_nodes": 9,
     "special_periodic_model_nodes": 2,
-    "proof_candidate_nodes": 3
+    "proof_candidate_nodes": 4,
+    "conditional_bridge_nodes": 1
   },
   "records": [
     {
@@ -4494,6 +4496,56 @@
         16,
         8,
         7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-BOX-R90",
+      "title": "PROOF CANDIDATE, homogeneous action: transfer gap for 16/25 <= beta <= 33/50 on every even cubic slice, with all 256 cubes of one torus kept in its lower bound",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 16/25 <= beta <= 33/50, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85 and YM4-BOX-R88; self-checked by its AI author, no second reviewer; the checked homogeneous endpoint stays at beta <= 17/50",
+      "result": "The estimates of YM4-BOX-R88 with one better ingredient: e(2) <= 359/10000 up to beta = 13/20, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 33/50, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma C bounds the flux-free weight of the torus (4,4,2,2) from below with all 256 unit cubes to leading order; before, 64 were kept. reach90.py evaluates every bound with integers on 8 cells; recon90.py recomputes the numbers with separate code on 10 cells; the lemma is checked exactly in Z2 gauge theory (288 insertions, eight twists). Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review90.py with ten tamper controls. An outside claim of 0.79 is not supported as it stands: surfaces without a common plaquette do not multiply (exact SU(2) example). Written and checked by the same AI only: no second reviewer, no owner read, no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "dependencies": [
+        "YM4-BOX-R82",
+        "YM4-BOX-R85",
+        "YM4-BOX-R88"
+      ],
+      "point": [
+        16,
+        9,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-BRIDGE-R89",
+      "title": "CONDITIONAL: one box inequality at one physical size, at all small spacings, gives the continuum mass gap",
+      "status": "CONDITIONAL",
+      "category": "bridge",
+      "scope": "CONDITIONAL: if one box of fixed physical size l has box number at most 1/25 at all small lattice spacings, every continuum limit has a unique vacuum and a mass gap of at least 1/(5l); the hypothesis is OPEN; not a proof of the mass gap; self-checked by its AI author, no second reviewer",
+      "result": "Theorem A: e(s) <= 1/25 for one s >= 10 gives lambda_1 <= exp(-1/(5s)) lambda_0 on every slice (2n)^3, n >= s, a bound that scales like the inverse box size. Theorem B: along a tuning with one box of fixed physical size the bound passes to every continuum limit taken on tori, spacing first and then volume (WRITTEN PROOF by an AI; the three lemmas it needs are proved again in the note, so it depends on no proof candidate). bridge89.py checks the constants with integers; the trace estimates hold in 2000 integer examples. Similar reductions exist elsewhere (EXT-FINITE-TORUS-BOUND and others cited in the note); no priority is claimed. The hypothesis at small spacing is the hard part and is OPEN. YM4-Q10 and YM4-28 stay OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BRIDGE-R89-20261223.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "dependencies": [
+        "YM4-04"
+      ],
+      "point": [
+        12,
+        8,
+        6
       ],
       "views": [
         "proof",
@@ -17182,6 +17234,398 @@
       "ref": "f14c21408f7d9b3179e65aa80c999d4e17841b5f",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/f14c21408f7d9b3179e65aa80c999d4e17841b5f/tests/test_review88.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "edea912f45c0d6976d3f9a5d1c38ee358aa18125",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-review88.yml",
+      "blob": "d12478ccdd2805b251a97f6433765f4ac439f9c7",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/.github/workflows/ym4-review88.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "f10f5e553a120d388a131b1308c3b3703cf8dc16",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/README.md"
+    },
+    {
+      "path": "docs/NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md",
+      "blob": "d99df391d130ff5de285fd92c8d190b2554a475b",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "ca74efe2ebfc01d2b42bb4a10a3ca95185ecf3d2",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/BRIDGE-LEDGER.md",
+      "blob": "eac0e94624d52d930fe1dc5ef59d584b2480e23b",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/BRIDGE-LEDGER.md"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R88-REACH-20261223.hbp",
+      "blob": "2bb5bc1583333be05bd49b33749e0a7ece895914",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/EXPECTED-YM4-R88-REACH-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R88-RECON-20261223.hbp",
+      "blob": "eb850dc8fefb7fc23ac2cf21212e15b9cbea40d6",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/EXPECTED-YM4-R88-RECON-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R88-TEST-20261223.hbp",
+      "blob": "16eb3a6b350d38c7ad2f72851358f1d5321ce24b",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/EXPECTED-YM4-R88-TEST-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json",
+      "blob": "5c128bec97a840995f9e756150517291277584fc",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R88-20261223.md",
+      "blob": "16cdc97c095ae5dc416bbaf8ab5362e0a393735e",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/NOTE-YM4-BOX-R88-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "664afd34925d5ab0d02cf931d2008fe79cede40a",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R88-20261223.md",
+      "blob": "a9c56d94346a8d8152181d5cb64179af1a429151",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/docs/certificate-atlas/TARGETS-YM4-R88-20261223.md"
+    },
+    {
+      "path": "tests/review88/reach88.py",
+      "blob": "da25139864219d1ae310ab8c8f7ba09c347cde52",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/tests/review88/reach88.py"
+    },
+    {
+      "path": "tests/review88/recon88.py",
+      "blob": "64f7c0186d09e1c164ed0177778bd4aff8eff09c",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/tests/review88/recon88.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "958758a676b6b81ff854c5212a7fe93907b75c9a",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_review88.py",
+      "blob": "f888f7b07dd28150c7b41926a14e8b381d026a9a",
+      "origin": "main_2026_12_23_review88",
+      "ref": "50f27e3c9f9e25e4c39d73759335a6cc82855328",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/50f27e3c9f9e25e4c39d73759335a6cc82855328/tests/test_ym4_review88.py"
+    },
+    {
+      "path": ".github/workflows/ym4-review90.yml",
+      "blob": "25334300aa9f36acf52b075244f9bef03f353d32",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/.github/workflows/ym4-review90.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R89-BRIDGE-20261223.hbp",
+      "blob": "edc023b7047bd7f581aeeee6869b1d86238d3bf0",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/EXPECTED-YM4-R89-BRIDGE-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R90-REACH-20261223.hbp",
+      "blob": "a9ccd7370ef587b53e68c36836740c9057897769",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/EXPECTED-YM4-R90-REACH-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R90-RECON-20261223.hbp",
+      "blob": "a63643350a9a0ec6f11e700cd12222c230b49749",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/EXPECTED-YM4-R90-RECON-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R90-SURFACES-20261223.hbp",
+      "blob": "243345886040deea6140f5b860cbf3f7ba8210f0",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/EXPECTED-YM4-R90-SURFACES-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R90-TEST-20261223.hbp",
+      "blob": "d0329cc11665566aaf6703f6bce256fa41cdf58a",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/EXPECTED-YM4-R90-TEST-20261223.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R82-20261223.md",
+      "blob": "3171742d3db6579b507af07735312cd8e9627979",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BOX-R82-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R85-20261223.md",
+      "blob": "a1dcf29db65d2a2257b5f20a3133ff01effda6f0",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BOX-R85-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md",
+      "blob": "801aeafe8774a17274c0fc912b7f82fbdcf64f47",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BRIDGE-R89-20261223.md",
+      "blob": "5aa79d8147f77e199b81b8f4b127eac261c028eb",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BRIDGE-R89-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R90-20261223.md",
+      "blob": "ec4d5b0d0a4b3ad5124b4f26fcea52415c058d36",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/TARGETS-YM4-R90-20261223.md"
+    },
+    {
+      "path": "tests/review89/bridge89.py",
+      "blob": "245008f5ff99d6074dc248ad9259b1f3b63e4bd2",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/tests/review89/bridge89.py"
+    },
+    {
+      "path": "tests/review90/reach90.py",
+      "blob": "59c996433cf6b411d171fbf0695405a3f702049f",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/tests/review90/reach90.py"
+    },
+    {
+      "path": "tests/review90/recon90.py",
+      "blob": "2f5545685a71cfeb004799b6520a7ba656a7e7c4",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/tests/review90/recon90.py"
+    },
+    {
+      "path": "tests/review90/surfaces90.py",
+      "blob": "870e778c2644f935891962db7e0140e12db2c6b4",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/tests/review90/surfaces90.py"
+    },
+    {
+      "path": "tests/test_ym4_review90.py",
+      "blob": "34796840e6d2cde36b39f374bdbaae2f2dd1fff5",
+      "origin": "review90_2026_12_23",
+      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/tests/test_ym4_review90.py"
+    },
+    {
+      "path": "Metatagging:.github/workflows/review90.yml",
+      "blob": "dc6586cc6021082ad389f735679e709c25151d1d",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/.github/workflows/review90.yml"
+    },
+    {
+      "path": "Metatagging:README.md",
+      "blob": "8bb516fe470ff4e8166c9c3cd3de524bbc91f401",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/README.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW82.md",
+      "blob": "7588602cf20fcb97581c94494765a0c44db0945b",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/docs/REVIEW82.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW85.md",
+      "blob": "6f7b90b8fa80f4f6c1f2e23bd72f1822bec35e61",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/docs/REVIEW85.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW89.md",
+      "blob": "2ba678d61b4bb45f60f83dbd699fe581c9d30cb0",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/docs/REVIEW89.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW90-REPLAY-TARGETS.md",
+      "blob": "c41ee4a22e3d29a2a5ec6527919c92c6dfca65a2",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/docs/REVIEW90-REPLAY-TARGETS.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW90.md",
+      "blob": "dd7f4b8541b7da5178990403edc600bd363699b2",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/docs/REVIEW90.md"
+    },
+    {
+      "path": "Metatagging:review89/bridge89.hbp",
+      "blob": "edc023b7047bd7f581aeeee6869b1d86238d3bf0",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review89/bridge89.hbp"
+    },
+    {
+      "path": "Metatagging:review89/bridge89.py",
+      "blob": "245008f5ff99d6074dc248ad9259b1f3b63e4bd2",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review89/bridge89.py"
+    },
+    {
+      "path": "Metatagging:review90/reach90.hbp",
+      "blob": "a9ccd7370ef587b53e68c36836740c9057897769",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review90/reach90.hbp"
+    },
+    {
+      "path": "Metatagging:review90/reach90.py",
+      "blob": "59c996433cf6b411d171fbf0695405a3f702049f",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review90/reach90.py"
+    },
+    {
+      "path": "Metatagging:review90/recon90.hbp",
+      "blob": "a63643350a9a0ec6f11e700cd12222c230b49749",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review90/recon90.hbp"
+    },
+    {
+      "path": "Metatagging:review90/recon90.py",
+      "blob": "2f5545685a71cfeb004799b6520a7ba656a7e7c4",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review90/recon90.py"
+    },
+    {
+      "path": "Metatagging:review90/surfaces90.hbp",
+      "blob": "243345886040deea6140f5b860cbf3f7ba8210f0",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review90/surfaces90.hbp"
+    },
+    {
+      "path": "Metatagging:review90/surfaces90.py",
+      "blob": "870e778c2644f935891962db7e0140e12db2c6b4",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/review90/surfaces90.py"
+    },
+    {
+      "path": "Metatagging:tests/test_review90.py",
+      "blob": "4343327dcebc4374c4aa6d030e0c11764dd980d2",
+      "origin": "metatagging_review90_sources",
+      "ref": "b84a664fce326675b755efefd8dde88b3e03d368",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b84a664fce326675b755efefd8dde88b3e03d368/tests/test_review90.py"
     }
   ],
   "pr_events": [
@@ -20182,6 +20626,17 @@
       "merged_at": "2026-12-23T23:46:58Z",
       "origin": "live_GitHub_2026_12_23",
       "merge_sha": "872b27338dbb37ed8290a29ab3891a2297462ed3"
+    },
+    {
+      "number": 303,
+      "title": "Review 88: proof candidate for a gap up to beta = 13/20; expected outputs frozen first; atlas 176 nodes",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/303",
+      "base": "main",
+      "head_sha": "5de3bea33c647a233506303b30fc64cc1721d482",
+      "merged_at": "2026-12-24T01:12:41Z",
+      "origin": "live_GitHub_2026_12_23",
+      "merge_sha": "50f27e3c9f9e25e4c39d73759335a6cc82855328"
     }
   ],
   "cross_repository": [
