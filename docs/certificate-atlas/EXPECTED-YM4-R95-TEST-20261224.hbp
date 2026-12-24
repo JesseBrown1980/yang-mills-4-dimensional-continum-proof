@@ -1,0 +1,5 @@
+R95_PINS|source=Metatagging-data-for-a-Quantum-universe#39,merge=662aadfb3d79|programs=1|receipts=1|byte_identical_to_source=YES|dependencies=NONE|solver=NONE|json=0
+R95_REPLAY|outputs=2|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R95_CERTIFICATES|covers=R82_LEMMA1,R82_LEMMA2,R82_LEMMA3,R89_LEMMA4,R89_THEOREM_A_SUM|forms=IDENTITY_OVER_Z,BERNSTEIN_ON_A_BOX|margins=LEMMA2_0.25pc,LEMMA4_2.4pc|inputs_taken_as_hypotheses=3_LOGARITHM_FACTS|json=0
+R95_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|identity_scaled=REJECTED|constant_28/25=REJECTED|interval_5/100=REJECTED|log16_as_2.7=REJECTED|slope_3.78=REJECTED|lemma3_scaled=REJECTED|bernstein_truncated=REJECTED|rejected=9/9|json=0
+R95_SCOPE|class=CERTIFICATES|node=YM4-CERT-R95|covers=POLYNOMIAL_CORES_ONLY|not_covered=REDUCTIONS_TO_THE_CORES,R89_THEOREM_B,R85,R88,R90,R91,R93,R94_THEOREM_D|lean_formalization=ATTEMPTED_TOOLCHAIN_UNAVAILABLE|second_reviewer=NONE|human_review=NONE|external_review=NONE|status_promotion=NONE|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0
