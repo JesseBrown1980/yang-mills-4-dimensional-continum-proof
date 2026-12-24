@@ -23,7 +23,7 @@ Both were imported from metatagging PR #33 with expected outputs frozen first an
 One DRAFT_CHECKED node, YM4-BOX-R88 ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R88-20261223.md)), imported from metatagging PR #32 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review88.py`: a transfer gap for 14/25 ≤ β ≤ 13/20 on every even cubic slice, homogeneous action, fixed spacing. It takes the next step named under Review 85.
 
 - **Obligations of the candidate itself:** an independent review. So far only its AI author has checked it. After that an external reading of the notes for Reviews 82, 85 and 88 together.
-- **What it does not approach:** β = 5/2 needs a box of side about 10 (estimate). The size-2 box ends near β = 0.9 even with perfect weights (measured).
+- **What it does not approach:** β = 5/2 needs a box of side about 10 (estimate). The route through lattices of side 2 ends near β = 0.9 even with perfect weights, and the size-2 box number itself near β = 1.3 (both measured).
 
 It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 

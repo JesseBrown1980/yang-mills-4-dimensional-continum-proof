@@ -1,0 +1,7 @@
+R93_PINS|source=Metatagging-data-for-a-Quantum-universe#36,freeze=d963a0715535|programs=2|base_programs=10|receipts=2|receipts_byte_identical_to_source=YES|program_change=ONE_POWER_WRITTEN_THROUGH_A_HELPER|json=0
+R93_REPLAY|outputs=4|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R93_BOX|class=PROOF_CANDIDATE|action=HOMOGENEOUS_WILSON|beta=17/25..73/100:e(2)<=359/10000,73/100..59/80:e(2)<=408/10000|cells=59,46|largest_exp_minus_1_1e6=35997,41324|reconstruction_1e9=36483709,41490123|states_of_energy_6=3364|json=0
+R93_MODEL|model=Z2_GAUGE_2x2x2_EXACT|activities=1/20,4/25,1/4|open_directions=1..3,and_0_at_4/25|centre_twists=ALL|cases=20|remainders=POSITIVE_AND_BELOW_THEIR_BOUNDS|bound/exact<=126/100|violations=0|json=0
+R93_GAP|17/25<=beta<=73/100:lambda1/lambda0<=835/1000|73/100<=beta<=59/80:lambda1/lambda0<=91/100|slices=CUBIC_EVEN_SIDE_GE_4|single_rounds_to=63,124|then=DOUBLINGS|spacing=FIXED|json=0
+R93_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|old_remainders=REJECTED|smaller_box_number=REJECTED|missing_start=REJECTED|missing_state=REJECTED|reconstruction_box_number=REJECTED|reconstruction_labels=REJECTED|rejected=8/8|json=0
+R93_SCOPE|checked_endpoint=17/50_UNCHANGED|class=PROOF_CANDIDATE|builds_on=REVIEW82,REVIEW85,REVIEW88,REVIEW90,REVIEW91|analysis=WRITTEN_PROOF_SELF_CHECKED_BY_ITS_AI_AUTHOR|second_reviewer=NONE|owner_review=REPORTED_2026-12-24|external_review=NONE|other_boundary_conditions=NOT_CLAIMED|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0
