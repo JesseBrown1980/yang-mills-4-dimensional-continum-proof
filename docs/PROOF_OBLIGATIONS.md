@@ -1,5 +1,11 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 93
+
+- **YM4-BOX-R93**, DRAFT_CHECKED, a sixth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R93-20261224.md)): a transfer gap for 17/25 ≤ β ≤ 59/80 on every even cubic slice, homogeneous action, fixed spacing. Imported from metatagging PR #36 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review93.py`. The owner reports that he reviewed it himself (24 December 2026). **Obligation of the candidate itself:** a documented independent review, together with Reviews 88, 90 and 91.
+
+It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion. The open core for this line is the hypothesis of YM4-BRIDGE-R89: one box inequality at one physical size for all small spacings.
+
 ## December 24 — Reviews 91 and 92
 
 - **YM4-BOX-R91**, DRAFT_CHECKED, a fifth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R91-20261224.md)): a transfer gap for 13/20 ≤ β ≤ 17/25 on every even cubic slice, homogeneous action, fixed spacing. Imported from metatagging PR #35 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review91.py`. **Obligation of the candidate itself:** a documented independent review, together with Reviews 88 and 90.

@@ -1,3 +1,15 @@
+## December 24 — Review 93: a sixth proof candidate up to β = 59/80 (180 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R93 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 17/25 ≤ β ≤ 73/100 and λ₁ ≤ (91/100)·λ₀ for 73/100 ≤ β ≤ 59/80 | `reach93.py`: the box number on 59 cells and the rounds to all even sides; `recon93.py`: the same numbers from separate code on 46 other cells; the remainder lemma exact in Z₂ gauge theory; written proof in the [note](NOTE-YM4-BOX-R93-20261224.md) | DRAFT_CHECKED, **proof candidate** |
+
+**What it does not do.** The route through lattices of side 2 ends near β = 0.9 even with perfect weights (measured); the size-2 box number itself stays below its threshold up to about β = 1.3 (measured). Older notes confused the two; corrected here. The bridge YM4-BRIDGE-R89 needs one box inequality at small spacing, and this node says nothing about that. A further extension of the range at fixed spacing is not planned.
+
+**Review.** Written and checked by the same AI. The owner reports that he reviewed it himself (24 December 2026). No second reviewer of the lemmas and no external review are recorded. The reported reading of Reviews 88 to 90 does not cover it.
+
 ## December 24 — Reviews 91 and 92: a fifth proof candidate up to β = 17/25, and the bridge read against the existence proof (179 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
