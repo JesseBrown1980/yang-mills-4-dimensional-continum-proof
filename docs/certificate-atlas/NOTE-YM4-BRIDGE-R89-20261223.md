@@ -13,6 +13,8 @@ If the box number e(s) is at most 1/25 for one box of fixed physical size ℓ, a
 | Theorems A and B, Lemmas 1 to 4 | written proof below | PROOF-WRITTEN by an AI, checked by the same AI only; no second reviewer |
 | Hypothesis H(ℓ) at small spacing | none | OPEN |
 
+**Reading reported by the owner (23 December 2026):** a friend, whom the owner describes as an expert, read Reviews 88, 89 and 90 and found them in order. No name, no field and no written comments were given, so this is recorded as reported and not as an external review.
+
 **The idea is not new.** Several texts of November and December 2026 state reductions of this kind (section 6). See also EXT-FINITE-TORUS-BOUND in the atlas. The version here has explicit constants. The three lemmas it needs are proved again in the appendix, so it depends on no proof candidate.
 
 ## 1. Setting
