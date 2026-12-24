@@ -1,3 +1,21 @@
+## December 24 — Review 99: a correction to Review 97 (186 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-CORRECTION-R99 | Theorem F: a coarse action known only up to an additive constant on each torus gives the box number of the **fitted model**, not of the fine theory, and the difference is exactly `log n₄ − 2 log n₂` | 480 exact integer model cases; across 384 pairs of normalisations the measured box number moved in **all 384** while the loss was identical in all 384. 6 controls in the program, 9 in the test | DRAFT_CHECKED, **correction** |
+
+**What is withdrawn.** Sections 5 and 6 of the YM4-LANDING-COST-R97 note fitted the coarse action by score matching, which fixes an action only up to an additive constant. The box number is built out of exactly those constants. So the reading that the right-hand side of Theorem D lands below `1/25` at β = 2.20 and β = 2.30 and fails at β = 2.40 **does not follow**, and is withdrawn. The scope and result of that node are amended and its note carries a banner.
+
+**What stands.** Theorem E of YM4-LANDING-COST-R97, which is proved and uses no measurement. And, by Corollary F1, **every loss** recorded in YM4-LANDING-R94 and YM4-LANDING-COST-R97: the constant shifts both terms of the loss equally and cancels in the difference.
+
+**What this is not.** It is not a finding that the box inequality fails. It is a finding that the measurement did not test it.
+
+**A second reason to doubt the blocking family**, measured and outside the certificate path: three blocking steps on `32⁴` at β = 2.45 and β = 2.50, reaching nearly the physical coarse spacing that two steps at β = 2.30 reach, give a fitted coarse plaquette coupling of −0.0017 ± 0.0053 and −0.0045 ± 0.0043 against 0.0407 ± 0.0018 for two steps. The coarse coupling of this kernel is set by the number of steps taken, not by the spacing reached — the opposite of a blocking near a fixed point.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review. The error corrected here was the same author's, and was found by following up a measurement rather than by review.
+
 ## December 24 — Review 98: the three laws of Review 96 closed (185 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

@@ -1,5 +1,13 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 99
+
+- **YM4-CORRECTION-R99**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md)): Theorem F. **It discharges no obligation, and it removes a claim.** The landing reading of YM4-LANDING-COST-R97 is withdrawn; that node's Theorem E and all of its loss numbers stand.
+- The obligation it restores: the box inequality at a fixed physical size as the spacing falls is **as open as it was before Review 97**, and now also needs a normalisation — some quantity computed on both tori that fixes `log n₄ − 2 log n₂` — before any fitted action can be used to test it. The note lists three routes, none attempted.
+- Its own obligation: a reading by someone other than the author of whether any other measurement in this chain rests on a fitted action in the same way.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 98
 
 - **YM4-LAWS-R98**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-LAWS-R98-20261224.md)): the three laws that YM4-MATRIX-R96 could only check are now proved. **It discharges the obligation that Review 96 raised against itself** — proofs, or certificates, for M3, M4 and M5 — except for an odd first exponent of the convexity law.
