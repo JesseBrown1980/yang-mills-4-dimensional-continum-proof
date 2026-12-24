@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "a6e7dd7e317f6781865c09e84884e1ad3c118e72",
+    "latest_reconciled_main_commit": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -103,18 +103,19 @@
     "reconciliation_2026_12_24_review96": "Review 96: YM4-MATRIX-R96 (DRAFT_CHECKED), the matrix laws around the polynomial cores of YM4-CERT-R95. Three of its six laws are checked on instances only and are not proved. Method from JesseBrown1980/The-matrix-law-essentials. 28 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_24_review97": "Review 97: YM4-LANDING-COST-R97 (DRAFT_CHECKED). Theorem E, proved: the loss of Theorem D of YM4-LANDING-R94 is exactly the gap between the arithmetic and the geometric mean of W_4 / R_4 on the four-slice torus. The blocking measurement in its note is floating point and outside the certificate path, and one spacing is not all spacings. 27 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_24_review98": "Review 98: YM4-LAWS-R98 (DRAFT_CHECKED). The three laws that YM4-MATRIX-R96 could only check on instances are closed: M5 proved by a sum-of-squares identity, for every real symmetric T and with an even first exponent only; M3 and M4 proved in the note and carried by per-instance integer certificates, M3 through an exact integer decomposition of a positive semidefinite matrix that needs no square root. The scope of YM4-MATRIX-R96 is not rewritten. 28 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_24_review99": "Review 99: YM4-CORRECTION-R99 (DRAFT_CHECKED). Theorem F, proved: a coarse action known only up to an additive constant on each torus gives the box number of the fitted model and not of the fine theory. The landing reading of sections 5 and 6 of YM4-LANDING-COST-R97 is WITHDRAWN; its Theorem E is proved and unaffected, and every loss recorded in YM4-LANDING-R94 and YM4-LANDING-COST-R97 stands. The scope and result of YM4-LANDING-COST-R97 are amended to say so. 29 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_24_review99": "Review 99: YM4-CORRECTION-R99 (DRAFT_CHECKED). Theorem F, proved: a coarse action known only up to an additive constant on each torus gives the box number of the fitted model and not of the fine theory. The landing reading of sections 5 and 6 of YM4-LANDING-COST-R97 is WITHDRAWN; its Theorem E is proved and unaffected, and every loss recorded in YM4-LANDING-R94 and YM4-LANDING-COST-R97 stands. The scope and result of YM4-LANDING-COST-R97 are amended to say so. 29 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
+    "reconciliation_2026_12_24_review100": "Review 100: YM4-MODEL-R100 (DRAFT_CHECKED). Theorem G, proved: the procedure of YM4-LANDING-COST-R97 returns the box number of the fitted model exactly and does not depend on the reference. Corollary F2 of YM4-CORRECTION-R99 is WITHDRAWN: a local action has no free constant. The landing reading of YM4-LANDING-COST-R97 stays withdrawn, now because nothing bounds the box-number error of the model. Theorem E, Theorem F, Corollary F1 and every loss recorded in YM4-LANDING-R94 and YM4-LANDING-COST-R97 stand. 32 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 186,
+    "curated_records": 187,
     "physical_gap_claims": 0,
-    "resource_files": 1893,
-    "pr_events": 299,
+    "resource_files": 1925,
+    "pr_events": 300,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 10,
-      "DRAFT_CHECKED": 93,
+      "DRAFT_CHECKED": 94,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -122,7 +123,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 1893,
+    "linked_resources": 1925,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -158,7 +159,7 @@
     "special_periodic_model_nodes": 2,
     "proof_candidate_nodes": 6,
     "conditional_bridge_nodes": 1,
-    "december_24_nodes": 8,
+    "december_24_nodes": 9,
     "conditional_notes": 2,
     "certificate_nodes": 2
   },
@@ -4745,8 +4746,8 @@
       "title": "CORRECTION: a fitted coarse action does not identify the box number, so the landing reading of YM4-LANDING-COST-R97 is withdrawn",
       "status": "DRAFT_CHECKED",
       "category": "cluster",
-      "scope": "CORRECTION: Theorem F, a coarse action known only up to an additive constant on each torus gives the box number of the FITTED MODEL and not of the fine theory, and the difference is exactly that constant; score matching never fixes it, so THE LANDING READING OF SECTIONS 5 AND 6 OF YM4-LANDING-COST-R97 IS WITHDRAWN; Theorem E of that node is proved and UNAFFECTED, and by Corollary F1 every loss recorded in YM4-LANDING-R94 and YM4-LANDING-COST-R97 stands; this node says the measurement did not test the box inequality, NOT that the inequality fails; no status promotion; self-checked by its AI author, no second reviewer, no human review; YM4-LANDING-R94 stays CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50",
-      "result": "Proved: with M_T = W_T / n_T, the reference ensembles return 2 log <exp D_2> - log <exp D_4> = e_M - E(gamma), the box number of the model, and e_M - e(2b) = log n_4 - 2 log n_2. Checked in 480 model cases by exact integer arithmetic; across 384 pairs of normalisations the measured box number moved in ALL 384 while the loss was identical in all 384, which is Corollary F1. Six controls refused inside the program and nine by the test. Measured outside the certificate path, and a second reason to doubt the blocking family: three blocking steps on 32^4 at beta = 2.45 and 2.50, reaching nearly the physical coarse spacing that two steps at beta = 2.30 reach, give a fitted coarse plaquette coupling of -0.0017 +- 0.0053 and -0.0045 +- 0.0043 against 0.0407 +- 0.0018 for two steps, so the coarse coupling of this kernel is set by the number of steps taken and not by the spacing reached. The continuum mass gap stays OPEN.",
+      "scope": "CORRECTION: Theorem F, a coarse action known only up to an additive constant on each torus gives the box number of the FITTED MODEL and not of the fine theory, and the difference is exactly that constant; score matching never fixes it, so THE LANDING READING OF SECTIONS 5 AND 6 OF YM4-LANDING-COST-R97 IS WITHDRAWN (THE WITHDRAWAL STANDS, BUT ITS REASON HERE IS SUPERSEDED BY YM4-MODEL-R100, WHICH WITHDRAWS COROLLARY F2 OF THIS NODE BECAUSE A LOCAL ACTION HAS NO FREE CONSTANT); Theorem E of that node is proved and UNAFFECTED, and by Corollary F1 every loss recorded in YM4-LANDING-R94 and YM4-LANDING-COST-R97 stands; this node says the measurement did not test the box inequality, NOT that the inequality fails; no status promotion; self-checked by its AI author, no second reviewer, no human review; YM4-LANDING-R94 stays CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50",
+      "result": "Proved: with M_T = W_T / n_T, the reference ensembles return 2 log <exp D_2> - log <exp D_4> = e_M - E(gamma), the box number of the model, and e_M - e(2b) = log n_4 - 2 log n_2. Checked in 480 model cases by exact integer arithmetic; across 384 pairs of normalisations the measured box number moved in ALL 384 while the loss was identical in all 384, which is Corollary F1. Six controls refused inside the program and nine by the test. Corollary F2 of this node, that the box number is not identified, is WITHDRAWN by YM4-MODEL-R100: the fitted weight is a local weight with no constant term, and a constant added to a local action is proportional to the volume and so to the torus height, so it cancels; the procedure returns the box number of the fitted model exactly. The landing reading of YM4-LANDING-COST-R97 stays withdrawn, now because nothing bounds the box-number error of the model. Theorem F and Corollary F1 of this node stand. Measured outside the certificate path, and a second reason to doubt the blocking family: three blocking steps on 32^4 at beta = 2.45 and 2.50, reaching nearly the physical coarse spacing that two steps at beta = 2.30 reach, give a fitted coarse plaquette coupling of -0.0017 +- 0.0053 and -0.0045 +- 0.0043 against 0.0407 +- 0.0018 for two steps, so the coarse coupling of this kernel is set by the number of steps taken and not by the spacing reached. The continuum mass gap stays OPEN.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/495500e669d68a4951f22b531a6a450c18688c83/docs/certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
       "ref": "495500e669d68a4951f22b531a6a450c18688c83",
@@ -4755,6 +4756,30 @@
       ],
       "point": [
         14,
+        9,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-MODEL-R100",
+      "title": "CORRECTION OF A CORRECTION: the procedure of YM4-LANDING-COST-R97 returns the box number of the fitted model exactly",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "CORRECTION: Theorem G, the procedure returns E(gamma) + 2 log <exp D_2> - log <exp D_4> = e_M, the box number of the FITTED MODEL, exactly, and does not depend on the reference at all; COROLLARY F2 OF YM4-CORRECTION-R99 IS WITHDRAWN because a local action has no free constant, its constant being proportional to the volume and so to the torus height; THE LANDING READING OF YM4-LANDING-COST-R97 STAYS WITHDRAWN, now because NOTHING BOUNDS THE BOX-NUMBER ERROR OF THE MODEL and not for the reason given in YM4-CORRECTION-R99; Theorem E of YM4-LANDING-COST-R97, Theorem F and Corollary F1 of YM4-CORRECTION-R99 and every loss recorded in YM4-LANDING-R94 all stand; no status promotion; self-checked by its AI author, no second reviewer, no human review; YM4-LANDING-R94 stays CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50",
+      "result": "Proved: for every reference and every model, E(gamma) + 2 log <exp D_2>_2 - log <exp D_4>_4 = 2 log sum M_2 - log sum M_4, so the procedure identifies exactly one number, the box number of the fitted local weight, with no freedom at all. Checked in 432 exact integer model cases, with the value unmoved across 288 changes of reference, and six controls refused. The error of the procedure is therefore e(2b) - e_M, the box-number error of the model: a fit error proportional to the volume cancels, and only the part that is not survives, which is the finite-size structure the fit never looked at. In the ring the blocked weight is not pairwise, so a pairwise model is a genuine truncation; fitted on a local expectation the way the real procedure fits, 16 of 36 fits are off by more than one per cent in the box number, which is already a quarter of the budget 397/10^4 that YM4-BOX-R93 allows. What is needed is a bound on the box-number error of a truncated local fit. The continuum mass gap stays OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/NOTE-YM4-MODEL-R100-20261224.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "dependencies": [
+        "YM4-04"
+      ],
+      "point": [
+        13,
         9,
         7
       ],
@@ -19909,6 +19934,262 @@
       "ref": "07a22dae6b33700c901acdccda7b5a08d54924ea",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/07a22dae6b33700c901acdccda7b5a08d54924ea/tests/test_review99.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "d6e028a1f22efaca4de0b2380d69115ccbb3312f",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-review99.yml",
+      "blob": "00fac85a2a6f04dbe4ee9b0fa5f85d5173995586",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/.github/workflows/ym4-review99.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "1568e7c26ca0e28301c40a0b7dfcd8423066fd8c",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/README.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "1cf43c06edb4c1766e549e4cf9c4be99bb113eb5",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/BRIDGE-LEDGER.md",
+      "blob": "9c02482a784d919f5e74445020f377a2b6070d60",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/BRIDGE-LEDGER.md"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R99-IDENT-20261224.hbp",
+      "blob": "437593dd24d581f36e2522562871230a1e496a6b",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/EXPECTED-YM4-R99-IDENT-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R99-TEST-20261224.hbp",
+      "blob": "798e8bd6eaf3463f0e263c5c3b2390d5d2c75aca",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/EXPECTED-YM4-R99-TEST-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json",
+      "blob": "4c394dc34e8f8358345ed35786a788c74e52cba5",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/FEDERATED-RESEARCH-INDEX.json"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md",
+      "blob": "d6483ab3966535b93436ed6680dc518ca3ebdc7d",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-LANDING-COST-R97-20261224.md",
+      "blob": "97cc42750316f68ad2dc7adaae76a148838c485a",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/NOTE-YM4-LANDING-COST-R97-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "a5393149c7d687e45c1ab76e07b21bf863086bbf",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R99-20261224.md",
+      "blob": "56dc5a5fd914a82071f7fd482d8760e032fb38e6",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/docs/certificate-atlas/TARGETS-YM4-R99-20261224.md"
+    },
+    {
+      "path": "tests/review99/ident99.py",
+      "blob": "3b5ce3c997dfa11def25cb6d91c6132755cd8eb5",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/tests/review99/ident99.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "a0d20306fe164e04416cf8e804a660d47dbcd593",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_review99.py",
+      "blob": "ce6bce5f7a7057ac68f9c30fe4976ee332fe5c24",
+      "origin": "main_2026_12_24_review99",
+      "ref": "3516769a5cb91119ec2dd0d8669bdf94a72daf23",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/3516769a5cb91119ec2dd0d8669bdf94a72daf23/tests/test_ym4_review99.py"
+    },
+    {
+      "path": ".github/workflows/ym4-review100.yml",
+      "blob": "8cc17b4f256e3d7ca451dbf3ed02b1747fa4f37f",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/.github/workflows/ym4-review100.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R100-MODEL-20261224.hbp",
+      "blob": "04a81cbf0187b943867a64023f9ecd90c454b579",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/EXPECTED-YM4-R100-MODEL-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R100-TEST-20261224.hbp",
+      "blob": "4a4692d8a6cb5b45e63de2680bab723708ab1872",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/EXPECTED-YM4-R100-TEST-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md",
+      "blob": "79a3a36f6b45e1dbd48951c96fb8a2424ef22acc",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-LANDING-COST-R97-20261224.md",
+      "blob": "dcc7866ba4633dde81da4e96fbbb83e073bdbdf5",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/NOTE-YM4-LANDING-COST-R97-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-MODEL-R100-20261224.md",
+      "blob": "7ad76cad74e5970528ff6a7444e8a2f32bb469d6",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/NOTE-YM4-MODEL-R100-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R100-20261224.md",
+      "blob": "d287131c8c5b6e4a94f3999ac2a000f071f8ebf6",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/docs/certificate-atlas/TARGETS-YM4-R100-20261224.md"
+    },
+    {
+      "path": "tests/review100/model100.py",
+      "blob": "855f626fbb6088aea21a90fefc4958b9bd990fdf",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/tests/review100/model100.py"
+    },
+    {
+      "path": "tests/test_ym4_review100.py",
+      "blob": "4be4f9000a30ae2a27b41f864101972724d26def",
+      "origin": "review100_2026_12_24",
+      "ref": "60f2f196bb880b9570547378bd87cc656556c9a7",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/60f2f196bb880b9570547378bd87cc656556c9a7/tests/test_ym4_review100.py"
+    },
+    {
+      "path": "Metatagging:.github/workflows/review100.yml",
+      "blob": "de362ccd9c56b06b878e235c5e2cec675787dad1",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/.github/workflows/review100.yml"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW100-REPLAY-TARGETS.md",
+      "blob": "98a506f627a69deb5ae4be4c1739c781e0a8eacb",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/docs/REVIEW100-REPLAY-TARGETS.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW100.md",
+      "blob": "7ad76cad74e5970528ff6a7444e8a2f32bb469d6",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/docs/REVIEW100.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW97.md",
+      "blob": "7293e3e70402c476c994b235ffcc1e7dfb373a07",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/docs/REVIEW97.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW99.md",
+      "blob": "c50e61e7808be7336edf88aff7d7df53e6b55642",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/docs/REVIEW99.md"
+    },
+    {
+      "path": "Metatagging:review100/model100.hbp",
+      "blob": "04a81cbf0187b943867a64023f9ecd90c454b579",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/review100/model100.hbp"
+    },
+    {
+      "path": "Metatagging:review100/model100.py",
+      "blob": "855f626fbb6088aea21a90fefc4958b9bd990fdf",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/review100/model100.py"
+    },
+    {
+      "path": "Metatagging:tests/test_review100.py",
+      "blob": "60d68cef4da2c0e941a6e8b2027c667d3e579541",
+      "origin": "metatagging_review100_sources",
+      "ref": "b03ec2c02a967ac331307a125fbd60c65c1cc8d2",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/b03ec2c02a967ac331307a125fbd60c65c1cc8d2/tests/test_review100.py"
     }
   ],
   "pr_events": [
@@ -23019,6 +23300,17 @@
       "merged_at": "2026-12-24T18:06:25Z",
       "origin": "live_GitHub_2026_12_24",
       "merge_sha": "a6e7dd7e317f6781865c09e84884e1ad3c118e72"
+    },
+    {
+      "number": 313,
+      "title": "Review 99: correct Review 97 — a fitted action does not identify the box number; atlas 186 nodes",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/313",
+      "base": "main",
+      "head_sha": "10b2466c368421e968a2349e05e9546f592eb9e5",
+      "merged_at": "2026-12-24T18:56:40Z",
+      "origin": "live_GitHub_2026_12_24",
+      "merge_sha": "3516769a5cb91119ec2dd0d8669bdf94a72daf23"
     }
   ],
   "cross_repository": [
