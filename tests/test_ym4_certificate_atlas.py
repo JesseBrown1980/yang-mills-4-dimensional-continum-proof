@@ -440,6 +440,13 @@ def hbp_nodes(text):
     require("REVIEW89_BRIDGE|date=2026-12-23|class=CONDITIONAL" in text
             and "node=YM4-BRIDGE-R89|hypothesis=OPEN" in text,
             "review_89_summary_missing")
+    # A reading that the owner reports is recorded as reported. Without a name and written
+    # comments it does not count as an external review.
+    require("REPORTED_READING|date=2026-12-23|reported_by=OWNER" in text
+            and "name=NOT_GIVEN|written_comments=NONE"
+                "|covers=REVIEW88,REVIEW89,REVIEW90|" in text
+            and "counts_as_external_review=NO" in text,
+            "reported_reading_summary")
     return rows
 
 
@@ -967,6 +974,10 @@ def atlas_provenance():
                     "dependencies=YM4-29,YM4-28,YM4-Q07,YM4-BRIDGE-R89|"),
         hbp.replace("class=CONDITIONAL|node=YM4-BRIDGE-R89",
                     "class=PROVED|node=YM4-BRIDGE-R89"),
+        hbp.replace("counts_as_external_review=NO",
+                    "counts_as_external_review=YES"),
+        hbp.replace("name=NOT_GIVEN|written_comments=NONE",
+                    "name=NOT_GIVEN|written_comments=RECEIVED"),
     ):
         try:
             hbp_nodes(bad)
@@ -982,13 +993,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 73, "negative_scope_controls_not_enforced")
+    require(failures == 75, "negative_scope_controls_not_enforced")
     print("ATLAS4D_INDEX|nodes=178|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
           "|script_free=YES|source_cards=178|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=73_REJECTED"
+    print("ATLAS4D_ADVERSARIES|negative_controls=75_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

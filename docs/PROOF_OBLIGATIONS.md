@@ -1,5 +1,9 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 23 — a reading reported by the owner
+
+The owner reports that a friend, whom he describes as an expert, read Reviews 88, 89 and 90 and found them in order. No name, no field and no written comments were given. The obligation of an independent, documented review of these notes therefore stays open. No status changes.
+
 ## December 23 — Reviews 89 and 90
 
 - **YM4-BOX-R90**, DRAFT_CHECKED, a fourth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R90-20261223.md)): a transfer gap for 16/25 ≤ β ≤ 33/50 on every even cubic slice, homogeneous action, fixed spacing. **Obligation of the candidate itself:** an independent review, together with Review 88.
