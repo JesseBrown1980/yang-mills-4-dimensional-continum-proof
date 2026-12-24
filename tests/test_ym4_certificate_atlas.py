@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 183, "atlas_expected_nodes")
+    require(len(rows) == 184, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -469,6 +469,26 @@ def hbp_nodes(text):
     require(not any("YM4-MATRIX-R96" in row.get("dependencies", "").split(",")
                     for row in rows.values()),
             "node_depends_on_matrix_laws")
+    # Review 97: the exact cost of the landing step. Theorem E is proved, but the blocking
+    # measurement in its note is floating point, and one spacing is not all spacings; the
+    # scope has to say both, so that the node is never read as closing the landing.
+    cost = rows["YM4-LANDING-COST-R97"]
+    require(cost["status"] == "DRAFT_CHECKED"
+            and cost["scope"].startswith("LANDING COST: ")
+            and "THE BLOCKING MEASUREMENT IN THE NOTE IS FLOATING POINT AND OUTSIDE THE CERTIFICATE PATH" in cost["scope"]
+            and "ONE SPACING IS NOT ALL SPACINGS" in cost["scope"]
+            and "YM4-LANDING-R94 stays CONDITIONAL" in cost["scope"]
+            and cost["dependencies"] == "YM4-04",
+            "landing_cost_scope")
+    require(not any("YM4-LANDING-COST-R97" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_landing_cost")
+    require("REVIEW97_LANDING_COST|date=2026-12-24|class=LANDING_COST" in text
+            and "measurement=FLOATING_POINT_OUTSIDE_THE_CERTIFICATE_PATH" in text
+            and "one_spacing_is_not_all_spacings=YES" in text
+            and "R94_stays=CONDITIONAL" in text
+            and "status_promotion=NONE" in text,
+            "review_97_summary_missing")
     require("REVIEW82_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
             and "review=AI_ONLY|owner_read=NOT_RECORDED|external_review=NONE" in text
             and "checked_endpoint=17/50_UNCHANGED" in text,
@@ -624,7 +644,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 183,
+    require(page.count('<article class="entry" id="') == 184,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -664,9 +684,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 183' in manifest
-            and '"resource_files": 1809' in manifest
-            and '"pr_events": 296' in manifest,
+    require('"curated_records": 184' in manifest
+            and '"resource_files": 1836' in manifest
+            and '"pr_events": 297' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1058,6 +1078,10 @@ def atlas_provenance():
                     "REVIEW91_BOX|date=2026-12-24|class=PROVED"),
         hbp.replace("id=YM4-MATRIX-R96|status=DRAFT_CHECKED",
                     "id=YM4-MATRIX-R96|status=FINITE_PASS"),
+        hbp.replace("id=YM4-LANDING-COST-R97|status=DRAFT_CHECKED",
+                    "id=YM4-LANDING-COST-R97|status=FINITE_PASS"),
+        hbp.replace("measurement=FLOATING_POINT_OUTSIDE_THE_CERTIFICATE_PATH",
+                    "measurement=CERTIFIED"),
         hbp.replace("checked_on_instances_only=POWER_SUMS,HOLDER,TRACE_CONVEXITY",
                     "checked_on_instances_only=NONE"),
         hbp.replace("id=YM4-CERT-R95|status=DRAFT_CHECKED",
@@ -1097,13 +1121,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 90, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=183|subgates=11|critical_open=3"
+    require(failures == 92, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=184|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=183|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=90_REJECTED"
+          "|script_free=YES|source_cards=184|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=92_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

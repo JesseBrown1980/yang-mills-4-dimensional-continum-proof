@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 97
+
+- **YM4-LANDING-COST-R97**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-LANDING-COST-R97-20261224.md)): Theorem E, proved — the loss of Theorem D of YM4-LANDING-R94 is exactly the four-slice mean gap. **It discharges no obligation.** It does retire one line of work: there is no longer any point in looking for the loss on the two-slice torus, or in tuning the constant `c_T`.
+- Its own obligations: Theorem D for the real blocking kernel, including positivity of `W_T`; a bound, rather than a fitted estimate, on the part of the blocked action outside the operator basis; and the one that matters, the box inequality at a **fixed physical size as the spacing falls**, which needs the number of blocking steps to grow and which no measurement here attempts.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 96
 
 - **YM4-MATRIX-R96**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-MATRIX-R96-20261224.md)): the matrix laws around the cores certified by YM4-CERT-R95. **It discharges no obligation**, and three of its six laws are checked on instances only.
