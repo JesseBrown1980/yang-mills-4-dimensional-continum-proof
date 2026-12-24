@@ -1,3 +1,17 @@
+## December 24 — Review 95: certificates for the core inequalities (182 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-CERT-R95 | The polynomial cores of Lemmas 1, 2 and 3 of YM4-BOX-R82, and of Lemma 4 and the sum in Theorem A of YM4-BRIDGE-R89 | `certify95.py`: two identities over ℤ, two Bernstein certificates on a box, one telescoping identity; integer arithmetic, no solver, eight controls; replayed by `tests/test_ym4_review95.py` with nine more | DRAFT_CHECKED, **certificates** |
+
+**What it covers.** The cores and nothing else. Lemma 1 of YM4-BOX-R82 is the statement every proof candidate rests on, and its whole content is one identity, now checked exactly. Lemma 2 has 0.25 % of its scale to spare and Lemma 4 has 2.4 %, which is why they are worth certifying rather than reading by eye.
+
+**What it does not cover.** The reduction of each lemma to its core, Theorem B of YM4-BRIDGE-R89, and the estimates of YM4-BOX-R85, -R88, -R90, -R91 and -R93. Three facts about logarithms are taken as hypotheses and are not certified. **No status promotion.**
+
+**Review.** Written and checked by the same AI. A Lean 4 formalization was attempted first and the toolchain could not be installed in the workspace. A decision procedure for real closed fields agrees on all five statements, outside this repository and not part of the certificate. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 94: the landing criterion, CONDITIONAL (181 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

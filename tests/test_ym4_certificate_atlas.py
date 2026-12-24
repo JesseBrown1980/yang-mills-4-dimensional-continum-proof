@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 181, "atlas_expected_nodes")
+    require(len(rows) == 182, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -446,6 +446,17 @@ def hbp_nodes(text):
     require(not any(CONDITIONAL_LANDING in row.get("dependencies", "").split(",")
                     for row in rows.values()),
             "node_depends_on_conditional_landing")
+    # Review 95: certificates for the polynomial cores only. They must say so, and they must
+    # not be a dependency of any proof candidate, which would make the chain look checked.
+    certificates = rows["YM4-CERT-R95"]
+    require(certificates["status"] == "DRAFT_CHECKED"
+            and certificates["scope"].startswith("CERTIFICATES: ")
+            and "they cover those cores only" in certificates["scope"]
+            and certificates["dependencies"] == "YM4-04",
+            "certificates_scope")
+    require(not any("YM4-CERT-R95" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_certificates")
     require("REVIEW82_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
             and "review=AI_ONLY|owner_read=NOT_RECORDED|external_review=NONE" in text
             and "checked_endpoint=17/50_UNCHANGED" in text,
@@ -481,6 +492,11 @@ def hbp_nodes(text):
             and "exact_form=IDENTITY_PROVES_NOTHING" in text
             and "proves_H(l)=NO|proves_mass_gap=NO|hypothesis=OPEN" in text,
             "review_94_summary_missing")
+    require("REVIEW95_CERT|date=2026-12-24|class=CERTIFICATES" in text
+            and "arithmetic=INTEGER_ONLY|solver=NONE" in text
+            and "not_covered=REDUCTIONS_TO_THE_CORES" in text
+            and "status_promotion=NONE" in text,
+            "review_95_summary_missing")
     # A reading that the owner reports is recorded as reported. Without a name and written
     # comments it does not count as an external review.
     require("REPORTED_READING|date=2026-12-23|reported_by=OWNER" in text
@@ -591,7 +607,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 181,
+    require(page.count('<article class="entry" id="') == 182,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -631,9 +647,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 181' in manifest
-            and '"resource_files": 1753' in manifest
-            and '"pr_events": 294' in manifest,
+    require('"curated_records": 182' in manifest
+            and '"resource_files": 1781' in manifest
+            and '"pr_events": 295' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1023,6 +1039,10 @@ def atlas_provenance():
                     "source=COMPILED|hypothesis=OPEN"),
         hbp.replace("REVIEW91_BOX|date=2026-12-24|class=PROOF_CANDIDATE",
                     "REVIEW91_BOX|date=2026-12-24|class=PROVED"),
+        hbp.replace("id=YM4-CERT-R95|status=DRAFT_CHECKED",
+                    "id=YM4-CERT-R95|status=FINITE_PASS"),
+        hbp.replace("REVIEW95_CERT|date=2026-12-24|class=CERTIFICATES",
+                    "REVIEW95_CERT|date=2026-12-24|class=PROVED"),
         hbp.replace("id=YM4-LANDING-R94|status=CONDITIONAL",
                     "id=YM4-LANDING-R94|status=FINITE_PASS"),
         hbp.replace("dependencies=YM4-29,YM4-28,YM4-Q07|",
@@ -1056,13 +1076,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 86, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=181|subgates=11|critical_open=3"
+    require(failures == 88, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=182|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=181|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=86_REJECTED"
+          "|script_free=YES|source_cards=182|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=88_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
