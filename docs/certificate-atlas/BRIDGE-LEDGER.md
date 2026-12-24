@@ -1,3 +1,17 @@
+## December 24 — Review 94: the landing criterion, CONDITIONAL (181 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-LANDING-R94 | Lemma 1: a nonnegative normalised blocking kernel keeps every partition function, so the box number of a fine lattice is the same expression built from the blocked weights on a lattice with 4 sites per side. Theorem D: there it is at most E(γ) + 2 log⟨exp Δ₂⟩₂ − ⟨Δ₄⟩₄ for any coarse coupling γ ≤ 59/80 | `land94.py`: both statements exactly in an Ising ring (96, 192 and 144 cases) with six controls; written proof in the [note](NOTE-YM4-LANDING-R94-20261224.md) | **CONDITIONAL**, hypothesis OPEN |
+
+**What it does not do.** It proves no case of the hypothesis H(ℓ) of YM4-BRIDGE-R89 and no mass gap. No node may depend on it, and the atlas test enforces that. The exact form of the criterion is an **identity** and proves nothing by itself; the open work is a convergent expansion for the ratio it contains. Measured outside this repository: the criterion in its stated form, by Jensen's inequality, misses the budget by a factor of about 27.
+
+**What it does do.** It gives the proof candidates YM4-BOX-R82 to -R93 a defined role: blocking a lattice at β = 2.25 to 2.35 down to 4 sites per side lands at an effective coupling of 0.31 to 0.63, inside their range, and at γ = 3/5 they leave about 0.036 of the 1/25 budget for the error.
+
+**Review.** Written and checked by the same AI. One outside AI read sections 2 and 4 and supplied two clarifications, which are included. No human review and no external review are recorded.
+
 ## December 24 — Review 93: a sixth proof candidate up to β = 59/80 (180 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

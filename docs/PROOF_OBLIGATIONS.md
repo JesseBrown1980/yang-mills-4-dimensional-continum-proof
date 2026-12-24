@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 94
+
+- **YM4-LANDING-R94**, CONDITIONAL ([note](certificate-atlas/NOTE-YM4-LANDING-R94-20261224.md)): the hypothesis H(ℓ) of YM4-BRIDGE-R89 can be carried to a lattice with 4 sites per side, where the proof candidates apply. **It discharges nothing.** Its own obligations: a convergent expansion for the error of the blocked action, which is the open core; and an independent review of Lemma 1 and Theorem D.
+- The measurement behind it is floating-point sampling and stays outside this repository.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 24 — Review 93
 
 - **YM4-BOX-R93**, DRAFT_CHECKED, a sixth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R93-20261224.md)): a transfer gap for 17/25 ≤ β ≤ 59/80 on every even cubic slice, homogeneous action, fixed spacing. Imported from metatagging PR #36 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review93.py`. The owner reports that he reviewed it himself (24 December 2026). **Obligation of the candidate itself:** a documented independent review, together with Reviews 88, 90 and 91.
