@@ -1,0 +1,7 @@
+R88_PINS|source=Metatagging-data-for-a-Quantum-universe@f14c21408f7d|programs=2|base_programs=4|receipts=2|receipts_byte_identical_to_source=YES|program_change=TWO_COMMENTS_ONLY|json=0
+R88_REPLAY|outputs=4|modes=normal,optimized|receipts_byte_identical=YES|json=0
+R88_BOX|class=PROOF_CANDIDATE|action=HOMOGENEOUS_WILSON|beta=14/25..16/25:e(2)<=359/10000,16/25..13/20:e(2)<=408/10000|cells=17,18|largest_exp_minus_1_1e6=35188,41630|reconstruction_1e9=35392951,41364158|json=0
+R88_MODEL|model=Z2_GAUGE_SLICE_2x2x2_EXACT|activities=1/20,4/25,1/4|lemma_A_elements=11796|violations=0|violations_without_remainder=6534|lemma_B_charges=8|violations=0|json=0
+R88_GAP|beta<=16/25:lambda1/lambda0<=835/1000|beta<=13/20:lambda1/lambda0<=91/100|slices=CUBIC_EVEN_SIDE_GE_4|single_rounds_to=63,124|then=DOUBLINGS|spacing=FIXED|json=0
+R88_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|smaller_box_number=REJECTED|rate_87/100=REJECTED|missing_start=REJECTED|old_block_bound=REJECTED|kernel_all_charges=REJECTED|kinked_by_supremum=REJECTED|coarse_remainder=REJECTED|missing_state=REJECTED|rejected=10/10|json=0
+R88_SCOPE|checked_endpoint=17/50_UNCHANGED|class=PROOF_CANDIDATE|builds_on=REVIEW82,REVIEW85|analysis=WRITTEN_PROOF_SELF_CHECKED_BY_ITS_AI_AUTHOR|second_reviewer=NONE|owner_read=NOT_RECORDED|external_review=NONE|other_boundary_conditions=NOT_CLAIMED|homogeneous_5/2=OPEN|continuum_mass_gap=OPEN|json=0
