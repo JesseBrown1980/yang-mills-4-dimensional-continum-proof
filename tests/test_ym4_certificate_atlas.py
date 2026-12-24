@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 190, "atlas_expected_nodes")
+    require(len(rows) == 191, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -567,6 +567,25 @@ def hbp_nodes(text):
             "review_102_summary_missing")
     # Review 103: one hypothesis discharged. The scope has to keep saying which one still stands, and
     # that the sharpening is a small gain, so that neither is read as more than it is.
+    weaker = rows["YM4-WEAKER-R104"]
+    require(weaker["status"] == "DRAFT_CHECKED"
+            and weaker["scope"].startswith("CORRECTION AND WEAKENING: ")
+            and "COROLLARY H2 OF YM4-BOUND-R101 IS WITHDRAWN" in weaker["scope"]
+            and "THE EXPONENTIAL IS NOT OPERATOR MONOTONE" in weaker["scope"]
+            and "NO CONCLUSION OF THOSE THREE NODES CHANGES" in weaker["scope"]
+            and "THE COMPARISON HAS TO BE TWO-SIDED" in weaker["scope"]
+            and weaker["dependencies"] == "YM4-04",
+            "weakening_scope")
+    require(not any("YM4-WEAKER-R104" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_weakening")
+    require("REVIEW104_WEAKER|date=2026-12-24|class=CORRECTION_AND_WEAKENING" in text
+            and "corrects=COROLLARY_H2_OF_YM4-BOUND-R101" in text
+            and "hypothesis_now=TWO_SIDED_EIGENVALUE_COMPARISON" in text
+            and "two_sidedness=CERTIFIED_BY_A_CONTROL" in text
+            and "cases_outside_the_old_hypothesis=869_of_1185" in text
+            and "conclusions_of_YM4-BOUND-R101_YM4-TIGHT-R102_YM4-SHARP-R103=UNCHANGED" in text,
+            "review_104_summary_missing")
     sharp = rows["YM4-SHARP-R103"]
     require(sharp["status"] == "DRAFT_CHECKED"
             and sharp["scope"].startswith("SHARPENING AND POSITIVITY: ")
@@ -747,7 +766,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 190,
+    require(page.count('<article class="entry" id="') == 191,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -787,9 +806,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 190' in manifest
-            and '"resource_files": 2008' in manifest
-            and '"pr_events": 303' in manifest,
+    require('"curated_records": 191' in manifest
+            and '"resource_files": 2037' in manifest
+            and '"pr_events": 304' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1195,6 +1214,14 @@ def atlas_provenance():
                     "id=YM4-TIGHT-R102|status=FINITE_PASS"),
         hbp.replace("id=YM4-SHARP-R103|status=DRAFT_CHECKED",
                     "id=YM4-SHARP-R103|status=FINITE_PASS"),
+        hbp.replace("corrects=COROLLARY_H2_OF_YM4-BOUND-R101",
+                    "corrects=NOTHING"),
+        hbp.replace("hypothesis_now=TWO_SIDED_EIGENVALUE_COMPARISON",
+                    "hypothesis_now=THE_ORDER_OF_QUADRATIC_FORMS"),
+        hbp.replace("conclusions_of_YM4-BOUND-R101_YM4-TIGHT-R102_YM4-SHARP-R103=UNCHANGED",
+                    "conclusions_of_YM4-BOUND-R101_YM4-TIGHT-R102_YM4-SHARP-R103=WITHDRAWN"),
+        hbp.replace("id=YM4-WEAKER-R104|status=DRAFT_CHECKED",
+                    "id=YM4-WEAKER-R104|status=FINITE_PASS"),
         hbp.replace("still_standing=THE_TIME_LOCAL_TRANSFER_REPRESENTATION",
                     "still_standing=NOTHING"),
         hbp.replace("does_not_supersede=YM4-BOUND-R101_THEOREM_H",
@@ -1248,13 +1275,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 104, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=190|subgates=11|critical_open=3"
+    require(failures == 108, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=191|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=190|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=104_REJECTED"
+          "|script_free=YES|source_cards=191|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=108_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
