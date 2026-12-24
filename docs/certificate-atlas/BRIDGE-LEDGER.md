@@ -1,3 +1,15 @@
+## December 24 — Reviews 91 and 92: a fifth proof candidate up to β = 17/25, and the bridge read against the existence proof (179 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R91 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 13/20 ≤ β ≤ 27/40 and λ₁ ≤ (91/100)·λ₀ for 27/40 ≤ β ≤ 17/25 | `reach91.py`: the box number on 15 cells and the rounds to all even sides; `recon91.py`: the same numbers from separate code on 15 other cells; the new lemma and the bounds of its remainders exact in Z₂ gauge theory; written proof in the [note](NOTE-YM4-BOX-R91-20261224.md) | DRAFT_CHECKED, **proof candidate** |
+
+**Review 92.** [Section 8](NOTE-YM4-BRIDGE-R89-20261223.md) of the note for YM4-BRIDGE-R89 compares its assumptions with the source of the outside construction (`OpenAI-YM-20261028` at `3456e5e`, read and not compiled). They match, including time reflection, which the short public theorem does not state. Two features need care: the coupling depends on the volume, and the limit is an average over phases. The conditional statement covers both. **The box inequality at small spacing stays OPEN.** The node keeps its status CONDITIONAL, and no node may depend on it.
+
+**Review.** Written and checked by the same AI. No second reviewer, no owner read and no external review of Reviews 91 and 92 are recorded.
+
 ## December 23 — Reviews 89 and 90: a conditional bridge, and a fourth proof candidate up to β = 33/50 (178 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
