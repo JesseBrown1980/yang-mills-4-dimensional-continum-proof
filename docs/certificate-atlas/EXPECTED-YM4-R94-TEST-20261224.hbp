@@ -1,0 +1,5 @@
+R94_PINS|source=Metatagging-data-for-a-Quantum-universe#38,merge=b13f4570c8da|programs=1|receipts=1|byte_identical_to_source=YES|json=0
+R94_REPLAY|outputs=2|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R94_MODEL|model=ISING_RING_EXACT|group=NONE|lemma1_cases=96|jensen_cases=192|identity_cases=144|exact_form=IDENTITY_NOT_INEQUALITY|violations=0|json=0
+R94_CONTROLS|receipt_byte=REJECTED|pin=REJECTED|missing_kernel_factor=REJECTED|wrong_ring=REJECTED|reversed_jensen=REJECTED|wrong_mean=REJECTED|wrong_identity=REJECTED|rejected=7/7|json=0
+R94_SCOPE|class=CONDITIONAL|node=YM4-LANDING-R94|proves_H(l)=NO|proves_mass_gap=NO|lands_in=YM4-BOX-R82..R93_RANGE_beta_le_59/80|jensen_form_measured_to_miss_by=FACTOR_ABOUT_27|exact_form=IDENTITY|checked_endpoint=17/50_UNCHANGED|second_reviewer=NONE|outside_AI_read=SECTIONS_2_AND_4|human_review=NONE|continuum_mass_gap=OPEN|json=0
