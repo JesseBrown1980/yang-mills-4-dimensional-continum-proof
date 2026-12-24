@@ -1,3 +1,19 @@
+## December 24 — Review 97: the exact cost of the landing step (184 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-LANDING-COST-R97 | Theorem E: the amount by which the right-hand side of Theorem D of YM4-LANDING-R94 exceeds the true box number is exactly `log ⟨exp Δ₄⟩₄ − ⟨Δ₄⟩₄`, the gap between the arithmetic and the geometric mean of `W₄ / R₄` in the reference measure on the four-slice torus, and nothing else | Proved, with three corollaries: the two-slice torus is used exactly and costs nothing; adding a constant to `Δ`, the constant `c_T` of Review 94, cannot move the loss; the loss vanishes exactly when the weight ratio is constant. `gap97.py`: 96 exact integer model cases, the loss reached by two routes that agree, 8 shift cases, 12 degenerate cases, 6 controls; replayed by `tests/test_ym4_review97.py` with eleven | DRAFT_CHECKED, **landing cost** |
+
+**What it settles.** Review 94 recorded a Jensen cost of 0.953 against a budget of 0.035 and read it as the method missing by a large factor. Theorem E locates that cost exactly, and it is not where the outside audit of Review 94 placed it: the two-slice torus contributes nothing, and the whole loss is the four-slice mean gap. Because the gap grows steeply with the coarse coupling, while the first cell of `half82.py` of YM4-BOX-R82 already bounds the reference term by `436/10⁶` for every coupling at most `1/4`, a weaker blocking moves the whole budget to where the gap is small.
+
+**Measured, outside the certificate path.** On `16⁴` lattices blocked twice to `4⁴`, the right-hand side of Theorem D is `0.0067 ± 0.0031` at β = 2.20 and `0.0146 ± 0.0051` at β = 2.30, against the threshold `1/25`, and **fails at β = 2.40**. The exact term is consistent with zero at every blocking and every spacing tried, which is the identity behind Theorem E holding on the real four-dimensional theory, and which also says that what fails at β = 2.40 is the reference, not the physics.
+
+**What it does not do.** The hypothesis of Theorem B of YM4-BRIDGE-R89 is the box inequality at one physical size for **every** small spacing. The measurements keep the number of blocking steps fixed, so they test three box sizes at three spacings, not one box size as the spacing falls. Nothing is proved about the real blocking: the coarse action is fitted in a finite operator basis, positivity of `W_T` for that kernel is not established, and the whole measurement is floating point. **No status promotion.**
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 96: the matrix laws around the lemmas (183 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
