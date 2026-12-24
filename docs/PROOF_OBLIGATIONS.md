@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 103
+
+- **YM4-SHARP-R103**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-SHARP-R103-20261224.md)): Lemma K and Theorem L. **Theorem L discharges an obligation**: the positivity of the coarse transfer operator, assumed by YM4-BOUND-R101 and YM4-TIGHT-R102, now follows from reflection positivity of the fine weight.
+- What it leaves: the time-local transfer representation, which is a property of the chosen blocking; and the one estimate the whole landing now rests on, a bound on the operator norm, on one time slice, of the unexplained part of the blocked action.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 102
 
 - **YM4-TIGHT-R102**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-TIGHT-R102-20261224.md)): Theorem J. **It discharges no obligation**; it makes the one YM4-BOUND-R101 left about a hundred times easier, and it does not remove it.

@@ -1,3 +1,21 @@
+## December 24 — Review 103: the sharpening and one hypothesis discharged (190 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-SHARP-R103 | **Lemma K:** `S₂` is at most the lower root of `u S₂² − 2 S₂ + u ≥ 0`, not `u`. **Theorem L:** if the fine weight is reflection positive and the blocking kernel is a product over sites, the blocked weight is reflection positive | 224 certified instances for Lemma K, sharper than YM4-TIGHT-R102 in 217; 96 for Theorem L, none broken; the blocked weight computed by its exact transfer-matrix form, checked against brute force; 6 controls in the program, 9 in the test | DRAFT_CHECKED, **sharpening and positivity** |
+
+**What is discharged.** Reviews 101 and 102 both assumed the coarse transfer operator is positive. Theorem L removes that assumption: the kernel being a product over sites lets the half-space sum factorise, and reflection positivity of the fine weight carries over. **One of the two hypotheses carried since Review 94 is gone.**
+
+**What still stands.** The other one: that the blocked weight is a product over time slices, so that it has a transfer operator at all. That is a property of the blocking one chooses, and it holds for one smearing step per blocking step. Theorem L also assumes the fine weight is reflection positive — classical for the Wilson action about a plane of sites, and not reproved here.
+
+**What the sharpening is worth.** Seventeen per cent, not a hundredfold: the admissible relative distance moves from 0.52 to 0.64 and the per-plaquette requirement from `2.2 × 10⁻³` to `2.6 × 10⁻³`. The factor of two in `S₂` becomes `√2` in `r` and less in `d`. Worth having; not the thing that is still missing.
+
+**What is still missing.** The triangle inequality over the slice, which assumes 192 local terms add coherently. A cluster expansion pays far less. Everything else in this chain is now either proved or reduced to that one estimate.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 102: the error made multiplicative (189 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
