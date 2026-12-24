@@ -1,5 +1,13 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 102
+
+- **YM4-TIGHT-R102**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-TIGHT-R102-20261224.md)): Theorem J. **It discharges no obligation**; it makes the one YM4-BOUND-R101 left about a hundred times easier, and it does not remove it.
+- Still open, unchanged in kind: a bound on the operator norm, on one time slice, of the unexplained part of the blocked action; and the two hypotheses of YM4-LANDING-R94 behind both bounds.
+- Two ways to improve the number further, neither done: replacing the triangle inequality over the slice by a cluster expansion, and retaining `S₄` in Theorem J, which costs a factor of two as it stands.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 101
 
 - **YM4-BOUND-R101**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-BOUND-R101-20261224.md)): Theorem H. **It discharges the obligation YM4-MODEL-R100 raised** — a bound on the box-number error of a truncated local fit — for the box number, in the transfer-matrix language, with no factor of the volume.

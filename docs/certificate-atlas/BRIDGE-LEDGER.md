@@ -1,3 +1,19 @@
+## December 24 — Review 102: the error made multiplicative (189 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-TIGHT-R102 | Theorem J: if `(1−d) B ⪯ A ⪯ (1+d) B` and `r = (1+d)/(1−d)` then `exp(e_A) ≤ (1 + r²(exp(e_B) − 1))²` | 851 certified integer instances over two families, the smallest admissible distance found first; Lemma J0 checked as log-convexity of the trace sequence; **no eigenvalues computed**; 6 controls in the program, 8 in the test | DRAFT_CHECKED, **multiplicative bound** |
+
+**What it buys.** Theorem H of YM4-BOUND-R101 is additive: `8d/(1−d)`. Theorem J is multiplicative, so the admissible relative distance **grows** as the model's box number falls. For the threshold `1/25` and a model box number of `0.002`, the admissible `d` moves from `0.0050` to `0.52`. Through the triangle inequality over a slice of 192 plaquettes that moves the per-plaquette requirement on the unexplained part of the blocked action from `2.6 × 10⁻⁵` to about `2.2 × 10⁻³` — inside the range the blocking measurements show for the fitted extra couplings at weak smearing. It is a requirement, not a result: nobody has bounded the unexplained part.
+
+**What it is not.** **Theorem J does not supersede Theorem H.** Both are proved and both are checked on every instance here. On generic matrices, where the box number is of order `log 2`, Theorem H is the tighter three times in four; restricted to instances whose box number is genuinely small, Theorem J wins in 313 of 377. Which to use depends on the regime, and the atlas test requires the node's scope to say so.
+
+**Unchanged.** The two hypotheses of YM4-LANDING-R94 — the time-local transfer representation and positivity of the transfer operator — and the one open quantity, the operator norm on a time slice of what the fit does not explain.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 101: the box-number error bounded (188 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
