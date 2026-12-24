@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 101
+
+- **YM4-BOUND-R101**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-BOUND-R101-20261224.md)): Theorem H. **It discharges the obligation YM4-MODEL-R100 raised** — a bound on the box-number error of a truncated local fit — for the box number, in the transfer-matrix language, with no factor of the volume.
+- What it leaves, and what is now the whole of the landing problem: **a bound on the operator norm, on one time slice, of the unexplained part of the blocked action**; and the two hypotheses of YM4-LANDING-R94 it rests on, the time-local transfer representation and positivity of the transfer operator.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 100
 
 - **YM4-MODEL-R100**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-MODEL-R100-20261224.md)): Theorem G. **It discharges no obligation**, and it restores one that Review 99 had over-stated out of existence.
