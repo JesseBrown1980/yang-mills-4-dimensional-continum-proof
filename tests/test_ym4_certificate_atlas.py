@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 184, "atlas_expected_nodes")
+    require(len(rows) == 185, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -483,6 +483,22 @@ def hbp_nodes(text):
     require(not any("YM4-LANDING-COST-R97" in row.get("dependencies", "").split(",")
                     for row in rows.values()),
             "node_depends_on_landing_cost")
+    # Review 98: the three laws of Review 96 closed. The scope has to keep saying what is still
+    # out of reach, so that a closed law is never read as a closed theorem.
+    laws = rows["YM4-LAWS-R98"]
+    require(laws["status"] == "DRAFT_CHECKED"
+            and laws["scope"].startswith("LAWS CLOSED: ")
+            and "AN ODD FIRST EXPONENT IS NOT COVERED" in laws["scope"]
+            and "THE SCOPE OF YM4-MATRIX-R96 IS NOT REWRITTEN" in laws["scope"]
+            and laws["dependencies"] == "YM4-04",
+            "laws_closed_scope")
+    require(not any("YM4-LAWS-R98" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_laws_closed")
+    require("REVIEW98_LAWS|date=2026-12-24|class=LAWS_CLOSED" in text
+            and "M5_odd_first_exponent=NOT_COVERED" in text
+            and "YM4-MATRIX-R96_scope_unchanged=YES" in text,
+            "review_98_summary_missing")
     require("REVIEW97_LANDING_COST|date=2026-12-24|class=LANDING_COST" in text
             and "measurement=FLOATING_POINT_OUTSIDE_THE_CERTIFICATE_PATH" in text
             and "one_spacing_is_not_all_spacings=YES" in text
@@ -644,7 +660,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 184,
+    require(page.count('<article class="entry" id="') == 185,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -684,9 +700,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 184' in manifest
-            and '"resource_files": 1836' in manifest
-            and '"pr_events": 297' in manifest,
+    require('"curated_records": 185' in manifest
+            and '"resource_files": 1864' in manifest
+            and '"pr_events": 298' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1080,6 +1096,10 @@ def atlas_provenance():
                     "id=YM4-MATRIX-R96|status=FINITE_PASS"),
         hbp.replace("id=YM4-LANDING-COST-R97|status=DRAFT_CHECKED",
                     "id=YM4-LANDING-COST-R97|status=FINITE_PASS"),
+        hbp.replace("id=YM4-LAWS-R98|status=DRAFT_CHECKED",
+                    "id=YM4-LAWS-R98|status=FINITE_PASS"),
+        hbp.replace("M5_odd_first_exponent=NOT_COVERED",
+                    "M5_odd_first_exponent=COVERED"),
         hbp.replace("measurement=FLOATING_POINT_OUTSIDE_THE_CERTIFICATE_PATH",
                     "measurement=CERTIFIED"),
         hbp.replace("checked_on_instances_only=POWER_SUMS,HOLDER,TRACE_CONVEXITY",
@@ -1121,13 +1141,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 92, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=184|subgates=11|critical_open=3"
+    require(failures == 94, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=185|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=184|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=92_REJECTED"
+          "|script_free=YES|source_cards=185|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=94_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

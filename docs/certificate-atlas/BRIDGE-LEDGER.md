@@ -1,3 +1,19 @@
+## December 24 — Review 98: the three laws of Review 96 closed (185 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-LAWS-R98 | The power-sum law M3, the Hölder step M4 and the trace convexity step M5 that YM4-MATRIX-R96 records as checked on instances only | M5 **proved**: the sum of the squares of the entries of `X = T^m C T^(p−m) − T^(p−m) C T^m` equals `2 Tr(C T^g C T^(2p−g)) − 2 Tr(C T^p C T^p)` with `g = 2m`. M3 and M4 proved in the note, carried by per-instance integer certificates over 1600 instances; 7 controls in the program, 11 in the test | DRAFT_CHECKED, **laws closed** |
+
+**What it settles.** The scope line of YM4-MATRIX-R96 said that instances are not a proof of a general law. These three are now proofs. The convexity law is the strongest of the three: the identity uses only symmetry and the cyclic property of the trace, so it holds for **every real symmetric T** and the positive semidefiniteness Review 96 assumed can be dropped.
+
+**What it does not do.** An **odd first exponent** of the convexity law is not covered: `X` has to be a polynomial in `T`, and the odd case needs a square root. The scope of YM4-MATRIX-R96 is **not rewritten** — it is the record of what Review 96 itself established. Theorem B of YM4-BRIDGE-R89 as a whole, the estimates of YM4-BOX-R85, -R88, -R90, -R91 and -R93, Theorem D of YM4-LANDING-R94 and the measurement of YM4-LANDING-COST-R97 are all untouched. **No status promotion.**
+
+**A tool worth reusing.** `N P = sum_k c_k u_k u_k^T` with `N` and every `c_k` a positive integer, built by symmetric elimination with the pivot kept as a factor instead of divided out. It signs `Tr(P Q)` for positive semidefinite `P` and `Q` with no division, no solver and no square root.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review.
+
 ## December 24 — Review 97: the exact cost of the landing step (184 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
