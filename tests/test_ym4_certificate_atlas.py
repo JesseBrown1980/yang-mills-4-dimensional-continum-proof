@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 189, "atlas_expected_nodes")
+    require(len(rows) == 190, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -565,6 +565,23 @@ def hbp_nodes(text):
             and "does_not_supersede=YM4-BOUND-R101_THEOREM_H" in text
             and "small_box_number_J_tighter=313_of_377" in text,
             "review_102_summary_missing")
+    # Review 103: one hypothesis discharged. The scope has to keep saying which one still stands, and
+    # that the sharpening is a small gain, so that neither is read as more than it is.
+    sharp = rows["YM4-SHARP-R103"]
+    require(sharp["status"] == "DRAFT_CHECKED"
+            and sharp["scope"].startswith("SHARPENING AND POSITIVITY: ")
+            and "DISCHARGES THE POSITIVITY HYPOTHESIS" in sharp["scope"]
+            and "THE TIME-LOCAL TRANSFER REPRESENTATION STILL STANDS" in sharp["scope"]
+            and "A SEVENTEEN PER CENT GAIN AND NOT A LARGE FACTOR" in sharp["scope"]
+            and sharp["dependencies"] == "YM4-04",
+            "sharpening_scope")
+    require(not any("YM4-SHARP-R103" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_sharpening")
+    require("REVIEW103_SHARP|date=2026-12-24|class=SHARPENING_AND_POSITIVITY" in text
+            and "still_standing=THE_TIME_LOCAL_TRANSFER_REPRESENTATION" in text
+            and "reflection_positivity_kept=96_of_96" in text,
+            "review_103_summary_missing")
     require("REVIEW98_LAWS|date=2026-12-24|class=LAWS_CLOSED" in text
             and "M5_odd_first_exponent=NOT_COVERED" in text
             and "YM4-MATRIX-R96_scope_unchanged=YES" in text,
@@ -730,7 +747,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 189,
+    require(page.count('<article class="entry" id="') == 190,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -770,9 +787,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 189' in manifest
-            and '"resource_files": 1981' in manifest
-            and '"pr_events": 302' in manifest,
+    require('"curated_records": 190' in manifest
+            and '"resource_files": 2008' in manifest
+            and '"pr_events": 303' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1176,6 +1193,10 @@ def atlas_provenance():
                     "id=YM4-BOUND-R101|status=FINITE_PASS"),
         hbp.replace("id=YM4-TIGHT-R102|status=DRAFT_CHECKED",
                     "id=YM4-TIGHT-R102|status=FINITE_PASS"),
+        hbp.replace("id=YM4-SHARP-R103|status=DRAFT_CHECKED",
+                    "id=YM4-SHARP-R103|status=FINITE_PASS"),
+        hbp.replace("still_standing=THE_TIME_LOCAL_TRANSFER_REPRESENTATION",
+                    "still_standing=NOTHING"),
         hbp.replace("does_not_supersede=YM4-BOUND-R101_THEOREM_H",
                     "supersedes=YM4-BOUND-R101_THEOREM_H"),
         hbp.replace("still_open=A_BOUND_ON_THE_OPERATOR_NORM_OF_THE_UNEXPLAINED_PART_OF_THE_BLOCKED_ACTION",
@@ -1227,13 +1248,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 102, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=189|subgates=11|critical_open=3"
+    require(failures == 104, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=190|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=189|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=102_REJECTED"
+          "|script_free=YES|source_cards=190|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=104_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
