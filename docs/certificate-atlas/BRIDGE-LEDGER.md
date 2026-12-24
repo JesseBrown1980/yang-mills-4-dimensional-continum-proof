@@ -1,3 +1,21 @@
+## December 24 — Review 100: a correction to Review 99 (187 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-MODEL-R100 | Theorem G: for every reference and every model, `E(γ) + 2 log ⟨exp Δ₂⟩₂ − log ⟨exp Δ₄⟩₄ = e_M`, the box number of the fitted model, **exactly**, and the left side does not depend on the reference | 432 exact integer model cases, unmoved across 288 changes of reference; 6 controls in the program, 8 in the test | DRAFT_CHECKED, **correction** |
+
+**What is withdrawn.** Corollary F2 of YM4-CORRECTION-R99 — that the box number is not identified. The fitted weight of Review 97 is a local weight with **no constant term**, and a constant added to a local action is a constant per site, so it is proportional to the volume and hence to the torus height, and it cancels from `2 log Z(2) − log Z(4)`. There was never a free constant. Theorem F of that node is a true statement about a rescaling nobody performed; it stands as stated.
+
+**What stays withdrawn.** The landing reading of YM4-LANDING-COST-R97 — but now for a sharper reason. The error of the procedure is `e(2b) − e_M`, the model's own box-number error. A fit error proportional to the volume cancels; only the part that is not survives, and that part is the finite-size structure the fit never looked at. Nothing bounds it.
+
+**Why the distinction matters.** Under Review 99 the measurement was worthless and no fitted action could ever be used, which would have ruled out the blocking approach to the landing step. Under Theorem G it is a precise statement about an explicit coarse model, and the gap is one quantity that can be hoped for. The route is alive and needs an error bound it has never had.
+
+**How large the error is.** In the ring the blocked weight is not pairwise, so a pairwise model is a genuine truncation. Fitted on a local expectation the way the real procedure fits, **16 of 36 fits are off by more than one per cent** in the box number — already a quarter of the budget `397/10⁴` that YM4-BOX-R93 allows.
+
+**Review.** Written and checked by the same AI. No second reviewer, no human review and no external review. Both errors in this chain — the overclaim of Review 97 and the overcorrection of Review 99 — were the same author's, and both were found by following up a computation. That is this record's strongest argument for an independent reader.
+
 ## December 24 — Review 99: a correction to Review 97 (186 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

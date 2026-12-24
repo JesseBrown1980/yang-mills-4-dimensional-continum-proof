@@ -1,5 +1,12 @@
 # Four-dimensional continuum proof-obligation ledger
 
+## December 24 — Review 100
+
+- **YM4-MODEL-R100**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-MODEL-R100-20261224.md)): Theorem G. **It discharges no obligation**, and it restores one that Review 99 had over-stated out of existence.
+- The obligation, now sharply posed: **a bound on the box-number error of a truncated local fit** — how much a local perturbation of a lattice action can move a finite-volume free-energy difference. Until it exists no fitted action bounds `e(2b)`. It is the kind of statement a cluster expansion gives, which is the same tool the other route needs.
+
+The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. YM4-LANDING-R94 stays CONDITIONAL. No status promotion.
+
 ## December 24 — Review 99
 
 - **YM4-CORRECTION-R99**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-CORRECTION-R99-20261224.md)): Theorem F. **It discharges no obligation, and it removes a claim.** The landing reading of YM4-LANDING-COST-R97 is withdrawn; that node's Theorem E and all of its loss numbers stand.

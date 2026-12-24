@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 186, "atlas_expected_nodes")
+    require(len(rows) == 187, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -504,6 +504,7 @@ def hbp_nodes(text):
             and "THE LANDING READING OF SECTIONS 5 AND 6 OF YM4-LANDING-COST-R97 IS WITHDRAWN" in fix["scope"]
             and "Theorem E of that node is proved and UNAFFECTED" in fix["scope"]
             and "NOT that the inequality fails" in fix["scope"]
+            and "SUPERSEDED BY YM4-MODEL-R100" in fix["scope"]
             and fix["dependencies"] == "YM4-04",
             "correction_scope")
     require(not any("YM4-CORRECTION-R99" in row.get("dependencies", "").split(",")
@@ -513,6 +514,24 @@ def hbp_nodes(text):
             and "withdrawn=THE_LANDING_READING" in text
             and "unaffected=THEOREM_E,LOSS_TABLES_OF_R94_AND_R97" in text,
             "review_99_summary_missing")
+    # Review 100: the correction of the correction. Its scope has to keep both halves: the procedure
+    # identifies one number exactly, and the landing reading stays withdrawn all the same.
+    exact = rows["YM4-MODEL-R100"]
+    require(exact["status"] == "DRAFT_CHECKED"
+            and exact["scope"].startswith("CORRECTION: ")
+            and "COROLLARY F2 OF YM4-CORRECTION-R99 IS WITHDRAWN" in exact["scope"]
+            and "THE LANDING READING OF YM4-LANDING-COST-R97 STAYS" in exact["scope"]
+            and "NOTHING BOUNDS THE BOX-NUMBER ERROR OF THE MODEL" in exact["scope"]
+            and exact["dependencies"] == "YM4-04",
+            "model_correction_scope")
+    require(not any("YM4-MODEL-R100" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_model_correction")
+    require("REVIEW100_MODEL|date=2026-12-24|class=CORRECTION" in text
+            and "the_procedure_identifies_one_number_exactly=THE_BOX_NUMBER_OF_THE_FITTED_MODEL" in text
+            and "what_is_needed=A_BOUND_ON_THE_BOX_NUMBER_ERROR_OF_A_TRUNCATED_LOCAL_FIT" in text
+            and "landing_reading_of_YM4-LANDING-COST-R97=STAYS_WITHDRAWN" in text,
+            "review_100_summary_missing")
     require("REVIEW98_LAWS|date=2026-12-24|class=LAWS_CLOSED" in text
             and "M5_odd_first_exponent=NOT_COVERED" in text
             and "YM4-MATRIX-R96_scope_unchanged=YES" in text,
@@ -678,7 +697,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 186,
+    require(page.count('<article class="entry" id="') == 187,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -718,9 +737,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 186' in manifest
-            and '"resource_files": 1893' in manifest
-            and '"pr_events": 299' in manifest,
+    require('"curated_records": 187' in manifest
+            and '"resource_files": 1925' in manifest
+            and '"pr_events": 300' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1118,6 +1137,10 @@ def atlas_provenance():
                     "id=YM4-LAWS-R98|status=FINITE_PASS"),
         hbp.replace("id=YM4-CORRECTION-R99|status=DRAFT_CHECKED",
                     "id=YM4-CORRECTION-R99|status=FINITE_PASS"),
+        hbp.replace("id=YM4-MODEL-R100|status=DRAFT_CHECKED",
+                    "id=YM4-MODEL-R100|status=FINITE_PASS"),
+        hbp.replace("landing_reading_of_YM4-LANDING-COST-R97=STAYS_WITHDRAWN",
+                    "landing_reading_of_YM4-LANDING-COST-R97=RESTORED"),
         hbp.replace("withdrawn=THE_LANDING_READING",
                     "withdrawn=NOTHING"),
         hbp.replace("M5_odd_first_exponent=NOT_COVERED",
@@ -1163,13 +1186,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 96, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=186|subgates=11|critical_open=3"
+    require(failures == 98, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=187|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=186|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=96_REJECTED"
+          "|script_free=YES|source_cards=187|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=98_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
