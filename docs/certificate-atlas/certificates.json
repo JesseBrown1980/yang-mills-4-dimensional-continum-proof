@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "5e49b15e36c858c5ece91543a7ce16df9f7ab5c0",
+    "latest_reconciled_main_commit": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -117,18 +117,19 @@
     "reconciliation_2026_12_24_review110": "Review 110: YM4-CLOSE-R110 (DRAFT_CHECKED). The threshold used by YM4-CLUSTER-R105 to YM4-FOUR-R109 was looser than the registered requirement e(2) <= 359/10000, and is corrected here with an exact rational bound on the exponential; the admissible departure tightens from 3436565 to 3244683 over sixteen million and nothing fails. The strong-coupling region is proved absorbing and super-exponentially contracting, the corrected budget is re-checked at six probes including the boundary, and the chain is composed under one hypothesis. That hypothesis - that finitely many blocking steps reach the region - is not proved here and is not weakened here; it is the remaining physics and it is open. 22 pinned resources and 1 PR events added. No conclusion of YM4-BOUND-R101 to YM4-FOUR-R109 fails. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_25_review111": "Review 111: YM4-SHARP-R111 (DRAFT_CHECKED). The blocking of YM4-FOUR-R109 is carried from side two to side three, the convention of YM4-27S and YM4-22: the minimal surface is nine plaquettes with twelve internal links, so the leading coefficient is rho to the ninth over the dimension to the twelfth, and the departures improve by ten to twenty orders of magnitude. Two routes to a wider radius were tried and BOTH FAILED, and are recorded: the shared-link route is false because five plaquettes can meet along one link, and the exact animal counts move the radius by under one per cent because the measured growth ratios are lower bounds rather than upper ones. The radius is unchanged and the window between the criterion and the physical point, a factor of about 124 in the coupling, is not narrowed. 24 pinned resources and 3 PR events added. No conclusion of YM4-BOUND-R101 to YM4-CLOSE-R110 changes. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_25_review112": "Review 112: YM4-CORRECT-R112 (DRAFT_CHECKED). A CORRECTION found by an adversarial agent review rather than by the author. Corollary B4 of YM4-SHARP-R111 passed the Wilson coupling 23/10 into a character expansion whose parameter multiplies the full trace, while the project weight carries half the trace, so it evaluated the theory at 46/10. Corrected, the suppression at the physical point is 958558 millionths, BELOW one, and the window is 62 rather than 124; the claims that the suppression exceeds one and that there is no suppression at all are withdrawn. Lemma B1 is weakened rather than closed: its refutation of the A minus one claim stands, but ceil((A-1)/5) shared links are forced and that is two from area seven, so a per-plaquette factor survives. The radius is NOT recomputed, because the polymer remainder it would pass through is used without derivation and is recorded as open. Lemma B2 and Theorem B3 of YM4-SHARP-R111 stand. The node scope of YM4-SHARP-R111 is updated to carry the correction, so that no reader meets the withdrawn claim without meeting the withdrawal. 22 pinned resources and 1 PR events added. No conclusion of YM4-BOUND-R101 to YM4-CLOSE-R110 changes. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_25_review113": "Review 113: YM4-CONTROLS-R113 (DRAFT_CHECKED). AN AUDIT RESULT found by an adversarial agent review rather than by the author. A control is vacuous if its firing condition is already satisfied by untampered input; seven controls across Reviews 94, 95, 96 and 99 are vacuous by that test, firing on clean input in all 240 cases. Five are replaced by controls that pass clean and fire tampered, and two of those replacements were themselves wrong on the first attempt in the same way, which is recorded in the program. NO THEOREM IS WITHDRAWN and the frozen receipts of those reviews are NOT rewritten; what changes is the evidentiary weight their rejection counts claim. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL and is not depended upon here; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_25_review113": "Review 113: YM4-CONTROLS-R113 (DRAFT_CHECKED). AN AUDIT RESULT found by an adversarial agent review rather than by the author. A control is vacuous if its firing condition is already satisfied by untampered input; seven controls across Reviews 94, 95, 96 and 99 are vacuous by that test, firing on clean input in all 240 cases. Five are replaced by controls that pass clean and fire tampered, and two of those replacements were themselves wrong on the first attempt in the same way, which is recorded in the program. NO THEOREM IS WITHDRAWN and the frozen receipts of those reviews are NOT rewritten; what changes is the evidentiary weight their rejection counts claim. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL and is not depended upon here; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
+    "reconciliation_2026_12_25_review114": "Review 114: YM4-REPAIRS-R114 (DRAFT_CHECKED). FOUR REPAIRS found by an adversarial agent review rather than by the author. Theorem Z3 of YM4-CLOSE-R110 is composed for the first time and turns out to demand a reference box number about four and a half times tighter than the registered threshold. Theorem L of Review 103 is given the anchor its own proof uses, and the claim that the smeared blocking of YM4-LANDING-COST-R97 qualifies is withdrawn; decimation is anchored, so YM4-BLOCK-R108 onward are unaffected. Lemma 3 of YM4-BRIDGE-R89 has a sign error in its appendix, is TRUE, and is repaired. M3 and M4 of YM4-LAWS-R98 were certified at exponents the chain never uses. NO TRUE THEOREM IS WITHDRAWN and no frozen receipt is rewritten. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL and are not depended upon here; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 200,
+    "curated_records": 201,
     "physical_gap_claims": 0,
-    "resource_files": 2238,
-    "pr_events": 315,
+    "resource_files": 2260,
+    "pr_events": 316,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 10,
-      "DRAFT_CHECKED": 107,
+      "DRAFT_CHECKED": 108,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -136,7 +137,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 2238,
+    "linked_resources": 2260,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -175,7 +176,7 @@
     "december_24_nodes": 19,
     "conditional_notes": 2,
     "certificate_nodes": 2,
-    "december_25_nodes": 3
+    "december_25_nodes": 4
   },
   "records": [
     {
@@ -5118,6 +5119,32 @@
       "point": [
         0,
         10,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-REPAIRS-R114",
+      "title": "FOUR REPAIRS: Theorem Z3 composed, Theorem L given its anchor, Lemma 3 repaired, and the laws scoped to the exponents actually used",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "FOUR REPAIRS, EACH FOUND BY AN ADVERSARIAL AGENT REVIEW AND NOT BY THE AUTHOR OF THE REVIEW IT REPAIRS; NO TRUE THEOREM IS WITHDRAWN and no frozen receipt is rewritten. F1: THEOREM Z3 OF YM4-CLOSE-R110, the result that whole range points at, carried evidence=COMPOSED_AND_CERTIFIED while the only thing standing behind it was ONE COMPARISON BETWEEN TWO CONSTANTS and its five links were LITERAL TEXT IN A FORMAT STRING that nothing read and no control could break; composed here for the first time it DEMANDS MORE THAN THE REGISTERED THRESHOLD, the reference box number having to satisfy e_B at most 7957 millionths against a registered 359 ten-thousandths, ABOUT FOUR AND A HALF TIMES TIGHTER, so every statement of the form the box number is inside the registered threshold therefore the chain closes is TOO WEAK BY THAT FACTOR. F2: THEOREM L OF REVIEW 103 is stated for a product over sites while its own proof writes the kernel with EACH FACTOR READING ITS OWN BLOCK, and the anchoring does real work - the anchored kernel keeps reflection positivity in SIXTEEN OF SIXTEEN parameter sets here while one factor reading ACROSS THE REFLECTION PLANE loses it in TWELVE OF SIXTEEN with an everywhere-positive weight and a symmetric Gram - so the sentence that the blocking of YM4-LANDING-COST-R97 is a product over sites by construction is WITHDRAWN, that stencil reaching one fine link per step, and the positivity hypothesis of YM4-BOUND-R101 and YM4-TIGHT-R102 is NOT DISCHARGED for the smeared blocking; DECIMATION IS ANCHORED and is what YM4-BLOCK-R108 onward use, so they are UNAFFECTED. F3: LEMMA 3 OF YM4-BRIDGE-R89, on which every round of that chain depends, writes the first term of a logarithmic derivative as POSITIVE when it is 2(my-rho)/((1+my)(1+rho)), NON-POSITIVE precisely because rho is at least my, which the same proof establishes two lines earlier, so the stated reason covers only the other two terms; THE LEMMA IS TRUE and the repair is certified at eight levels by exact rational enclosure, and it MUST BE FIXED IN REVIEW 82 AND THE APPENDIX OF REVIEW 89 TOGETHER. F4: M3 AND M4 OF YM4-LAWS-R98 are certified at WHOLE-NUMBER exponents from two to six while Lemma 2 of Review 82, the one place they are applied, uses q = (n+1)/n between 64/63 and 3/2, so THE TWO SETS ARE DISJOINT, and Review 98 own proof of M3 chains whole powers and does not extend; nothing downstream is wrong since M4 is Holder and M3 is Schatten monotonicity, but M3 AND M4 IN GENERAL and LAWS CLOSED are WITHDRAWN and M4 is certified here at the exponents actually used. THIS DOES NOT ADVANCE THE OPEN QUESTION and whether the tighter target F1 exposes is reachable is OPEN; no status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL and are NOT depended upon here, and the checked homogeneous endpoint stays at beta <= 17/50",
+      "result": "F1: with the corrected departure 3244683/16000000 the comparison ratio is 19244683/12755317, and against the cap 1036553 millionths on the exponential of the box number the largest admissible reference box number is 7957 millionths; the figure and the ratio to the registered threshold are pinned by a frozen structural assertion, without which reverting to the superseded requirement passed unnoticed - the same failure this repair addresses. F2: sixteen parameter sets on a six-site ring, anchored sixteen of sixteen positive, crossing twelve of sixteen broken, worst principal minor minus 1980891765812494080. F3: eight levels, rho enclosed by exact rational bisection with NO DIVISION ANYWHERE, every comparison cross-multiplied over integer pairs; the written first term is positive and the true one non-positive at every level, and the corrected expression is positive at every level. F4: M4 certified on 110 instances across ten values of n, by the substitution x = y^n that turns the rational exponent into whole powers. Eight controls inside the program and twelve in the replay, all rejected; ten mutations run and nine caught, the tenth recorded rather than counted. The continuum mass gap stays OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/docs/certificate-atlas/NOTE-YM4-REPAIRS-R114-20261225.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "dependencies": [
+        "YM4-CLOSE-R110",
+        "YM4-SHARP-R103",
+        "YM4-LAWS-R98"
+      ],
+      "point": [
+        0,
+        11,
         7
       ],
       "views": [
@@ -23031,6 +23058,182 @@
       "ref": "460c349fc5c2387be82e94b295ef1e4a2f21d61f",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/460c349fc5c2387be82e94b295ef1e4a2f21d61f/tests/test_review113.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "61c7251d688ea01d0b0a6628d2cb627cd6ae7aff",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-review113.yml",
+      "blob": "efeef3421f522acc99d014a87150c3d6a8b791e6",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/.github/workflows/ym4-review113.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R113-CONTROLS-20261225.hbp",
+      "blob": "632ffccc9b5ba33e7134e6b8e8949366ec0b6d05",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/docs/certificate-atlas/EXPECTED-YM4-R113-CONTROLS-20261225.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R113-TEST-20261225.hbp",
+      "blob": "1d04f761c64a6dfb989291247c1d2acfb432c4ef",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/docs/certificate-atlas/EXPECTED-YM4-R113-TEST-20261225.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-CONTROLS-R113-20261225.md",
+      "blob": "a8ae174b1d71e240407e017033b6ddf79059be5f",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/docs/certificate-atlas/NOTE-YM4-CONTROLS-R113-20261225.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R113-20261225.md",
+      "blob": "4e2e0f12a6c5fed4bc1c165251681cabddf58384",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/docs/certificate-atlas/TARGETS-YM4-R113-20261225.md"
+    },
+    {
+      "path": "tests/review113/controls113.py",
+      "blob": "6b2c89807deefdf3650cfed51c25b0c570d83a63",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/tests/review113/controls113.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "9560c784e57285abdd18779ec3d214d672f77a0d",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_review113.py",
+      "blob": "2b7c34996ee60c8c7d26bbc926128e05567965f1",
+      "origin": "main_2026_12_25_review113",
+      "ref": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199/tests/test_ym4_review113.py"
+    },
+    {
+      "path": ".github/workflows/ym4-review114.yml",
+      "blob": "532f4dbf383627b57d14801cd08cf37608799678",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/.github/workflows/ym4-review114.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R114-REPAIRS-20261225.hbp",
+      "blob": "186294f000c33b2fd65dd4c97804e4f632face76",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/docs/certificate-atlas/EXPECTED-YM4-R114-REPAIRS-20261225.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R114-TEST-20261225.hbp",
+      "blob": "7e7dbc4b75ca132de030aab598e0fa4acd9b1b15",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/docs/certificate-atlas/EXPECTED-YM4-R114-TEST-20261225.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-REPAIRS-R114-20261225.md",
+      "blob": "f08477fa2fb870b7535b369aa4211062cf533bb9",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/docs/certificate-atlas/NOTE-YM4-REPAIRS-R114-20261225.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R114-20261225.md",
+      "blob": "e830bd79b2f78b02eae81f7cedc1a6490472815e",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/docs/certificate-atlas/TARGETS-YM4-R114-20261225.md"
+    },
+    {
+      "path": "tests/review114/repairs114.py",
+      "blob": "becf345d97c0fa1bdce4f01969fd0ddd0462c5a0",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/tests/review114/repairs114.py"
+    },
+    {
+      "path": "tests/test_ym4_review114.py",
+      "blob": "78ef618278caf836f110b2f31b26d28fe73a1aa1",
+      "origin": "review114_2026_12_25",
+      "ref": "48b4505a659c00fe89d793075aadeeeb27f501fe",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/48b4505a659c00fe89d793075aadeeeb27f501fe/tests/test_ym4_review114.py"
+    },
+    {
+      "path": "Metatagging:.github/workflows/review114.yml",
+      "blob": "6af4408b8d9bcf6707c957e99e467cbfe59cfe7c",
+      "origin": "metatagging_review114_sources",
+      "ref": "676d840487e6faa1576197efa7ab671867d46705",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/676d840487e6faa1576197efa7ab671867d46705/.github/workflows/review114.yml"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW114-REPLAY-TARGETS.md",
+      "blob": "25065b5835ff48baf971edeee3f6a6c90c479742",
+      "origin": "metatagging_review114_sources",
+      "ref": "676d840487e6faa1576197efa7ab671867d46705",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/676d840487e6faa1576197efa7ab671867d46705/docs/REVIEW114-REPLAY-TARGETS.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW114.md",
+      "blob": "f08477fa2fb870b7535b369aa4211062cf533bb9",
+      "origin": "metatagging_review114_sources",
+      "ref": "676d840487e6faa1576197efa7ab671867d46705",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/676d840487e6faa1576197efa7ab671867d46705/docs/REVIEW114.md"
+    },
+    {
+      "path": "Metatagging:review114/repairs114.hbp",
+      "blob": "186294f000c33b2fd65dd4c97804e4f632face76",
+      "origin": "metatagging_review114_sources",
+      "ref": "676d840487e6faa1576197efa7ab671867d46705",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/676d840487e6faa1576197efa7ab671867d46705/review114/repairs114.hbp"
+    },
+    {
+      "path": "Metatagging:review114/repairs114.py",
+      "blob": "204dc4e3b8915631a250abfd5c879da11f6f68ed",
+      "origin": "metatagging_review114_sources",
+      "ref": "676d840487e6faa1576197efa7ab671867d46705",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/676d840487e6faa1576197efa7ab671867d46705/review114/repairs114.py"
+    },
+    {
+      "path": "Metatagging:tests/test_review114.py",
+      "blob": "d9cee877c484dae01d4874e93c9fc4a78e42ee36",
+      "origin": "metatagging_review114_sources",
+      "ref": "676d840487e6faa1576197efa7ab671867d46705",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/676d840487e6faa1576197efa7ab671867d46705/tests/test_review114.py"
     }
   ],
   "pr_events": [
@@ -26317,6 +26520,17 @@
       "merged_at": "2026-12-25T19:29:49Z",
       "origin": "live_GitHub_2026_12_24",
       "merge_sha": "5e49b15e36c858c5ece91543a7ce16df9f7ab5c0"
+    },
+    {
+      "number": 329,
+      "title": "Review 113: the controls that cannot fail",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/329",
+      "base": "main",
+      "head_sha": "6e887bbea451dd8568156dbe6c092ca562e7224f",
+      "merged_at": "2026-12-25T22:22:25Z",
+      "origin": "live_GitHub_2026_12_24",
+      "merge_sha": "6e2ec072f3368a3c2c6e6d171f8ed1cc754a5199"
     }
   ],
   "cross_repository": [
