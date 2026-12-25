@@ -606,7 +606,8 @@ def hbp_nodes(text):
     require("REVIEW108_BLOCK|date=2026-12-24|class=COMPUTATION_OF_THE_LAST_INPUT" in text
             and "method=THE_CHARACTER_EXPANSION" in text
             and "departure_at_coupling_one_half=9131/1000000" in text
-            and "requirement=3436565/16000000" in text
+            and "|requirement=3436565/16000000|meets_the_requirement_at_every_coupling_tested="
+            "YES_AND_ASSERTED" in text
             and "four_dimensional_blocking_of_the_wilson_action=NOT_COMPUTED_HERE" in text
             and "discharged_in_a_model_not_for_four_dimensional_yang_mills=YES" in text,
             "review_108_summary_missing")
