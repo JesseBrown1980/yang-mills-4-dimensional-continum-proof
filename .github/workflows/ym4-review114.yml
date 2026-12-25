@@ -1,0 +1,71 @@
+name: YM4 Review 114 (four repairs from the audit)
+on:
+  pull_request:
+    paths:
+      - tests/review114/**
+      - tests/test_ym4_review114.py
+      - docs/certificate-atlas/NOTE-YM4-LANDING-COST-R114-20261225.md
+      - docs/certificate-atlas/TARGETS-YM4-R114-20261225.md
+      - docs/certificate-atlas/EXPECTED-YM4-R114-*.hbp
+      - .github/workflows/ym4-review114.yml
+  push:
+    paths:
+      - tests/review114/**
+      - tests/test_ym4_review114.py
+      - docs/certificate-atlas/NOTE-YM4-LANDING-COST-R114-20261225.md
+      - docs/certificate-atlas/TARGETS-YM4-R114-20261225.md
+      - docs/certificate-atlas/EXPECTED-YM4-R114-*.hbp
+      - .github/workflows/ym4-review114.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ym4-review114:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=daf561b35c65580a9d07d79bf4352ac2d9880633
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R114-20261225.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Classification, fixed before import'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R114-REPAIRS-20261225.hbp"
+          for f in tests/review114/repairs114.py \
+                   "$A/EXPECTED-YM4-R114-TEST-20261225.hbp"; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          if git cat-file -e "$PIN:tests/test_ym4_review114.py" 2>/dev/null; then exit 1; fi
+      - name: No-floating-point source gate
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py --selftest
+          python3 -I -X utf8 scripts/no_float_gate.py .
+      - name: Replay, independent checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/review114
+          python3 -I -B tests/test_ym4_review114.py > build/review114/FIRST.hbp
+          python3 -I -B -O tests/test_ym4_review114.py > build/review114/OPTIMIZED.hbp
+          cmp build/review114/FIRST.hbp build/review114/OPTIMIZED.hbp
+          cmp build/review114/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-R114-TEST-20261225.hbp
+          cat build/review114/FIRST.hbp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ym4-review114
+          path: build/review114/
+          retention-days: 90
+          if-no-files-found: warn
