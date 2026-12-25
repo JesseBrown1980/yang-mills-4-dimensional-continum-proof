@@ -202,7 +202,7 @@ REVIEW_CHAIN = frozenset((
     "YM4-MATRIX-R96", "YM4-LANDING-COST-R97", "YM4-LAWS-R98", "YM4-CORRECTION-R99",
     "YM4-MODEL-R100", "YM4-BOUND-R101", "YM4-TIGHT-R102", "YM4-SHARP-R103",
     "YM4-WEAKER-R104", "YM4-CLUSTER-R105", "YM4-LEVELS-R106", "YM4-CHARS-R107",
-    "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110"))
+    "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110", "YM4-SHARP-R111"))
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -251,7 +251,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 197, "atlas_expected_nodes")
+    require(len(rows) == 198, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -570,6 +570,23 @@ def hbp_nodes(text):
             "review_102_summary_missing")
     # Review 103: one hypothesis discharged. The scope has to keep saying which one still stands, and
     # that the sharpening is a small gain, so that neither is read as more than it is.
+    sharp3 = rows["YM4-SHARP-R111"]
+    require(sharp3["status"] == "DRAFT_CHECKED"
+            and sharp3["scope"].startswith("CONVENTION REPAIR AND TWO NEGATIVE RESULTS: ")
+            and "TWO ROUTES TO A WIDER RADIUS ARE TRIED AND BOTH FAIL" in sharp3["scope"]
+            and "CANNOT BE TAKEN" in sharp3["scope"]
+            and "THE RADIUS IS UNCHANGED" in sharp3["scope"]
+            and "THIS DOES NOT ADVANCE THE OPEN QUESTION" in sharp3["scope"]
+            and sharp3["dependencies"] == "YM4-FOUR-R109",
+            "sharp_three_scope")
+    require("REVIEW111_SHARP|date=2026-12-25"
+            "|class=CONVENTION_REPAIR_AND_TWO_NEGATIVE_RESULTS" in text
+            and "shared_link_route=FALSE|least_shared_links=0,1,1,1,1|wanted=0,1,2,3,4" in text
+            and "measured_growth=ABOUT_25|provable_growth_bound=54"
+                "|the_slack_cannot_be_taken=YES" in text
+            and "|radius=UNCHANGED" in text
+            and "advances_the_open_question=NO|square_roots=NONE" in text,
+            "review_111_summary_missing")
     close = rows["YM4-CLOSE-R110"]
     require(close["status"] == "DRAFT_CHECKED"
             and close["scope"].startswith("CORRECTION AND COMPOSITION: ")
@@ -877,7 +894,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 197,
+    require(page.count('<article class="entry" id="') == 198,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -917,9 +934,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 197' in manifest
-            and '"resource_files": 2170' in manifest
-            and '"pr_events": 310' in manifest,
+    require('"curated_records": 198' in manifest
+            and '"resource_files": 2194' in manifest
+            and '"pr_events": 313' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1325,6 +1342,16 @@ def atlas_provenance():
                     "id=YM4-TIGHT-R102|status=FINITE_PASS"),
         hbp.replace("id=YM4-SHARP-R103|status=DRAFT_CHECKED",
                     "id=YM4-SHARP-R103|status=FINITE_PASS"),
+        hbp.replace("shared_link_route=FALSE|least_shared_links=0,1,1,1,1",
+                    "shared_link_route=TRUE|least_shared_links=0,1,2,3,4"),
+        hbp.replace("measured_growth=ABOUT_25|provable_growth_bound=54"
+                    "|the_slack_cannot_be_taken=YES",
+                    "measured_growth=ABOUT_25|provable_growth_bound=25"
+                    "|the_slack_cannot_be_taken=NO"),
+        hbp.replace("|radius=UNCHANGED|window=A_FACTOR_OF_ABOUT_124_IN_THE_COUPLING",
+                    "|radius=DOUBLED|window=CLOSED"),
+        hbp.replace("id=YM4-SHARP-R111|status=DRAFT_CHECKED",
+                    "id=YM4-SHARP-R111|status=FINITE_PASS"),
         hbp.replace("the_threshold_used_was_LOOSER_than_the_registered_one=YES|nothing_fails=YES",
                     "the_threshold_used_was_LOOSER_than_the_registered_one=NO|nothing_fails=NO"),
         hbp.replace("corrected_requirement=3244683/16000000|region_is_absorbing=YES",
@@ -1433,13 +1460,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 132, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=197|subgates=11|critical_open=3"
+    require(failures == 136, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=198|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=197|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=132_REJECTED"
+          "|script_free=YES|source_cards=198|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=136_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
