@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 192, "atlas_expected_nodes")
+    require(len(rows) == 193, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -567,6 +567,27 @@ def hbp_nodes(text):
             "review_102_summary_missing")
     # Review 103: one hypothesis discharged. The scope has to keep saying which one still stands, and
     # that the sharpening is a small gain, so that neither is read as more than it is.
+    levels = rows["YM4-LEVELS-R106"]
+    require(levels["status"] == "DRAFT_CHECKED"
+            and levels["scope"].startswith("PROOF OF A HYPOTHESIS: ")
+            and "THIS PROVES IT" in levels["scope"]
+            and "A SCHUR COMPLEMENT APPLIED TWICE" in levels["scope"]
+            and "QUADRATIC IN THE COUPLING" in levels["scope"]
+            and "NO EIGENVALUE IS EVER COMPUTED" in levels["scope"]
+            and "ARE NOT PROVED HERE FOR THE BLOCKED SU(2) TRANSFER OPERATOR" in levels["scope"]
+            and "EACH STRICTLY WEAKER AND NONE DISCHARGED" in levels["scope"]
+            and levels["dependencies"] == "YM4-04",
+            "levels_scope")
+    require(not any("YM4-LEVELS-R106" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_levels")
+    require("REVIEW106_LEVELS|date=2026-12-24|class=PROOF_OF_A_HYPOTHESIS" in text
+            and "engine=A_SCHUR_COMPLEMENT_APPLIED_TWICE" in text
+            and "bound_is=QUADRATIC_NOT_LINEAR" in text
+            and "eigenvalues_computed=NONE" in text
+            and "volume_tolerance=217841499/1000000_AGAINST_64/100" in text
+            and "closes_the_open_problem=NO" in text,
+            "review_106_summary_missing")
     cluster = rows["YM4-CLUSTER-R105"]
     require(cluster["status"] == "DRAFT_CHECKED"
             and cluster["scope"].startswith("REPLACEMENT OF AN ESTIMATE: ")
@@ -788,7 +809,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 192,
+    require(page.count('<article class="entry" id="') == 193,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -828,9 +849,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 192' in manifest
-            and '"resource_files": 2060' in manifest
-            and '"pr_events": 305' in manifest,
+    require('"curated_records": 193' in manifest
+            and '"resource_files": 2082' in manifest
+            and '"pr_events": 306' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1236,6 +1257,13 @@ def atlas_provenance():
                     "id=YM4-TIGHT-R102|status=FINITE_PASS"),
         hbp.replace("id=YM4-SHARP-R103|status=DRAFT_CHECKED",
                     "id=YM4-SHARP-R103|status=FINITE_PASS"),
+        hbp.replace("engine=A_SCHUR_COMPLEMENT_APPLIED_TWICE",
+                    "engine=A_SCHUR_COMPLEMENT_APPLIED_ONCE"),
+        hbp.replace("bound_is=QUADRATIC_NOT_LINEAR", "bound_is=LINEAR"),
+        hbp.replace("|eigenvalues_computed=NONE|minors_checked_against_permutation_expansion=378",
+                    "|eigenvalues_computed=ALL|minors_checked_against_permutation_expansion=0"),
+        hbp.replace("id=YM4-LEVELS-R106|status=DRAFT_CHECKED",
+                    "id=YM4-LEVELS-R106|status=FINITE_PASS"),
         hbp.replace("triangle_is_tight_for_the_spread=YES",
                     "triangle_is_tight_for_the_spread=NO"),
         hbp.replace("cap_on_the_total_across_the_slice=NONE",
@@ -1305,13 +1333,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 112, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=192|subgates=11|critical_open=3"
+    require(failures == 116, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=193|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=192|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=112_REJECTED"
+          "|script_free=YES|source_cards=193|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=116_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
