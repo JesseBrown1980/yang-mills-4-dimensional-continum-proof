@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 196, "atlas_expected_nodes")
+    require(len(rows) == 197, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -567,6 +567,27 @@ def hbp_nodes(text):
             "review_102_summary_missing")
     # Review 103: one hypothesis discharged. The scope has to keep saying which one still stands, and
     # that the sharpening is a small gain, so that neither is read as more than it is.
+    close = rows["YM4-CLOSE-R110"]
+    require(close["status"] == "DRAFT_CHECKED"
+            and close["scope"].startswith("CORRECTION AND COMPOSITION: ")
+            and "THE THRESHOLD USED BY YM4-CLUSTER-R105 TO YM4-FOUR-R109 WAS LOOSER"
+            in close["scope"]
+            and "THE STRONG-COUPLING REGION IS ABSORBING" in close["scope"]
+            and "THAT HYPOTHESIS IS NOT PROVED HERE AND NOTHING HERE WEAKENS IT"
+            in close["scope"]
+            and "IT IS THE REMAINING PHYSICS AND IT IS OPEN" in close["scope"]
+            and "THE EARLIER CONDITIONAL SCOPES STAND UNCHANGED" in close["scope"]
+            and close["dependencies"] == "YM4-04",
+            "close_scope")
+    require(not any("YM4-CLOSE-R110" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_close")
+    require("REVIEW110_CLOSE|date=2026-12-24|class=CORRECTION_AND_COMPOSITION" in text
+            and "the_threshold_used_was_LOOSER_than_the_registered_one=YES|nothing_fails=YES" in text
+            and "corrected_requirement=3244683/16000000|region_is_absorbing=YES" in text
+            and "hypothesis_proved_here=NO|hypothesis_weakened_here=NO" in text
+            and "this_is_the_remaining_physics_and_it_is_OPEN=YES" in text,
+            "review_110_summary_missing")
     four = rows["YM4-FOUR-R109"]
     require(four["status"] == "DRAFT_CHECKED"
             and four["scope"].startswith("THE FOUR-DIMENSIONAL COMPUTATION: ")
@@ -653,7 +674,8 @@ def hbp_nodes(text):
             and "bound_is=QUADRATIC_NOT_LINEAR" in text
             and "eigenvalues_computed=NONE" in text
             and "volume_tolerance=217841499/1000000_AGAINST_64/100" in text
-            and "closes_the_open_problem=NO" in text,
+            and "|proved_here=NO|weaker_than_the_old_open_input=YES|closes_the_open_problem=NO"
+            in text,
             "review_106_summary_missing")
     cluster = rows["YM4-CLUSTER-R105"]
     require(cluster["status"] == "DRAFT_CHECKED"
@@ -876,7 +898,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 196,
+    require(page.count('<article class="entry" id="') == 197,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -916,9 +938,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 196' in manifest
-            and '"resource_files": 2148' in manifest
-            and '"pr_events": 309' in manifest,
+    require('"curated_records": 197' in manifest
+            and '"resource_files": 2170' in manifest
+            and '"pr_events": 310' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1324,6 +1346,14 @@ def atlas_provenance():
                     "id=YM4-TIGHT-R102|status=FINITE_PASS"),
         hbp.replace("id=YM4-SHARP-R103|status=DRAFT_CHECKED",
                     "id=YM4-SHARP-R103|status=FINITE_PASS"),
+        hbp.replace("the_threshold_used_was_LOOSER_than_the_registered_one=YES|nothing_fails=YES",
+                    "the_threshold_used_was_LOOSER_than_the_registered_one=NO|nothing_fails=NO"),
+        hbp.replace("corrected_requirement=3244683/16000000|region_is_absorbing=YES",
+                    "corrected_requirement=3436565/16000000|region_is_absorbing=NO"),
+        hbp.replace("|hypothesis_proved_here=NO|hypothesis_weakened_here=NO",
+                    "|hypothesis_proved_here=YES|hypothesis_weakened_here=YES"),
+        hbp.replace("id=YM4-CLOSE-R110|status=DRAFT_CHECKED",
+                    "id=YM4-CLOSE-R110|status=FINITE_PASS"),
         hbp.replace("criterion=SUFFICIENT_AND_CRUDE", "criterion=SHARP"),
         hbp.replace("|polymer_machinery=USED_NOT_REPROVED|reaches_the_continuum=NO",
                     "|polymer_machinery=REPROVED|reaches_the_continuum=YES"),
@@ -1424,13 +1454,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 128, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=196|subgates=11|critical_open=3"
+    require(failures == 132, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=197|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=196|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=128_REJECTED"
+          "|script_free=YES|source_cards=197|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=132_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
