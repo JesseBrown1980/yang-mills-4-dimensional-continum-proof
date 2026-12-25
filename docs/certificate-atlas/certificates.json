@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "15f3f5a91cfc49106013ac540d673cb0637f8b3c",
+    "latest_reconciled_main_commit": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -110,18 +110,19 @@
     "reconciliation_2026_12_24_review103": "Review 103: YM4-SHARP-R103 (DRAFT_CHECKED). Lemma K makes the constant of YM4-TIGHT-R102 sharp, a seventeen per cent gain; Theorem L shows that blocking with a product kernel keeps reflection positivity, which discharges the positivity hypothesis of YM4-BOUND-R101 and YM4-TIGHT-R102. The time-local transfer representation still stands as a hypothesis and the operator norm of the unexplained part of the blocked action is still open. 27 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_24_review104": "Review 104: YM4-WEAKER-R104 (DRAFT_CHECKED). Corollary H2 of YM4-BOUND-R101 is withdrawn: a bound on the operator norm of the difference of the logarithms does not give the order of quadratic forms, because the exponential is not operator monotone. It gives the two-sided eigenvalue comparison, which is the only thing the theorems use, so the hypothesis is strictly weaker and no conclusion of YM4-BOUND-R101, YM4-TIGHT-R102 or YM4-SHARP-R103 changes; in 869 of 1185 instances the old hypothesis failed where the new one holds. The note of YM4-BOUND-R101 carries a correction banner. The quantity still to be bounded is now the spread and not the norm, and it is still open. 29 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_24_review105": "Review 105: YM4-CLUSTER-R105 (DRAFT_CHECKED). The triangle inequality over the time slice, which supplied the distance for YM4-BOUND-R101 to YM4-WEAKER-R104, is replaced. Lemma R0 shows it is tight for the spread and so cannot be improved as it stands. Theorem R needs the comparison only on the low-lying spectrum, which leaves the volume factor multiplying the model spectral tail alone. Theorem S replaces the sum over plaquettes by a sum over excitation levels, capping the distortion per excitation with no cap on the total across the slice. The level-wise hypothesis of Theorem S is the new open input and is not proved here: one open problem is replaced by a weaker one and none is closed. 23 pinned resources and 1 PR events added. No conclusion of YM4-BOUND-R101, YM4-TIGHT-R102, YM4-SHARP-R103 or YM4-WEAKER-R104 changes. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_24_review106": "Review 106: YM4-LEVELS-R106 (DRAFT_CHECKED). The per-excitation bound left open by YM4-CLUSTER-R105 is proved from locality in the level, with a Schur complement applied twice. The bound is quadratic in the coupling; one split would cost a factor one over beta and two splits do not. No eigenvalue is ever computed: they are counted by the signs of the leading principal minors, which are checked against permutation expansion. The band hypothesis and locality in the level are now the input and are not proved here for the blocked SU(2) transfer operator, so the frontier has moved from a bound on a spectral quantity to a structural property of a local operator and has not been closed. 22 pinned resources and 1 PR events added. No conclusion of YM4-BOUND-R101 to YM4-CLUSTER-R105 changes. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_24_review106": "Review 106: YM4-LEVELS-R106 (DRAFT_CHECKED). The per-excitation bound left open by YM4-CLUSTER-R105 is proved from locality in the level, with a Schur complement applied twice. The bound is quadratic in the coupling; one split would cost a factor one over beta and two splits do not. No eigenvalue is ever computed: they are counted by the signs of the leading principal minors, which are checked against permutation expansion. The band hypothesis and locality in the level are now the input and are not proved here for the blocked SU(2) transfer operator, so the frontier has moved from a bound on a spectral quantity to a structural property of a local operator and has not been closed. 22 pinned resources and 1 PR events added. No conclusion of YM4-BOUND-R101 to YM4-CLUSTER-R105 changes. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
+    "reconciliation_2026_12_24_review107": "Review 107: YM4-CHARS-R107 (DRAFT_CHECKED). The abstract grading of YM4-LEVELS-R106 is the character grading of SU(2), and the structural part of its three hypotheses is discharged: the fusion rule gives a finite range of four in the level, every link lies in exactly four plaquettes so at most four m of the N terms act whatever N is, and the band structure is the character expansion with beta computed rather than assumed. What remains an input is the size of one term on one plaquette. The band structure is discharged for the single-plaquette model and not for the blocked weight. This discharges rather than reduces, but it does not close the problem. 22 pinned resources and 1 PR events added. No conclusion of YM4-BOUND-R101 to YM4-LEVELS-R106 changes. No status promotion; YM4-LANDING-R94 stays CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 193,
+    "curated_records": 194,
     "physical_gap_claims": 0,
-    "resource_files": 2082,
-    "pr_events": 306,
+    "resource_files": 2104,
+    "pr_events": 307,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 10,
-      "DRAFT_CHECKED": 100,
+      "DRAFT_CHECKED": 101,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -129,7 +130,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 2082,
+    "linked_resources": 2104,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -165,7 +166,7 @@
     "special_periodic_model_nodes": 2,
     "proof_candidate_nodes": 6,
     "conditional_bridge_nodes": 1,
-    "december_24_nodes": 15,
+    "december_24_nodes": 16,
     "conditional_notes": 2,
     "certificate_nodes": 2
   },
@@ -4930,6 +4931,30 @@
       ],
       "point": [
         7,
+        10,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-CHARS-R107",
+      "title": "DISCHARGE OF STRUCTURAL HYPOTHESES: the grading of YM4-LEVELS-R106 is the character grading of SU(2), and its hypotheses hold",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "DISCHARGE OF STRUCTURAL HYPOTHESES: YM4-LEVELS-R106 proved the per-excitation bound from three hypotheses about an ABSTRACT graded space, and this supplies the grading and discharges THE STRUCTURAL PART OF ALL THREE; the grading is THE CHARACTER GRADING OF SU(2), a link at spin j given the integer n = 2j and the level of a state its total flux; Lemma W1, a plaquette multiplies each of its four links by the fundamental and the fusion rule gives n times the fundamental equals n minus one plus n plus one, so THE LEVEL MOVES BY AT MOST FOUR, which is the finite range the hypothesis asks for; Lemma W2, EVERY LINK LIES IN EXACTLY FOUR PLAQUETTES, so at most four m of the N terms act on a state with m excited links WHATEVER N IS, and this is the whole difference between YM4-CLUSTER-R105 and the triangle inequality; Lemma W3, the band structure is the character expansion so BETA IS COMPUTED AND NOT ASSUMED; WHAT REMAINS AN INPUT IS THE SIZE OF ONE TERM, WHICH IS NOW A ONE-PLAQUETTE QUANTITY rather than a statement about the slice or an abstract space; the band structure is discharged FOR THE SINGLE-PLAQUETTE MODEL AND NOT FOR THE BLOCKED WEIGHT ITSELF; THIS DISCHARGES RATHER THAN REDUCES BUT IT DOES NOT CLOSE THE PROBLEM, since one local number is still unproved; no conclusion of YM4-BOUND-R101 to YM4-LEVELS-R106 changes; no status promotion; self-checked by its AI author, no second reviewer, no human review; YM4-LANDING-R94 stays CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50",
+      "result": "Lemma W1: the fusion rule is certified exactly as the identity U one times U n equals U n minus one plus U n plus one between the characters, which are the Chebyshev polynomials of the second kind and have integer coefficients, checked to spin twenty-four; the tensor power multiplicities are computed twice, once by iterating that fusion rule and once by the ballot formula, and agree in 336 places; the level changes are exactly minus four, minus two, zero, two and four, so the finite range is four. Lemma W2: on periodic slices of side two, three, four and five every link lies in exactly four plaquettes, the links and the plaquettes both run 24, 81, 192 and 375, and the number of terms that act stays capped at four m and ATTAINS IT, so the bound is tight and not slack; the 192 of the earlier nodes is the third row of that table. Lemma W3: the character coefficients of the single-plaquette weight are summed with an exact rational tail bound, giving beta at most 2278 millionths at coupling 1/439, 99834 at 1/10, 247436 at 1/4 and 480388 at 1/2, where the band condition with sigma two still holds, and failing at couplings one, three halves and two; the beta of 1/439 used by YM4-CLUSTER-R105 and YM4-LEVELS-R106 is exactly what a coarse coupling of 1/439 produces. Seven controls inside the program and twelve in the replay, all rejected. The continuum mass gap stays OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/docs/certificate-atlas/NOTE-YM4-CHARS-R107-20261224.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "dependencies": [
+        "YM4-04"
+      ],
+      "point": [
+        6,
         10,
         7
       ],
@@ -21596,6 +21621,182 @@
       "ref": "5ba6bdf9c83eab094cb390a0afe5dfb894bf877e",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/5ba6bdf9c83eab094cb390a0afe5dfb894bf877e/tests/test_review106.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "6335e98594600c832081a1e47ad0449ec47f3045",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-review106.yml",
+      "blob": "cde92c842aaf5ac811bae372c4ab8b4e783ee28a",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/.github/workflows/ym4-review106.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R106-LEVELS-20261224.hbp",
+      "blob": "63a80a7163c367edec5f15b7e1719ea301ba4408",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/docs/certificate-atlas/EXPECTED-YM4-R106-LEVELS-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R106-TEST-20261224.hbp",
+      "blob": "509cf17ac97fa1c55e643f6c7f7ff0c091c45700",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/docs/certificate-atlas/EXPECTED-YM4-R106-TEST-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-LEVELS-R106-20261224.md",
+      "blob": "7c65106b5d64678530e7b95b36c9ceacac082c9e",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/docs/certificate-atlas/NOTE-YM4-LEVELS-R106-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R106-20261224.md",
+      "blob": "2fdd0d2264c99f5052cf44362633bebb732be105",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/docs/certificate-atlas/TARGETS-YM4-R106-20261224.md"
+    },
+    {
+      "path": "tests/review106/levels106.py",
+      "blob": "3a9750d92f2c65e58a2543aaab7dccea22231f4e",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/tests/review106/levels106.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "15c0090e803e28c9ac247eb3a3610ce8bb8fdd63",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_review106.py",
+      "blob": "f5df3c6499657f71f20efc8376809ef0a99c7955",
+      "origin": "main_2026_12_24_review106",
+      "ref": "b996215420ea4407bcd9fe5cfd903622c7574f0e",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/b996215420ea4407bcd9fe5cfd903622c7574f0e/tests/test_ym4_review106.py"
+    },
+    {
+      "path": ".github/workflows/ym4-review107.yml",
+      "blob": "5d3d32e1f7cb12da5582870d5bbd9fc70c4f7fb5",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/.github/workflows/ym4-review107.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R107-CHARS-20261224.hbp",
+      "blob": "a841b3fe117a048db06f345ff2b7479d1bc80ade",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/docs/certificate-atlas/EXPECTED-YM4-R107-CHARS-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R107-TEST-20261224.hbp",
+      "blob": "7953b6cfd90a5d7f4a5e4acff6adf4376f084041",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/docs/certificate-atlas/EXPECTED-YM4-R107-TEST-20261224.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-CHARS-R107-20261224.md",
+      "blob": "bd38367588a751cf39988731c5493400fd260096",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/docs/certificate-atlas/NOTE-YM4-CHARS-R107-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R107-20261224.md",
+      "blob": "9c76e68a05dce71901cf4a6dc3d5e6f8493310cb",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/docs/certificate-atlas/TARGETS-YM4-R107-20261224.md"
+    },
+    {
+      "path": "tests/review107/chars107.py",
+      "blob": "eb0336225675adab7b789ae66ea5564eb0ca553e",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/tests/review107/chars107.py"
+    },
+    {
+      "path": "tests/test_ym4_review107.py",
+      "blob": "716db79728c066d37c0e4dae2bbe3bc82a9f9600",
+      "origin": "review107_2026_12_24",
+      "ref": "13a14d2b5daaddc0c065e6050810a2990a95b057",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/13a14d2b5daaddc0c065e6050810a2990a95b057/tests/test_ym4_review107.py"
+    },
+    {
+      "path": "Metatagging:.github/workflows/review107.yml",
+      "blob": "29a6966977e7aef7cc987e2cf2d07bef9f644163",
+      "origin": "metatagging_review107_sources",
+      "ref": "020022f45c5ecd92d6b886b7b60164750a1b8be8",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/020022f45c5ecd92d6b886b7b60164750a1b8be8/.github/workflows/review107.yml"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW107-REPLAY-TARGETS.md",
+      "blob": "224a21547e2fab235379bd7134a68018b138af9a",
+      "origin": "metatagging_review107_sources",
+      "ref": "020022f45c5ecd92d6b886b7b60164750a1b8be8",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/020022f45c5ecd92d6b886b7b60164750a1b8be8/docs/REVIEW107-REPLAY-TARGETS.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW107.md",
+      "blob": "bd38367588a751cf39988731c5493400fd260096",
+      "origin": "metatagging_review107_sources",
+      "ref": "020022f45c5ecd92d6b886b7b60164750a1b8be8",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/020022f45c5ecd92d6b886b7b60164750a1b8be8/docs/REVIEW107.md"
+    },
+    {
+      "path": "Metatagging:review107/chars107.hbp",
+      "blob": "a841b3fe117a048db06f345ff2b7479d1bc80ade",
+      "origin": "metatagging_review107_sources",
+      "ref": "020022f45c5ecd92d6b886b7b60164750a1b8be8",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/020022f45c5ecd92d6b886b7b60164750a1b8be8/review107/chars107.hbp"
+    },
+    {
+      "path": "Metatagging:review107/chars107.py",
+      "blob": "eb0336225675adab7b789ae66ea5564eb0ca553e",
+      "origin": "metatagging_review107_sources",
+      "ref": "020022f45c5ecd92d6b886b7b60164750a1b8be8",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/020022f45c5ecd92d6b886b7b60164750a1b8be8/review107/chars107.py"
+    },
+    {
+      "path": "Metatagging:tests/test_review107.py",
+      "blob": "195cd8d6b824d9be7c264638ac1872aa2432cae0",
+      "origin": "metatagging_review107_sources",
+      "ref": "020022f45c5ecd92d6b886b7b60164750a1b8be8",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/020022f45c5ecd92d6b886b7b60164750a1b8be8/tests/test_review107.py"
     }
   ],
   "pr_events": [
@@ -24783,6 +24984,17 @@
       "merged_at": "2026-12-24T23:50:29Z",
       "origin": "live_GitHub_2026_12_24",
       "merge_sha": "15f3f5a91cfc49106013ac540d673cb0637f8b3c"
+    },
+    {
+      "number": 320,
+      "title": "Review 106: the per-excitation bound left open by YM4-CLUSTER-R105, proved",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/320",
+      "base": "main",
+      "head_sha": "0927e28d3f2906c8adfb05c36a82a36b92d3ef14",
+      "merged_at": "2026-12-25T00:27:28Z",
+      "origin": "live_GitHub_2026_12_24",
+      "merge_sha": "b996215420ea4407bcd9fe5cfd903622c7574f0e"
     }
   ],
   "cross_repository": [
