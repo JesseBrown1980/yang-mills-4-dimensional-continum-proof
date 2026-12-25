@@ -243,7 +243,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 194, "atlas_expected_nodes")
+    require(len(rows) == 195, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -567,6 +567,27 @@ def hbp_nodes(text):
             "review_102_summary_missing")
     # Review 103: one hypothesis discharged. The scope has to keep saying which one still stands, and
     # that the sharpening is a small gain, so that neither is read as more than it is.
+    blockr = rows["YM4-BLOCK-R108"]
+    require(blockr["status"] == "DRAFT_CHECKED"
+            and blockr["scope"].startswith("COMPUTATION OF THE LAST INPUT: ")
+            and "CAN BE COMPUTED RATHER THAN ASSUMED" in blockr["scope"]
+            and "EVERY GROUP INTEGRAL BECOMES RATIONAL ARITHMETIC" in blockr["scope"]
+            and "ASSERTED IN THE PROGRAM AND NOT MERELY PRINTED" in blockr["scope"]
+            and "THE BLOCKING COMPUTED HERE IS DECIMATION ALONG ONE DIRECTION" in blockr["scope"]
+            and "IS NOT COMPUTED HERE" in blockr["scope"]
+            and "DISCHARGED IN A MODEL AND NOT FOR FOUR-DIMENSIONAL YANG-MILLS" in blockr["scope"]
+            and blockr["dependencies"] == "YM4-04",
+            "block_scope")
+    require(not any("YM4-BLOCK-R108" in row.get("dependencies", "").split(",")
+                    for row in rows.values()),
+            "node_depends_on_block")
+    require("REVIEW108_BLOCK|date=2026-12-24|class=COMPUTATION_OF_THE_LAST_INPUT" in text
+            and "method=THE_CHARACTER_EXPANSION" in text
+            and "departure_at_coupling_one_half=9131/1000000" in text
+            and "requirement=3436565/16000000" in text
+            and "four_dimensional_blocking_of_the_wilson_action=NOT_COMPUTED_HERE" in text
+            and "discharged_in_a_model_not_for_four_dimensional_yang_mills=YES" in text,
+            "review_108_summary_missing")
     chars = rows["YM4-CHARS-R107"]
     require(chars["status"] == "DRAFT_CHECKED"
             and chars["scope"].startswith("DISCHARGE OF STRUCTURAL HYPOTHESES: ")
@@ -832,7 +853,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 194,
+    require(page.count('<article class="entry" id="') == 195,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -872,9 +893,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 194' in manifest
-            and '"resource_files": 2104' in manifest
-            and '"pr_events": 307' in manifest,
+    require('"curated_records": 195' in manifest
+            and '"resource_files": 2126' in manifest
+            and '"pr_events": 308' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1280,6 +1301,15 @@ def atlas_provenance():
                     "id=YM4-TIGHT-R102|status=FINITE_PASS"),
         hbp.replace("id=YM4-SHARP-R103|status=DRAFT_CHECKED",
                     "id=YM4-SHARP-R103|status=FINITE_PASS"),
+        hbp.replace("four_dimensional_blocking_of_the_wilson_action=NOT_COMPUTED_HERE",
+                    "four_dimensional_blocking_of_the_wilson_action=COMPUTED"),
+        hbp.replace("discharged_in_a_model_not_for_four_dimensional_yang_mills=YES",
+                    "discharged_in_a_model_not_for_four_dimensional_yang_mills=NO"),
+        hbp.replace("|requirement=3436565/16000000|meets_the_requirement_at_every_coupling_tested="
+                    "YES_AND_ASSERTED",
+                    "|requirement=1/1|meets_the_requirement_at_every_coupling_tested=NO"),
+        hbp.replace("id=YM4-BLOCK-R108|status=DRAFT_CHECKED",
+                    "id=YM4-BLOCK-R108|status=FINITE_PASS"),
         hbp.replace("terms_acting=AT_MOST_FOUR_M_WHATEVER_N_IS",
                     "terms_acting=AT_MOST_N"),
         hbp.replace("beta=COMPUTED_NOT_ASSUMED", "beta=ASSUMED"),
@@ -1364,13 +1394,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 120, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=194|subgates=11|critical_open=3"
+    require(failures == 124, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=195|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=194|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=120_REJECTED"
+          "|script_free=YES|source_cards=195|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=124_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
