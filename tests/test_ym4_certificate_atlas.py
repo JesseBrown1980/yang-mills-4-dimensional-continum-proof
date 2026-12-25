@@ -195,6 +195,14 @@ CONDITIONAL_BRIDGE = "YM4-BRIDGE-R89"
 # Review 94: a second conditional note, in the same lane. It says CONDITIONAL first, proves no case
 # of the hypothesis, and no node may depend on it either.
 CONDITIONAL_LANDING = "YM4-LANDING-R94"
+# Reviews 96 to 110: the chain that bounds and then computes the error of a blocked action.
+# Its nodes depend on one another, and YM4-CLOSE-R110 depends on YM4-27, the open root its
+# single hypothesis is. Nothing outside the chain may depend on any of them.
+REVIEW_CHAIN = frozenset((
+    "YM4-MATRIX-R96", "YM4-LANDING-COST-R97", "YM4-LAWS-R98", "YM4-CORRECTION-R99",
+    "YM4-MODEL-R100", "YM4-BOUND-R101", "YM4-TIGHT-R102", "YM4-SHARP-R103",
+    "YM4-WEAKER-R104", "YM4-CLUSTER-R105", "YM4-LEVELS-R106", "YM4-CHARS-R107",
+    "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110"))
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -392,6 +400,22 @@ def hbp_nodes(text):
             and "REVIEW76_WALL|date=2026-12-23|class=LOCAL_DIAGNOSTIC|node=NONE" in text
             and "bound_over_exteriors=NO" in text,
             "review_76_summary_missing")
+    # Reviews 96 to 110 form one chain. Each is self-checked by its AI author with no second
+    # reviewer, so the chain must stay CONTAINED: its nodes may depend on one another and on an
+    # open node, which is what lets the atlas carry the argument its notes describe, but NOTHING
+    # OUTSIDE THE CHAIN MAY DEPEND ON ANY OF THEM. That replaces fifteen separate leaf rules and
+    # is strictly stronger than them taken together, because it also forbids a future node from
+    # quietly resting on the chain.
+    for uid, row in rows.items():
+        if uid in REVIEW_CHAIN:
+            continue
+        require(not any(d in REVIEW_CHAIN
+                        for d in row.get("dependencies", "NONE").split(",")),
+                "node_outside_the_review_chain_depends_on_it_" + uid)
+    require(all(uid in rows for uid in REVIEW_CHAIN), "review_chain_node_missing")
+    require(rows["YM4-CLOSE-R110"]["dependencies"].split(",")[-1] == "YM4-27",
+            "the_chain_does_not_terminate_on_the_open_root")
+
     for uid, row in rows.items():
         inside = uid in PROOF_CANDIDATES
         require(row.get("scope", "").startswith("PROOF CANDIDATE") == inside,
@@ -466,9 +490,6 @@ def hbp_nodes(text):
             and "instances are not a proof of a general law" in laws["scope"]
             and laws["dependencies"] == "YM4-04",
             "matrix_laws_scope")
-    require(not any("YM4-MATRIX-R96" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_matrix_laws")
     # Review 97: the exact cost of the landing step. Theorem E is proved, but the blocking
     # measurement in its note is floating point, and one spacing is not all spacings; the
     # scope has to say both, so that the node is never read as closing the landing.
@@ -481,9 +502,6 @@ def hbp_nodes(text):
             and "YM4-LANDING-R94 stays CONDITIONAL" in cost["scope"]
             and cost["dependencies"] == "YM4-04",
             "landing_cost_scope")
-    require(not any("YM4-LANDING-COST-R97" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_landing_cost")
     # Review 98: the three laws of Review 96 closed. The scope has to keep saying what is still
     # out of reach, so that a closed law is never read as a closed theorem.
     laws = rows["YM4-LAWS-R98"]
@@ -491,11 +509,8 @@ def hbp_nodes(text):
             and laws["scope"].startswith("LAWS CLOSED: ")
             and "AN ODD FIRST EXPONENT IS NOT COVERED" in laws["scope"]
             and "THE SCOPE OF YM4-MATRIX-R96 IS NOT REWRITTEN" in laws["scope"]
-            and laws["dependencies"] == "YM4-04",
+            and laws["dependencies"] == "YM4-MATRIX-R96",
             "laws_closed_scope")
-    require(not any("YM4-LAWS-R98" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_laws_closed")
     # Review 99: the correction. Its scope has to keep saying that the measurement did not test the
     # inequality, which is not the same as saying the inequality fails.
     fix = rows["YM4-CORRECTION-R99"]
@@ -505,11 +520,8 @@ def hbp_nodes(text):
             and "Theorem E of that node is proved and UNAFFECTED" in fix["scope"]
             and "NOT that the inequality fails" in fix["scope"]
             and "SUPERSEDED BY YM4-MODEL-R100" in fix["scope"]
-            and fix["dependencies"] == "YM4-04",
+            and fix["dependencies"] == "YM4-LANDING-COST-R97",
             "correction_scope")
-    require(not any("YM4-CORRECTION-R99" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_correction")
     require("REVIEW99_CORRECTION|date=2026-12-24|class=CORRECTION" in text
             and "withdrawn=THE_LANDING_READING" in text
             and "unaffected=THEOREM_E,LOSS_TABLES_OF_R94_AND_R97" in text,
@@ -522,11 +534,8 @@ def hbp_nodes(text):
             and "COROLLARY F2 OF YM4-CORRECTION-R99 IS WITHDRAWN" in exact["scope"]
             and "THE LANDING READING OF YM4-LANDING-COST-R97 STAYS" in exact["scope"]
             and "NOTHING BOUNDS THE BOX-NUMBER ERROR OF THE MODEL" in exact["scope"]
-            and exact["dependencies"] == "YM4-04",
+            and exact["dependencies"] == "YM4-LANDING-COST-R97,YM4-CORRECTION-R99",
             "model_correction_scope")
-    require(not any("YM4-MODEL-R100" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_model_correction")
     require("REVIEW100_MODEL|date=2026-12-24|class=CORRECTION" in text
             and "the_procedure_identifies_one_number_exactly=THE_BOX_NUMBER_OF_THE_FITTED_MODEL" in text
             and "what_is_needed=A_BOUND_ON_THE_BOX_NUMBER_ERROR_OF_A_TRUNCATED_LOCAL_FIT" in text
@@ -542,9 +551,6 @@ def hbp_nodes(text):
             and "WHAT REMAINS OPEN IS A BOUND ON THE OPERATOR NORM" in bound["scope"]
             and bound["dependencies"] == "YM4-04",
             "error_bound_scope")
-    require(not any("YM4-BOUND-R101" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_error_bound")
     require("REVIEW101_BOUND|date=2026-12-24|class=ERROR_BOUND" in text
             and "eigenvalues=NONE" in text
             and "still_open=A_BOUND_ON_THE_OPERATOR_NORM_OF_THE_UNEXPLAINED_PART_OF_THE_BLOCKED_ACTION" in text,
@@ -556,11 +562,8 @@ def hbp_nodes(text):
             and tight["scope"].startswith("MULTIPLICATIVE BOUND: ")
             and "IT DOES NOT SUPERSEDE THEOREM H OF YM4-BOUND-R101" in tight["scope"]
             and "WHAT REMAINS OPEN IS A BOUND ON THE OPERATOR NORM" in tight["scope"]
-            and tight["dependencies"] == "YM4-04",
+            and tight["dependencies"] == "YM4-BOUND-R101",
             "multiplicative_bound_scope")
-    require(not any("YM4-TIGHT-R102" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_multiplicative_bound")
     require("REVIEW102_TIGHT|date=2026-12-24|class=MULTIPLICATIVE_BOUND" in text
             and "does_not_supersede=YM4-BOUND-R101_THEOREM_H" in text
             and "small_box_number_J_tighter=313_of_377" in text,
@@ -577,11 +580,8 @@ def hbp_nodes(text):
             in close["scope"]
             and "IT IS THE REMAINING PHYSICS AND IT IS OPEN" in close["scope"]
             and "THE EARLIER CONDITIONAL SCOPES STAND UNCHANGED" in close["scope"]
-            and close["dependencies"] == "YM4-04",
+            and close["dependencies"] == "YM4-TIGHT-R102,YM4-SHARP-R103,YM4-WEAKER-R104,YM4-CLUSTER-R105,YM4-LEVELS-R106,YM4-CHARS-R107,YM4-BLOCK-R108,YM4-FOUR-R109,YM4-27",
             "close_scope")
-    require(not any("YM4-CLOSE-R110" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_close")
     require("REVIEW110_CLOSE|date=2026-12-24|class=CORRECTION_AND_COMPOSITION" in text
             and "the_threshold_used_was_LOOSER_than_the_registered_one=YES|nothing_fails=YES" in text
             and "corrected_requirement=3244683/16000000|region_is_absorbing=YES" in text
@@ -598,11 +598,8 @@ def hbp_nodes(text):
             and "THE STRONG-COUPLING REGIME AND NOT THE BARE COUPLING" in four["scope"]
             and "THE POLYMER MACHINERY IS USED AND NOT REPROVED" in four["scope"]
             and "THIS DOES NOT REACH THE CONTINUUM" in four["scope"]
-            and four["dependencies"] == "YM4-04",
+            and four["dependencies"] == "YM4-BLOCK-R108",
             "four_scope")
-    require(not any("YM4-FOUR-R109" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_four")
     require("REVIEW109_FOUR|date=2026-12-24|class=THE_FOUR_DIMENSIONAL_COMPUTATION" in text
             and "animals=1,20,458,11132|fuss_catalan_bounds=1,20,590,20540" in text
             and "ratio_bound=54" in text
@@ -619,11 +616,8 @@ def hbp_nodes(text):
             and "THE BLOCKING COMPUTED HERE IS DECIMATION ALONG ONE DIRECTION" in blockr["scope"]
             and "IS NOT COMPUTED HERE" in blockr["scope"]
             and "DISCHARGED IN A MODEL AND NOT FOR FOUR-DIMENSIONAL YANG-MILLS" in blockr["scope"]
-            and blockr["dependencies"] == "YM4-04",
+            and blockr["dependencies"] == "YM4-CHARS-R107",
             "block_scope")
-    require(not any("YM4-BLOCK-R108" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_block")
     require("REVIEW108_BLOCK|date=2026-12-24|class=COMPUTATION_OF_THE_LAST_INPUT" in text
             and "method=THE_CHARACTER_EXPANSION" in text
             and "departure_at_coupling_one_half=9131/1000000" in text
@@ -643,11 +637,8 @@ def hbp_nodes(text):
             in chars["scope"]
             and "THIS DISCHARGES RATHER THAN REDUCES BUT IT DOES NOT CLOSE THE PROBLEM"
             in chars["scope"]
-            and chars["dependencies"] == "YM4-04",
+            and chars["dependencies"] == "YM4-LEVELS-R106",
             "chars_scope")
-    require(not any("YM4-CHARS-R107" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_chars")
     require("REVIEW107_CHARS|date=2026-12-24|class=DISCHARGE_OF_STRUCTURAL_HYPOTHESES" in text
             and "grading=THE_CHARACTER_GRADING_OF_SU2" in text
             and "every_link_lies_in_exactly_four_plaquettes=YES" in text
@@ -664,11 +655,8 @@ def hbp_nodes(text):
             and "NO EIGENVALUE IS EVER COMPUTED" in levels["scope"]
             and "ARE NOT PROVED HERE FOR THE BLOCKED SU(2) TRANSFER OPERATOR" in levels["scope"]
             and "EACH STRICTLY WEAKER AND NONE DISCHARGED" in levels["scope"]
-            and levels["dependencies"] == "YM4-04",
+            and levels["dependencies"] == "YM4-CLUSTER-R105",
             "levels_scope")
-    require(not any("YM4-LEVELS-R106" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_levels")
     require("REVIEW106_LEVELS|date=2026-12-24|class=PROOF_OF_A_HYPOTHESIS" in text
             and "engine=A_SCHUR_COMPLEMENT_APPLIED_TWICE" in text
             and "bound_is=QUADRATIC_NOT_LINEAR" in text
@@ -687,11 +675,8 @@ def hbp_nodes(text):
             and "IS THE NEW OPEN INPUT AND IS NOT PROVED HERE" in cluster["scope"]
             and "REPLACES ONE OPEN PROBLEM BY A WEAKER OPEN PROBLEM AND DOES NOT CLOSE IT"
             in cluster["scope"]
-            and cluster["dependencies"] == "YM4-04",
+            and cluster["dependencies"] == "YM4-WEAKER-R104",
             "cluster_scope")
-    require(not any("YM4-CLUSTER-R105" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_cluster")
     require("REVIEW105_CLUSTER|date=2026-12-24|class=REPLACEMENT_OF_AN_ESTIMATE" in text
             and "triangle_is_tight_for_the_spread=YES" in text
             and "volume_factor_now_multiplies=THE_SPECTRAL_TAIL_ONLY" in text
@@ -706,11 +691,8 @@ def hbp_nodes(text):
             and "THE EXPONENTIAL IS NOT OPERATOR MONOTONE" in weaker["scope"]
             and "NO CONCLUSION OF THOSE THREE NODES CHANGES" in weaker["scope"]
             and "THE COMPARISON HAS TO BE TWO-SIDED" in weaker["scope"]
-            and weaker["dependencies"] == "YM4-04",
+            and weaker["dependencies"] == "YM4-BOUND-R101,YM4-TIGHT-R102,YM4-SHARP-R103",
             "weakening_scope")
-    require(not any("YM4-WEAKER-R104" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_weakening")
     require("REVIEW104_WEAKER|date=2026-12-24|class=CORRECTION_AND_WEAKENING" in text
             and "corrects=COROLLARY_H2_OF_YM4-BOUND-R101" in text
             and "hypothesis_now=TWO_SIDED_EIGENVALUE_COMPARISON" in text
@@ -724,11 +706,8 @@ def hbp_nodes(text):
             and "DISCHARGES THE POSITIVITY HYPOTHESIS" in sharp["scope"]
             and "THE TIME-LOCAL TRANSFER REPRESENTATION STILL STANDS" in sharp["scope"]
             and "A SEVENTEEN PER CENT GAIN AND NOT A LARGE FACTOR" in sharp["scope"]
-            and sharp["dependencies"] == "YM4-04",
+            and sharp["dependencies"] == "YM4-TIGHT-R102",
             "sharpening_scope")
-    require(not any("YM4-SHARP-R103" in row.get("dependencies", "").split(",")
-                    for row in rows.values()),
-            "node_depends_on_sharpening")
     require("REVIEW103_SHARP|date=2026-12-24|class=SHARPENING_AND_POSITIVITY" in text
             and "still_standing=THE_TIME_LOCAL_TRANSFER_REPRESENTATION" in text
             and "reflection_positivity_kept=96_of_96" in text,
