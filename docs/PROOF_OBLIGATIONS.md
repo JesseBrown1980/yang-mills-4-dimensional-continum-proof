@@ -214,5 +214,10 @@ Finish YM4-02: match the finite Wilson measure to reflection positivity and the 
 - Clay/Jaffe–Witten: https://www.claymath.org/millennium/yang-mills-the-maths-gap/ and https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
 - Osterwalder–Seiler (1978): https://doi.org/10.1016/0003-4916(78)90039-8
 - Historical constructive RG direction: Balaban, four-dimensional lattice gauge fields; precise theorems to be matched before use.
+  **Assessed, not resolved, 26 December 2026:** [the attempt and its limits](BALABAN-OBLIGATION-ASSESSMENT-20261226.md).
+  Three dimensions is proved; in four dimensions the ultraviolet stability bounds are reported to hold only under an assumption
+  that the effective couplings stay in a small interval, with the theorem removing it resting on an unpublished computation.
+  That is the same object as hypothesis (H), `YM4-27`. **The statements themselves could not be read**, so whether (H) is that
+  theorem, a corollary of it, or a neighbour is open. Nothing is imported and no status moves.
 
 **Gating rule:** a row can be promoted only with a pinned statement, hypotheses, proof or receipt, known limitations, and independent checking. FAIL, INCONCLUSIVE and RETRACTED results remain visible.
