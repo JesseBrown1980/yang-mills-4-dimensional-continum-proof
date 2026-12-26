@@ -203,7 +203,7 @@ REVIEW_CHAIN = frozenset((
     "YM4-MODEL-R100", "YM4-BOUND-R101", "YM4-TIGHT-R102", "YM4-SHARP-R103",
     "YM4-WEAKER-R104", "YM4-CLUSTER-R105", "YM4-LEVELS-R106", "YM4-CHARS-R107",
     "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110", "YM4-SHARP-R111", "YM4-CORRECT-R112", "YM4-CONTROLS-R113", "YM4-REPAIRS-R114", "YM4-BLIND-R115", "YM4-BUDGET-R116", "YM4-STALE-R117",
-    "YM4-BAND-R118", "YM4-CHAIN-R119", "YM4-VOLUME-R120", "YM4-LEDGER-R121", "YM4-TAIL-R122"))
+    "YM4-BAND-R118", "YM4-CHAIN-R119", "YM4-VOLUME-R120", "YM4-LEDGER-R121", "YM4-TAIL-R122", "YM4-ROUTES-R123"))
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -252,7 +252,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 209, "atlas_expected_nodes")
+    require(len(rows) == 210, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -593,6 +593,26 @@ def hbp_nodes(text):
             and "theorems_withdrawn=NONE|conclusions_changed=NONE" in text
             and "mutations_run=10|mutations_caught=10" in text,
             "review_117_summary_missing")
+    rt = rows["YM4-ROUTES-R123"]
+    require(rt["status"] == "DRAFT_CHECKED"
+            and rt["scope"].startswith("COMPARISON OF THE TWO ROUTES, FOUND BY ASKING FOR THE FIRST "
+                                       "TIME WHETHER THE TWO ROUTES")
+            and "IS A STATED MODELLING CHOICE AND IS NOT PROVED HERE" in rt["scope"]
+            and "THE PER-EXCITATION ROUTE IS EXHAUSTED AT SCALE FIVE" in rt["scope"]
+            and "FLOATING-POINT RECONNAISSANCE OUTSIDE BOTH REPOSITORIES" in rt["scope"]
+            and "NO CERTIFIED NUMBER DEPENDS ON THEM" in rt["scope"]
+            and "THIS REVIEW DOES NOT CLAIM THE ROUTES CANNOT MEET" in rt["scope"]
+            and "EXACTLY HYPOTHESIS H, YM4-27, WHICH IS OPEN AND UNTOUCHED" in rt["scope"]
+            and rt["dependencies"] == "YM4-VOLUME-R120,YM4-TAIL-R122,YM4-CHARS-R107"
+                                      ",YM4-REPAIRS-R114",
+            "routes_scope")
+    require("REVIEW123_ROUTES|date=2026-12-26" in text
+            and "G2=PER_EXCITATION_ROUTE_EXHAUSTED_AT_SCALE=5" in text
+            and "G3=REQUIRED_COUPLING_GROWS_AS_S^(3/2)|bracket=34_TO_36" in text
+            and "G4=NOTHING_CERTIFIES_THAT_THE_TWO_ROUTES_MEET" in text
+            and "claim_that_the_routes_CANNOT_meet=NOT_MADE" in text
+            and "vacuous_controls_replaced_before_freezing=2" in text,
+            "review_123_summary_missing")
     tl = rows["YM4-TAIL-R122"]
     require(tl["status"] == "DRAFT_CHECKED"
             and tl["scope"].startswith("CORRECTION PLUS A CLOSED OPEN ITEM, FOUND BY THE AUTHOR "
@@ -1126,7 +1146,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 209,
+    require(page.count('<article class="entry" id="') == 210,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1166,9 +1186,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 209' in manifest
-            and '"resource_files": 2432' in manifest
-            and '"pr_events": 322' in manifest,
+    require('"curated_records": 210' in manifest
+            and '"resource_files": 2454' in manifest
+            and '"pr_events": 323' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1592,6 +1612,10 @@ def atlas_provenance():
                     "id=YM4-LEDGER-R121|status=FINITE_PASS"),
         hbp.replace("id=YM4-TAIL-R122|status=DRAFT_CHECKED",
                     "id=YM4-TAIL-R122|status=FINITE_PASS"),
+        hbp.replace("id=YM4-ROUTES-R123|status=DRAFT_CHECKED",
+                    "id=YM4-ROUTES-R123|status=FINITE_PASS"),
+        hbp.replace("THIS REVIEW DOES NOT CLAIM THE ROUTES CANNOT MEET",
+                    "THIS REVIEW PROVES THE ROUTES CANNOT MEET"),
         hbp.replace("THEOREM S DOES NOT NEED THE GRADING ABOVE LEVEL FIVE",
                     "THEOREM S NEEDS THE GRADING ABOVE LEVEL FIVE"),
         hbp.replace("THE FINDINGS FILE IS OUTSIDE BOTH REPOSITORIES",
@@ -1773,13 +1797,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 173, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=209|subgates=11|critical_open=3"
+    require(failures == 175, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=210|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=209|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=173_REJECTED"
+          "|script_free=YES|source_cards=210|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=175_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
