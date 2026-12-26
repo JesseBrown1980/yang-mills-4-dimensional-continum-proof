@@ -202,7 +202,8 @@ REVIEW_CHAIN = frozenset((
     "YM4-MATRIX-R96", "YM4-LANDING-COST-R97", "YM4-LAWS-R98", "YM4-CORRECTION-R99",
     "YM4-MODEL-R100", "YM4-BOUND-R101", "YM4-TIGHT-R102", "YM4-SHARP-R103",
     "YM4-WEAKER-R104", "YM4-CLUSTER-R105", "YM4-LEVELS-R106", "YM4-CHARS-R107",
-    "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110", "YM4-SHARP-R111", "YM4-CORRECT-R112", "YM4-CONTROLS-R113", "YM4-REPAIRS-R114", "YM4-BLIND-R115", "YM4-BUDGET-R116", "YM4-STALE-R117"))
+    "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110", "YM4-SHARP-R111", "YM4-CORRECT-R112", "YM4-CONTROLS-R113", "YM4-REPAIRS-R114", "YM4-BLIND-R115", "YM4-BUDGET-R116", "YM4-STALE-R117",
+    "YM4-BAND-R118", "YM4-CHAIN-R119", "YM4-VOLUME-R120"))
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -251,7 +252,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 204, "atlas_expected_nodes")
+    require(len(rows) == 207, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -592,6 +593,58 @@ def hbp_nodes(text):
             and "theorems_withdrawn=NONE|conclusions_changed=NONE" in text
             and "mutations_run=10|mutations_caught=10" in text,
             "review_117_summary_missing")
+    bnd = rows["YM4-BAND-R118"]
+    require(bnd["status"] == "DRAFT_CHECKED"
+            and bnd["scope"].startswith("CORRECTION WITH A STRUCTURAL LIMIT, FOUND BY AN "
+                                        "ADVERSARIAL AGENT REVIEW AND NOT BY THE AUTHOR")
+            and "AND THAT CHECK IS AT LEVEL ONE" in bnd["scope"]
+            and "the width of the level-m band is M FACTORIAL" in bnd["scope"]
+            and "THE LEVELS STOP AT SIX" in bnd["scope"]
+            and "THIS DOES NOT SAY THE SPECTRAL GAP FAILS" in bnd["scope"]
+            and "NO REPLACEMENT FOR THAT TAIL IS SUPPLIED HERE" in bnd["scope"]
+            and "THE GAIN OF REVIEWS 105 TO 107 IS REAL BUT IT IS THE SQUARE ROOT OF THE VOLUME "
+                "AND NOT THE REMOVAL OF THE VOLUME" in bnd["scope"]
+            and bnd["dependencies"] == "YM4-CHARS-R107,YM4-LEVELS-R106,YM4-BUDGET-R116"
+                                       ",YM4-STALE-R117",
+            "band_scope")
+    chn = rows["YM4-CHAIN-R119"]
+    require(chn["status"] == "DRAFT_CHECKED"
+            and chn["scope"].startswith("REPAIR THAT CLOSES A HOLE, FOUND BY AN ADVERSARIAL AGENT "
+                                        "REVIEW AND NOT BY THE AUTHOR")
+            and "THE HYPOTHESIS WAS ASSUMED, NOT DERIVED" in chn["scope"]
+            and "THE HOLE IS CLOSED HERE" in chn["scope"]
+            and "THE WITNESS IS EXHIBITED, NOT DERIVED IN CLOSED FORM" in chn["scope"]
+            and "NO CONCLUSION OF REVIEW 106 MOVES" in chn["scope"]
+            and chn["dependencies"] == "YM4-LEVELS-R106,YM4-CLUSTER-R105",
+            "chain_scope")
+    vol = rows["YM4-VOLUME-R120"]
+    require(vol["status"] == "DRAFT_CHECKED"
+            and vol["scope"].startswith("CORRECTION OF A HEADLINE, FOUND BY AN ADVERSARIAL AGENT "
+                                        "REVIEW AND NOT BY THE AUTHOR")
+            and "IT DOES" in vol["scope"]
+            and "HALVING EACH TIME THE VOLUME QUADRUPLES" in vol["scope"]
+            and "THE BUDGET IS EMPTY AT 3780 PLAQUETTES" in vol["scope"]
+            and "THEOREMS R AND S ARE UNTOUCHED" in vol["scope"]
+            and "WHAT IS WITHDRAWN IS A STATEMENT ABOUT THE BUDGET AND NOT THE BUDGET"
+                in vol["scope"]
+            and vol["dependencies"] == "YM4-CLUSTER-R105,YM4-CHARS-R107,YM4-BAND-R118",
+            "volume_scope")
+    require("REVIEWS118_119_120|date=2026-12-26" in text
+            and "serious_items_in_the_findings_on_105_106_107=6|closed_by_review_117=1"
+                "|closed_here=5" in text
+            and "bands_overlap_from_level=6|grading_available_up_to_level=5" in text
+            and "chainings_certified=120|largest_witness=7|smallest_level_gap=14863" in text
+            and "budget_empty_from_N=3780" in text
+            and "gain_of_reviews_105_to_107=REAL_BUT_SQRT_N_NOT_REMOVAL_OF_N" in text
+            and "replacement_for_the_level_sum_above_level_five=NONE_SUPPLIED_HERE" in text
+            and "mutations_run=18|mutations_caught=18" in text,
+            "reviews_118_119_120_summary_missing")
+    require("CORRECTED BY YM4-BAND-R118" in rows["YM4-CHARS-R107"]["scope"]
+            and "CHAINING CLOSED BY YM4-CHAIN-R119" in rows["YM4-LEVELS-R106"]["scope"]
+            and "FURTHER CORRECTED BY YM4-BAND-R118" in rows["YM4-BUDGET-R116"]["scope"]
+            and "CORRECTED BY YM4-BAND-R118" in rows["YM4-STALE-R117"]["scope"]
+            and "CORRECTED BY YM4-VOLUME-R120" in rows["YM4-CLUSTER-R105"]["scope"],
+            "a corrected node does not carry its correction")
     bud = rows["YM4-BUDGET-R116"]
     require(bud["status"] == "DRAFT_CHECKED"
             and bud["scope"].startswith("CORRECTION, FOUND BY AN ADVERSARIAL AGENT REVIEW AND NOT "
@@ -1032,7 +1085,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 204,
+    require(page.count('<article class="entry" id="') == 207,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1072,9 +1125,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 204' in manifest
-            and '"resource_files": 2326' in manifest
-            and '"pr_events": 319' in manifest,
+    require('"curated_records": 207' in manifest
+            and '"resource_files": 2374' in manifest
+            and '"pr_events": 320' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1492,6 +1545,23 @@ def atlas_provenance():
                     "|frozen_receipts_rewritten=FIVE|mutations_run=10"),
         hbp.replace("id=YM4-STALE-R117|status=DRAFT_CHECKED",
                     "id=YM4-STALE-R117|status=FINITE_PASS"),
+        hbp.replace("id=YM4-BAND-R118|status=DRAFT_CHECKED",
+                    "id=YM4-BAND-R118|status=FINITE_PASS"),
+        hbp.replace("id=YM4-CHAIN-R119|status=DRAFT_CHECKED",
+                    "id=YM4-CHAIN-R119|status=FINITE_PASS"),
+        hbp.replace("id=YM4-VOLUME-R120|status=DRAFT_CHECKED",
+                    "id=YM4-VOLUME-R120|status=FINITE_PASS"),
+        hbp.replace("NO REPLACEMENT FOR THAT TAIL IS SUPPLIED HERE",
+                    "A REPLACEMENT FOR THAT TAIL IS SUPPLIED HERE"),
+        hbp.replace("THIS DOES NOT SAY THE SPECTRAL GAP FAILS",
+                    "THIS SAYS THE SPECTRAL GAP FAILS"),
+        hbp.replace("THE WITNESS IS EXHIBITED, NOT DERIVED IN CLOSED FORM",
+                    "THE WITNESS IS DERIVED IN CLOSED FORM"),
+        hbp.replace("WHAT IS WITHDRAWN IS A STATEMENT ABOUT THE BUDGET AND NOT THE BUDGET",
+                    "WHAT IS WITHDRAWN IS THE BUDGET"),
+        hbp.replace("dependencies=YM4-CLUSTER-R105,YM4-CHARS-R107,YM4-BAND-R118|",
+                    "dependencies=YM4-04|"),
+        hbp.replace("CORRECTED BY YM4-VOLUME-R120", "CONFIRMED BY YM4-VOLUME-R120"),
         hbp.replace("corrected=49326278/1000000,6222222/1000000,A_FACTOR_OF_ABOUT_77",
                     "corrected=217841499/1000000,6975999/1000000,A_FACTOR_OF_ABOUT_340"),
         hbp.replace("ceiling_at_every_coupling=64|reported_exceeded_it=YES",
@@ -1654,13 +1724,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 160, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=204|subgates=11|critical_open=3"
+    require(failures == 169, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=207|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=204|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=160_REJECTED"
+          "|script_free=YES|source_cards=207|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=169_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
