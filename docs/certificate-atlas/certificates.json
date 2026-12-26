@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "dd26cc4f8f3fc076a9d103cce9ab1bd524db1651",
+    "latest_reconciled_main_commit": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -125,18 +125,19 @@
     "reconciliation_2026_12_26_reviews118_119_120": "Reviews 118, 119 and 120: YM4-BAND-R118, YM4-CHAIN-R119 and YM4-VOLUME-R120 (all DRAFT_CHECKED). Three of the six serious items an adversarial agent review raised against YM4-CLUSTER-R105, YM4-LEVELS-R106 and YM4-CHARS-R107, taken together with the withdrawal of the YM4-STALE-R117 claim to have closed them all. R118: the level band is a FACTORIAL and not the constant two checked at level one, so the bands OVERLAP FROM LEVEL SIX at the coupling those reviews use and the grading is unavailable above level five, with no replacement for the level sum supplied here; the Lemma V1 factors of 340 and 77 are both withdrawn for nineteen; Lemma W2 premise is false and the constant of A2 carries the volume as its SQUARE ROOT. R119: Theorem V0 was applied twice with the second hypothesis ASSUMED, and the chaining is now CLOSED by an exhibited least fixed point for all 120 chainings, surviving the couplings the gaps ignored; the quadratic term is shown NOT to be load-bearing in the certificate; the S3 receipt line is withdrawn and the step supplied; two blind controls are replaced by one exact witness. R120: the requirement still carries the volume, alpha squared times the volume being CONSTANT and the budget EMPTY AT 3780 plaquettes, so the law is the inverse square root - the same exponent R118 reaches independently. THE GAIN OF REVIEWS 105 TO 107 IS REAL BUT IT IS THE SQUARE ROOT OF THE VOLUME, NOT ITS REMOVAL. THE SPECTRAL GAP IS UNTOUCHED. 48 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_26_review121": "Review 121: YM4-LEDGER-R121 (DRAFT_CHECKED). YM4-BAND-R118 miscounted the audit serious items by one - six where the findings file carries seven, five remaining where six remained - in the review whose subject was a miscount. The six that remained are the six reported when the error in YM4-STALE-R117 was found and the six that Reviews 118, 119 and 120 closed, so no work is affected and only the count was wrong. The ledger of all seven items, their sources and their closing reviews is certified here, with the per-closer and per-source counts and the totals adding up both ways. The withdrawal of the YM4-STALE-R117 closing claim STANDS and is if anything stronger. The frozen receipt of YM4-BAND-R118 is NOT rewritten. The findings file is outside both repositories, so its line numbers are a stated pointer and are not certified here. 36 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_26_review122": "Review 122: YM4-TAIL-R122 (DRAFT_CHECKED). Two things from YM4-BAND-R118 revisited. Its allowance figure of nineteen was an OVER-CORRECTION: Review 106 runs levels zero to three, so its band width is three factorial and the honest gain is FIFTY-TWO, making the chain 340, then 77, then 52. And the open item it left - that Theorem S sums over all levels while the bands overlap from level six - is CLOSED: the levels above the head need not be separated from each other, only from the head, so the structure is a GRADED HEAD of levels zero to five plus ONE TAIL BLOCK strictly below level five, certified from a single coefficient inequality over 9216 pairs; and the tail of the budget is bounded by the YM4-STALE-R117 majorant WITHOUT ANY GRADING, at four parts in ten thousand billion of the budget, with nx volume-independent by YM4-VOLUME-R120. The YM4-BAND-R118 finding that the bands overlap STANDS; only the suggestion that Theorem S is in trouble is withdrawn. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
-    "reconciliation_2026_12_26_review123": "Review 123: YM4-ROUTES-R123 (DRAFT_CHECKED). The first comparison of the reach of the two routes the project maintains. At matching spatial geometry - the box number at scale s on a torus of side two s, whose slice carries twenty-four s cubed plaquettes, which at s = 2 is the 192 of YM4-CHARS-R107 - the PER-EXCITATION ROUTE IS EXHAUSTED AT SCALE FIVE, and the coupling it needs grows as the THREE-HALVES POWER of the scale, between thirty-four and thirty-six times it. So NOTHING IN THE REPOSITORY CERTIFIES THAT THE TWO ROUTES MEET; the believed crossings near eleven and thirteen are floating-point reconnaissance outside both repositories and a control verifies no certified number depends on them. The review does NOT claim the routes cannot meet - a control verifies one over 1640 does carry s = 13. To carry scale s the chain must deliver a coupling at least as weak as about thirty-five times s to the three halves, which turns the question into a checkable condition on HYPOTHESIS H, YM4-27, OPEN and untouched. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
+    "reconciliation_2026_12_26_review123": "Review 123: YM4-ROUTES-R123 (DRAFT_CHECKED). The first comparison of the reach of the two routes the project maintains. At matching spatial geometry - the box number at scale s on a torus of side two s, whose slice carries twenty-four s cubed plaquettes, which at s = 2 is the 192 of YM4-CHARS-R107 - the PER-EXCITATION ROUTE IS EXHAUSTED AT SCALE FIVE, and the coupling it needs grows as the THREE-HALVES POWER of the scale, between thirty-four and thirty-six times it. So NOTHING IN THE REPOSITORY CERTIFIES THAT THE TWO ROUTES MEET; the believed crossings near eleven and thirteen are floating-point reconnaissance outside both repositories and a control verifies no certified number depends on them. The review does NOT claim the routes cannot meet - a control verifies one over 1640 does carry s = 13. To carry scale s the chain must deliver a coupling at least as weak as about thirty-five times s to the three halves, which turns the question into a checkable condition on HYPOTHESIS H, YM4-27, OPEN and untouched. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
+    "reconciliation_2026_12_26_review124": "Review 124: YM4-WINDOW-R124 (DRAFT_CHECKED). The suggestion in YM4-ROUTES-R123 that the blocking chain might supply the coupling weakening the per-excitation route needs is WITHDRAWN: the route coupling window NARROWS as the slice grows, from a widest Wilson coupling of 571 over ten thousand at side two to 51 over ten thousand at side ten, and the project own couplings - the checked endpoint of seventeen fiftieths and the proof-candidate top of thirty-three fiftieths - are inadmissible on EVERY slice size. The window lies STRICTLY INSIDE the registered box-number range, so nothing certified is lost. Since YM4-ROUTES-R123 certified that the required coupling GROWS as the three halves power of the scale, the two sides move apart in both directions at once, from the same budget and with no physics input. Reviews 105, 106 and 107 are NOT shown to be wrong; what is established is the range in which they are available. 22 pinned resources and 1 PR events added. No status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 210,
+    "curated_records": 211,
     "physical_gap_claims": 0,
-    "resource_files": 2454,
-    "pr_events": 323,
+    "resource_files": 2476,
+    "pr_events": 324,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 10,
-      "DRAFT_CHECKED": 117,
+      "DRAFT_CHECKED": 118,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -144,7 +145,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 2454,
+    "linked_resources": 2476,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -184,7 +185,7 @@
     "conditional_notes": 2,
     "certificate_nodes": 2,
     "december_25_nodes": 4,
-    "december_26_nodes": 9
+    "december_26_nodes": 10
   },
   "records": [
     {
@@ -5372,7 +5373,7 @@
       "title": "COMPARISON OF THE TWO ROUTES: the per-excitation route stops at box-number scale five, and the coupling it needs grows as the three-halves power of the scale",
       "status": "DRAFT_CHECKED",
       "category": "cluster",
-      "scope": "COMPARISON OF THE TWO ROUTES, FOUND BY ASKING FOR THE FIRST TIME WHETHER THE TWO ROUTES THE PROJECT MAINTAINS REACH THE SAME SCALES. G1: the box number at scale s is built on a spatial torus of side two s, whose periodic slice carries three times two s cubed, that is twenty-four s cubed plaquettes, and at s = 2 that is exactly the 192-plaquette slice of YM4-CHARS-R107; the geometry is rebuilt from scratch at sides two to six, with the plaquette count, the four-plaquette incidence of every link and the distinctness of every link quadruple all verified. IDENTIFYING THE REVIEW 107 SLICE WITH THE SPATIAL TORUS OF THE BOX NUMBER IS A STATED MODELLING CHOICE AND IS NOT PROVED HERE; what is certified is the arithmetic that follows from it. G2: THE PER-EXCITATION ROUTE IS EXHAUSTED AT SCALE FIVE - at the beta of one over 439 the reviews use, the budget of YM4-CLUSTER-R105 admits a distortion of at least one through s = 5, where the volume reaches 3000, and NOT at s = 6, where it is 5184. G3: THE COUPLING THE ROUTE NEEDS GROWS AS THE THREE-HALVES POWER OF THE SCALE, bracketed between thirty-four and thirty-six times that power by integer comparison on squares, which is the YM4-VOLUME-R120 law of alpha proportional to the inverse square root of the volume read backwards. G4: SO NOTHING IN THE REPOSITORY CERTIFIES THAT THE TWO ROUTES MEET, since no certified measurement puts the box number below its registered threshold or below the composed demand of YM4-REPAIRS-R114 at any scale the per-excitation route carries; the scales at which the box number is BELIEVED to cross, near eleven and thirteen, are FLOATING-POINT RECONNAISSANCE OUTSIDE BOTH REPOSITORIES recorded as stated inputs, and a control verifies that NO CERTIFIED NUMBER DEPENDS ON THEM. THIS REVIEW DOES NOT CLAIM THE ROUTES CANNOT MEET: a control verifies that a coupling of one over 1640 does carry s = 13. G5: to carry scale s the blocking chain must deliver a coupling at least as weak as about thirty-five times s to the three halves, so to carry thirteen it must reach one over 1640, which is 3.7 times weaker than the one over 439 in use; WHETHER FINITELY MANY BLOCKING STEPS DELIVER IT IS EXACTLY HYPOTHESIS H, YM4-27, WHICH IS OPEN AND UNTOUCHED. The comparison converts the question whether the two routes meet into a single checkable condition on that hypothesis. The spectral gap, the continuum limit and hypothesis H itself are UNTOUCHED. This does not advance the open question, though it makes it sharper; no frozen receipt is rewritten; no status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50",
+      "scope": "COMPARISON OF THE TWO ROUTES, FOUND BY ASKING FOR THE FIRST TIME WHETHER THE TWO ROUTES THE PROJECT MAINTAINS REACH THE SAME SCALES. G1: the box number at scale s is built on a spatial torus of side two s, whose periodic slice carries three times two s cubed, that is twenty-four s cubed plaquettes, and at s = 2 that is exactly the 192-plaquette slice of YM4-CHARS-R107; the geometry is rebuilt from scratch at sides two to six, with the plaquette count, the four-plaquette incidence of every link and the distinctness of every link quadruple all verified. IDENTIFYING THE REVIEW 107 SLICE WITH THE SPATIAL TORUS OF THE BOX NUMBER IS A STATED MODELLING CHOICE AND IS NOT PROVED HERE; what is certified is the arithmetic that follows from it. G2: THE PER-EXCITATION ROUTE IS EXHAUSTED AT SCALE FIVE - at the beta of one over 439 the reviews use, the budget of YM4-CLUSTER-R105 admits a distortion of at least one through s = 5, where the volume reaches 3000, and NOT at s = 6, where it is 5184. G3: THE COUPLING THE ROUTE NEEDS GROWS AS THE THREE-HALVES POWER OF THE SCALE, bracketed between thirty-four and thirty-six times that power by integer comparison on squares, which is the YM4-VOLUME-R120 law of alpha proportional to the inverse square root of the volume read backwards. G4: SO NOTHING IN THE REPOSITORY CERTIFIES THAT THE TWO ROUTES MEET, since no certified measurement puts the box number below its registered threshold or below the composed demand of YM4-REPAIRS-R114 at any scale the per-excitation route carries; the scales at which the box number is BELIEVED to cross, near eleven and thirteen, are FLOATING-POINT RECONNAISSANCE OUTSIDE BOTH REPOSITORIES recorded as stated inputs, and a control verifies that NO CERTIFIED NUMBER DEPENDS ON THEM. THIS REVIEW DOES NOT CLAIM THE ROUTES CANNOT MEET: a control verifies that a coupling of one over 1640 does carry s = 13. G5: to carry scale s the blocking chain must deliver a coupling at least as weak as about thirty-five times s to the three halves, so to carry thirteen it must reach one over 1640, which is 3.7 times weaker than the one over 439 in use; WHETHER FINITELY MANY BLOCKING STEPS DELIVER IT IS EXACTLY HYPOTHESIS H, YM4-27, WHICH IS OPEN AND UNTOUCHED. The comparison converts the question whether the two routes meet into a single checkable condition on that hypothesis. The spectral gap, the continuum limit and hypothesis H itself are UNTOUCHED. This does not advance the open question, though it makes it sharper; no frozen receipt is rewritten; no status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50 CORRECTED BY YM4-WINDOW-R124: the suggestion made here that the blocking chain might supply the coupling weakening the route needs IS WITHDRAWN - the window NARROWS as the slice grows rather than widening, and the continuum direction takes the coupling further from it, not closer.",
       "result": "G1 rebuilds the periodic slice at sides two to six and checks the scale formula against the rebuilt geometry at every even side, then checks that the formula reproduces the Review 107 slice at s = 2. G2 evaluates the budget with a common denominator at every scale from one to fourteen and pins the carried set to one through five with six the first failure. G3 bisects on the integer reciprocal of the coupling at each of six scales, checking at every step that the kept value fits and the next one does not, and brackets each result between thirty-four and thirty-six times the three-halves power by comparing squares; it also requires the sequence to be strictly increasing. G4 records the shortfall and labels the reconnaissance. Eight controls inside the program and ten in the replay, all rejected; EIGHT MUTATIONS RUN AND ALL EIGHT CAUGHT. TWO CONTROLS WRITTEN FIRST WERE VACUOUS, raising unconditionally and witnessing nothing, and were REPLACED BEFORE THE FREEZE by one that checks the certified numbers do not move when the reconnaissance inputs move and one that checks a weak enough coupling does carry the crossing scale. The continuum mass gap stays OPEN.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/294681ff00ee95c48a03f267ac4e6b8999d99f1f/docs/certificate-atlas/NOTE-YM4-ROUTES-R123-20261226.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -5386,6 +5387,32 @@
       "point": [
         0,
         20,
+        7
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-WINDOW-R124",
+      "title": "NEGATIVE RESULT ABOUT A ROUTES RANGE AND A WITHDRAWAL: the per-excitation coupling window narrows as the slice grows and never reaches the couplings where the project results live",
+      "status": "DRAFT_CHECKED",
+      "category": "cluster",
+      "scope": "NEGATIVE RESULT ABOUT A ROUTE RANGE AND A WITHDRAWAL, FOUND BY CHECKING THE CONVENTIONS BEHIND THE YM4-ROUTES-R123 OWN SUGGESTION BEFORE ACTING ON IT. YM4-ROUTES-R123 found the per-excitation route exhausted at box-number scale five and SUGGESTED that the blocking chain might supply the weakening needed to go further; THAT SUGGESTION WAS BACKWARDS AND IS WITHDRAWN HERE. H1: the budget target of YM4-CLUSTER-R105, 19803 over ten to the six, is the largest x with one plus x all squared at most one plus one twenty-fifth, and so depends on THE THRESHOLD ALONE and not on the coupling, the volume, the separation or the model, which is what makes holding it fixed while varying the coupling legitimate. H2: THE WINDOW NARROWS AS THE SLICE GROWS - the widest Wilson coupling the budget admits is 571 over ten thousand at side two and falls to 51 over ten thousand at side ten, with the band parameter RECOMPUTED FROM THE CHARACTER EXPANSION at every bisection step rather than approximated by the expansion parameter itself, and the answer is the same at truncation twelve, twenty, forty and sixty, so the window is a property of the MODEL and not of where the expansion is cut. H3: THE PROJECT OWN COUPLINGS LIE OUTSIDE THE WINDOW AT EVERY SLICE SIZE - the checked homogeneous endpoint of seventeen fiftieths and the proof-candidate top of thirty-three fiftieths are inadmissible on EVERY slice including the smallest, being 5.9 and 11.5 times beyond the widest window and 16.8 and 32.7 times beyond the slice of YM4-CHARS-R107; the window is REAL BUT NARROW and lies STRICTLY INSIDE the registered box-number range, so NOTHING CERTIFIED IS LOST. H4: the two sides therefore MOVE APART, since YM4-ROUTES-R123 certified that the coupling the route REQUIRES grows as the three halves power of the scale while this review certifies that the coupling it ADMITS shrinks as the slice grows, both from the SAME BUDGET, and NO PHYSICS INPUT IS NEEDED to see it. H5: the continuum direction makes it worse, since the scale is a LATTICE SIZE AT A BOX OF FIXED PHYSICAL SIZE so large scale means small spacing which by asymptotic freedom means LARGE Wilson coupling, further from the window; but ASYMPTOTIC FREEDOM IS A STATED PHYSICAL INPUT, NOT CERTIFIED IN THIS REPOSITORY, AND H4 DOES NOT REST ON IT. REVIEWS 105, 106 AND 107 ARE NOT SHOWN TO BE WRONG AND THEIR THEOREMS STAND; what is established is THE RANGE IN WHICH THEY ARE AVAILABLE. The box-number route is UNTOUCHED and it is NOT claimed that the mass gap is out of reach. This does not advance the open question, though it removes a false lead; no frozen receipt is rewritten; no status promotion; YM4-LANDING-R94 and YM4-BRIDGE-R89 stay CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50",
+      "result": "H1 reproduces the target from the threshold and checks that the next grid step fails the defining inequality. H2 bisects on the expansion parameter at six slice sizes, recomputing the band parameter from the expansion at every step, checks the bisection is tight on both sides, requires the sequence to be strictly decreasing, and sweeps four truncation orders at one slice to show the answer does not move. H3 evaluates the budget at the two registered couplings on every slice and reports how far beyond the window they sit, then confirms that the coupling of YM4-CHARS-R107 IS admissible on its own slice so that the window is shown to be real rather than empty. Nine controls inside the program and nine in the replay, all rejected; SEVEN MUTATIONS RUN AND ALL SEVEN CAUGHT, and ONE FURTHER MUTATION IS RECORDED AS NON-DISCRIMINATING RATHER THAN COUNTED AS A PASS, because the expansion has converged long before any cut in the sweep - which H2 itself certifies. The continuum mass gap stays OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/docs/certificate-atlas/NOTE-YM4-WINDOW-R124-20261226.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "dependencies": [
+        "YM4-ROUTES-R123",
+        "YM4-CLUSTER-R105",
+        "YM4-CHARS-R107"
+      ],
+      "point": [
+        0,
+        21,
         7
       ],
       "views": [
@@ -25027,6 +25054,182 @@
       "ref": "2089a619f0cd893eb610267e31541d3e353b7cbf",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2089a619f0cd893eb610267e31541d3e353b7cbf/tests/test_review123.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "54f1b2704e1fd4e24cd558a3691f30dc2c0002c6",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-review123.yml",
+      "blob": "cf0961e648cffafd8f9d783ef01b543791da06fd",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/.github/workflows/ym4-review123.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R123-ROUTES-20261226.hbp",
+      "blob": "bf193f3ac3201bec6a27d8d0d963a4665894ec33",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/docs/certificate-atlas/EXPECTED-YM4-R123-ROUTES-20261226.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R123-TEST-20261226.hbp",
+      "blob": "7807403717ee08fa27f5990e9f81cc7907613268",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/docs/certificate-atlas/EXPECTED-YM4-R123-TEST-20261226.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-ROUTES-R123-20261226.md",
+      "blob": "118f254b5b0d7e99b129a49420d51276144801c7",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/docs/certificate-atlas/NOTE-YM4-ROUTES-R123-20261226.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R123-20261226.md",
+      "blob": "7a4d7ba090be354bea4ce9fb3200049792539c3c",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/docs/certificate-atlas/TARGETS-YM4-R123-20261226.md"
+    },
+    {
+      "path": "tests/review123/routes123.py",
+      "blob": "e137ecfa650c7bbdc8c8b2c890de51165140bf3a",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/tests/review123/routes123.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "85b81c0fd43f5e5fa8ca18628a1650da0d594698",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_review123.py",
+      "blob": "f2bfc5a208be3d3017d7bdb997ac1e36ab4c7a51",
+      "origin": "main_2026_12_26_review123",
+      "ref": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a/tests/test_ym4_review123.py"
+    },
+    {
+      "path": ".github/workflows/ym4-review124.yml",
+      "blob": "641131c42e2ccf48f31a0e2ef70aeccae2ca9590",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/.github/workflows/ym4-review124.yml"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R124-TEST-20261226.hbp",
+      "blob": "c2d70b7de5e22ed6028b0650c00d6c2ed6c6ece4",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/docs/certificate-atlas/EXPECTED-YM4-R124-TEST-20261226.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R124-WINDOW-20261226.hbp",
+      "blob": "31dae5b8db520057cfbc2c65536990f7d271410e",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/docs/certificate-atlas/EXPECTED-YM4-R124-WINDOW-20261226.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-WINDOW-R124-20261226.md",
+      "blob": "62e218821deddb4182708e1eb51b713217601dfc",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/docs/certificate-atlas/NOTE-YM4-WINDOW-R124-20261226.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R124-20261226.md",
+      "blob": "9dad226f508a3b90f7a2df69bb33b2597ccc4314",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/docs/certificate-atlas/TARGETS-YM4-R124-20261226.md"
+    },
+    {
+      "path": "tests/review124/window124.py",
+      "blob": "c29926010ae97b343fc2b9b2adf1f932cd4e20db",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/tests/review124/window124.py"
+    },
+    {
+      "path": "tests/test_ym4_review124.py",
+      "blob": "558a1eb0c45f1cf3f7caddfd27c11eb587c7978e",
+      "origin": "review124_2026_12_26",
+      "ref": "87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/87b2c1e269e080eaff6fcf6d95b0e56f7fe1e8bd/tests/test_ym4_review124.py"
+    },
+    {
+      "path": "Metatagging:.github/workflows/review124.yml",
+      "blob": "48628a74281f2ebae80c5d45a6997ce5fe936028",
+      "origin": "metatagging_review124_sources",
+      "ref": "2a0e74e0a2a5f5b8ad641596bc17dc349232404f",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2a0e74e0a2a5f5b8ad641596bc17dc349232404f/.github/workflows/review124.yml"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW124-REPLAY-TARGETS.md",
+      "blob": "35bf1855fe2503ff0f7d1ab397d394aa4d926c9e",
+      "origin": "metatagging_review124_sources",
+      "ref": "2a0e74e0a2a5f5b8ad641596bc17dc349232404f",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2a0e74e0a2a5f5b8ad641596bc17dc349232404f/docs/REVIEW124-REPLAY-TARGETS.md"
+    },
+    {
+      "path": "Metatagging:docs/REVIEW124.md",
+      "blob": "c54c75036fb00add58440b0662aa275bdd971364",
+      "origin": "metatagging_review124_sources",
+      "ref": "2a0e74e0a2a5f5b8ad641596bc17dc349232404f",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2a0e74e0a2a5f5b8ad641596bc17dc349232404f/docs/REVIEW124.md"
+    },
+    {
+      "path": "Metatagging:review124/window124.hbp",
+      "blob": "31dae5b8db520057cfbc2c65536990f7d271410e",
+      "origin": "metatagging_review124_sources",
+      "ref": "2a0e74e0a2a5f5b8ad641596bc17dc349232404f",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2a0e74e0a2a5f5b8ad641596bc17dc349232404f/review124/window124.hbp"
+    },
+    {
+      "path": "Metatagging:review124/window124.py",
+      "blob": "c29926010ae97b343fc2b9b2adf1f932cd4e20db",
+      "origin": "metatagging_review124_sources",
+      "ref": "2a0e74e0a2a5f5b8ad641596bc17dc349232404f",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2a0e74e0a2a5f5b8ad641596bc17dc349232404f/review124/window124.py"
+    },
+    {
+      "path": "Metatagging:tests/test_review124.py",
+      "blob": "940f9f23225d0952141f257f40955730132228b8",
+      "origin": "metatagging_review124_sources",
+      "ref": "2a0e74e0a2a5f5b8ad641596bc17dc349232404f",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe/blob/2a0e74e0a2a5f5b8ad641596bc17dc349232404f/tests/test_review124.py"
     }
   ],
   "pr_events": [
@@ -28401,6 +28604,17 @@
       "merged_at": "2026-12-26T19:56:41Z",
       "origin": "live_GitHub_2026_12_24",
       "merge_sha": "dd26cc4f8f3fc076a9d103cce9ab1bd524db1651"
+    },
+    {
+      "number": 337,
+      "title": "Review 123: the two routes do not meet, and the gap between them is one scaling law",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/337",
+      "base": "main",
+      "head_sha": "b029fe42f4aceafb9cc6b3b64aef1f101e2c66c7",
+      "merged_at": "2026-12-26T20:47:39Z",
+      "origin": "live_GitHub_2026_12_24",
+      "merge_sha": "4a16d7ee9315bdf2b15e1acd3a4ec9c0d80e335a"
     }
   ],
   "cross_repository": [
