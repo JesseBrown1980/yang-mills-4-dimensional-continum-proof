@@ -203,7 +203,7 @@ REVIEW_CHAIN = frozenset((
     "YM4-MODEL-R100", "YM4-BOUND-R101", "YM4-TIGHT-R102", "YM4-SHARP-R103",
     "YM4-WEAKER-R104", "YM4-CLUSTER-R105", "YM4-LEVELS-R106", "YM4-CHARS-R107",
     "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110", "YM4-SHARP-R111", "YM4-CORRECT-R112", "YM4-CONTROLS-R113", "YM4-REPAIRS-R114", "YM4-BLIND-R115", "YM4-BUDGET-R116", "YM4-STALE-R117",
-    "YM4-BAND-R118", "YM4-CHAIN-R119", "YM4-VOLUME-R120"))
+    "YM4-BAND-R118", "YM4-CHAIN-R119", "YM4-VOLUME-R120", "YM4-LEDGER-R121"))
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -252,7 +252,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 207, "atlas_expected_nodes")
+    require(len(rows) == 208, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -593,6 +593,23 @@ def hbp_nodes(text):
             and "theorems_withdrawn=NONE|conclusions_changed=NONE" in text
             and "mutations_run=10|mutations_caught=10" in text,
             "review_117_summary_missing")
+    ldg = rows["YM4-LEDGER-R121"]
+    require(ldg["status"] == "DRAFT_CHECKED"
+            and ldg["scope"].startswith("CORRECTION OF THIS AUTHOR OWN ARITHMETIC, FOUND BY THE "
+                                        "AUTHOR RE-READING THE FINDINGS AFTER THE MERGE")
+            and "PUBLISHED ITS OWN MISCOUNT" in ldg["scope"]
+            and "SIX serious items where the findings file carries SEVEN" in ldg["scope"]
+            and "NOTHING ELSE IN REVIEWS 118, 119 OR 120 MOVES" in ldg["scope"]
+            and "IF ANYTHING STRONGER" in ldg["scope"]
+            and "THE FINDINGS FILE IS OUTSIDE BOTH REPOSITORIES" in ldg["scope"]
+            and "NOT a statement that Reviews 105 to 107 are correct" in ldg["scope"]
+            and ldg["dependencies"] == "YM4-BAND-R118,YM4-STALE-R117",
+            "ledger_scope")
+    require("REVIEW121_LEDGER|date=2026-12-26" in text
+            and "E1=SEVEN_SERIOUS_ITEMS_NOT_SIX|per_closer=1,2,3,1|per_source=2,3,2" in text
+            and "published=6,1,5|corrected=7,1,6" in text
+            and "uncaught_mutations_that_exposed_real_gaps=2_NOW_PINNED" in text,
+            "review_121_summary_missing")
     bnd = rows["YM4-BAND-R118"]
     require(bnd["status"] == "DRAFT_CHECKED"
             and bnd["scope"].startswith("CORRECTION WITH A STRUCTURAL LIMIT, FOUND BY AN "
@@ -630,8 +647,8 @@ def hbp_nodes(text):
             and vol["dependencies"] == "YM4-CLUSTER-R105,YM4-CHARS-R107,YM4-BAND-R118",
             "volume_scope")
     require("REVIEWS118_119_120|date=2026-12-26" in text
-            and "serious_items_in_the_findings_on_105_106_107=6|closed_by_review_117=1"
-                "|closed_here=5" in text
+            and "serious_items_in_the_findings_on_105_106_107=7|closed_by_review_117=1"
+                "|closed_here=6" in text
             and "bands_overlap_from_level=6|grading_available_up_to_level=5" in text
             and "chainings_certified=120|largest_witness=7|smallest_level_gap=14863" in text
             and "budget_empty_from_N=3780" in text
@@ -1085,7 +1102,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 207,
+    require(page.count('<article class="entry" id="') == 208,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1125,9 +1142,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 207' in manifest
-            and '"resource_files": 2374' in manifest
-            and '"pr_events": 320' in manifest,
+    require('"curated_records": 208' in manifest
+            and '"resource_files": 2410' in manifest
+            and '"pr_events": 321' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1547,6 +1564,10 @@ def atlas_provenance():
                     "id=YM4-STALE-R117|status=FINITE_PASS"),
         hbp.replace("id=YM4-BAND-R118|status=DRAFT_CHECKED",
                     "id=YM4-BAND-R118|status=FINITE_PASS"),
+        hbp.replace("id=YM4-LEDGER-R121|status=DRAFT_CHECKED",
+                    "id=YM4-LEDGER-R121|status=FINITE_PASS"),
+        hbp.replace("THE FINDINGS FILE IS OUTSIDE BOTH REPOSITORIES",
+                    "THE FINDINGS FILE IS IN THIS REPOSITORY"),
         hbp.replace("id=YM4-CHAIN-R119|status=DRAFT_CHECKED",
                     "id=YM4-CHAIN-R119|status=FINITE_PASS"),
         hbp.replace("id=YM4-VOLUME-R120|status=DRAFT_CHECKED",
@@ -1724,13 +1745,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 169, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=207|subgates=11|critical_open=3"
+    require(failures == 171, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=208|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=207|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=169_REJECTED"
+          "|script_free=YES|source_cards=208|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=171_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
