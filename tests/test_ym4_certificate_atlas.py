@@ -204,7 +204,7 @@ REVIEW_CHAIN = frozenset((
     "YM4-WEAKER-R104", "YM4-CLUSTER-R105", "YM4-LEVELS-R106", "YM4-CHARS-R107",
     "YM4-BLOCK-R108", "YM4-FOUR-R109", "YM4-CLOSE-R110", "YM4-SHARP-R111", "YM4-CORRECT-R112", "YM4-CONTROLS-R113", "YM4-REPAIRS-R114", "YM4-BLIND-R115", "YM4-BUDGET-R116", "YM4-STALE-R117",
     "YM4-BAND-R118", "YM4-CHAIN-R119", "YM4-VOLUME-R120", "YM4-LEDGER-R121", "YM4-TAIL-R122", "YM4-ROUTES-R123", "YM4-WINDOW-R124", "YM4-CORE-R125",
-    "YM4-DISK-R126"))
+    "YM4-DISK-R126", "YM4-WHOLE-R127"))
 PROOF_CANDIDATE_SCOPE = "PROOF CANDIDATE: homogeneous SU(2) Wilson action"
 # December 5 rebaseline of the eleven subgates after the external existence
 # assessment: existence is imported (not proved here), the mass gap stays OPEN.
@@ -253,7 +253,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 213, "atlas_expected_nodes")
+    require(len(rows) == 214, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -1184,7 +1184,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 213,
+    require(page.count('<article class="entry" id="') == 214,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1224,9 +1224,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 213' in manifest
-            and '"resource_files": 2527' in manifest
-            and '"pr_events": 329' in manifest,
+    require('"curated_records": 214' in manifest
+            and '"resource_files": 2577' in manifest
+            and '"pr_events": 330' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1844,11 +1844,11 @@ def atlas_provenance():
     except ValueError:
         failures += 1
     require(failures == 179, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=213|subgates=11|critical_open=3"
+    print("ATLAS4D_INDEX|nodes=214|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=213|json=0")
+          "|script_free=YES|source_cards=214|json=0")
     print("ATLAS4D_ADVERSARIES|negative_controls=179_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
