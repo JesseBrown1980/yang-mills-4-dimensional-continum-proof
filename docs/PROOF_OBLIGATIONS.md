@@ -219,12 +219,59 @@ not a separate line of work. On that reading the order of work is:
    records as OPEN is **partly answered** by [Review 127](certificate-atlas/NOTE-YM4-WHOLE-R127-20261227.md), a
    written proof that the owner reports having reviewed, with no external review: bounded for the whole blocked weight at `beta <= 1/15`, impossible as one
    relative error for every representation, and undecided for the 16 representations in use.
-2. Advance the background-uniform weak-coupling contraction, `YM4-27S`.
+2. Advance the background-uniform weak-coupling contraction, `YM4-27S`. The reference half is written on the
+   block-local Coulomb slice ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md), AI-read, no
+   human review): `H_ref ⪰ 1/106` with exponential locality for every fine angle up to `1/30`. What is left is
+   `H_aug ⪰ ρ H_ref`, uniformly on that slice, for some `ρ > 0`. The target set by the operator is `ρ = 2/5`.
 3. Join it to Review 89's fixed-physical-size box criterion.
 4. Obtain an independent **human** review of Reviews 82 and 85 — still the largest unhedged risk, and
    the one no amount of further AI reading discharges.
 
 Nothing here promotes a status or closes an obligation. It records what to work on and why.
+
+## Coverage map between the two ends, 27 December 2026
+
+What is proved, claimed or only estimated along the way from weak to strong coupling, in the Wilson convention
+`exp(β · ½ Tr U)`, `β = 4/g²`. Recorded at the operator's request. It promotes nothing.
+
+**Proved or claimed**
+
+| Region | What there is | Standing |
+|---|---|---|
+| `β ≤ 17/50` | volume-uniform transfer gap, homogeneous Wilson action | checked endpoint |
+| `17/50 < β ≤ 59/80` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` | proof candidates, no external review |
+| `59/80 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
+| fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
+| fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
+| fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
+| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0` | **OPEN**, this is `YM4-27S` |
+
+The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
+can occur. Passing from one to the other needs a separate estimate for large fields at every scale, which is not here.
+
+**Estimated only.** Floating-point measurements and leading-order formulas, made outside this repository on 27 December
+2026. No receipt is kept here, and nothing may cite them as evidence.
+
+| Assumption, taken for granted | Holds typically for | Formal steps down to `β = 2.3` |
+|---|---|---:|
+| background angles in a block stay below `1/30` | `β` above about 200 to 300 | 485 to 730 |
+| the leading tree-slice slope `C_h ≤ 11` decides | `β` above about 25 to 35 | 56 to 81 |
+| the leading averaged Coulomb slope `C_h ≤ 22/5` decides | `β` above about 4 to 6 | 5 to 10 |
+
+A step is one factor-three blocking at one loop, `Δβ = 8 b₀ log 3 ≈ 0.408` with `b₀ = 11/(24π²)`. The value 2.3 is a
+comparison point from numerical work, where one-loop scaling is known to be inaccurate, so the counts are formal. Raw
+plaquette angles are far larger than background angles: whole blocks fall below `1/30` only near `β = 10⁴`.
+
+**What the map says.**
+
+1. The slope of the relative floor, not the size of the angle domain, sets how far down weak-coupling control could
+   reach. That is the reason for working on the Coulomb slice first.
+2. Even the best row stops well above `59/80`. A blocked action at that point is not a Wilson action. Its other terms and
+   its partition factor have to enter the box criterion of `YM4-BRIDGE-R89`, which is CONDITIONAL.
+3. The simple trial vector `exp(c · Σ_spatial ½ Tr U)` is paused as a route to that criterion. At a box side of 2 and
+   `β = 1.3` its one-step overlap is close to the `0.9901` needed. At a box side of 4 the estimated loss, `−log(⟨h,Th⟩²/(⟨h,h⟩⟨h,T²h⟩))`
+   per spatial plaquette on a `4³` slice times 1536 plaquettes, is `0.99 ± 0.21` at `β = 2.1` against a budget of about `0.01`.
+   A failed trial vector does not refute the criterion, and the criterion is kept.
 
 ## Next concrete proof task
 
