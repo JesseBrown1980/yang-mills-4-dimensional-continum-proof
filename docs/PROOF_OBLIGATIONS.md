@@ -219,5 +219,11 @@ Finish YM4-02: match the finite Wilson measure to reflection positivity and the 
   that the effective couplings stay in a small interval, with the theorem removing it resting on an unpublished computation.
   That is the same object as hypothesis (H), `YM4-27`. **The statements themselves could not be read**, so whether (H) is that
   theorem, a corollary of it, or a neighbour is open. Nothing is imported and no status moves.
+  **Matched, 27 December 2026** — the paper was supplied and read: [the comparison](BALABAN-THEOREM-2-COMPARISON-20261227.md).
+  Theorem 1 and Theorem 3 are conditional on the effective couplings staying in a small interval and cover the small-field
+  approximation only; Theorem 2, which would supply that hypothesis in four dimensions, is stated with its proof deferred by
+  the author to a separate paper. It is also only the coupling-constant half of `YM4-27`, which additionally needs the
+  single-step contraction and summable cross-cutoff errors. And its regime is weak coupling, disjoint from the certified
+  `β ≤ 17/50`. **The obligation is discharged as matched, not used: nothing from Bałaban is imported, and no status moves.**
 
 **Gating rule:** a row can be promoted only with a pinned statement, hypotheses, proof or receipt, known limitations, and independent checking. FAIL, INCONCLUSIVE and RETRACTED results remain visible.

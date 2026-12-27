@@ -1,5 +1,9 @@
 # The Bałaban obligation, assessed — 26 December 2026
 
+> **Superseded, 27 December 2026.** The operator supplied the paper the next day. Theorem 2 has now
+> been read and compared: [the comparison](BALABAN-THEOREM-2-COMPARISON-20261227.md). This note is kept
+> because it records what was tried and what was unreachable; its open questions are answered there.
+
 **This is documentation, not a certificate.** It carries no program, no receipt and no atlas node, because
 what it records is a reading of outside literature and not a computation. Nothing in the proof chain
 depends on it.
