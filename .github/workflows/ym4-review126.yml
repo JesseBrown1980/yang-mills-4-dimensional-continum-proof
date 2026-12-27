@@ -62,4 +62,4 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -B tests/test_ym4_review126.py > /tmp/r126.out
-          diff -u "$A/EXPECTED-YM4-R126-TEST-20261227.hbp" /tmp/r126.out
+          diff -u docs/certificate-atlas/EXPECTED-YM4-R126-TEST-20261227.hbp /tmp/r126.out
