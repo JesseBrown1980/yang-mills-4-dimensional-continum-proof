@@ -1,0 +1,16 @@
+WINDOW links=459 squares=486 noncentral_sites=160 paths=10473 mean_loop_area=20/3 mean_square_area=2556288/46656
+FRAME deviations: sum=2376/4 squares=14364/16 largest=9/4
+PROBE 0 mean=[111888, -109872, 445392] pair=[1703120, 3422664, 143296] over 46656
+PROBE 1 mean=[-264528, -546480, 22464] pair=[1327664, 1489408, -2094312] over 46656
+PROBE 2 mean=[-338112, -491760, 85104] pair=[-1787688, 1839384, -6898840] over 46656
+FACE outer_squares=54 transport_loss=180 | multiplier <= (54 d + 180 d^2)/(1 - 7225 d^2/72)
+SECTORS sizes=112/68/68/40/68/40/40/23 total=459
+CERTIFICATE full form positive | delta=1/100 rho=2/5 | sectors=8 pivots=459 | wilson=6d+18d^2 multiplier and all errors included
+CERTIFICATE reference floor | delta=1/100 | sum of corner-averaged curl squares >= (1/5)|a|^2 | pivots=459
+CONTROL frame_constant_at_1_over_90 | false as required | frame stretch
+CONTROL same_table_with_rho_3_over_5 | false as required | pivot not positive
+CONTROL mean_constraint_removed | false as required | pivot not positive
+CONTROL divergence_constraint_removed | false as required | pivot not positive
+CONTROL floor_without_mean_constraint | false as required | pivot not positive
+CONTROL floor_two_fifths_with_these_shares | false as required | pivot not positive
+PASS controls=6
