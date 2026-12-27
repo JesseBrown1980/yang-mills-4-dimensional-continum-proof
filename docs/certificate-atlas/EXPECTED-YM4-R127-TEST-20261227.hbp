@@ -1,0 +1,6 @@
+R127_PINS|source=Metatagging-data-for-a-Quantum-universe#74,merge=b5695364eaa8|programs=3|receipts=3|receipts_byte_identical_to_source=YES|program_change=WHOLE127_POWERS_WRITTEN_WITH_A_CHECKED_HELPER|solver=NONE|json=0
+R127_REPLAY|outputs=6|programs=3|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R127_THEOREM|S=THE_WHOLE_BLOCKED_WEIGHT_IS_CLOSE_TO_THE_CORRECTED_DISK_PRODUCT|beta_at_most=1/15|B=2,3|N=ONE_RELATIVE_ERROR_FOR_EVERY_REPRESENTATION_IS_IMPOSSIBLE|the_16_in_use=UNDECIDED|decades_of_review_110=STILL_CONDITIONAL|evidence=WRITTEN_PROOF_WITH_CERTIFIED_ARITHMETIC|human_review=NONE|endpoint_moved=NO|json=0
+R127_ERRATA|corrects=YM4-DISK-R126|statements=5|numbers_changed=NONE|frozen_receipts_rewritten=NONE|note_corrected=YES|json=0
+R127_CONTROLS|mutations=12|tampers=1|rejected=13|json=0
+R127_SCOPE|no_status_change=YES|YM4-27S=OPEN|YM4-27=OPEN|YM4-Q10=OPEN|R94=CONDITIONAL|R89=CONDITIONAL|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0
