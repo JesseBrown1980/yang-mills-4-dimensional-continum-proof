@@ -1,3 +1,18 @@
+## December 27 — Review 128: locality of the reference form on the Coulomb slice (no node added)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Result | Statement | Evidence | Standing |
+|---|---|---|---|
+| A | For every background with all fine plaquette angles at most 1/30, on an even coarse side of at least four, the four-corner averaged reference form in the block-local Coulomb slice is at least 1/106, and at least 1/400 with weights `t^dist` at `t = 201/200` | [written proof](NOTE-YM4-COULOMB-LOCALITY-20261227.md); two integer programs with no shared code | AI-written, AI-read; no human or external review |
+| B | If `H_aug ⪰ ρ H_ref` at constrained stationary backgrounds, the weighted augmented form is at least `ρ/400` for `t = 1 + 1/N`, `N² ≥ 160000/ρ` | the same note | conditional on the open comparison |
+
+**What it settles.** The reference half of the D3 locality argument can be carried from the tree slice to the Coulomb slice, where the leading-order slope is smaller (22/5 against 11). It also removes the second open input of D3N, the bound on the off-diagonal part of `H_aug − H_ref`.
+
+**What is still missing for YM4-27S.** One inequality: `H_aug ⪰ ρ H_ref` on this slice, uniformly at fine angles up to 1/30, for some `ρ > 0`, including the signed multiplier term and the nonlinear remainder. The working target is `ρ = 2/5`.
+
+**Where this sits.** The [coverage map](../PROOF_OBLIGATIONS.md#coverage-map-between-the-two-ends-27-december-2026) lists what is proved, claimed or only estimated between weak and strong coupling.
+
 ## December 24 — Review 103: the sharpening and one hypothesis discharged (190 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 stays **CONDITIONAL**. No node changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

@@ -1,0 +1,6 @@
+R128_PINS|programs=2|receipts=2|supplied_program_byte_identical_to_upload=YES|solver=NONE|json=0
+R128_REPLAY|outputs=4|programs=2|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R128_AGREEMENT|quantities=7|shared_code=NONE|json=0
+R128_CONTROLS|mutations=12|tampers=1|rejected=13|json=0
+R128_THEOREM|A=REFERENCE_FLOOR_1/106_AND_WEIGHTED_FLOOR_1/400_AT_T_201/200|angles_at_most=1/30|slice=BLOCK_LOCAL_COULOMB|form=FOUR_CORNER_AVERAGE|coarse_side=EVEN_AND_AT_LEAST_4|B=CONDITIONAL_ON_HAUG_AT_LEAST_RHO_HREF|evidence=WRITTEN_PROOF_WITH_CERTIFIED_ARITHMETIC|human_review=NONE|external_review=NONE|json=0
+R128_SCOPE|no_status_change=YES|node_added=NO|YM4-27S=OPEN|YM4-27=OPEN|YM4-Q10=OPEN|R94=CONDITIONAL|R89=CONDITIONAL|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0

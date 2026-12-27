@@ -1,0 +1,17 @@
+ROOT vertices=81 inner=216 crossing=108 pairs=2216 min_residual=246 pivots=80
+STENCIL faces=216,216,54 offsets=33 max_distance=2
+JETS rational_noncommuting=81 cyclic_comparisons=324 unequal=317
+FLAT tensor_modes=216 eigenvalue_one_gradients=4 transverse_floor=2
+PATHS total=41892 mass_per_axis=46656 D3M_moments=matched
+FOLD gram_diag=2809728 gram_off=2529792 lift_squared<75 max_incidence=1992/1944
+REFERENCE scaled_floor>=1/200 unscaled_floor>=1/106 upper_scaled<=96
+REFERENCE t=201/200 weighted_floor>=1/400 inverse<=400
+AUGMENTED upper_scaled<=400 IF_stationary_and_rho>=2/5 t=641/640 inverse<=1000
+REJECT assume_equal_corner_norms
+REJECT damaged_root_vector
+REJECT root_coefficient_155
+REJECT delta_1_over_29
+REJECT flat_rate_for_this_bound
+REJECT longer_range
+REJECT augmented_rate_too_fast
+PASS controls=7 analysis_review=pending uniform_augmented_floor=OPEN YM4-27S=OPEN
