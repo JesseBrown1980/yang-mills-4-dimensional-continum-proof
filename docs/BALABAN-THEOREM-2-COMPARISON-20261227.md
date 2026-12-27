@@ -122,13 +122,14 @@ Bałaban fixes his lattice scales on p. 251 by taking `L` to be an **odd positiv
 for it.
 
 This project blocks at **side 2** (`YM4-FOUR-R109`) and **side 3** (`YM4-SHARP-R111`, `YM4-27S`,
-`YM4-22` and the VOL14 family). Both are even-or-small and far below 11. **Verified directly against
+`YM4-22` and the VOL14 family). Both are far below 11, and 2 is even. **Verified directly against
 the paper supplied on 27 December 2026.**
 
 So the incompatibility is not only in the coupling regime. Even inside the weak-coupling region, the
-estimates could not be quoted at the blocking factor this project uses without redoing them, and the
-paper gives no indication that they survive small `L` — the lower bound on `L` is there because the
-constants need it.
+estimates could not be quoted at the blocking factor this project uses without redoing them, because the
+paper states them only for `L > 11`. Page 251 gives that condition without a reason. *(Corrected 27
+December 2026: an earlier version said the bound is there because the constants need it, which the page
+does not say.)*
 
 ## 7. Reported but not verified here
 
