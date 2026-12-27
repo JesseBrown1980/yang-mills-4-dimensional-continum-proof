@@ -1,0 +1,5 @@
+R126_PINS|source=Metatagging-data-for-a-Quantum-universe#73,merge=acb34fb98904|programs=4|receipts=4|receipt_byte_identical_to_source=YES|program_change=NONE|solver=NONE|json=0
+R126_REPLAY|outputs=8|programs=4|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R126_THEOREM|proved=LEMMA_D1,LEMMA_D2,THEOREM_D3,COROLLARY_D4,THEOREM_D5|identity_used=SCHUR_ORTHOGONALITY_ONLY|character_gluing=NOT_USED|cubature=NOT_USED|corrects=THE_LEADING_BLOCKED_COEFFICIENT_OF_REVIEWS_109_110_AND_111|withdrawn=THE_TWO_DECADE_CONSTANTS_OF_REVIEW_110_THEOREM_Z1|every_departure_still_meets_its_requirement=YES|headroom_divided_by=2,2,16|frozen_receipts_of_109_110_111=NOT_REWRITTEN|checked_endpoint=17/50_UNCHANGED|advances_the_open_question=NO|json=0
+R126_CONTROLS|mutations=7|tampers=2|rejected=9|three_restore_the_superseded_exponent_and_are_rejected_by_the_program_own_frozen_self_test=YES|json=0
+R126_SCOPE|no_status_change=YES|YM4-27S=OPEN|YM4-27=OPEN|YM4-Q10=OPEN|relative_remainder=STILL_OPEN_AS_REVIEW_112_RECORDS|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0
