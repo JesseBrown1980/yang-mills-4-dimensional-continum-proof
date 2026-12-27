@@ -115,10 +115,34 @@ So:
   `YM4-LANDING-R94` and `YM4-BRIDGE-R89` stay CONDITIONAL. The checked homogeneous endpoint stays
   `β ≤ 17/50`.
 
-## 6. What is still unknown
+## 6. A third incompatibility: the blocking factor
 
-- Whether the deferred paper proving Theorem 2 was ever published. Bałaban's later series would be the
-  place to look; this note has not looked.
+Bałaban fixes his lattice scales on p. 251 by taking `L` to be an **odd positive integer greater than
+11**. That is his renormalisation group's blocking factor, and every estimate in the paper is written
+for it.
+
+This project blocks at **side 2** (`YM4-FOUR-R109`) and **side 3** (`YM4-SHARP-R111`, `YM4-27S`,
+`YM4-22` and the VOL14 family). Both are even-or-small and far below 11. **Verified directly against
+the paper supplied on 27 December 2026.**
+
+So the incompatibility is not only in the coupling regime. Even inside the weak-coupling region, the
+estimates could not be quoted at the blocking factor this project uses without redoing them, and the
+paper gives no indication that they survive small `L` — the lower bound on `L` is there because the
+constants need it.
+
+## 7. Reported but not verified here
+
+The operator reports that **Theorem 1 of Bałaban's 1989 "Large Field Renormalization II", p. 355,
+retains the small-coupling hypothesis and states there that the second-order calculation was still
+unpublished**, and that a search of later indexed publications, including alternative spellings, found
+no matching proof. **That paper has not been read here.** If it holds, it closes the question this note
+left open in the next section: the deferral was not merely a forward reference but persisted for at
+least two years. It is recorded as reported, not as established, and nothing depends on it.
+
+## 8. What is still unknown
+
+- Whether the deferred paper proving Theorem 2 was ever published. See section 7: the 1989 paper is
+  reported to still carry the hypothesis, which this note has not checked for itself.
 - Whether γ can be computed. The paper leaves it as one of several constants fixed by the proof of
   Theorem 3; no value is given, and without one there is no numerical target to aim a certificate at.
 - Whether the large-field analysis elsewhere in the series changes any of the above. It is not read here.

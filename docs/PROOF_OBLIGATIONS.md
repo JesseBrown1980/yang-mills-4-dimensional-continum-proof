@@ -203,6 +203,27 @@ Updated 2026-11-11 (rows YM4-03C, YM4-04C and YM4-06A added; PRs #36 and #37 rea
 - Four-dimensional Euclidean lattice gauge invariance is a baseline test. Its scope is covariance on the lattice, and evidence for a physical gap belongs to YM4-06.
 - Theorem 5(e) of Lemma 0004 gives a positive lattice gap at each fixed lattice and β > 0. Bounding it in physical units and proving its behavior under a→0 belongs to YM4-06.
 
+## Direction, set by the operator on 27 December 2026
+
+**Weak coupling, with the strong-coupling certificates kept as the destination of the renormalisation
+argument.** This answers the fork that the [Bałaban comparison](BALABAN-THEOREM-2-COMPARISON-20261227.md)
+set out: the project holds exact certificates at `beta <= 17/50`, strong coupling, while its open target
+`YM4-27` is a *weak-coupling* all-scale statement, and nothing joined them.
+
+The chosen reading is that the renormalisation argument runs **toward** the certified strong-coupling
+region rather than away from it, so the existing certificates are the endpoint the flow must reach and
+not a separate line of work. On that reading the order of work is:
+
+1. Repair Reviews 109 to 112 and supply the missing remainder estimate — the disk factor is done
+   ([Review 126](certificate-atlas/NOTE-YM4-DISK-R126-20261227.md)); the relative remainder
+   `YM4-CORRECT-R112` records as OPEN is next and is the one that needs a proof rather than a fix.
+2. Advance the background-uniform weak-coupling contraction, `YM4-27S`.
+3. Join it to Review 89's fixed-physical-size box criterion.
+4. Obtain an independent **human** review of Reviews 82 and 85 — still the largest unhedged risk, and
+   the one no amount of further AI reading discharges.
+
+Nothing here promotes a status or closes an obligation. It records what to work on and why.
+
 ## Next concrete proof task
 
 **November 11, 2026.** YM4-02 and YM4-03 are on `main`. The current task is YM4-04: review and merge the YM4-04C freeze, build its engine and measure it against the 42 frozen rows, then carry the induction toward weak coupling. The paragraph below is the task as written on November 5.
