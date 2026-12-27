@@ -6,8 +6,7 @@ links and with every representation, surface and interaction kept, for beta up t
 Theorem N shows that one relative error for every representation is impossible.  Errata E corrects five
 statements in Review 126 whose numbers and proof stand.
 
-This replay certifies the enumeration and the arithmetic.  The proof is in the note, was read by two AIs and has
-had no human review.  beta <= 1/15 is inside the checked beta <= 17/50, so no endpoint moves.
+This replay certifies the enumeration and the arithmetic.  The proof and its review status are in the note.  beta <= 1/15 is inside the checked beta <= 17/50, so no endpoint moves.
 
 Source: JesseBrown1980/Metatagging-data-for-a-Quantum-universe PR #74, merged at b5695364eaa884ad4a6b2fe9bb4a2aa9eb89c4ee.
 enum127.py and sharp111d.py are byte-identical to the source.  whole127.py writes four powers with a checked

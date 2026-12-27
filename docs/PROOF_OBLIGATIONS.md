@@ -217,7 +217,7 @@ not a separate line of work. On that reading the order of work is:
 1. Repair Reviews 109 to 112 and supply the missing remainder estimate — the disk factor is done
    ([Review 126](certificate-atlas/NOTE-YM4-DISK-R126-20261227.md)). The remainder that `YM4-CORRECT-R112`
    records as OPEN is **partly answered** by [Review 127](certificate-atlas/NOTE-YM4-WHOLE-R127-20261227.md), a
-   written proof with no human review: bounded for the whole blocked weight at `beta <= 1/15`, impossible as one
+   written proof that the owner reports having reviewed, with no external review: bounded for the whole blocked weight at `beta <= 1/15`, impossible as one
    relative error for every representation, and undecided for the 16 representations in use.
 2. Advance the background-uniform weak-coupling contraction, `YM4-27S`.
 3. Join it to Review 89's fixed-physical-size box criterion.
