@@ -1,0 +1,15 @@
+ROOTED 160*D-J positive | pivots=80 | least integer coefficient=156
+CURL curl*curl+2*grad*grad^*-2 is semidefinite on 216 links | positive=206 zero=10
+AREAS whole=2556288 suffix=496512/359424/249984/168192 over 46656 | rms <= 15/2 and 10/3
+OCCURRENCES gram=2809728/2529792 over 1944^2 | lift^2 <= 74.2963 < 75 | largest=1992/1944
+RANGE faces 216/216/54 on 1/2/4 blocks | offsets=33 | range=2
+CHAIN inner>=0.9353 kappa<=1.1255 p<=1.5285*Ff+8.3201*i | 1/floor <= 82.5939 (106) and 154.5969 (200) | lift^2 <= 3.7512 (4)
+WEIGHTED reference 1/200-96/200^2 >= 1/400 at t=201/200
+AUGMENTED cap <= 370.0190 (400) | IF Haug >= (2/5) Href THEN floor 1/1000 at t=641/640
+CONTROL rooted_coefficient_below_least | false as required | negative pivot
+CONTROL curl_floor_three | false as required | negative pivot
+CONTROL angle_1_over_29 | false as required | frame length 49/50
+CONTROL face_estimate_at_1_over_20 | false as required | crossing slope 31/100
+CONTROL reference_rate_65_over_64 | false as required | weighted margin
+CONTROL augmented_rate_501_over_500 | false as required | weighted margin
+PASS controls=6 | finite inputs only | YM4-27S OPEN | the comparison Haug >= rho*Href is not established
