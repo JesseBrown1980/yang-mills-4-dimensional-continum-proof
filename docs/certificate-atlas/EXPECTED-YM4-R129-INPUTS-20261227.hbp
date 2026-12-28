@@ -1,0 +1,7 @@
+FRAME deviations: sum=2376/4 squares=14364/16 largest=9/4
+FRAME products in one mean differ by at most 12 swaps
+PROBE 0 mean=[111888, -109872, 445392] pair=[1703120, 3422664, 143296] over 46656
+PROBE 1 mean=[-264528, -546480, 22464] pair=[1327664, 1489408, -2094312] over 46656
+PROBE 2 mean=[-338112, -491760, 85104] pair=[-1787688, 1839384, -6898840] over 46656
+WILSON exact_instances=4000 above_half_the_leading_term=277 violations=0
+PASS inputs recomputed without a path list

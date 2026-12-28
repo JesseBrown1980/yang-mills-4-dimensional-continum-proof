@@ -1,3 +1,16 @@
+## December 27 — Review 129: a uniform floor for the augmented form at angles up to 1/100 (no node added)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Result | Statement | Evidence | Standing |
+|---|---|---|---|
+| W | At any background with fine angles at most `δ`, `D²S(a,a) ≥ (1 − δ²/2)F²(a) − (6δ + 18δ²)\|a\|²`, with `F²` the four-corner averaged curl energy | [written proof](NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md), 4000 exact integer instances | [read by a second AI](../../reviews/129-SECOND-READING-OF-PR-347-20261228.md); no human or external review |
+| U | On the block-local Coulomb slice, at every constrained stationary background with fine angles at most 1/100, `H_aug ⪰ (2/5) H_ref` | the same note, one exact matrix inequality on two neighbouring blocks, rebuilt independently by the second reader | read by a second AI; no human or external review |
+
+**What it settles.** Result B of Review 128 becomes unconditional for angles up to 1/100: the inverse of the augmented form decays exponentially, uniformly in the background and the volume, on even coarse sides of at least four. The previous uniform domain was 1/150000, in the tree slice.
+
+**What is still missing for YM4-27S.** The range from 1/100 to 1/30. The argument discards all signs, and at leading order that alone nearly exhausts the room at 1/30.
+
 ## December 27 — Review 128: locality of the reference form on the Coulomb slice (no node added)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

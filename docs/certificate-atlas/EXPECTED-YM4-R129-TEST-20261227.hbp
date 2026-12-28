@@ -1,0 +1,6 @@
+R129_PINS|programs=2|receipts=2|solver_in_the_check=NONE|table_found_by=FLOATING_POINT_SEARCH_OUTSIDE|json=0
+R129_REPLAY|outputs=4|programs=2|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R129_AGREEMENT|lines=4|shared_code=NONE|json=0
+R129_CONTROLS|mutations=12|tampers=1|rejected=13|json=0
+R129_THEOREM|U=HAUG_AT_LEAST_2/5_HREF|angles_at_most=1/100|slice=BLOCK_LOCAL_COULOMB|form=FOUR_CORNER_AVERAGE|backgrounds=EVERY_CONSTRAINED_STATIONARY|W=WILSON_LOSS_AT_MOST_(6d+18d^2)|a|^2_AT_ANY_ANGLE|floor=HREF_AT_LEAST_1/5_|Tz|^2_AT_1/100|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|second_reader=NONE|human_review=NONE|external_review=NONE|json=0
+R129_SCOPE|no_status_change=YES|node_added=NO|YM4-27S=OPEN_AT_1/30|YM4-27=OPEN|YM4-Q10=OPEN|R94=CONDITIONAL|R89=CONDITIONAL|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0

@@ -28,6 +28,9 @@ So the block of `H_ref⁻¹` from `Y` to `X` has norm at most `400 (200/201)^dis
 Then for `t = 1 + 1/N` with `N² ≥ 160000/ρ` the weighted augmented form is at least `ρ/400`. With `ρ = 2/5` the inverse
 norm is at most 1000 at `t = 641/640`.
 
+**Added 27 December 2026.** [Review 129](NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md) proves the hypothesis with `ρ = 2/5` for angles
+up to `1/100` (written proof, read by a second AI, no human review). At `1/30` it stays open.
+
 [D3N](NOTE-YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203.md) needed two open inputs, `ρ` and a bound on the off-diagonal
 part of `H_aug − H_ref`. Section 8 needs only `ρ`, because it bounds the whole augmented form from above.
 
