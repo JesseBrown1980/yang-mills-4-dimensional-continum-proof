@@ -224,7 +224,9 @@ not a separate line of work. On that reading the order of work is:
    human review): `H_ref ⪰ 1/106` with exponential locality for every fine angle up to `1/30`. What is left is
    `H_aug ⪰ ρ H_ref`, uniformly on that slice, for some `ρ > 0`. The target set by the operator is `ρ = 2/5`.
    [Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md) proves it with `ρ = 2/5` for angles up to `1/100`
-   (written proof with an integer certificate, read by a second AI, no human review). From `1/100` to `1/30` it is open.
+   (written proof with an integer certificate, read by a second AI, no human review).
+   [Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md) carries it to `1/90`, on the same footing.
+   From `1/90` to `1/30` it is open.
 3. Join it to Review 89's fixed-physical-size box criterion.
 4. Obtain an independent **human** review of Reviews 82 and 85 — still the largest unhedged risk, and
    the one no amount of further AI reading discharges.
@@ -247,6 +249,7 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
 | fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, read by a second AI, no human review |
+| fine angles `≤ 1/90`, Coulomb slice, augmented form | the same with `(1/9000) T*T` to spare ([Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md)) | written proof with integer certificate, proposed by one AI and read by another, no human review |
 | fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0` | **OPEN**, this is `YM4-27S` |
 
 The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
@@ -257,7 +260,7 @@ can occur. Passing from one to the other needs a separate estimate for large fie
 
 | Assumption, taken for granted | Holds typically for | Formal steps down to `β = 2.3` |
 |---|---|---:|
-| background angles in a block stay below `1/100` | `β` above about 2200 to 3300 | 5400 to 8100 |
+| background angles in a block stay below `1/90` | `β` above about 1800 to 2700 | 4400 to 6600 |
 | background angles in a block stay below `1/30` | `β` above about 200 to 300 | 485 to 730 |
 | the leading tree-slice slope `C_h ≤ 11` decides | `β` above about 25 to 35 | 56 to 81 |
 | the leading averaged Coulomb slope `C_h ≤ 22/5` decides | `β` above about 4 to 6 | 5 to 10 |

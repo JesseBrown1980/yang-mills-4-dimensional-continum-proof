@@ -167,7 +167,8 @@ are the sections that need a second reader.
 ## 7. What stops it short of 1/30
 
 * The window argument itself. With all errors included, the floating-point search still closes at `1/92` and fails at `1/90`
-  for this form of the estimates.
+  for this form of the estimates. Added 28 December 2026: [Review 130](NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md) shortens the
+  error terms and reaches `1/90`.
 * The plain floor `F² ≥ ½|a|²` cannot come from two-block windows. At zero field their best constant is about `0.44`, measured. The torus value is
   about `0.586`, and it needs the squares that cross two faces.
 * At leading order, worst-case signs for both losses give a slope of about 17 to 18, measured on a small torus. At `1/30` that already uses
