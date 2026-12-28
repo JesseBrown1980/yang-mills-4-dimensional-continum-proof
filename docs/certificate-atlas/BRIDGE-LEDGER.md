@@ -1,3 +1,12 @@
+## December 28 — Direction for the range from 1/90 to 1/30, and five scope answers (documentation only)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+- **Target, set by the operator:** `H_aug ⪰ (1/10) H_ref` at angles up to 1/30, with the divergence and mean conditions first. `ρ = 2/5` becomes a secondary goal. Details in the [obligations ledger](../PROOF_OBLIGATIONS.md#direction-of-28-december-2026-the-range-from-190-to-130).
+- **Locality baseline:** for `ρ = 1/10`, the inverse bound 4000 at `t = 1266/1265` (Review 128, Result B), conditional on the open comparison. A better constant was proposed and is not registered.
+- **Box arguments:** [five scope questions](../NOTE-BOX-AUDIT-ANSWERS-20261228.md) answered from the notes and programs already here. They stay proof candidates.
+- **Outside claims:** one more range, β ≤ 0.51, added to the [list](../NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Claimed, not checked here.
+
 ## December 28 — Review 130: the uniform floor carried to angles up to 1/90 (no node added)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

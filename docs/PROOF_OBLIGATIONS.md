@@ -125,7 +125,7 @@ It discharges no obligation in this ledger. The checked homogeneous endpoint sta
 
 ## December 23 — outside results and direction
 
-[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46 and 0.56, beyond the 17/50 here. One text claims up to 0.79 and is not supported as it stands. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
+[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46, 0.51 (added 28 December) and 0.56, beyond the 17/50 here. One text claims up to 0.79 and is not supported as it stands. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
 
 ## December 23 — Review 76
 
@@ -222,7 +222,9 @@ not a separate line of work. On that reading the order of work is:
 2. Advance the background-uniform weak-coupling contraction, `YM4-27S`. The reference half is written on the
    block-local Coulomb slice ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md), AI-read, no
    human review): `H_ref ⪰ 1/106` with exponential locality for every fine angle up to `1/30`. What is left is
-   `H_aug ⪰ ρ H_ref`, uniformly on that slice, for some `ρ > 0`. The target set by the operator is `ρ = 2/5`.
+   `H_aug ⪰ ρ H_ref`, uniformly on that slice, for some `ρ > 0`. The target set by the operator on 27 December was
+   `ρ = 2/5`. **Changed by the operator on 28 December:** at `1/30` the primary target is `ρ = 1/10`, and `ρ = 2/5` is a
+   secondary goal, not a condition for acceptance. See [the direction of 28 December](#direction-of-28-december-2026-the-range-from-190-to-130).
    [Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md) proves it with `ρ = 2/5` for angles up to `1/100`
    (written proof with an integer certificate, read by a second AI, no human review).
    [Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md) carries it to `1/90`, on the same footing.
@@ -232,6 +234,25 @@ not a separate line of work. On that reading the order of work is:
    the one no amount of further AI reading discharges.
 
 Nothing here promotes a status or closes an obligation. It records what to work on and why.
+
+## Direction of 28 December 2026: the range from 1/90 to 1/30
+
+Set by the operator for the open part of `YM4-27S`. It promotes nothing.
+
+1. **Target.** Primary: `H_aug ⪰ (1/10) H_ref` at fine angles up to `1/30`. Secondary: `ρ = 2/5`, and a surplus of about
+   `(23/1000)|a|²` beside the floor. Neither secondary goal is a condition for acceptance.
+2. **Order of work.** The divergence and mean conditions of the slice come first. Without uniform control of them, a better
+   signed estimate of the other losses does not close `YM4-27S`.
+3. **Locality baseline.** For `ρ = 1/10`, Result B of [Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)
+   asks for `N² ≥ 1600000`. It gives an inverse of at most `4000` with weights `t^dist`, `t = 1 + 1/N`, for `N = 1265`. This is
+   conditional on item 1. A better constant (`1000`, at the rate `t = 641/640`) was proposed and is **not registered**: its
+   derivation has not been checked independently.
+4. **What stays as it is.** Reviews 129 and 130 are unchanged. The box arguments above `17/50` stay proof candidates, apart
+   from the checked endpoint. `YM4-27S` stays OPEN until the whole uniform argument passes.
+
+One obstruction is known. The pair error of Review 130, kept unchanged, exceeds the whole budget of `ρ = 2/5` at `1/30` on
+an explicit integer variation that satisfies every flat condition. So that estimate has to be replaced for `ρ = 2/5`, not
+only recombined. The variation was found by one AI and reproduced by another; no receipt is kept here yet.
 
 ## Coverage map between the two ends, 27 December 2026
 
@@ -243,14 +264,14 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | Region | What there is | Standing |
 |---|---|---|
 | `β ≤ 17/50` | volume-uniform transfer gap, homogeneous Wilson action | checked endpoint |
-| `17/50 < β ≤ 59/80` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` | proof candidates, no external review |
+| `17/50 < β ≤ 59/80` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) | proof candidates, no external review |
 | `59/80 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
 | fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, read by a second AI, no human review |
 | fine angles `≤ 1/90`, Coulomb slice, augmented form | the same with `(1/9000) T*T` to spare ([Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md)) | written proof with integer certificate, proposed by one AI and read by another, no human review |
-| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0` | **OPEN**, this is `YM4-27S` |
+| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S` |
 
 The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
 can occur. Passing from one to the other needs a separate estimate for large fields at every scale, which is not here.
