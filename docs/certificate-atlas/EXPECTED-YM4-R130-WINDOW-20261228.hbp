@@ -1,0 +1,12 @@
+WINDOW links=459 squares=486 noncentral_sites=160 paths=10473
+CANCELLATION words_changed=2618 passages_deleted=5236 | mean row and pair form unchanged | no error bound larger
+PAIR_ERROR total 1301424768 before, 1162228608 after, over 24*46656
+SECTORS sizes=112/68/68/40/68/40/40/23 total=459
+CERTIFICATE full form positive | delta=1/90 rho=2/5 | sectors=8 pivots=459 | surplus 690/10000-(6d+18d^2)=1/9000
+ARRAYS sha256=e9309d8c57d315657e1838313550ec9cb1c8c2e98cef1c6198f1af2471be9403
+CONTROL retraced_links_kept | false as required | pivot not positive
+CONTROL mean_constraint_removed | false as required | pivot not positive
+CONTROL shares_asked_for_2/10000 | false as required | link shares
+CONTROL same_table_with_rho_9_over_20 | false as required | pivot not positive
+CONTROL angle_1_over_80 | false as required | frame stretch
+PASS controls=5
