@@ -1,3 +1,16 @@
+## December 28 — Review 130: the uniform floor carried to angles up to 1/90 (no node added)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Result | Statement | Evidence | Standing |
+|---|---|---|---|
+| U90 | On the block-local Coulomb slice, at every constrained stationary background with fine angles at most 1/90, `H_aug ⪰ (2/5) H_ref + (1/9000) T*T` | [written proof](NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md), one exact matrix inequality tested by two programs with no shared code | proposed by one AI, read by another; no human or external review |
+| W⁺ | At any background with fine angles at most `δ`, `D²S(a,a) ≥ F²(a) − (6δ + 12δ²)\|a\|²` | the same note, 4000 exact integer instances | the same |
+
+**What changed since Review 129.** Paths that retrace a link are shortened before the error bounds are applied. The mean, the pair form and the multiplier bound do not change.
+
+**What is still missing for YM4-27S.** The range from 1/90 to 1/30. The next step named by the operator is a four-block window that keeps the signs of the two losses.
+
 ## December 27 — Review 129: a uniform floor for the augmented form at angles up to 1/100 (no node added)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.

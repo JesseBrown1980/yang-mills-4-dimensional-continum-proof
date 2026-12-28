@@ -1,0 +1,6 @@
+R130_PINS|programs=2|receipts=2|solver_in_the_check=NONE|table_found_by=THE_PROPOSER_NUMERICAL_SEARCH|json=0
+R130_REPLAY|outputs=4|programs=2|modes=normal,optimized|receipt_byte_identical=YES|json=0
+R130_AGREEMENT|arrays=3|digests_as_recorded_by_the_proposer=YES|shared_code=NONE|json=0
+R130_CONTROLS|mutations=10|tampers=1|rejected=11|json=0
+R130_THEOREM|U90=HAUG_AT_LEAST_2/5_HREF_PLUS_1/9000_|T.|^2|angles_at_most=1/90|slice=BLOCK_LOCAL_COULOMB|form=FOUR_CORNER_AVERAGE|backgrounds=EVERY_CONSTRAINED_STATIONARY|WPLUS=D2S_AT_LEAST_F2_MINUS_(6d+12d^2)|a|^2|floor_1/5_STAYS_AT_1/100|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|read_by=TWO_AIS|human_review=NONE|external_review=NONE|json=0
+R130_SCOPE|no_status_change=YES|node_added=NO|YM4-27S=OPEN_AT_1/30|YM4-27=OPEN|YM4-Q10=OPEN|R94=CONDITIONAL|R89=CONDITIONAL|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0
