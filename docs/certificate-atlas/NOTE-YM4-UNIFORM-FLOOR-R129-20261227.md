@@ -1,7 +1,16 @@
 # Review 129 — a uniform floor for the full second variation at fine angles up to 1/100
 
-**Class: written proof with an exact integer certificate.** Written and checked by one AI on 27 December 2026. **No second
-reader, no human review and no external review.** [Replay targets](TARGETS-YM4-R129-20261227.md), frozen before the programs.
+**Class: written proof with an exact integer certificate.** Written by one AI on 27 December 2026 and read by a second AI, the
+operator's, on 28 December 2026. **No human review and no external review.** [Replay targets](TARGETS-YM4-R129-20261227.md),
+frozen before the programs. The frozen targets and receipts still say "no second reader", which was true when they were frozen.
+
+**The second reading.** [The report](../../reviews/129-SECOND-READING-OF-PR-347-20261228.md) found no blocking mathematical error in
+Sections 2 to 5. Its program takes only the two parameter tables from this one, rebuilds the lattice, the paths and both matrices, and
+finds 459 positive pivots for each on the full space, without the reflection classes. Both rounded matrices agree entry for entry. The
+writer of this note reran it with the same output. That program uses a rational-number library that the
+[integer-only gate](../../scripts/no_float_gate.py) does not admit, so it is recorded by digest and not kept here: SHA-256
+`6d675aa48adefd3cd4253e036ce5d21d9c266fcb76e04714f3d9ca169215a857`. The same AI contributed to Review 128, so this is a second
+reading of Review 129 only. The last section of the report proposes an extension to `1/90`. It is not part of this result.
 
 **What it does not do.** `YM4-27S` asks for a uniform floor at angles up to `1/30` and stays OPEN. This covers `1/100`. No
 endpoint moves from `β ≤ 17/50`, no node is added or changes status, and the continuum mass gap stays OPEN.
@@ -72,7 +81,8 @@ noncentral sites. Everything below is done in a frame chosen for this window. No
 
 **Frame.** Let `b₁ = e₀`, `b₂ = 2e₀` be the ends of the middle link `g`. For a vertex `v` let `M_v` be half the mean of the shortest
 path products from `b₁` plus `g` times half the mean from `b₂`, and `Q_v = M_v/|M_v|`. Any two of these products differ by at most
-12 plaquette swaps, so `|M_v| ≥ 1 − 72δ²`. For a link `ℓ = (v,i)` and a base `b`, mark a uniformly chosen letter `±e_i` in a uniform
+12 plaquette swaps: compare them from the base farther from `v` along the axis, where both become shortest words with at most three
+axial and three transverse letters, after one cancellation if needed. So `|M_v| ≥ 1 − 72δ²`. For a link `ℓ = (v,i)` and a base `b`, mark a uniformly chosen letter `±e_i` in a uniform
 word to the farther endpoint and move it to the end. Deleting it leaves a uniform word to the nearer endpoint, and on average it
 passes half of the letters of the other axes. Averaging the two bases, `|M_vU_ℓ − M_{v+e_i}| ≤ d_ℓ δ` with
 
@@ -104,8 +114,11 @@ minimum come from `p ã S` directly and from `(p ã p⁻¹)P`, or its mirror ima
 
     Im(C⁻¹D²V[a,a]) = Σ_{ℓ,ℓ′} M_{ℓℓ′} ã_ℓ × ã_ℓ′ + error,
 
-with `M` antisymmetric, the mean over paths of the ordered pairs. The error is at most `Δ Σ B_{ℓℓ′}|a_ℓ||a_ℓ′|`, with
-`B` the path mean of `n_P + n̄` on the diagonal and `n̄ + min(D_P, n_P + 2min(|p_i|,|S_i|) + 2min(|p_j|,|S_j|))` off it. For any positive `t`,
+with `M` antisymmetric, the mean over paths of the ordered pairs. Positions along a path are counted separately: 2618 of the 10473
+paths pass some link twice, and both passages keep their error terms even where their contributions to `M` cancel. The error is at most `Δ Σ B_{ℓℓ′}|a_ℓ||a_ℓ′|`, with
+`B` the path mean of `n_P + n̄` on the diagonal and `n̄ + min(D_P, n_P + 2min(|p_i|,|S_i|) + 2min(|p_j|,|S_j|))` off it. In the last expression each of the two insertions
+is carried to its own nearer end. This is consistent, because for `i < j` the parts `p` grow and the parts `S` shrink along the path, so
+the case where `i` goes to the end and `j` to the start does not occur. For any positive `t`,
 `Σ B|a||a| ≤ Σ_ℓ (Bt)_ℓ/t_ℓ |a_ℓ|²`.
 
 **Colour.** For a unit vector `n`, split `ã` into its part along `n` and a complex vector `ζ ∈ ℂ^459` for the other two components. Then
@@ -117,7 +130,8 @@ with `M` antisymmetric, the mean over paths of the ordered pairs. The error is a
 Give each square inside a block a share in each of the eight windows that contain the block, adding up to one, and each link a share
 `τ` in those windows adding up to at least `6δ + 18δ²`. A square or link that crosses one face belongs to that face's window. The 54
 squares per block that cross two faces enter only through their loss in Theorem W, since `1 − δ²/2 − ρ > 0`. Shares depend only on
-the distance to the mid-plane and the sorted transverse distances.
+the distance to the mid-plane and the sorted transverse distances. A single link share may be negative. Only the sum over windows
+matters, since the frame of each window preserves `|a_ℓ|`.
 
 For `a` in the slice add `K_G` times (squared flat divergence minus its bound) and `K_L` times (squared flat mean minus its bound).
 Both are nonpositive. The result for one window is a real symmetric matrix `X` on 459 links, and

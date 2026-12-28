@@ -224,7 +224,7 @@ not a separate line of work. On that reading the order of work is:
    human review): `H_ref ⪰ 1/106` with exponential locality for every fine angle up to `1/30`. What is left is
    `H_aug ⪰ ρ H_ref`, uniformly on that slice, for some `ρ > 0`. The target set by the operator is `ρ = 2/5`.
    [Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md) proves it with `ρ = 2/5` for angles up to `1/100`
-   (written proof with an integer certificate, one AI, no second reader). From `1/100` to `1/30` it is open.
+   (written proof with an integer certificate, read by a second AI, no human review). From `1/100` to `1/30` it is open.
 3. Join it to Review 89's fixed-physical-size box criterion.
 4. Obtain an independent **human** review of Reviews 82 and 85 — still the largest unhedged risk, and
    the one no amount of further AI reading discharges.
@@ -246,7 +246,7 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
-| fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, no second reader |
+| fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, read by a second AI, no human review |
 | fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0` | **OPEN**, this is `YM4-27S` |
 
 The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
