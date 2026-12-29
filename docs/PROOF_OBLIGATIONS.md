@@ -125,7 +125,7 @@ It discharges no obligation in this ledger. The checked homogeneous endpoint sta
 
 ## December 23 — outside results and direction
 
-[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46, 0.51 (added 28 December) and 0.56, beyond the 17/50 here. One text claims up to 0.79 and is not supported as it stands. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
+[Note](NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Unrefereed preprints claim volume-uniform SU(2) gaps to β = 0.419, 0.46, 0.51 (added 28 December) and 0.56, beyond the 17/50 here. Added 28 December: 0.6246 and 0.672487; 0.8123 on large periodic boxes and 0.81379 with free boundaries, neither paper opened here; and 0.91 on the box used here, replayed by an AI on 28 December with no error found. One text claims up to 0.79 and is not supported as it stands. In three dimensions a one-box criterion is claimed through β = 2. The next target here is the four-dimensional box number e(s) = 2·log Z(s; (2s)³) − log Z(2s; (2s)³) at intermediate β. No obligation in this ledger is discharged. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
 
 ## December 23 — Review 76
 
@@ -265,13 +265,13 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 |---|---|---|
 | `β ≤ 17/50` | volume-uniform transfer gap, homogeneous Wilson action | checked endpoint |
 | `17/50 < β ≤ 59/80` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) | proof candidates, no external review |
-| `59/80 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
+| `59/80 < β`, up to where weak-coupling methods start | **nothing** merged; [PR #351](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/351) (28 December) proposes `0 < β ≤ 93/100` | uncovered; in review, one AI only |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
 | fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, read by a second AI, no human review |
 | fine angles `≤ 1/90`, Coulomb slice, augmented form | the same with `(1/9000) T*T` to spare ([Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md)) | written proof with integer certificate, proposed by one AI and read by another, no human review |
-| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S` |
+| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S`; [PR #350](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/350) (28 December) proposes `ρ = 1/10` up to `1/40`, in review |
 
 The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
 can occur. Passing from one to the other needs a separate estimate for large fields at every scale, which is not here.
