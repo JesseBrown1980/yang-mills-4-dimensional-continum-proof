@@ -1,0 +1,77 @@
+name: Review 132 (box number of 2x4^3 for beta up to 93/100; proof candidate)
+on:
+  pull_request:
+    paths:
+      - tests/review132/**
+      - tests/test_ym4_review132.py
+      - docs/certificate-atlas/TARGETS-YM4-R132-REV2-20261229.md
+      - docs/certificate-atlas/EXPECTED-YM4-R132-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md
+      - .github/workflows/ym4-review132.yml
+  push:
+    paths:
+      - tests/review132/**
+      - tests/test_ym4_review132.py
+      - docs/certificate-atlas/TARGETS-YM4-R132-REV2-20261229.md
+      - docs/certificate-atlas/EXPECTED-YM4-R132-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md
+      - .github/workflows/ym4-review132.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ym4-review132:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the programs
+        run: |
+          set -euo pipefail
+          PIN=f9036df8aa0d45c0bbe138b3394ce1b55bd54cfb
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R132-REV2-20261229.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R132-COVER-REV2-20261229.hbp" "$A/EXPECTED-YM4-R132-TEST-REV2-20261229.hbp"
+          # the first version of the programs stays in the history; every changed file was changed after this pin
+          for f in tests/review132/final.py tests/review132/overlap.c tests/review132/square.c tests/review132/sums.py tests/test_ym4_review132.py; do
+            if git diff --quiet "$PIN" HEAD -- "$f"; then echo "$f already in its new form at the freeze" >&2; exit 1; fi
+          done
+          for f in tests/review132/* tests/test_ym4_review132.py; do
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          # the superseded receipts are kept as they were
+          git diff --quiet b08c2bf63cc3dcca452939eb30320d84b99c9080 HEAD -- "$A/TARGETS-YM4-R132-20261228.md" "$A/EXPECTED-YM4-R132-COVER-20261228.hbp" "$A/EXPECTED-YM4-R132-TEST-20261228.hbp"
+      - name: Repository gates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py .
+          python3 scripts/check_docs_integrity.py
+      - name: Exact checks and controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/review132
+          python3 -I -B tests/test_ym4_review132.py > build/review132/FIRST.hbp
+          python3 -I -B -O tests/test_ym4_review132.py > build/review132/OPTIMIZED.hbp
+          cmp build/review132/FIRST.hbp build/review132/OPTIMIZED.hbp
+          cmp build/review132/FIRST.hbp docs/certificate-atlas/EXPECTED-YM4-R132-TEST-REV2-20261229.hbp
+          cat build/review132/FIRST.hbp
+      - name: Replay of the whole cover against the frozen receipt
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_ym4_review132.py --full > build/review132/FULL.hbp
+          grep -Fq 'REPLAY|cover.py|20 couplings and all cells|byte-identical|PASS' build/review132/FULL.hbp
+          cat build/review132/FULL.hbp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ym4-review132
+          path: build/review132/
+          retention-days: 90
+          if-no-files-found: warn

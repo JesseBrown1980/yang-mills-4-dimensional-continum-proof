@@ -185,10 +185,14 @@ DECEMBER_23_INTERNAL = ("YM4-PERIODIC-R75", "YM4-FRAME-L2-R75", "YM4-CURVATURE-R
 # Its scope says PROOF CANDIDATE first, only another proof candidate may depend on it, and
 # it does not move the checked homogeneous endpoint 17/50. A second AI reviewer re-derived
 # Reviews 82 and 85; the owner has read Review 85 and reports a review of Review 93.
-# Reviews 88, 90, 91 and 93 have no second reviewer, and their scope has to say so. No
-# external review exists.
+# Reviews 88, 90, 91, 93 and 132 have no second reviewer, and their scope has to say so. No
+# external review exists. Review 132 reaches 93/100, the largest range known to this project on
+# 29 December 2026; its summary line has to say that no record is claimed.
 PROOF_CANDIDATES = ("YM4-BOX-R82", "YM4-BOX-R85", "YM4-BOX-R88", "YM4-BOX-R90",
-                    "YM4-BOX-R91", "YM4-BOX-R93")
+                    "YM4-BOX-R91", "YM4-BOX-R93", "YM4-BOX-R132")
+# Reviews 128 to 130: one blocking step on the block-local Coulomb slice at small angles. Written
+# proofs read by a second AI. None of them closes YM4-27S, whose target angle is 1/30.
+COULOMB_FLOOR = ("YM4-COULOMB-R128", "YM4-FLOOR-R129", "YM4-ANGLE-R130")
 # Review 89: an implication whose hypothesis is OPEN. It is CONDITIONAL, says so first, uses
 # no proof candidate, and no node may depend on it.
 CONDITIONAL_BRIDGE = "YM4-BRIDGE-R89"
@@ -253,7 +257,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 214, "atlas_expected_nodes")
+    require(len(rows) == 218, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -453,6 +457,27 @@ def hbp_nodes(text):
     require("self-checked by its AI author, no second reviewer"
             in rows["YM4-BOX-R93"]["scope"],
             "sixth_proof_candidate_review_level")
+    seventh = rows["YM4-BOX-R132"]
+    require(seventh["status"] == "DRAFT_CHECKED"
+            and seventh["dependencies"] == "YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R93",
+            "seventh_proof_candidate_builds_on_the_others")
+    require("self-checked by its AI author, no second reviewer" in seventh["scope"]
+            and "no owner read and no external review recorded" in seventh["scope"]
+            and "endpoint stays at beta <= 17/50" in seventh["scope"],
+            "seventh_proof_candidate_review_level")
+    require("REVIEW132_BOX|date=2026-12-29|class=PROOF_CANDIDATE|" in text
+            and "range=0<beta<=93/100" in text
+            and "|largest_range_known_to_this_project=YES|record_claimed=NO|" in text,
+            "review_132_summary_missing")
+    for uid in COULOMB_FLOOR:
+        require(rows[uid]["status"] == "DRAFT_CHECKED"
+                and "NO HUMAN REVIEW" in rows[uid]["scope"]
+                and "YM4-27S asks for angles up to 1/30 and stays OPEN" in rows[uid]["scope"],
+                "coulomb_floor_scope_" + uid)
+    require("REVIEWS128_130_FLOOR|date=2026-12-29|" in text
+            and "|floor_2/5_to_angle=1/90|" in text
+            and "|target_angle=1/30|YM4_27S=OPEN|review131=DRAFT_PULL_REQUEST_NO_NODE|" in text,
+            "reviews_128_130_summary_missing")
     bridge = rows[CONDITIONAL_BRIDGE]
     require(bridge["status"] == "CONDITIONAL"
             and bridge["scope"].startswith("CONDITIONAL: if ")
@@ -1044,7 +1069,7 @@ def hbp_nodes(text):
     require("REVIEW90_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
             and "builds_on=YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88" in text
             and text.count("review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE"
-                           "|owner_read=NOT_RECORDED|external_review=NONE") == 4,
+                           "|owner_read=NOT_RECORDED|external_review=NONE") == 5,
             "review_90_summary_missing")
     require("REVIEW89_BRIDGE|date=2026-12-23|class=CONDITIONAL" in text
             and "node=YM4-BRIDGE-R89|hypothesis=OPEN" in text,
@@ -1184,7 +1209,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 214,
+    require(page.count('<article class="entry" id="') == 218,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1224,9 +1249,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 214' in manifest
-            and '"resource_files": 2577' in manifest
-            and '"pr_events": 330' in manifest,
+    require('"curated_records": 218' in manifest
+            and '"resource_files": 2665' in manifest
+            and '"pr_events": 337' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1816,6 +1841,19 @@ def atlas_provenance():
                     "dependencies=YM4-29,YM4-28,YM4-Q07,YM4-LANDING-R94|"),
         hbp.replace("REVIEW94_LANDING|date=2026-12-24|class=CONDITIONAL",
                     "REVIEW94_LANDING|date=2026-12-24|class=PROVED"),
+        hbp.replace("id=YM4-BOX-R132|status=DRAFT_CHECKED",
+                    "id=YM4-BOX-R132|status=FINITE_PASS"),
+        hbp.replace("dependencies=YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R93|",
+                    "dependencies=NONE|"),
+        hbp.replace("REVIEW132_BOX|date=2026-12-29|class=PROOF_CANDIDATE",
+                    "REVIEW132_BOX|date=2026-12-29|class=PROVED"),
+        hbp.replace("|record_claimed=NO|", "|record_claimed=YES|"),
+        hbp.replace("range=0<beta<=93/100", "range=0<beta<=1"),
+        hbp.replace("id=YM4-ANGLE-R130|status=DRAFT_CHECKED",
+                    "id=YM4-ANGLE-R130|status=FINITE_PASS"),
+        hbp.replace("|floor_2/5_to_angle=1/90|", "|floor_2/5_to_angle=1/30|"),
+        hbp.replace("dependencies=YM4-29,YM4-28,YM4-Q07|",
+                    "dependencies=YM4-29,YM4-28,YM4-Q07,YM4-BOX-R132|"),
         hbp.replace("id=YM4-BOX-R93|status=DRAFT_CHECKED",
                     "id=YM4-BOX-R93|status=FINITE_PASS"),
         hbp.replace("dependencies=YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88,YM4-BOX-R90,YM4-BOX-R91|",
@@ -1843,13 +1881,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 179, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=214|subgates=11|critical_open=3"
+    require(failures == 187, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=218|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=214|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=179_REJECTED"
+          "|script_free=YES|source_cards=218|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=187_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
