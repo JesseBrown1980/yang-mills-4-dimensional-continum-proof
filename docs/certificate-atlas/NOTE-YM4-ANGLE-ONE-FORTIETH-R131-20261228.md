@@ -1,8 +1,9 @@
 # The augmented form at fine angles up to 1/40, with floor 1/10 (Review 131, 28 December 2026)
 
-**Status.** Written proof with an integer certificate. One AI wrote it. A second AI proposed or corrected the parts marked [S] and has
-**not yet read** the parts marked [N]. No human review and no external review. `YM4-27S` asks for the angle 1/30 and stays **OPEN**.
-No atlas node is added and no status changes. The checked homogeneous endpoint stays at `β ≤ 17/50`.
+**Status.** Written proof with an integer certificate, **corrected on 29 December 2026** (section 9). One AI wrote it. Another AI proposed or corrected the parts marked [S].
+On 29 December a separate AI agent, the same kind of model as the author, read all of it, derived the parts marked [N] again and found one false estimate, which is repaired here
+([report](../../reviews/131-SECOND-READING-OF-PR-350-20261229.md)). In the text below "the second reading" still means the [reading of 28 December](../../reviews/131-READING-OF-THE-FRAME-NOTE-20261228.md) of the change of slice. **No human review and no external review.** `YM4-27S` asks for the angle 1/30 and stays **OPEN**.
+The atlas node is `YM4-FORTIETH-R131`; no status changes elsewhere. The checked homogeneous endpoint stays at `β ≤ 17/50`.
 
 ## 1. Statement
 
@@ -57,7 +58,7 @@ imaginary part `F_p`. For a square across the middle use the average of the diff
 with `s` the strips swept by the frame words and `E_ℓ` from section 5 of the second reading. Its table of `E_ℓ` and `s` was rebuilt here exactly.
 
 The vector at a corner differs from `F_p`. With `d_A + d_C` and `d_B + d_D` the deviations of the two outward two-step paths, `|Im U_p − F_p|` is at most `Δδ` times
-the sum for the path through that corner at a middle corner, and `Δδ` times the smaller sum at the inner and outer corner, plus `g_pΔδ` across the middle. [N]
+the sum for the path through that corner at a middle corner, and `Δδ` times the smaller sum at the inner and outer corner. For a square across the middle every corner is a middle corner for one of the two bases, and the bound is the sum through that corner plus `g_p`, times `Δδ`. [N]
 *Proof.* With `E = AC − BD`: at the inner corner `U_p − 1 = E(BD)⁻¹` and `1 − U_p⁻¹ = E(AC)⁻¹`; at the corner between `A` and `C`, `1 − U_p⁻¹ = A⁻¹EC⁻¹`; the others
 are the same. ∎
 
@@ -83,10 +84,12 @@ Each term is written as its flat value, plus `Σ_p F_p·(first-order form)`, plu
   `φ_i` the corner bound of section 3.
 * The coefficient of `F_p²` in `D²S_p − rF_p²` is at least `f = 1 − δ²/2 − r > 0`.
 
-**Squares across two faces.** By Review 130, section 4, on the components orthogonal to `n` one has `(2 − cos θ)D²S_p = F_p² + J − (1 − cos θ)²Σ|v|²`, `J` with absolute row sums at
-most `sin θ`. Along `n` the value is `cos θ F_p²`. Since `1/(2 − cos θ) ≥ r` and `sin θ + (1 − cos θ)² ≤ θ`,
+**Squares across two faces** (corrected on 29 December). By Theorem W⁺ of Review 130, section 4, for one square,
+`D²S_p ≥ F_p² − (θ + 2θ²)Σ_{ℓ∈p}|a_ℓ|²`. The coefficient of `F_p²` in `D²S_p − rF_p²` is then `1 − r > 0`, and
 
-    D²S_p − rF_p² ≥ −δ Σ_{ℓ∈p}|a_ℓ|².
+    D²S_p − rF_p² ≥ −(δ + 2δ²) Σ_{ℓ∈p}|a_ℓ|² = −(21/800) Σ_{ℓ∈p}|a_ℓ|².
+
+The first version had `δ` alone. That is false: at `θ = 1/40` the lowest eigenvalue of the left side is `−1.01387 δ`.
 
 **Multiplier.** `|μ_f| ≤ μ̄ = (54δ + 72δ²)/(1 − 7225δ²/72)`: the test of Review 129, section 3, in a target tree that takes the face normal first [S]. Write the second derivative
 of the path mean at the background as `Q(1)`, each shortened word being a product of `e^{σh/2}e^{sσã}e^{σh/2}`. Then `μ·D²g(a,a) = ⟨Cμ, Q(1)⟩`. By section 3 of the second reading the scalar
@@ -123,7 +126,7 @@ and `|Ad(R)A − A − 2R⃗×A| ≤ (ρ²/2 + ρ³/7)|A|` for `|2R⃗| ≤ ρ �
 
     |b_e − ã_e − Σ_p(θ_xp + θ_yp)F_p×ã_e| ≤ ε_e|ã_e|,
 
-with `ε_e` the sum of `ρ²/2 + ρ³/7`, `(κ_x + κ_y)δΔ`, the normalisation of `N_v`, `(σ_x+σ_y)h²/8`, `(13/50)h(σ_x²+σ_y²)`, `½h(u+h)` and the normalisation of `M`. Its mean over the 432 internal links is about
+with `ε_e` the sum of `ρ²/2 + ρ³/7`, `(κ_x + κ_y)δΔ`, the normalisation of `N_v`, `(σ_x+σ_y)h²/8`, `(13/50)h(σ_x²+σ_y²)`, `½h(u+h)` and the normalisation of `M`. The term with 13/50 uses `1 − Re S_v ≤ (13/25)σ_v²`, which holds because `Re S_v > 0` and `σ_v ≤ 0.062` here. Its mean over the 432 internal links is about
 `12.7δ²`. The bound of the second reading for the same quantity, with the conversion to squares, is about three times larger.
 
 ## 5. The window inequality
@@ -176,21 +179,33 @@ Nothing depends on how the table was found, which was a floating-point search ou
 
 A positivity test is an integer square root `LLᵀ` with its remainder bounded row by row, and an eigenvalue reserve above that remainder and above all rounding.
 
-Outside the repository, in floating point and not as evidence: every first-order term was compared with exact nonlinear values, and the differences scale as the square of the field; each error allowance was compared with
-actual fields at largest angle 1/40, and none was exceeded; and the whole of (2) was evaluated on fields pushed towards the worst case, where it stayed above 0.15 per `|ã|²`. An earlier version of the search had a wrong relative
-sign between the curl and pair terms. The first of these tests found it. All numbers here were computed after the correction.
+**What agreement of the two programs does not show.** `recon131.py` derives the first-order matrices again, but it takes the second-order allowances of section 4 from this note. The
+false estimate of the first version was in both programs. The allowances rest on the proofs of section 4 and on the reading of 29 December, not on the agreement. The [replay test](../../tests/test_ym4_review131.py) now also tests
+the charge of squares across two faces with exact integers at one angle, and rejects the first version of it.
 
-## 7. What a reader should check first
+Outside the repository, in floating point and not as evidence: every first-order term was compared with exact nonlinear values. The reader of 29 December wrote separate code and compared every allowance with
+exact fields at largest angle 1/40, some of them pushed towards the worst case. After the repair none is exceeded; the closest are 1.000 (opposite links), 0.998 (`|Z₀|`) and 0.990 (`d_ℓΔ`). The exact window form stayed at least 0.046 above the
+certified matrix, and its lowest value found is 0.084 per `|ã|²`. The first version of this note said 0.15; that number was not reproduced and is withdrawn. An earlier version of the search had a wrong relative
+sign between the curl and pair terms. All numbers here were computed after that correction.
 
-1. Section 4, *Block condition*: the strips, the wrong-corner correction `d_A + d_D`, and the list of terms in `ε_e`.
-2. Section 4, *Squares*: the average over cuts of the pair term, and the cancellation of the half-link rotations.
-3. Section 4, *Mean condition*: the form of the condition with `1 − v×`.
-4. Section 5: lending, and fact 2.
+## 7. What the reader of 29 December did and did not check
 
-**Dependencies.** The D3M face estimate, AI-written with human review pending, VOL14-C, and the second reading cited above, itself an AI text.
+Derived again, in agreement: all of section 4 except the squares across two faces, the corner bound of section 3, section 2 with (1) and `m`, and section 5 including the counts on a coarse torus of side four. Read, not derived again:
+`‖E(fu)‖ ≤ 3.06δ` inside the proof of `κ = 89/100`, and `E_ℓ` for links across the middle face. Not reviewed: the D3M note as a whole, VOL14-C, and Result B of Review 128 beyond its arithmetic.
+No constrained stationary background was simulated; the test used arbitrary fields and multipliers up to `μ̄`, which is more than the proof needs.
+
+**Dependencies.** The D3M face estimate, AI-written with human review pending, VOL14-C, and the two readings cited above, themselves AI texts.
 
 ## 8. What stops it short of 1/30
 
 The search has not been repeated between `1/40` and `1/30` with the corrected charges. Earlier runs at `1/36` and `1/30`, which still had the wrong sign described above, found no margin. At `1/30` the errors of second order are then of
 the size of what the first-order terms leave. This limits the method, not the inequality.
 Two savings are known: combining the squares across two faces with the multiplier in windows of four blocks, and smaller second-order allowances.
+
+## 9. Correction of 29 December 2026
+
+**What was wrong.** Section 4 quoted Review 130 for the squares across two faces and lost the real part `2(1 − cos θ)` of the matrix `J`. The bound `−δΣ|a_ℓ|²` that followed is false, by 1.4 per cent at `1/40`.
+Both programs used it. It was found by the reader of 29 December and confirmed by the author in two ways, from the 4 × 4 matrices and from group elements.
+
+**What it changes.** The charge is `δ + 2δ²` now. The table is the same, and the window matrix still passes with `1/50` to spare on every link. Theorem U40 is unchanged. Reviews 129 and 130 are not affected:
+they use `δ + 3δ²` for a square, and Theorem W⁺ was right. The first receipts, frozen on 28 December, stay in the repository and are **superseded**.

@@ -2,7 +2,9 @@
 """Review 131: replay of the certificate for H_aug >= H_ref / 10 at fine angles up to 1/40 on the block-local Coulomb slice.
 
 window131.py checks the table: every splitting and the final window matrix.  recon131.py repeats all of it without shared
-code and derives the first-order forms another way.  The table came from a floating-point search on which nothing depends.
+code and derives the first-order forms another way, but it takes the second-order allowances from the note, so it does not
+check them.  One of them, the charge of a square across two faces, was wrong in both programs until 29 December 2026; it is
+tested here with exact integers.  The table came from a floating-point search on which nothing depends.
 
 YM4-27S asks for this at 1/30 and stays OPEN.
 """
@@ -17,8 +19,8 @@ ATLAS = ROOT / "docs" / "certificate-atlas"
 BOX = ROOT / "tests" / "review131"
 TABLE = ("table131.txt", "d8d6f903c4c7fd277d5e09d5b25a714647314c218094807983d5bc5bb89b9581")
 PAIRS = (
-    ("window131.py", "e408e5fbcd8f37d8c035c23c5323084d29573fcc6b3d6a11932baa5a23b7438a", "EXPECTED-YM4-R131-WINDOW-20261228.hbp", "0f8ba3ca7f01d31fd72b44e0656239004e96451d845d9d1d8a085bfa87c915c7"),
-    ("recon131.py", "beb22b8ea3ff01cf7f22365ec9c5d194877d53e64665606367d3380758d725d7", "EXPECTED-YM4-R131-RECON-20261228.hbp", "8a00a642da2332040495c134298f61fc811c6493906536dd2efaf3a7ed0ddd8a"),
+    ("window131.py", "a62d77231a4da97c63c0abd480671d1676e6a8ecdc08ddaa7ee534254a6230c1", "EXPECTED-YM4-R131-WINDOW-REV2-20261229.hbp", "e3bd404103130e8f75ece9839dca558aef40d1ec9feb924cc0dea89e5ce73e99"),
+    ("recon131.py", "9806de11ddcaf83ea6225c8982dd62811924956dbb7803d325032707493e0bc8", "EXPECTED-YM4-R131-RECON-REV2-20261229.hbp", "171ceae87d5f31cd2ab0c8e4d5e793f06bd80aca7337456f4b9cbf4ad1d5554b"),
 )
 # Each change makes a claim or a bound wrong.  The last entry tells whether the fast path without the splitting tests is enough.
 MUTATIONS = (
@@ -57,6 +59,43 @@ def run(script, table, optimize=False, fast=False):
     return out.returncode, out.stdout, out.stderr
 
 
+def two_faces():
+    """one square across two faces, components orthogonal to its axis, at the angle 2 atan(1/80) < 1/40: D2S - (11/100) F2 + charge on every link.
+    Hermitian 4 x 4 matrices over the Gaussian integers, tested by their leading minors.  The charge 1/40 of the first version must fail."""
+    n, c, s = 6401, 6399, 160                                    # cos = c/n, sin = s/n
+    need(c * c + s * s == n * n, "unit")
+
+    def mul(x, y):
+        return x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]
+
+    def minors(p, q):
+        """leading minors of 400 n^2 q (D2S - (11/100) F2 + p/q)"""
+        e = [[None] * 4 for _ in range(4)]
+        z = (c * c - s * s, -2 * c * s)                          # n^2 e^(-2 i theta)
+        for i in range(4):
+            e[i][i] = (400 * q * c * n - 44 * q * n * n + 400 * n * n * p, 0)
+            for j in range(i + 1, 4):
+                h = j - i
+                re = 400 * q * c * n - 11 * q * ((4 - h) * n * n + h * z[0])
+                im = -400 * q * s * n - 11 * q * h * z[1]
+                e[i][j], e[j][i] = (re, im), (re, -im)
+
+        def det(m):
+            if len(m) == 1:
+                return m[0][0]
+            t = (0, 0)
+            for k, x in enumerate(m[0]):
+                y = mul(x, det([r[:k] + r[k + 1:] for r in m[1:]]))
+                t = (t[0] - y[0], t[1] - y[1]) if k % 2 else (t[0] + y[0], t[1] + y[1])
+            return t
+        d = [det([r[:k] for r in e[:k]]) for k in (1, 2, 3, 4)]
+        need(all(x[1] == 0 for x in d), "hermitian")
+        return [x[0] for x in d]
+    need(min(minors(21, 800)) > 0, "charge across two faces")
+    need(min(minors(1, 40)) < 0, "the charge of the first version has to fail")
+    print("R131_TWO_FACES|angle=2atan(1/80)|charge=21/800:POSITIVE|charge_of_the_first_version=1/40:REJECTED|json=0", flush=True)
+
+
 def main():
     need(sys.argv[1:] == [], "no arguments")
     table = BOX / TABLE[0]
@@ -65,6 +104,7 @@ def main():
         need(digest((BOX / prog).read_bytes()) == pw, "pin " + prog)
         need(digest((ATLAS / rec).read_bytes()) == rw, "pin " + rec)
     print("R131_PINS|programs=2|tables=1|receipts=2|solver_in_the_check=NONE|table_found_by=NUMERICAL_SEARCH|json=0", flush=True)
+    two_faces()
     for prog, _, rec, _ in PAIRS:
         for optimize in ((False, True) if prog == "window131.py" else (False,)):
             code, out, _ = run(BOX / prog, table, optimize)
@@ -92,9 +132,9 @@ def main():
     need(rejected == 14, "control count")
     print("R131_CONTROLS|mutations=12|tampered_tables=2|rejected=%d|json=0" % rejected)
     print("R131_THEOREM|U40=HAUG_AT_LEAST_1/10_HREF|angles_at_most=1/40|slice=BLOCK_LOCAL_COULOMB|form=FOUR_CORNER_AVERAGE"
-          "|backgrounds=EVERY_CONSTRAINED_STATIONARY|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|new_bounds_read_by=NOBODY_YET"
+          "|backgrounds=EVERY_CONSTRAINED_STATIONARY|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|new_bounds_read_by=A_SECOND_AI_AGENT_OF_THE_SAME_KIND_20261229|corrected=20261229"
           "|human_review=NONE|external_review=NONE|json=0")
-    print("R131_SCOPE|no_status_change=YES|node_added=NO|YM4-27S=OPEN_AT_1/30|R130_2/5_AT_1/90=UNCHANGED|YM4-27=OPEN|YM4-Q10=OPEN"
+    print("R131_SCOPE|no_status_change=YES|node=YM4-FORTIETH-R131|YM4-27S=OPEN_AT_1/30|R130_2/5_AT_1/90=UNCHANGED|YM4-27=OPEN|YM4-Q10=OPEN"
           "|R94=CONDITIONAL|R89=CONDITIONAL|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0")
 
 

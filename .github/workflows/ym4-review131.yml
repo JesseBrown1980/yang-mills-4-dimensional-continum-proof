@@ -4,7 +4,7 @@ on:
     paths:
       - tests/review131/**
       - tests/test_ym4_review131.py
-      - docs/certificate-atlas/TARGETS-YM4-R131-20261228.md
+      - docs/certificate-atlas/TARGETS-YM4-R131-REV2-20261229.md
       - docs/certificate-atlas/EXPECTED-YM4-R131-*.hbp
       - docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md
       - .github/workflows/ym4-review131.yml
@@ -12,7 +12,7 @@ on:
     paths:
       - tests/review131/**
       - tests/test_ym4_review131.py
-      - docs/certificate-atlas/TARGETS-YM4-R131-20261228.md
+      - docs/certificate-atlas/TARGETS-YM4-R131-REV2-20261229.md
       - docs/certificate-atlas/EXPECTED-YM4-R131-*.hbp
       - docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md
       - .github/workflows/ym4-review131.yml
@@ -33,23 +33,22 @@ jobs:
       - name: Expected outputs committed before the programs
         run: |
           set -euo pipefail
-          PIN=0712256cde88fd1e6cb42f2702e0fe83856c63bc
+          PIN=8e4657ebca34870f1fca8d80c58321d41bd7cebd
           A=docs/certificate-atlas
-          T="$A/TARGETS-YM4-R131-20261228.md"
+          T="$A/TARGETS-YM4-R131-REV2-20261229.md"
           git merge-base --is-ancestor "$PIN" HEAD
           git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
-          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R131-WINDOW-20261228.hbp" "$A/EXPECTED-YM4-R131-RECON-20261228.hbp"
-          for f in tests/review131/window131.py \
-                   tests/review131/recon131.py \
-                   tests/review131/table131.txt \
-                   "$A/EXPECTED-YM4-R131-TEST-20261228.hbp"; do
-            if git cat-file -e "$PIN:$f" 2>/dev/null; then
-              echo "$f already present at the freeze" >&2
-              exit 1
-            fi
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R131-WINDOW-REV2-20261229.hbp" "$A/EXPECTED-YM4-R131-RECON-REV2-20261229.hbp"
+          git diff --quiet "$PIN" HEAD -- "$A/EXPECTED-YM4-R131-TEST-REV2-20261229.hbp"
+          # the first version stays in the history; each corrected file was changed after this pin
+          for f in tests/review131/window131.py tests/review131/recon131.py tests/test_ym4_review131.py; do
+            if git diff --quiet "$PIN" HEAD -- "$f"; then echo "$f already in its new form at the freeze" >&2; exit 1; fi
+          done
+          for f in tests/review131/window131.py tests/review131/recon131.py tests/review131/table131.txt tests/test_ym4_review131.py; do
             git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
           done
-          if git cat-file -e "$PIN:tests/test_ym4_review131.py" 2>/dev/null; then exit 1; fi
+          # the superseded receipts are kept as they were
+          git diff --quiet fd09192052a05f9132aa0dea5c8e02cd18095411 HEAD -- "$A/TARGETS-YM4-R131-20261228.md" "$A/EXPECTED-YM4-R131-WINDOW-20261228.hbp" "$A/EXPECTED-YM4-R131-RECON-20261228.hbp" "$A/EXPECTED-YM4-R131-TEST-20261228.hbp"
       - name: Repository gates
         run: |
           set -euo pipefail
@@ -59,4 +58,4 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -B tests/test_ym4_review131.py > /tmp/r131.out
-          diff -u docs/certificate-atlas/EXPECTED-YM4-R131-TEST-20261228.hbp /tmp/r131.out
+          diff -u docs/certificate-atlas/EXPECTED-YM4-R131-TEST-REV2-20261229.hbp /tmp/r131.out

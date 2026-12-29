@@ -855,7 +855,7 @@ class Proof:
         rows = []
         for e, (x, i) in enumerate(EDGE):
             if MID[e]:
-                dia[e] += ceil(FINE * sum(1 for t in x[1:] if t), A0)
+                dia[e] += ceil(FINE * (A0 + 2) * sum(1 for t in x[1:] if t), A0 * A0)      # delta + 2 delta^2 for each square across two faces
                 continue
             dia[e] += ceil(back, 8) + ceil(b.err[e] * (s.w[e] + s.z[e]), v[e])
             dia[e] += ceil(ceil(b.size[e] * sum(abs(c) * t * z for c, t, z in zip(s.q[e], b.size, v)), FINE), v[e] * 10 ** 6)
@@ -928,7 +928,7 @@ def run(path):
     print("strips reproduce the linear gauge maps exactly; allowances: links at most %d, block rows at most %d (over 10^18)" % (max(p.b.link), max(p.b.err)))
     p.run(U // 50)
     print("window positive with 1/50 to spare on every link")
-    print("ACCEPTED angle 1/%d, reference share %d/%d, return charge at most %d over 10^18" % (A0, p.r1, p.r2, p.back))
+    print("ACCEPTED angle 1/%d, reference share %d/%d, return charge at most %d over 10^18, two-face charge %d/%d" % (A0, p.r1, p.r2, p.back, A0 + 2, A0 * A0))
 
 
 if __name__ == "__main__":

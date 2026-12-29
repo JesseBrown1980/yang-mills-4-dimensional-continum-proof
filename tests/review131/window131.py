@@ -808,6 +808,7 @@ class Model:
         s.m = times(goal, s.r, inverse(plus(s.r, (-goal[0], goal[1]))), rat(24, INV * INV), kappa, kappa)
         s.mu = times(rat(54 * INV + 72, INV * INV), inverse(plus(rat(1), rat(-7225, 72 * INV * INV))))
         s.delta = rat(1, INV)
+        s.face = rat(INV + 2, INV * INV)                   # delta + 2 delta^2
         s.step = rat(101, 100 * INV)
         classes, s.orbits = {}, []
         for r in range(P):
@@ -995,7 +996,7 @@ class Model:
         for i, (x, a) in enumerate(LINKS):
             if CROSS[i]:
                 c = sum(1 for j in (1, 2, 3) if abs(x[j]) == 1)
-                put(i, s.delta, c, 1)
+                put(i, s.face, c, 1)                       # squares across two faces, Theorem W+ of Review 130 for one square
                 continue
             put(i, s.m, 1, 8)
             put(i, rat(s.ee[i], BIG), s.edge[i] + s.lend[i], v[i])
@@ -1098,7 +1099,7 @@ def main(path, quick=False):
     if quick:
         print("NOT A CERTIFICATE: the splittings were not tested")
         return
-    print("PASS angle 1/%d, reference share %d/%d, return charge %d/%d, target 1/10" % ((INV,) + model.r + model.m))
+    print("PASS angle 1/%d, reference share %d/%d, return charge %d/%d, two-face charge %d/%d, target 1/10" % ((INV,) + model.r + model.m + model.face))
 
 
 if __name__ == "__main__":
