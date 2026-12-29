@@ -16,7 +16,7 @@
 
 | Node | Statement | Evidence | Status |
 |---|---|---|---|
-| YM4-BOX-R132 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ (95/100)·λ₀ for 23/25 ≤ β ≤ 93/100 | `cover.py` with four C programs, integers only: 20 couplings, 105 cells, the rounds to all even sides; eight corruptions refused, 213 data lines removed in turn, six sums recomputed with exact integers; written proof in the [note](NOTE-YM4-BOX-R132-20261228.md). One chain of programs | DRAFT_CHECKED, **proof candidate**, read by a second AI, no external review |
+| YM4-BOX-R132 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ (95/100)·λ₀ for 23/25 ≤ β ≤ 93/100 | `cover.py` with four C programs, integers only: 20 couplings, 105 cells, the rounds to all even sides; eight corruptions refused, 213 data lines removed in turn, six sums recomputed with exact integers; written proof in the [note](NOTE-YM4-BOX-R132-20261228.md). One chain of programs | DRAFT_CHECKED, **proof candidate**, read by a second AI, checked by the owner (29 December), who moved the checked range to 93/100; no external review |
 | YM4-COULOMB-R128 | Locality of the reference form on the block-local Coulomb slice at fine angles up to 1/30 | [note](NOTE-YM4-COULOMB-LOCALITY-20261227.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
 | YM4-FLOOR-R129 | A uniform floor for the full second variation at fine angles up to 1/100 | [note](NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
 | YM4-ANGLE-R130 | The uniform floor 2/5 at fine angles up to 1/90 | [note](NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
@@ -345,7 +345,7 @@ These nodes were in the index and were missing in this ledger. **Gate status, un
 
 **What it does not do.** It covers periodic cubic slices only, it is strong coupling at fixed spacing, and it stops near β = 0.54 unless Z(4;4,4,4) gets a better lower bound than 1. No other node depends on it.
 
-**Review.** Written by an AI; re-derived by a second AI reviewer that started without knowledge of the work (project reviews 82 to 84). No owner read of Review 82 is recorded. No external review.
+**Review.** Written by an AI; re-derived by a second AI reviewer that started without knowledge of the work (project reviews 82 to 84). No owner read of Review 82 was recorded then; the owner's check is recorded since 29 December 2026. No external review.
 
 ## December 23 — Review 76: two more special periodic models and a wall diagnostic (173 nodes)
 

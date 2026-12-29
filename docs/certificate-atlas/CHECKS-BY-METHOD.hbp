@@ -13,6 +13,7 @@ CHECK|node=YM4-BOX-R93|who=AI_AUTHOR|method=tests/review93/reach93.py|version=ba
 CHECK|node=YM4-BOX-R93|who=AI_AUTHOR|method=tests/review93/recon93.py|version=f720a5ad92117a63|kind=PROGRAM|date=2026-12-24|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R82|who=SECOND_AI|method=every_inequality_derived_again|version=project_review_84|kind=READING|date=2026-12-23|found=no_blocking_error|json=0
 CHECK|node=YM4-BOX-R85|who=SECOND_AI|method=every_inequality_derived_again|version=project_review_86|kind=READING|date=2026-12-23|found=three_small_gaps_closed|json=0
+CHECK|node=YM4-BOX-R82|who=OWNER|method=read|version=note|kind=READING|date=2026-12-29|found=agrees_as_he_states|json=0
 CHECK|node=YM4-BOX-R85|who=OWNER|method=read|version=note|kind=READING|date=2026-12-23|found=agrees|json=0
 CHECK|node=YM4-BOX-R93|who=OWNER|method=read|version=note|kind=READING|date=2026-12-24|found=agrees_as_reported_by_him|json=0
 CHECK|node=YM4-BOX-R132|who=AI_AUTHOR|method=tests/review132/cover.py|version=d161d5cc2bd48a28|kind=PROGRAM|date=2026-12-29|found=the_stated_numbers|json=0
@@ -20,6 +21,8 @@ CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_derivations_and_repla
 CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_Monte_Carlo|version=e4ee785d214a31e3|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
 CHECK|node=YM4-BOX-R132|who=OUTSIDE_AI|method=read|version=messages_only|kind=READING|date=2026-12-29|found=the_cut_after_an_insertion|json=0
 CHECK|node=YM4-BOX-R132|who=OWNER|method=read|version=second_version|kind=READING|date=2026-12-29|found=agrees_the_repair_was_not_in_the_text_he_read|json=0
+CHECK|node=YM4-BOX-R132|who=OWNER|method=read|version=note|kind=READING|date=2026-12-29|found=agrees_as_he_states_the_repaired_version|json=0
+CHECK|node=YM4-BOX-R132|who=PERSON_REPORTED_BY_OWNER|method=read|version=note|kind=READING|date=2026-12-29|found=good_as_reported_name_and_wording_to_be_confirmed|json=0
 CHECK|node=YM4-COULOMB-R128|who=AI_AUTHOR|method=tests/ym4_coulomb_locality.py|version=76691d9c38b8429d|kind=PROGRAM|date=2026-12-27|found=the_stated_numbers|json=0
 CHECK|node=YM4-COULOMB-R128|who=SECOND_AI|method=tests/review128/own128.py|version=2bb8969c31dde95c|kind=PROGRAM|date=2026-12-27|found=the_stated_numbers|json=0
 CHECK|node=YM4-COULOMB-R128|who=SECOND_AI|method=read_line_by_line|version=note|kind=READING|date=2026-12-27|found=no_blocking_error|json=0

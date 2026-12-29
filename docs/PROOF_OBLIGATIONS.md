@@ -72,6 +72,13 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 29 — the owner moves the checked range to 93/100
+
+- The repository owner states that he checked the repaired Review 132 and Review 82, whose steps it uses. By the rule recorded with YM4-BOX-R82 on 23 December ("until an owner read or an external review is recorded") he moved the **checked homogeneous range to 0 < β ≤ 93/100**, on periodic cubic slices of even side at least 4, at fixed lattice spacing.
+- **What "checked" means here:** replayed integers, a written proof, two AI readings and the owner's own check. **No outside review.** The owner also reports that a second person reviewed the repaired version and finds it good; her name and words are added when she has confirmed them.
+- **What stays:** β ≤ 17/50 (YM4-STRONG-R72) remains the range for its own statements, which are different ones: mixing for the infinite lattice, the heat-bath gap, and the transfer bound on slices with sides divisible by 8. No node changes its status. Sentences in older entries give the endpoint of their own date.
+- It discharges no obligation: YM4-08 (outside review), YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN.
+
 ## December 29 — Review 132
 
 - **YM4-BOX-R132**, DRAFT_CHECKED, a seventh proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)): a transfer gap for 0 < β ≤ 93/100 on every even cubic slice, homogeneous action, fixed spacing, in integers only. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review132.py`. **Read on 29 December by a second AI**, which derived again the factor `d_p^½`, the missing pairs, the rounding of products, Lemmas P and D and `μ ≥ λ₂`, and found two errors in the cut of the labels above 9, repaired the same day (third version). **Obligations of the candidate itself:** a second program (there is one chain only); the phases of the 6j and 9j symbols on paper (so far checked numerically); then a documented independent review, together with Reviews 88, 90, 91 and 93.
@@ -296,8 +303,8 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 
 | Region | What there is | Standing |
 |---|---|---|
-| `β ≤ 17/50` | volume-uniform transfer gap, homogeneous Wilson action | checked endpoint |
-| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | proof candidates, no external review; `YM4-BOX-R132` has one chain of programs and was read by a second AI |
+| `β ≤ 17/50` | volume-uniform mixing, heat-bath gap and transfer gap, homogeneous Wilson action | checked; owner read of the last step, no outside review |
+| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | `YM4-BOX-R132`: checked by the owner on 29 December 2026, even cubic slices only, no outside review; one chain of programs; read by a second AI |
 | `93/100 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
