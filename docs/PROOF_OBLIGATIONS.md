@@ -74,7 +74,7 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 ## December 29 — Review 132
 
-- **YM4-BOX-R132**, DRAFT_CHECKED, a seventh proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)): a transfer gap for 0 < β ≤ 93/100 on every even cubic slice, homogeneous action, fixed spacing, in integers only. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review132.py`. **Obligations of the candidate itself:** a second reader, first for the factor `d_p^½` (section 3), the missing pairs and the rounding of products (section 4), Lemma P (section 5) and `μ ≥ λ₂` (section 6); a second program; then a documented independent review, together with Reviews 88, 90, 91 and 93.
+- **YM4-BOX-R132**, DRAFT_CHECKED, a seventh proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)): a transfer gap for 0 < β ≤ 93/100 on every even cubic slice, homogeneous action, fixed spacing, in integers only. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review132.py`. **Read on 29 December by a second AI**, which derived again the factor `d_p^½`, the missing pairs, the rounding of products, Lemmas P and D and `μ ≥ λ₂`, and found two errors in the cut of the labels above 9, repaired the same day (third version). **Obligations of the candidate itself:** a second program (there is one chain only); the phases of the 6j and 9j symbols on paper (so far checked numerically); then a documented independent review, together with Reviews 88, 90, 91 and 93.
 
 It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion. The size-2 box used here cannot work much above β = 1.3 (sampled, not proved), so this line does not reach weak coupling.
 
@@ -297,7 +297,7 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | Region | What there is | Standing |
 |---|---|---|
 | `β ≤ 17/50` | volume-uniform transfer gap, homogeneous Wilson action | checked endpoint |
-| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | proof candidates, no external review; `YM4-BOX-R132` read by one AI only |
+| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | proof candidates, no external review; `YM4-BOX-R132` has one chain of programs and was read by a second AI |
 | `93/100 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |

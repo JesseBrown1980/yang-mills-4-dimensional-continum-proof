@@ -43,6 +43,30 @@ def cut(p, q, nm=NM):
     return eta.up().over((low-eta).low()).up()
 
 
+def insertion(p, q, nm=NM):
+    """The tables hold C(s w) and C(s^2 w), C = labels up to nm, not s C(w) and s^2 C(w).
+    returns e1, e2 with |s^j w' - C(s^j w)| <= e_j w' at every field, w' = C(w), from |chi_n| <= n+1 and the smallest value of w'"""
+    a = ratios(p, q, nm+3)
+    ex = [(n+1)*x[1] for n, x in enumerate(a)]
+
+    def s(v, n):
+        return (v[n-1] if n else Q(0))+(v[n+1] if n+1 < len(v) else Q(0))
+    e = ex[:nm+1]+[Q(0)]*3
+    # labels above nm: only the cut weight contributes; labels up to nm: only the part of w above the cut is missing
+    d1 = Q(1, 2)*(e[nm]*(nm+2)+ex[nm+1]*(nm+1))
+    rest = [Q(0)]*(nm+1)+ex[nm+1:]
+    twice = [[s([s(v, k) for k in range(nm+5)], n) for n in range(nm+3)] for v in (e, rest)]
+    d2 = Q(0)
+    for n in range(nm+3):
+        d2 = d2+Q(n+1, 4)*(twice[0][n] if n > nm else twice[1][n])
+    eta = iv(Q(1, 1 << 110))
+    for n, x in enumerate(ratios(p, q, 40)):
+        if n > nm:
+            eta = eta+(n+1)*(n+1)*iv(x[1])
+    low = iv((exp_minus(iv(Q(p, q))).over(c0(p, q))-eta).low())
+    return iv(d1).over(low).up(), iv(d2).over(low).up()
+
+
 def params(p, q):
     a = [iv(x[1]) for x in ratios(p, q, 16)]
     u, b, bi = a[1], Q(p, q), Q(q, p)
