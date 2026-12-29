@@ -16,12 +16,14 @@
 
 | Node | Statement | Evidence | Status |
 |---|---|---|---|
-| YM4-BOX-R132 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ (95/100)·λ₀ for 23/25 ≤ β ≤ 93/100 | `cover.py` with four C programs, integers only: 20 couplings, 105 cells, the rounds to all even sides; seven corruptions refused, 213 data lines removed in turn, six sums recomputed with exact integers; written proof in the [note](NOTE-YM4-BOX-R132-20261228.md). One chain of programs | DRAFT_CHECKED, **proof candidate**, no second reader |
+| YM4-BOX-R132 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ (95/100)·λ₀ for 23/25 ≤ β ≤ 93/100 | `cover.py` with four C programs, integers only: 20 couplings, 105 cells, the rounds to all even sides; eight corruptions refused, 213 data lines removed in turn, six sums recomputed with exact integers; written proof in the [note](NOTE-YM4-BOX-R132-20261228.md). One chain of programs | DRAFT_CHECKED, **proof candidate**, read by a second AI, no external review |
 | YM4-COULOMB-R128 | Locality of the reference form on the block-local Coulomb slice at fine angles up to 1/30 | [note](NOTE-YM4-COULOMB-LOCALITY-20261227.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
 | YM4-FLOOR-R129 | A uniform floor for the full second variation at fine angles up to 1/100 | [note](NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
 | YM4-ANGLE-R130 | The uniform floor 2/5 at fine angles up to 1/90 | [note](NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
 
 **Correction inside Review 132.** Its first version gave fixed allowances for the rounding of products, which is right only when the other factor is about one; in the blocks it reaches 4.1. The largest factors are now measured and used. No range, limit or ratio changed. The first receipt is kept and superseded.
+
+**Second correction inside Review 132, the same day.** The tables with insertions are cut after the multiplication, which had no allowance (named by an outside AI, found independently by the second reader). And only 8 of the 24 faces of a slice were cut, although the axis called vertical changes from one class of states to the next, so the entries did not belong to one operator (found by the second reader). All 24 faces are cut now. The bounds rose by at most 2.1·10⁻⁶; no range, limit or ratio changed. The second receipt is kept and superseded.
 
 **Largest range known to us.** On 29 December 2026 we know of no larger explicit range for this action; the next is 0.91, elsewhere, with the same box. Neither is refereed, and no record is claimed.
 

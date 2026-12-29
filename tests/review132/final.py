@@ -187,7 +187,7 @@ def kernel(b):
 
 
 def square(text, b):
-    """upper bound of the integral of W'^2 (cut weights), W = product of the 24 faces of the slice; numbers of square.c"""
+    """upper bound of the integral of W'^2, W' = product of the 24 faces of the slice, all cut above label 9; numbers of square.c"""
     s, y, d0, sk, et, ed, rows, _, big = [int(x) for x in text.split()[1:]]
     need(rows == 2093, 'closed table')
     c, d, f = at(b), at(2*b), at(4*b)
@@ -199,10 +199,11 @@ def square(text, b):
     y, d0 = units(y, 0, 48)+k*units(2*ed, 0, 48)+units(4, 0, 48), units(d0+2*ed, 0, 48)
     ut = d.u.power(12)
     z = z.up()+2*ut*fd*y+ut*fd*d0*kernel(2*b)
-    return (d.c0.over(c.c0*c.c0).power(24)*z*(1+x2).power(8)*(1+x1).power(16)).up()
+    return (d.c0.over(c.c0*c.c0).power(24)*z*(1+x2).power(8)*(1+x1).power(48)).up()
 
 
 FL = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1)]
+FOUR = 27                                                                # overlap.c (xerr) takes this for the largest value of four faces
 
 
 def upper(sums_text, square_text, b, states, emax, detail=None):
@@ -210,6 +211,14 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
     S, c, pr = Sums(sums_text), at(b), par.params(b.n, b.d)
     G, u, a = square(square_text, b), c.u, c.a
     x1, c1, c2 = pr['x1'], pr['c1'], pr['c2']
+    face = iv(1)                                                         # largest value of the cut weight of one face
+    for n in range(1, 10):
+        face = face+(n+1)*(n+1)*iv(par.ratios(b.n, b.d, 9)[n][1])
+    need(face.power(4).below(FOUR), 'REJECTED: four faces above %d' % FOUR)
+    # the tables with insertions are cut after the multiplication by s: per face |s^j w' - C(s^j w)| <= e_j w'; 8 horizontal faces, |S| <= 16 on the others
+    e1, e2 = [iv(x) for x in par.insertion(b.n, b.d)]
+    more = (iv(0), 8*e1, 368*e1+56*e1*e1+8*e2)                           # 368 = 2*16*8 + 2*56
+    c1, c2 = (c1*(1+e1)).up(), (c2*((1+e1).power(2)+e2)).up()            # |C(s w)| <= (1 + e1) w', |C(s^2 w)| <= (1 + e2) w'
     _, _, zt, n0 = S.zt
     u12, eps = u.power(12), Q(1, 10)
     # pairs with a layer state above energy 10 in Z_3: one state up to 10 / both above 10; insertions of the second kind by comparison with the coupling b + 1/10
@@ -217,11 +226,12 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
     e = at(b+eps)
     shift = (e.u.power(12)*kernel(b+eps)*units(n0, 0)*e.c0.over(c.c0).power(16)).up()
     near = (2*u12*units(zt, 0)).up()
-    t0 = (near+far, near*c1+far+shift*18, near*c2+far+shift*424)          # 18 = 1/eps + 8, 424 = 2/eps^2 + 16/eps + 64
-    e0, e1, e2 = [units(2*x, 0) for x in S.eV['c']]
+    big = ((1+e1).power(2)+e2).up()
+    t0 = (near+far, near*c1+(far+shift*18)*big, near*c2+(far+shift*424)*big)      # 18 = 1/eps + 8, 424 = 2/eps^2 + 16/eps + 64
+    v0, v1, v2 = [units(2*x, 0) for x in S.eV['c']]
     kk = units(max(v[3] for v in S.Z.values()), 0)                       # sum of |K K'| with its two insertions
     m0, m1, m2 = [iv(Q(x, 1024)) for x in S.M]                           # largest entries of the closed table, plain or twisted
-    d0, d1, d2 = 2*m0*e0+e0*e0, 2*(m0*e1+m1*e0+e0*e1), 2*(m0*e2+m2*e0+e0*e2+2*m1*e1+e1*e1)
+    d0, d1, d2 = 2*m0*v0+v0*v0, 2*(m0*v1+m1*v0+v0*v1), 2*(m0*v2+m2*v0+v0*v2+2*m1*v1+v1*v1)
     fl = [units(0, 2093*2093)*x for x in (8*m0*m0+2, 16*m0*m1+300*m0*m0+20, 16*(m0*m2+m1*m1)+1100*m0*m1+9000*m0*m0+400)]
     rnd = (kk*d0+fl[0], kk*(d1+d0)+fl[1], kk*(d2+2*d1+d0)+fl[2])
 
@@ -276,6 +286,7 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
     out = {}
     for m in TW:
         s0, s1, s2 = [zee(S.Z[m[0], m[1]+2*m[2]][o], o) for o in range(3)]
+        s1, s2 = [s+R(-y.hi, y.hi) for s, y in ((s1, (more[1]*s0.up()).up()), (s2, (more[2]*s0.up()).up()))]
         col = [S.column(m, x) for x in (4, 6, 8, 10)]
         cc = (add([merge(v, wc, ZERO) for v in col])+u12*G).up()
 
@@ -287,7 +298,8 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
             al = iv(Q(t, 10)*small)
             n = 1+(24*al*al).over(u.power(4))
             r = (s0+4*al*s1+4*al*al*s2).over(n).low()
-            n2 = (s0+2*al*s1).power(2)+add([merge(v, wc, al) for v in col])+u12*(1+48*al).power(2)*G
+            rest = (add([merge(v, wc, al) for v in col]).up().sqrt()+2*al*more[1]*u*u*G.sqrt()).power(2)       # K <= u^4 on the states of the column
+            n2 = (s0+2*al*s1).power(2)+rest+u12*(1+48*al).power(2)*G
             n2 = n2.over(n).up()
             if mu.hi < r.lo and (mu*mu).hi < n2.lo:
                 l = (n2-mu*r).over(r-mu).up()
@@ -308,7 +320,7 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
             de = blk(e1_, 4, 4)+2*blk(e1_, 4, 6)+2*far4[1]+H[1]
             tot = tot+(hA+be).power(2)+(de+be).power(2)+2*be*(nA+de.up().sqrt()).power(2)
             tot = tot+(blk(e2_, 4, 4)+2*blk(e2_, 4, 6)+2*far4[2]+H[2]).power(2)
-        out[m] = ((tot+H[3].power(2))*(1+x1).power(32)).up()
+        out[m] = ((tot+H[3].power(2))*(1+x1).power(96)).up()
     y = [add([out[p, r, k].power(2) for p in (0, 1) for r in (0, 1)])*Q(1, 4) for k in (0, 1)]
     if detail is not None:
         detail.update(G=G, H=H, z=[max((out[m] for m in TW if sum(m) == k), key=lambda x: x.hi) for k in range(4)])

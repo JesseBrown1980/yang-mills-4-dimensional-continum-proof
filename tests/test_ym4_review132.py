@@ -10,9 +10,11 @@ This test, integers only:
   2. reads the receipt back: the 20 couplings, both ranges, no gap between them, the limits;
   3. checks the 6j table by its orthogonality relation, all weight tables of the 20 couplings against its own Bessel series, and the layer table
      against closed two-dimensional formulas;
-  4. computes the sums of products for two twists again with exact integers and compares the difference with the allowance of final.py;
-  5. rejects: a 6j symbol with the wrong sign, a changed weight, a missing class of states of the slice, each line of the overlap sums removed in turn, beta = 47/50, a largest entry that is
-     stated too small,
+  4. counts the faces that are cut (every face of a slice, whatever axis is called vertical) and tests the allowance for the cut after an insertion at
+     every coupling and 81 fields with its own series;
+  5. computes the sums of products for two twists again with exact integers and compares the difference with the allowance of final.py;
+  6. rejects: a 6j symbol with the wrong sign, a changed weight, a missing class of states of the slice, each line of the overlap sums removed in turn, beta = 47/50, a largest entry that is
+     stated too small, half of the allowance for the insertions,
      a rate that is too good, a box number above the limit of the rounds.
 usage: test_ym4_review132.py [--full]"""
 import hashlib
@@ -24,14 +26,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOX = ROOT / "tests" / "review132"
-RECEIPT = ROOT / "docs" / "certificate-atlas" / "EXPECTED-YM4-R132-COVER-REV2-20261229.hbp"
+RECEIPT = ROOT / "docs" / "certificate-atlas" / "EXPECTED-YM4-R132-COVER-REV3-20261229.hbp"
 PINS = {
     "cover.py": "d161d5cc2bd48a28611a0b36749cf8e30879fec2efb1e0bc420d414921631c7a",
-    "final.py": "901b14f314e2ac5f934db0b016021f5f5b1a84ef293f7f9a3f255573daa4501b",
+    "final.py": "3a17c9f65b6dc8cdbc3513ff20dd26ef93a430a0d27625d97d7e05195e5b3f11",
     "graphs.py": "66865e55a6c115f26d66b3713068d6a6a6169b6a9fed1f03d71bfde7670d5024",
     "layer.c": "1aad7f2a94ba41f5727165fdc3d7af6b5871e90bbdda27455ec11819467f7a68",
     "overlap.c": "c32d9ebfd3b90bc2659cf4dd37475b6385288125df976374407f2344e951bd8b",
-    "params.py": "7a1df8a434fd53fe2efbdf25a8c1e2a5ad7ee7d387b056b05f1abae870651b54",
+    "params.py": "1379b8322dfe3280d30b1bf3f3ca819075fc19299d9fc687109135c522dde759",
     "rat.py": "127bed2f1676b2a7b17d8b8805519f4308bc0f91e324348cb45cfff7ac4d19e0",
     "rounds.py": "594cf2babb9ef9b086c7c00b96bcbf8d9c8779795b92c5577ef914767c3582c7",
     "sixj.py": "89c3fdf4993ab08519c1fca366e0a5853f60fe8f9146f74c2284dbbb178baf52",
@@ -41,7 +43,7 @@ PINS = {
     "sup2d.py": "86933e729708bcede9c84888fb4154c068a88b1460fe75133b1ec5e78ceefef9",
     "weights.py": "c72011289dca5d8a0237ca1312734af246e787da6dea20999c15f9ff1ca88830",
 }
-RECEIPT_PIN = "533dd38cab0a7e09cf64c336c409c9bf72bb8f1b9db0d4e7bdcf7393c3b60e2a"
+RECEIPT_PIN = "7c0ed99fc4387a3be12eb8cde28a379b484c5690b07b9f87b25c2976de26713f"
 LAUNCH = "import runpy, sys; sys.path[:0] = [sys.argv[1]]; sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name='__main__')"
 S = 1 << 54
 
@@ -82,7 +84,7 @@ def receipt():
             gap.append(int(t[2].split("<=")[1].split("/")[0]))
     need(nodes == sorted(nodes) and len(nodes) == 20 and nodes[-1] == 930, "couplings")
     need([x[:2] for x in box] == [(0, 920), (920, 930)] and [x[4] for x in box] == [359, 425] and gap == [835, 950], "ranges")
-    need(all(x[3] < 1000*x[4] for x in box), "limits")               # seven decimals against 1/10000
+    need(all(x[3] < 1000*x[4] for x in box), "limits")               # eight decimals against 1/10000
     print("RECEIPT|couplings=20|ranges=(0,23/25],[23/25,93/100]|cells=%d,%d|e(2)*10^7<=%d,%d|limits=359,425 /10000|ratios=835,950 /1000|PASS" % (box[0][2], box[1][2], box[0][3], box[1][3]))
 
 
@@ -159,6 +161,43 @@ def weight_tables(work):
             run(BOX, [BOX / "weights.py", m*k, 1000, work / "wt", n, s])
             same_weights(work / "wt", m*k, 1000, n, s)
     print("WEIGHTS|couplings=%d|tables=%d|own_series|difference<=2_units|PASS" % (len(nodes), 3*len(nodes)))
+
+
+def faces():
+    """faces of the torus 4 x 2^3 that lie in one of its four slices, and those of two slices 2^3; final.py must use these numbers as exponents"""
+    slice_ = [(x, y, z, d) for x in range(2) for y in range(2) for z in range(2) for d in ((0, 1), (1, 2), (0, 2))]
+    need(all(sum(up not in f[3] for f in slice_) == 8 for up in range(3)) and len(slice_) == 24, "faces of a slice")
+    text = BOX.joinpath("final.py").read_text()
+    need(text.count("(1+x1).power(%d)" % (4*len(slice_))) == 1 and text.count("(1+x1).power(%d)" % (2*len(slice_))) == 1 and text.count("(1+x1).power(") == 2, "exponents")
+    print("FACES|slice=24|horizontal_for_one_axis=8|cut_in_4x2^3=%d|cut_in_W^2=%d|PASS" % (4*len(slice_), 2*len(slice_)))
+
+
+def insertion(share=1):
+    """|s^j C(w) - C(s^j w)| <= e_j C(w) at s = i/40, C = labels up to 9; e_1, e_2 of params.py divided by share.  Returns the largest used part in thousandths"""
+    nodes = [int(l.split("=")[1].split("/")[0]) for l in RECEIPT.read_text().split("\n") if l.startswith("NODE")]
+    code = "import params, rat\nfor k in %r: print(*[-(-rat.iv(x).hi//%d) for x in params.insertion(k, 1000)], rat.iv(1).hi)" % (nodes, share)
+    r = subprocess.run([sys.executable, "-I", "-B", "-c", "import sys; sys.path[:0] = [%r]\n" % str(BOX)+code], capture_output=True, text=True, check=False)
+    need(r.returncode == 0, "allowance: "+r.stderr[-300:])
+    used, unit = [0, 0], [1]
+    for _ in range(9):
+        unit.append(20*unit[-1])
+    for k, line in zip(nodes, r.stdout.strip().split("\n")):
+        e1, e2, one = [int(x) for x in line.split()]
+        a = bessel_ratio(k, 1000, 16)
+        rows = [[(j+1)*x for j, x in enumerate(a)]]                      # twice each: 2 s w, 4 s^2 w
+        for _ in range(2):
+            v = rows[-1]
+            rows.append([(v[j-1] if j else 0)+v[j+1] for j in range(len(v)-1)])
+        for i in range(-40, 41):
+            x = [1, i]                                                  # 20^n chi_n, chi_1 = 2 s = i/20
+            while len(x) < 10:
+                x.append(i*x[-1]-400*x[-2])
+            w, w1, w2 = [sum(v[n]*x[n]*unit[9-n] for n in range(10)) for v in rows]
+            need(w > 0, "cut weight positive")
+            for j, (gap, e) in enumerate(((abs(i*w-20*w1), 20*w*2*e1), (abs(i*i*w-400*w2), 400*w*4*e2))):
+                need(gap*one <= e, "allowance for the insertions")
+                used[j] = max(used[j], gap*one*1000//e)
+    return used
 
 
 def layer(work):
@@ -310,6 +349,13 @@ elif kind == 'overlaps':
     print('REMOVED', len(lines)-1, no, same)
     sys.exit(0)
 elif kind == 'beta':
+    try:                                                                 # the constant 27 for four faces is tested and does not reach 47/50
+        final.upper(*w.sums(940, 1000), Q(940, 1000), w.states, w.top)
+        raise RuntimeError('ACCEPTED')
+    except ValueError as x:
+        if 'four faces above 27' not in str(x):
+            raise
+    final.FOUR = 28                                                      # with 28 there (it enters the rounding only) the box number itself is refused
     up = {k: w.node(k) for k in (930, 940)}
     cover.cover(up, (930, 940), 930, 940, Q(445, 10000))
 print('ACCEPTED')
@@ -330,11 +376,17 @@ def controls(work):
     print("PRODUCTS|beta=93/100|pairs=2093^2|exact_sums=%d|difference<=allowance/500|PASS" % got)
     done = []
     try:
+        insertion(2)
+    except ValueError as x:
+        need(str(x) == "allowance for the insertions", "insertion")
+        done.append("insertion")
+    need(done == ["insertion"], "control insertion not refused")
+    try:
         products(work / "p_overlaps", lambda b: [b[0]*9//10]+b[1:])
     except ValueError as x:
         need(str(x) == "largest entry", "largest")
         done.append("largest")
-    need(done == ["largest"], "control largest not refused")
+    need(done[-1] == "largest", "control largest not refused")
     for kind, word in (("sixj", "table not symmetric"), ("beta", "REJECTED: cell at")):
         refused(work, BOX, kind, word)
         done.append(kind)
@@ -377,9 +429,12 @@ def main():
         need(r.returncode == 0, "build: "+r.stderr[-300:])
         recoupling(work / "w" / "sixj.bin")
         weight_tables(work / "w")
+        faces()
+        used = insertion()
+        print("INSERTION|couplings=20|fields=81|largest_used_part_of_the_allowance=%d,%d /1000|PASS" % tuple(used))
         layer(work / "w")
         controls(work / "w")
-    print("STATUS|class=PROOF_CANDIDATE|checked_endpoint=17/50|YM4-27S=OPEN|YM4-Q10=OPEN|human_review=NONE_RECORDED")
+    print("STATUS|class=PROOF_CANDIDATE|checked_endpoint=17/50|YM4-27S=OPEN|YM4-Q10=OPEN|owner_read=VERSION_BEFORE_THE_REPAIR|external_review=NONE_RECORDED")
 
 
 if __name__ == "__main__":
