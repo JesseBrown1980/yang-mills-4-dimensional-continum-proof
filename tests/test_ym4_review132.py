@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Review 132: replay and exact checks. PROOF CANDIDATE for the homogeneous SU(2) Wilson action, fixed lattice spacing.
+
+Claim: on every periodic cubic slice of even side >= 4 the transfer matrix satisfies lambda_1 <= (835/1000) lambda_0 for 0 < beta <= 23/25
+and lambda_1 <= (95/100) lambda_0 for 23/25 <= beta <= 93/100.
+Written proof: docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md. The checked homogeneous endpoint stays at beta <= 17/50.
+
+This test, integers only:
+  1. pins the programs and the receipt and, with --full, replays the whole cover against the receipt;
+  2. reads the receipt back: the 20 couplings, both ranges, no gap between them, the limits;
+  3. checks the 6j table by its orthogonality relation, all weight tables of the 20 couplings against its own Bessel series, and the layer table
+     against closed two-dimensional formulas;
+  4. rejects: a 6j symbol with the wrong sign, a changed weight, a missing class of states of the slice, each line of the overlap sums removed in turn, beta = 47/50,
+     a rate that is too good, a box number above the limit of the rounds.
+usage: test_ym4_review132.py [--full]"""
+import hashlib
+import subprocess
+import sys
+import tempfile
+from array import array
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BOX = ROOT / "tests" / "review132"
+RECEIPT = ROOT / "docs" / "certificate-atlas" / "EXPECTED-YM4-R132-COVER-20261228.hbp"
+PINS = {
+    "cover.py": "d161d5cc2bd48a28611a0b36749cf8e30879fec2efb1e0bc420d414921631c7a",
+    "final.py": "6013913f52f98489cbfb844c366e4bfd711e66cc53312ff86dde88c175a05381",
+    "graphs.py": "66865e55a6c115f26d66b3713068d6a6a6169b6a9fed1f03d71bfde7670d5024",
+    "layer.c": "1aad7f2a94ba41f5727165fdc3d7af6b5871e90bbdda27455ec11819467f7a68",
+    "overlap.c": "2c47bb94459e93f2684a8301a877472aa89eeccbb98e97bf9350c8570b66c9ca",
+    "params.py": "7a1df8a434fd53fe2efbdf25a8c1e2a5ad7ee7d387b056b05f1abae870651b54",
+    "rat.py": "127bed2f1676b2a7b17d8b8805519f4308bc0f91e324348cb45cfff7ac4d19e0",
+    "rounds.py": "594cf2babb9ef9b086c7c00b96bcbf8d9c8779795b92c5577ef914767c3582c7",
+    "sixj.py": "89c3fdf4993ab08519c1fca366e0a5853f60fe8f9146f74c2284dbbb178baf52",
+    "square.c": "d1045a495028f467c9d5d4ec24922823760bf4b768dc7ca2ca14a85cd1c6368e",
+    "states.c": "01071b6dfde0d354932553abc879ba8e2ce1466255ddccc066aa6d6eeafc7ae4",
+    "sums.py": "896e20dd1ac28ec42f00d36b7b2309d81584395fc957a7b12440259b0c6d83ad",
+    "sup2d.py": "86933e729708bcede9c84888fb4154c068a88b1460fe75133b1ec5e78ceefef9",
+    "weights.py": "c72011289dca5d8a0237ca1312734af246e787da6dea20999c15f9ff1ca88830",
+}
+RECEIPT_PIN = "2f3b321ebcc77748f5c1529e43b2eb0bf932f94848b46310a2e1c0763e28fd09"
+LAUNCH = "import runpy, sys; sys.path[:0] = [sys.argv[1]]; sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name='__main__')"
+S = 1 << 54
+
+
+def need(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def run(home, args, ok=True):
+    r = subprocess.run([sys.executable, "-I", "-B", "-c", LAUNCH, str(home)]+[str(x) for x in args], capture_output=True, text=True, check=False)
+    need((r.returncode == 0) == ok, "unexpected end of "+str(args[0])+": "+r.stderr[-300:])
+    return r.stdout if ok else r.stderr
+
+
+def pins():
+    for name, h in PINS.items():
+        need(digest(BOX.joinpath(name).read_bytes()) == h, "pin of "+name)
+    need(digest(RECEIPT.read_bytes()) == RECEIPT_PIN, "pin of the receipt")
+    print("PINS|programs=%d|receipt=1|PASS" % len(PINS))
+
+
+def receipt():
+    nodes, box, gap = [], [], []
+    for l in RECEIPT.read_text().split("\n"):
+        t = l.split("|")
+        if t[0] == "NODE":
+            nodes.append(int(t[1].split("=")[1].split("/")[0]))
+        if t[0] == "BOX":
+            a, b = [int(x.split("/")[0]) for x in t[1].split("<=beta<=")]
+            v = t[4].split("<=")[1].replace(".", "")
+            box.append((a, b, int(t[2].split("=")[1]), int(v), int(t[5].split("=")[1].split("/")[0])))
+        if t[0] == "GAP":
+            gap.append(int(t[2].split("<=")[1].split("/")[0]))
+    need(nodes == sorted(nodes) and len(nodes) == 20 and nodes[-1] == 930, "couplings")
+    need([x[:2] for x in box] == [(0, 920), (920, 930)] and [x[4] for x in box] == [359, 425] and gap == [835, 950], "ranges")
+    need(all(x[3] < 1000*x[4] for x in box), "limits")               # seven decimals against 1/10000
+    print("RECEIPT|couplings=20|ranges=(0,23/25],[23/25,93/100]|cells=%d,%d|e(2)*10^7<=%d,%d|limits=359,425 /10000|ratios=835,950 /1000|PASS" % (box[0][2], box[1][2], box[0][3], box[1][3]))
+
+
+def tri(a, b, c):
+    return (a+b+c) % 2 == 0 and abs(a-b) <= c <= a+b
+
+
+def recoupling(path):
+    """sum_x (x+1)(f+1) {a b x; c d f}{a b x; c d g} = delta_fg, labels up to 5"""
+    h = path.open("rb")
+    n = array("q")
+    n.fromfile(h, 1)
+    k, v = array("q"), array("q")
+    k.fromfile(h, n[0])
+    v.fromfile(h, n[0])
+    h.close()
+    t = dict(zip(k, v))
+
+    def six(a, b, c, d, e, f):
+        return t.get(((((a*16+b)*16+c)*16+d)*16+e)*16+f, 0)
+    count, worst, one = 0, 0, 1 << 60
+    for a in range(6):
+        for b in range(6):
+            for c in range(6):
+                for d in range(6):
+                    fs = [f for f in range(11) if tri(a, d, f) and tri(b, c, f)]
+                    for f in fs:
+                        for g in fs:
+                            s = sum((x+1)*(f+1)*six(a, b, x, c, d, f)*six(a, b, x, c, d, g) for x in range(11) if tri(a, b, x) and tri(c, d, x))
+                            worst = max(worst, abs((s >> 60)-(one if f == g else 0)))
+                            count += 1
+    need(worst < 2000, "orthogonality")
+    print("RECOUPLING|relations=%d|largest_error_2^-60<2000|PASS" % count)
+
+
+def bessel_ratio(p, q, n):
+    """[2^90 a_k], a_k = I_{k+1}(p/q)/I_1(p/q), own series"""
+    big = 1 << 200
+
+    def i(m):
+        t = big
+        for j in range(1, m+1):
+            t = t*p//(2*q*j)
+        s, k = 0, 0
+        while t:
+            s += t
+            k += 1
+            t = t*p*p//(4*q*q*k*(k+m))
+        return s
+    one = i(1)
+    return [i(k+1)*(1 << 90)//one for k in range(n)]
+
+
+def same_weights(path, p, q, n, s):
+    """the six rows of a weight table against the series above: (k+1) a_k, then the coefficients in s w and s^2 w, then the same over k+1"""
+    h = path.open("rb")
+    v = array("q")
+    v.fromfile(h, 96)
+    h.close()
+    a = bessel_ratio(p, q, n+4)
+    e0 = [(k+1)*x for k, x in enumerate(a)]
+    e1 = [((e0[k-1] if k else 0)+e0[k+1])//2 for k in range(n+3)]
+    e2 = [((e1[k-1] if k else 0)+e1[k+1])//2 for k in range(n+2)]
+    for i, e in enumerate((e0, e1, e2)):
+        for k in range(16):
+            one, two = (e[k] >> 90-s, e[k]//(k+1) >> 90-s) if k <= n else (0, 0)
+            need(abs(v[16*i+k]-one) <= 2 and abs(v[48+16*i+k]-two) <= 2, "weight table")
+
+
+def weight_tables(work):
+    nodes = [int(l.split("=")[1].split("/")[0]) for l in RECEIPT.read_text().split("\n") if l.startswith("NODE")]
+    for k in nodes:
+        for m, n, s in ((1, 9, 54), (2, 9, 54), (4, 10, 48)):
+            run(BOX, [BOX / "weights.py", m*k, 1000, work / "wt", n, s])
+            same_weights(work / "wt", m*k, 1000, n, s)
+    print("WEIGHTS|couplings=%d|tables=%d|own_series|difference<=2_units|PASS" % (len(nodes), 3*len(nodes)))
+
+
+def layer(work):
+    """closed table to energy 4 at beta = 93/100 against sums over one or two labels"""
+    run(BOX, [BOX / "weights.py", 930, 1000, work / "wa"])
+    r = subprocess.run([str(work / "layer"), str(work / "sixj.bin"), str(work / "wa"), "4", "4", "0", "0", "0", "0", "2", str(work / "small.bin")], capture_output=True, text=True, check=False)
+    need(r.returncode == 0, "layer")
+    h = work.joinpath("small.bin").open("rb")
+    head = array("q")
+    head.fromfile(h, 16)
+    n = head[0]
+    need(n == 35 and head[1] >> 8 == 35, "states of the layer")
+    st = [h.read(16)[:8] for _ in range(n)]
+    v = array("q")
+    v.fromfile(h, 6*n*n)
+    h.close()
+    a, k90 = bessel_ratio(93, 100, 14), 1 << 90
+
+    def m(*x):
+        r_ = k90
+        for y in x:
+            r_ = r_*y >> 90
+        return r_
+    lines = [i for i in range(n) if sum(st[i]) == 2]
+    need(len(lines) == 4, "lines")
+    x = [i for i in lines if sum(st[i][:4])]
+    y = [i for i in lines if sum(st[i][4:])]
+
+    def plain(i, j, o=0):
+        return v[6*(i*n+j)+o]+v[6*(i*n+j)+3+o]
+    rng = range(10)
+    s1 = [((j*a[j-1] if j else 0)+(j+2)*a[j+1])//(2*(j+1)) for j in rng]
+    want = [("vacuum", plain(0, 0), sum(m(a[j], a[j], a[j], a[j]) for j in rng)),
+            ("vacuum_twisted", v[0]-v[3], sum((-1 if j % 2 else 1)*m(a[j], a[j], a[j], a[j]) for j in rng)),
+            ("one_insertion", plain(0, 0, 1), 4*sum(m(a[j], a[j], a[j], s1[j]) for j in rng)),
+            ("line_line", plain(x[0], x[0]), sum(m(a[j], a[j], a[j], a[j])*(2 if j else 1) for j in rng)),
+            ("two_lines", plain(x[0], x[1]), 2*sum(m(a[j], a[j], a[j+1], a[j+1]) for j in range(9))),
+            ("two_lines_other_direction", plain(y[0], y[1]), 2*sum(m(a[j], a[j], a[j+1], a[j+1]) for j in range(9))),
+            ("crossed_lines", plain(x[0], y[0]), 0)]
+    for name, got, exact in want:
+        need(abs(got-(exact >> 36)) < 1000000, "layer: "+name)
+    need(all(abs(v[6*(i*n+j)+o]-v[6*(j*n+i)+o]) < 1000000 for i in range(n) for j in range(i) for o in range(6)), "symmetry")
+    print("LAYER|beta=93/100|states=35|closed_formulas=%d|symmetric=1|PASS" % len(want))
+
+
+PLANT = """import sys
+sys.path[:0] = [%r]
+import cover, final
+from array import array
+from pathlib import Path
+from rat import Q
+w = cover.Work(%r, %r)
+kind = %r
+
+
+def sixj(k):
+    p = k.w.joinpath('sixj.bin')
+    b = array('q')
+    b.frombytes(p.read_bytes())
+    n = b[0]
+    i = [j for j in range(n) if b[1+j] in (((((1*16+1)*16+2)*16+1)*16+1)*16+2,)]
+    if len(i) != 1:
+        raise ValueError('plant')
+    b[1+n+i[0]] = -b[1+n+i[0]]
+    p.write_bytes(b.tobytes())
+
+
+if kind == 'sixj':
+    w.sums(930, 1000, sixj)
+elif kind == 'overlaps':
+    out, sq = w.sums(930, 1000)
+    lines, b = out.split('\\n'), Q(93, 100)
+    full = final.upper(out, sq, b, w.states, w.top).hi
+    no, same = 0, 0
+    for i in range(len(lines)-1):
+        try:
+            v = final.upper('\\n'.join(lines[:i]+lines[i+1:]), sq, b, w.states, w.top).hi
+        except (ValueError, KeyError, AttributeError):
+            no += 1
+            continue
+        if v != full:
+            raise ValueError('a missing line changes the bound: '+lines[i][:40])
+        same += 1
+    print('REMOVED', len(lines)-1, no, same)
+    sys.exit(0)
+elif kind == 'beta':
+    up = {k: w.node(k) for k in (930, 940)}
+    cover.cover(up, (930, 940), 930, 940, Q(445, 10000))
+print('ACCEPTED')
+"""
+
+
+def refused(work, home, kind, word):
+    r = subprocess.run([sys.executable, "-I", "-B", "-c", PLANT % (str(home), str(home), str(work / ("p_"+kind)), kind)], capture_output=True, text=True, check=False)
+    need(r.returncode != 0 and word in r.stderr and "ACCEPTED" not in r.stdout, "control "+kind+" not refused: "+r.stderr[-300:])
+
+
+def controls(work):
+    r = subprocess.run([sys.executable, "-I", "-B", "-c", PLANT % (str(BOX), str(BOX), str(work / "p_overlaps"), "overlaps")], capture_output=True, text=True, check=False)
+    t = r.stdout.split()
+    need(r.returncode == 0 and t[0] == "REMOVED" and t[1:] == ["207", "187", "20"], "removed lines: "+r.stdout+r.stderr[-300:])
+    print("REMOVED|sums_at_beta=93/100|lines_removed_one_at_a_time=207|refused=187|unused_duplicates_same_bound=20|bound_changed=0|PASS")
+    done = []
+    for kind, word in (("sixj", "table not symmetric"), ("beta", "REJECTED: cell at")):
+        refused(work, BOX, kind, word)
+        done.append(kind)
+    run(BOX, [BOX / "weights.py", 930, 1000, work / "wt", 9, 54])
+    b = array("q")
+    b.frombytes((work / "wt").read_bytes())
+    b[49] += b[49]//1000000
+    (work / "wt").write_bytes(b.tobytes())
+    try:
+        same_weights(work / "wt", 930, 1000, 9, 54)
+    except ValueError as x:
+        need(str(x) == "weight table", "weight")
+        done.append("weight")
+    need(done[-1] == "weight", "control weight not refused")
+    text = "".join(subprocess.run([str(work / "states"), str(e)], capture_output=True, text=True, check=True).stdout for e in (4, 6, 8, 10, 12))
+    lines = text.split("\n")
+    code = "import sys; sys.path[:0] = [%r]; import final; final.read_states(sys.stdin.read())" % str(BOX)
+    for t, ok in ((text, True), ("\n".join(l for l in lines if not l.startswith("R 12 3 1^12")), False)):
+        r = subprocess.run([sys.executable, "-I", "-B", "-c", code], input=t, capture_output=True, text=True, check=False)
+        need((r.returncode == 0) == ok and (ok or "number of states of the slice" in r.stderr), "states")
+    done.append("states")
+    need("63" == run(BOX, [BOX / "rounds.py", 359, 835]).strip(), "rounds")
+    need("REJECTED" in run(BOX, [BOX / "rounds.py", 359, 800], False), "rate")
+    need("REJECTED" in run(BOX, [BOX / "rounds.py", 460, 990], False), "limit")
+    done += ["rate", "limit"]
+    print("REJECTED|%s|%d/%d|PASS" % (",".join(done), len(done), len(done)))
+
+
+def main():
+    pins()
+    receipt()
+    with tempfile.TemporaryDirectory() as d:
+        work = Path(d)
+        if "--full" in sys.argv:
+            out = run(BOX, [BOX / "cover.py", BOX, work / "full"])
+            need(out.encode() == RECEIPT.read_bytes(), "replay of the cover")
+            print("REPLAY|cover.py|20 couplings and all cells|byte-identical|PASS")
+        code = "import sys; sys.path[:0] = [%r]; import cover; cover.Work(%r, %r)" % (str(BOX), str(BOX), str(work / "w"))
+        r = subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True, text=True, check=False)
+        need(r.returncode == 0, "build: "+r.stderr[-300:])
+        recoupling(work / "w" / "sixj.bin")
+        weight_tables(work / "w")
+        layer(work / "w")
+        controls(work / "w")
+    print("STATUS|class=PROOF_CANDIDATE|checked_endpoint=17/50|YM4-27S=OPEN|YM4-Q10=OPEN|human_review=NONE_RECORDED")
+
+
+if __name__ == "__main__":
+    main()
