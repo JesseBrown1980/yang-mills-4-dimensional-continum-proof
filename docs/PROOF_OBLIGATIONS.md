@@ -72,6 +72,12 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 29 — Review 132
+
+- **YM4-BOX-R132**, DRAFT_CHECKED, a seventh proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)): a transfer gap for 0 < β ≤ 93/100 on every even cubic slice, homogeneous action, fixed spacing, in integers only. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review132.py`. **Obligations of the candidate itself:** a second reader, first for the factor `d_p^½` (section 3), the missing pairs and the rounding of products (section 4), Lemma P (section 5) and `μ ≥ λ₂` (section 6); a second program; then a documented independent review, together with Reviews 88, 90, 91 and 93.
+
+It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion. The size-2 box used here cannot work much above β = 1.3 (sampled, not proved), so this line does not reach weak coupling.
+
 ## December 24 — Review 93
 
 - **YM4-BOX-R93**, DRAFT_CHECKED, a sixth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R93-20261224.md)): a transfer gap for 17/25 ≤ β ≤ 59/80 on every even cubic slice, homogeneous action, fixed spacing. Imported from metatagging PR #36 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review93.py`. The owner reports that he reviewed it himself (24 December 2026). **Obligation of the candidate itself:** a documented independent review, together with Reviews 88, 90 and 91.
@@ -254,6 +260,29 @@ One obstruction is known. The pair error of Review 130, kept unchanged, exceeds 
 an explicit integer variation that satisfies every flat condition. So that estimate has to be replaced for `ρ = 2/5`, not
 only recombined. The variation was found by one AI and reproduced by another; no receipt is kept here yet.
 
+## Smaller floors, 29 December 2026
+
+Asked by the operator and his AI: why `ρ = 1/10`, and not a smaller floor at a larger angle? The number was a choice. Result B of
+[Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md) accepts every explicit `ρ` with `0 < ρ ≤ 1`, and nothing recorded here after it asks for more. The price
+is exact arithmetic: the inverse between blocks at distance `d` is at most `(400/ρ) t^(−d)`, `t = 1 + 1/N`, `N² ≥ 160000/ρ`. A row sum of that bound in four dimensions grows like `N⁴/ρ`, that is like `1/ρ³`.
+
+| Floor `ρ` | Constant `400/ρ` | Smallest `N` | Row sum against `ρ = 1/10`, about |
+|---|---|---|---|
+| 1/10 | 4000 | 1265 | 1 |
+| 1/12 | 4800 | 1386 | 1.7 |
+| 1/16 | 6400 | 1600 | 4.1 |
+| 1/20 | 8000 | 1789 | 8 |
+| 1/24 | 9600 | 1960 | 14 |
+| 1/30 | 12000 | 2191 | 27 |
+| 1/48 | 19200 | 2772 | 111 |
+| 1/100 | 40000 | 4000 | 1000 |
+
+A floor at one angle also gives every smaller floor and every smaller angle, so only the largest angle for each floor matters.
+
+**Estimated only.** A floating-point search outside this repository, with the charges of draft Review 131, left these margins; a certificate cost about `0.01` of margin
+last time. No receipt is kept, and nothing may cite them as evidence. At angle `1/36`: `0.0097` for `ρ = 1/10`, `0.0124` for `1/12`, `0.0187` for `1/30`, `0.0232` for `1/100`. At `1/34` and `ρ = 1/100`:
+`0.0106`. At `1/32` and `ρ = 1/100`: negative. So a smaller floor alone does not reach `1/30` with this method.
+
 ## Coverage map between the two ends, 27 December 2026
 
 What is proved, claimed or only estimated along the way from weak to strong coupling, in the Wilson convention
@@ -264,8 +293,8 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | Region | What there is | Standing |
 |---|---|---|
 | `β ≤ 17/50` | volume-uniform transfer gap, homogeneous Wilson action | checked endpoint |
-| `17/50 < β ≤ 59/80` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) | proof candidates, no external review |
-| `59/80 < β`, up to where weak-coupling methods start | **nothing** merged; [PR #351](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/351) (28 December) proposes `0 < β ≤ 93/100` | uncovered; in review, one AI only |
+| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | proof candidates, no external review; `YM4-BOX-R132` read by one AI only |
+| `93/100 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |

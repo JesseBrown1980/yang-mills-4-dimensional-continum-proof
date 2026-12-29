@@ -1,3 +1,51 @@
+## December 29 — Review 132: a seventh proof candidate up to β = 93/100, and nodes for Reviews 128 to 130 (218 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-BOX-R132 | On every periodic slice (2n)³, n ≥ 2, at fixed spacing: λ₁ ≤ (835/1000)·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ (95/100)·λ₀ for 23/25 ≤ β ≤ 93/100 | `cover.py` with four C programs, integers only: 20 couplings, 105 cells, the rounds to all even sides; seven corruptions refused, 213 data lines removed in turn, six sums recomputed with exact integers; written proof in the [note](NOTE-YM4-BOX-R132-20261228.md). One chain of programs | DRAFT_CHECKED, **proof candidate**, no second reader |
+| YM4-COULOMB-R128 | Locality of the reference form on the block-local Coulomb slice at fine angles up to 1/30 | [note](NOTE-YM4-COULOMB-LOCALITY-20261227.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
+| YM4-FLOOR-R129 | A uniform floor for the full second variation at fine angles up to 1/100 | [note](NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
+| YM4-ANGLE-R130 | The uniform floor 2/5 at fine angles up to 1/90 | [note](NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md), integer certificate replayed in CI; read by a second AI, no human review | DRAFT_CHECKED |
+
+**Correction inside Review 132.** Its first version gave fixed allowances for the rounding of products, which is right only when the other factor is about one; in the blocks it reaches 4.1. The largest factors are now measured and used. No range, limit or ratio changed. The first receipt is kept and superseded.
+
+**Largest range known to us.** On 29 December 2026 we know of no larger explicit range for this action; the next is 0.91, elsewhere, with the same box. Neither is refereed, and no record is claimed.
+
+**What it does not do.** It is strong coupling at a fixed spacing. It does not shorten the window to weak coupling in any useful way, and it discharges no obligation.
+
+## December 24 to 27 — Reviews 104 to 127, entered on 29 December (214 nodes)
+
+These nodes were in the index and were missing in this ledger. **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**.
+
+| Node | What it is |
+|---|---|
+| [YM4-WEAKER-R104](NOTE-YM4-WEAKER-R104-20261224.md) | CORRECTION AND WEAKENING: Corollary H2 of YM4-BOUND-R101 is withdrawn and the hypothesis of its theorems is weaker than it was stated to be |
+| [YM4-CLUSTER-R105](NOTE-YM4-CLUSTER-R105-20261224.md) | REPLACEMENT OF AN ESTIMATE: the triangle inequality over the time slice is replaced by a sum over excitation levels |
+| [YM4-LEVELS-R106](NOTE-YM4-LEVELS-R106-20261224.md) | PROOF OF A HYPOTHESIS: the per-excitation bound left open by YM4-CLUSTER-R105 is proved from locality in the level |
+| [YM4-CHARS-R107](NOTE-YM4-CHARS-R107-20261224.md) | DISCHARGE OF STRUCTURAL HYPOTHESES: the grading of YM4-LEVELS-R106 is the character grading of SU(2), and its hypotheses hold |
+| [YM4-BLOCK-R108](NOTE-YM4-BLOCK-R108-20261224.md) | COMPUTATION OF THE LAST INPUT: the one-plaquette departure left open by YM4-CHARS-R107, computed exactly |
+| [YM4-FOUR-R109](NOTE-YM4-FOUR-R109-20261224.md) | THE FOUR-DIMENSIONAL COMPUTATION: the departure of YM4-BLOCK-R108 computed for the four-dimensional blocking |
+| [YM4-CLOSE-R110](NOTE-YM4-CLOSE-R110-20261224.md) | CORRECTION AND COMPOSITION: the threshold of YM4-CLUSTER-R105 to YM4-FOUR-R109 corrected, the region proved absorbing, and the chain composed under one hypothesis |
+| [YM4-SHARP-R111](NOTE-YM4-SHARP-R111-20261225.md) | CONVENTION REPAIR AND TWO NEGATIVE RESULTS: the blocking carried to side three, and two routes to a wider radius closed off |
+| [YM4-CORRECT-R112](NOTE-YM4-CORRECT-R112-20261225.md) | CORRECTION: the coupling convention of Corollary B4 of YM4-SHARP-R111, and Lemma B1 repaired |
+| [YM4-CONTROLS-R113](NOTE-YM4-CONTROLS-R113-20261225.md) | AUDIT RESULT: seven controls across four reviews fire on untampered input, and five are replaced |
+| [YM4-REPAIRS-R114](NOTE-YM4-REPAIRS-R114-20261225.md) | FOUR REPAIRS: Theorem Z3 composed, Theorem L given its anchor, Lemma 3 repaired, and the laws scoped to the exponents actually used |
+| [YM4-BLIND-R115](NOTE-YM4-BLIND-R115-20261226.md) | AUDIT RESULT: two certificates are blind to what they claim to witness, and a determinant is made load-bearing |
+| [YM4-BUDGET-R116](NOTE-YM4-BUDGET-R116-20261226.md) | CORRECTION: Lemma V1 of YM4-LEVELS-R106 solved its two sides at different values, and the factor of about 340 becomes about 77 |
+| [YM4-STALE-R117](NOTE-YM4-STALE-R117-20261226.md) | HOUSEKEEPING CORRECTION: four receipts say something their results do not support, and this is the last of the audit open items |
+| [YM4-BAND-R118](NOTE-YM4-BAND-R118-20261226.md) | CORRECTION WITH A STRUCTURAL LIMIT: the band of YM4-CHARS-R107 is a factorial, the levels stop at six, and the volume comes back as its square root |
+| [YM4-CHAIN-R119](NOTE-YM4-CHAIN-R119-20261226.md) | REPAIR THAT CLOSES A HOLE: YM4-LEVELS-R106 applied its Theorem V0 twice with the second hypothesis assumed, and the chaining is closed here by a bootstrap |
+| [YM4-VOLUME-R120](NOTE-YM4-VOLUME-R120-20261226.md) | CORRECTION OF A HEADLINE: the requirement of YM4-CLUSTER-R105 still carries the volume, as its inverse square root, and the budget empties at 3780 plaquettes |
+| [YM4-LEDGER-R121](NOTE-YM4-LEDGER-R121-20261226.md) | CORRECTION OF THIS AUTHOR OWN ARITHMETIC: YM4-BAND-R118 miscounted the audit serious items by one, in the review whose subject was a miscount |
+| [YM4-TAIL-R122](NOTE-YM4-TAIL-R122-20261226.md) | CORRECTION PLUS A CLOSED OPEN ITEM: YM4-BAND-R118 over-corrected the allowance, and the level sum it worried about does not need the grading it lost |
+| [YM4-ROUTES-R123](NOTE-YM4-ROUTES-R123-20261226.md) | COMPARISON OF THE TWO ROUTES: the per-excitation route stops at box-number scale five, and the coupling it needs grows as the three-halves power of the scale |
+| [YM4-WINDOW-R124](NOTE-YM4-WINDOW-R124-20261226.md) | NEGATIVE RESULT ABOUT A ROUTES RANGE AND A WITHDRAWAL: the per-excitation coupling window narrows as the slice grows and never reaches the couplings where the project results live |
+| [YM4-CORE-R125](NOTE-YM4-CORE-R125-20261226.md) | INDEPENDENT RE-DERIVATION OF AN ANALYTIC CORE PLUS A MARGIN MAP: the combinatorics of YM4-BOX-R82 and YM4-BOX-R85 rebuilt from scratch, and the published margins located cell by cell |
+| [YM4-DISK-R126](NOTE-YM4-DISK-R126-20261227.md) | THE DISK FACTOR IS ONE OVER d TO THE AREA MINUS ONE, NOT ONE OVER d TO THE INTERNAL LINKS: the leading blocked coefficient of three reviews corrected, and two decade constants of Review 110 withdrawn |
+| [YM4-WHOLE-R127](NOTE-YM4-WHOLE-R127-20261227.md) | The whole blocked weight at strong coupling, a limit on Review 112, and corrections to Review 126 |
+
 ## December 28 — Direction for the range from 1/90 to 1/30, and five scope answers (documentation only)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
@@ -7,7 +55,7 @@
 - **Box arguments:** [five scope questions](../NOTE-BOX-AUDIT-ANSWERS-20261228.md) answered from the notes and programs already here. They stay proof candidates.
 - **Outside claims:** one more range, β ≤ 0.51, added to the [list](../NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md). Claimed, not checked here.
 
-## December 28 — Review 130: the uniform floor carried to angles up to 1/90 (no node added)
+## December 28 — Review 130: the uniform floor carried to angles up to 1/90 (node added on 29 December)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
 
@@ -20,7 +68,7 @@
 
 **What is still missing for YM4-27S.** The range from 1/90 to 1/30. The next step named by the operator is a four-block window that keeps the signs of the two losses.
 
-## December 27 — Review 129: a uniform floor for the augmented form at angles up to 1/100 (no node added)
+## December 27 — Review 129: a uniform floor for the augmented form at angles up to 1/100 (node added on 29 December)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
 
@@ -33,7 +81,7 @@
 
 **What is still missing for YM4-27S.** The range from 1/100 to 1/30. The argument discards all signs, and at leading order that alone nearly exhausts the room at 1/30.
 
-## December 27 — Review 128: locality of the reference form on the Coulomb slice (no node added)
+## December 27 — Review 128: locality of the reference form on the Coulomb slice (node added on 29 December)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. No node was added or changed status. The checked homogeneous endpoint stays at β ≤ 17/50.
 
