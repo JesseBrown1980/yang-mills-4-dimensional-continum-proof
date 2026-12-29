@@ -111,7 +111,8 @@ def main():
     rows = table(out, {n: "Review "+n.split("-R")[1] for n in out})
     need(all(guide.count(x+"\n") == 1 for x in rows), "table in the atlas guide")
     alone = [n.split("-R")[1] for n in sorted(out, key=lambda n: int(n.split("-R")[1])) if not out[n][1]]
-    need("Reviews %s and %s have no second reviewer" % (", ".join(alone[:-1]), alone[-1]) in page, "sentence on the atlas page")
+    said = "Every one of them has a second AI reader" if not alone else "Review %s has no second reviewer" % alone[0] if len(alone) == 1 else "Reviews %s and %s have no second reviewer" % (", ".join(alone[:-1]), alone[-1])
+    need(said in page and (alone or "no second reviewer" not in page.split('id="dec23-box"')[1].split('<div class="records">')[0]), "sentence on the atlas page")
     print("TABLE|rows=%d|guide=EQUAL|page=EQUAL|PASS" % len(rows))
     done = []
     first = [x for x in text.split("\n") if x.startswith("CHECK|") and "|kind=PROGRAM|" in x and ".py|" in x][0]
