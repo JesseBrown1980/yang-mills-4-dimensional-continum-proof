@@ -78,6 +78,10 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion. The size-2 box used here cannot work much above β = 1.3 (sampled, not proved), so this line does not reach weak coupling.
 
+## December 29 — Review 131
+
+- **YM4-FORTIETH-R131**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md)): `H_aug ⪰ (1/10) H_ref` up to fine angle `1/40` on the block-local Coulomb slice. It narrows YM4-27S and does not close it: what is missing is the range from `1/40` to `1/30`. **Obligations:** a human reader; an independent derivation of the two points that the AI reader took over (`‖E(fu)‖ ≤ 3.06δ` inside `κ = 89/100`, and `E_ℓ` for links across the middle face); the pending human review of the D3M face estimate.
+
 ## December 24 — Review 93
 
 - **YM4-BOX-R93**, DRAFT_CHECKED, a sixth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R93-20261224.md)): a transfer gap for 17/25 ≤ β ≤ 59/80 on every even cubic slice, homogeneous action, fixed spacing. Imported from metatagging PR #36 with expected outputs frozen first and replayed in CI by `tests/test_ym4_review93.py`. The owner reports that he reviewed it himself (24 December 2026). **Obligation of the candidate itself:** a documented independent review, together with Reviews 88, 90 and 91.
@@ -279,7 +283,7 @@ is exact arithmetic: the inverse between blocks at distance `d` is at most `(400
 
 A floor at one angle also gives every smaller floor and every smaller angle, so only the largest angle for each floor matters.
 
-**Estimated only.** A floating-point search outside this repository, with the charges of draft Review 131, left these margins; a certificate cost about `0.01` of margin
+**Estimated only.** A floating-point search outside this repository, with the charges of the first version of Review 131 (the charge across two faces was `δ` there and is `δ + 2δ²` now, a small change), left these margins; a certificate cost about `0.01` of margin
 last time. No receipt is kept, and nothing may cite them as evidence. At angle `1/36`: `0.0097` for `ρ = 1/10`, `0.0124` for `1/12`, `0.0187` for `1/30`, `0.0232` for `1/100`. At `1/34` and `ρ = 1/100`:
 `0.0106`. At `1/32` and `ρ = 1/100`: negative. So a smaller floor alone does not reach `1/30` with this method.
 
@@ -300,7 +304,8 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
 | fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, read by a second AI, no human review |
 | fine angles `≤ 1/90`, Coulomb slice, augmented form | the same with `(1/9000) T*T` to spare ([Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md)) | written proof with integer certificate, proposed by one AI and read by another, no human review |
-| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S`; [PR #350](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/350) (28 December) proposes `ρ = 1/10` up to `1/40`, in review |
+| fine angles `≤ 1/40`, Coulomb slice, augmented form | `H_aug ⪰ (1/10) H_ref` ([Review 131](certificate-atlas/NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md)) | written proof with integer certificate; read by a second AI of the same kind, which found one false estimate, repaired; no human review |
+| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S` beyond the angle `1/40` |
 
 The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
 can occur. Passing from one to the other needs a separate estimate for large fields at every scale, which is not here.
