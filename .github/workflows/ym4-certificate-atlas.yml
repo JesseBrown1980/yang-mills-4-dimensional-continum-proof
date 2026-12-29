@@ -5,11 +5,13 @@ on:
     paths:
       - 'docs/certificate-atlas/**'
       - 'tests/test_ym4_certificate_atlas.py'
+      - 'tests/test_ym4_checks_by_method.py'
       - '.github/workflows/ym4-certificate-atlas.yml'
   pull_request:
     paths:
       - 'docs/certificate-atlas/**'
       - 'tests/test_ym4_certificate_atlas.py'
+      - 'tests/test_ym4_checks_by_method.py'
       - '.github/workflows/ym4-certificate-atlas.yml'
   workflow_dispatch:
 
@@ -41,6 +43,11 @@ jobs:
           grep -Fq '|quaternion_and_traces=PASS|' build/ym4_atlas/ATLAS-VERIFICATION.hbp
           grep -Fq '|SU2_loop_identity=PASS|' build/ym4_atlas/ATLAS-VERIFICATION.hbp
           grep -Fq '|continuous_SU2_mass_gap=OPEN|' build/ym4_atlas/ATLAS-VERIFICATION.hbp
+      - name: Who checked what, with which method, version and kind of proof
+        run: |
+          set -euo pipefail
+          python3 -I -B -X utf8 tests/test_ym4_checks_by_method.py | tee build/ym4_atlas/CHECKS.hbp
+          python3 -O -I -B -X utf8 tests/test_ym4_checks_by_method.py | cmp - build/ym4_atlas/CHECKS.hbp
       - name: Optimized integer replay is byte identical
         run: |
           set -euo pipefail

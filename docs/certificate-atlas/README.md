@@ -66,6 +66,30 @@ The colors explicitly distinguish:
 
 The **OPEN CERTIFICATES** map and [acceptance/search ledger](BRIDGE-LEDGER.md) mark our next proof obligations and record which outside certificates we have located, including their gauge group, normalization, level of formal proof, and missing transport.
 
+## Who checked what, and how
+
+Every check has four slots: **who**, **method**, **version** and **kind of proof** (slots D1, D2, D29 and D11 of the owner's BEHCS-256 tuple). The full list is
+[CHECKS-BY-METHOD.hbp](CHECKS-BY-METHOD.hbp). `tests/test_ym4_checks_by_method.py` measures the version of every program from the file itself and compares this table with the list.
+
+| Certificate | Different programs | Second readers | Read by the owner | External review |
+|---|---|---|---|---|
+| Review 82 | 2 | one AI | not recorded | none |
+| Review 85 | 2 | one AI | yes | none |
+| Review 88 | 2 | **none** | not recorded | none |
+| Review 90 | 2 | **none** | not recorded | none |
+| Review 91 | 2 | **none** | not recorded | none |
+| Review 93 | 2 | **none** | yes | none |
+| Review 128 | 2 | one AI | not recorded | none |
+| Review 129 | 3 | one AI | not recorded | none |
+| Review 130 | 2 | one AI | not recorded | none |
+| Review 131 | 2 | one AI | not recorded | none |
+| Review 132 | 1 | two AIs | yes, an earlier version | none |
+
+"Different" is measured, not claimed: two programs count as two if they share at most 40 percent of their pieces (runs of 15 words, without names, texts and comments). Here the
+largest share is 26 percent. For comparison, the window programs of Reviews 129 and 130, which are one program with one change, share 77 percent. This finds copies. It does not
+find one idea that was written down twice, and most of these programs come from the same AI author.
+A reading by an AI is not a human review. **Weakest points today:** Reviews 88, 90, 91 and 93 have no second reader, and Review 132 has only one chain of programs.
+
 ## Ways to use the atlas
 
 1. Select **Proof architecture** to see the sequence from Haar and transfer to Wilson and the continuum conditions.
@@ -85,6 +109,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 
 | Date | Change |
 |---|---|
+| 29 December (who checked what) | New table and list: every check of the proof candidates and of Reviews 128 to 131 with who, method, version and kind of proof ([list](CHECKS-BY-METHOD.hbp), `tests/test_ym4_checks_by_method.py`). No new check was made for it, no status changes. |
 | 29 December (Review 132, third version) | No new node. A [second reader](../../reviews/132-SECOND-READING-OF-PR-353-20261229.md) (an AI of the same kind) and an outside AI found two errors in the cut of the labels above 9; both are repaired ([targets](TARGETS-YM4-R132-REV3-20261229.md)). e(2) ≤ 0.0405023 at β = 93/100; ranges and limits unchanged. The owner reports that he read the version before this repair. Atlas test at 219 nodes and 193 negative controls. No status promotion. |
 | 29 December (Review 131) | One node: YM4-FORTIETH-R131, the floor 1/10 up to fine angle 1/40 ([targets](TARGETS-YM4-R131-REV2-20261229.md), replayed by `tests/test_ym4_review131.py`; [report of the reader](../../reviews/131-SECOND-READING-OF-PR-350-20261229.md)). 47 resources pinned; PRs #351 and #353 recorded. Atlas test at 219 nodes and 191 negative controls. No status promotion; YM4-27S stays OPEN. |
 | 29 December (Reviews 128 to 130, 132) | Four nodes: YM4-COULOMB-R128, YM4-FLOOR-R129, YM4-ANGLE-R130, and **YM4-BOX-R132, a seventh proof candidate, 0 < β ≤ 93/100** ([targets](TARGETS-YM4-R132-REV2-20261229.md), replayed by `tests/test_ym4_review132.py`). The scope of YM4-27S names the partial results; it stays OPEN. The pictures had stopped at Review 94: Reviews 95 to 132 are drawn now. This guide had stopped at 24 December and is corrected. 88 resources pinned; PRs #344 to #349 and #352 recorded. Atlas test at 218 nodes and 187 negative controls. No status promotion. |
