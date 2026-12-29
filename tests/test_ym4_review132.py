@@ -10,7 +10,9 @@ This test, integers only:
   2. reads the receipt back: the 20 couplings, both ranges, no gap between them, the limits;
   3. checks the 6j table by its orthogonality relation, all weight tables of the 20 couplings against its own Bessel series, and the layer table
      against closed two-dimensional formulas;
-  4. rejects: a 6j symbol with the wrong sign, a changed weight, a missing class of states of the slice, each line of the overlap sums removed in turn, beta = 47/50,
+  4. computes the sums of products for two twists again with exact integers and compares the difference with the allowance of final.py;
+  5. rejects: a 6j symbol with the wrong sign, a changed weight, a missing class of states of the slice, each line of the overlap sums removed in turn, beta = 47/50, a largest entry that is
+     stated too small,
      a rate that is too good, a box number above the limit of the rounds.
 usage: test_ym4_review132.py [--full]"""
 import hashlib
@@ -22,24 +24,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOX = ROOT / "tests" / "review132"
-RECEIPT = ROOT / "docs" / "certificate-atlas" / "EXPECTED-YM4-R132-COVER-20261228.hbp"
+RECEIPT = ROOT / "docs" / "certificate-atlas" / "EXPECTED-YM4-R132-COVER-REV2-20261229.hbp"
 PINS = {
     "cover.py": "d161d5cc2bd48a28611a0b36749cf8e30879fec2efb1e0bc420d414921631c7a",
-    "final.py": "6013913f52f98489cbfb844c366e4bfd711e66cc53312ff86dde88c175a05381",
+    "final.py": "901b14f314e2ac5f934db0b016021f5f5b1a84ef293f7f9a3f255573daa4501b",
     "graphs.py": "66865e55a6c115f26d66b3713068d6a6a6169b6a9fed1f03d71bfde7670d5024",
     "layer.c": "1aad7f2a94ba41f5727165fdc3d7af6b5871e90bbdda27455ec11819467f7a68",
-    "overlap.c": "2c47bb94459e93f2684a8301a877472aa89eeccbb98e97bf9350c8570b66c9ca",
+    "overlap.c": "c32d9ebfd3b90bc2659cf4dd37475b6385288125df976374407f2344e951bd8b",
     "params.py": "7a1df8a434fd53fe2efbdf25a8c1e2a5ad7ee7d387b056b05f1abae870651b54",
     "rat.py": "127bed2f1676b2a7b17d8b8805519f4308bc0f91e324348cb45cfff7ac4d19e0",
     "rounds.py": "594cf2babb9ef9b086c7c00b96bcbf8d9c8779795b92c5577ef914767c3582c7",
     "sixj.py": "89c3fdf4993ab08519c1fca366e0a5853f60fe8f9146f74c2284dbbb178baf52",
-    "square.c": "d1045a495028f467c9d5d4ec24922823760bf4b768dc7ca2ca14a85cd1c6368e",
+    "square.c": "3f935a00a53899cca08487a7d5c3d63c17da65b5b283f51673b836e25edcc8c4",
     "states.c": "01071b6dfde0d354932553abc879ba8e2ce1466255ddccc066aa6d6eeafc7ae4",
-    "sums.py": "896e20dd1ac28ec42f00d36b7b2309d81584395fc957a7b12440259b0c6d83ad",
+    "sums.py": "07fadd499b8298882b941915ea47560c01835c7cbc756c1b9321cc1a18c9c586",
     "sup2d.py": "86933e729708bcede9c84888fb4154c068a88b1460fe75133b1ec5e78ceefef9",
     "weights.py": "c72011289dca5d8a0237ca1312734af246e787da6dea20999c15f9ff1ca88830",
 }
-RECEIPT_PIN = "2f3b321ebcc77748f5c1529e43b2eb0bf932f94848b46310a2e1c0763e28fd09"
+RECEIPT_PIN = "533dd38cab0a7e09cf64c336c409c9bf72bb8f1b9db0d4e7bdcf7393c3b60e2a"
 LAUNCH = "import runpy, sys; sys.path[:0] = [sys.argv[1]]; sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name='__main__')"
 S = 1 << 54
 
@@ -202,6 +204,71 @@ def layer(work):
     print("LAYER|beta=93/100|states=35|closed_formulas=%d|symmetric=1|PASS" % len(want))
 
 
+def products(work, plant=None):
+    """the sums over pairs of layer states at beta = 93/100: exact integers here, products cut at 2^-54 in overlap.c; work/out is its output"""
+    w = work
+    r = subprocess.run([str(w / "layer"), str(w / "sixj.bin"), str(w / "w1"), "10", "10", "0", "0", "0", "0", "2", str(w / "closed.bin")], capture_output=True, text=True, check=False)
+    need(r.returncode == 0, "layer")
+    h = w.joinpath("closed.bin").open("rb")
+    head = array("q")
+    head.fromfile(h, 16)
+    n = head[0]
+    need(n == 2093 and head[1] >> 8 == n, "closed states")
+    st = [h.read(16)[:8] for _ in range(n)]
+    v = array("q")
+    v.fromfile(h, 6*n*n)
+    h.close()
+    z, big = {}, None
+    for l in w.joinpath("out").read_text().split("\n"):
+        t = l.split()
+        if t and t[0] == "Z":
+            z[int(t[1]), int(t[2])] = [int(x) for x in t[3:6]]
+        if t and t[0] == "VMAX":
+            big = [int(x) for x in t[1:4]]
+    if plant:
+        big = plant(big)
+    for o in range(3):
+        a, b = v[o::6], v[o+3::6]
+        need(max(abs(x)+abs(y) for x, y in zip(a, b)) <= big[o] << 44, "largest entry")
+    a = bessel_ratio(93, 100, 14)
+    e0 = [(k+1)*x for k, x in enumerate(a)]
+    e1 = [((e0[k-1] if k else 0)+e0[k+1])//2 for k in range(13)]
+    e2 = [((e1[k-1] if k else 0)+e1[k+1])//2 for k in range(12)]
+    e0, e1, e2 = [[x//(k+1) for k, x in enumerate(e[:12])] for e in (e0, e1, e2)]
+    kk = []
+    for s in st:
+        k0, k1, k2 = 1 << 90, 0, 0
+        for m in s:
+            k2 = k2*e0[m]+2*k1*e1[m]+k0*e2[m] >> 90
+            k1 = k1*e0[m]+k0*e1[m] >> 90
+            k0 = k0*e0[m] >> 90
+        kk.append((k0, k1, k2))
+    m0, m1, m2 = big
+    allow = [8*m0*m0+(2 << 20), 16*m0*m1+300*m0*m0+(20 << 20), 16*(m0*m2+m1*m1)+1100*m0*m1+9000*m0*m0+(400 << 20)]
+    small = []
+    for tw, c in ((0, 0), (1, 3)):
+        g, tot = (-1 if tw else 1), [0, 0, 0]
+        for i in range(n):
+            a0, a1, a2 = kk[i]
+            for j in range(n):
+                b0, b1, b2 = kk[j]
+                q = 6*(i*n+j)
+                x0, x1, x2 = v[q]+g*v[q+3], v[q+1]+g*v[q+4], v[q+2]+g*v[q+5]
+                f = c & ((st[j][0]+st[j][2]) % 2 | (st[j][4]+st[j][5]) % 2 << 1)
+                if f in (1, 2):
+                    b0, b1, b2 = -b0, -b1, -b2
+                q0, q1 = x0*x0, 2*x0*x1
+                k0, k1 = a0*b0, a1*b0+a0*b1
+                tot[0] += k0*q0
+                tot[1] += k0*q1+k1*q0
+                tot[2] += 2*k0*(x0*x2+x1*x1)+2*k1*q1+(a2*b0+2*a1*b1+a0*b2)*q0
+        for o in range(3):
+            d = abs((tot[o] >> 234)-z[tw, c][o])
+            need(500*d <= n*n*allow[o] >> 20, "products")
+            small.append(d)
+    return len(small)
+
+
 PLANT = """import sys
 sys.path[:0] = [%r]
 import cover, final
@@ -257,9 +324,17 @@ def refused(work, home, kind, word):
 def controls(work):
     r = subprocess.run([sys.executable, "-I", "-B", "-c", PLANT % (str(BOX), str(BOX), str(work / "p_overlaps"), "overlaps")], capture_output=True, text=True, check=False)
     t = r.stdout.split()
-    need(r.returncode == 0 and t[0] == "REMOVED" and t[1:] == ["207", "187", "20"], "removed lines: "+r.stdout+r.stderr[-300:])
-    print("REMOVED|sums_at_beta=93/100|lines_removed_one_at_a_time=207|refused=187|unused_duplicates_same_bound=20|bound_changed=0|PASS")
+    need(r.returncode == 0 and t[0] == "REMOVED" and t[1:] == ["213", "193", "20"], "removed lines: "+r.stdout+r.stderr[-300:])
+    print("REMOVED|sums_at_beta=93/100|lines_removed_one_at_a_time=213|refused=193|unused_duplicates_same_bound=20|bound_changed=0|PASS")
+    got = products(work / "p_overlaps")
+    print("PRODUCTS|beta=93/100|pairs=2093^2|exact_sums=%d|difference<=allowance/500|PASS" % got)
     done = []
+    try:
+        products(work / "p_overlaps", lambda b: [b[0]*9//10]+b[1:])
+    except ValueError as x:
+        need(str(x) == "largest entry", "largest")
+        done.append("largest")
+    need(done == ["largest"], "control largest not refused")
     for kind, word in (("sixj", "table not symmetric"), ("beta", "REJECTED: cell at")):
         refused(work, BOX, kind, word)
         done.append(kind)

@@ -86,9 +86,10 @@ int main(int ac,char**av){if(ac!=16)die("arguments");OUT=fopen(av[4],"w");FILE*f
    for(int tw=0;tw<2;tw++){I s=0;for(int n=0;n<16;n++){i64 k=mu(mu(W[3][n],W[3][n]),mu(W[3][n],W[3][n]));s+=tw&&(n&1)?-k:k;}i64 z=(i64)s-(tw?c->V[0]-c->V[3]:c->V[0]+c->V[3]);if((z<0?-z:z)>2*c->eV[0]+100)die("REJECTED: vacuum element");}}
   /* ---- Z_3 for the 8 twists (tw = plane xy, z = bits xz, yz): value, first and second insertion of S ---- */
   {Tab*c=&T[0];int N=c->N;i64*K2=malloc(8*N);for(int i=0;i<N;i++){i64 k0=ONE,k1=0,k2=0;for(int j=0;j<8;j++){int m=c->S[i].l[j];k2=mu(k2,W[3][m])+2*mu(k1,W[4][m])+mu(k0,W[5][m]);k1=mu(k1,W[3][m])+mu(k0,W[4][m]);k0=mu(k0,W[3][m]);}K2[i]=k2;}
+   {i64 m[3]={0,0,0};for(size_t i=0;i<(size_t)N*c->A;i++)for(int o=0;o<3;o++)for(int g=-1;g<2;g+=2){i64 x=c->V[6*i+o]+g*c->V[6*i+o+3];if(x<0)x=-x;if(x>m[o])m[o]=x;}fprintf(OUT,"VMAX %lld %lld %lld\n",(long long)(m[0]>>44)+1,(long long)(m[1]>>44)+1,(long long)(m[2]>>44)+1);}
    for(int tw=0;tw<2;tw++)for(int z=0;z<4;z++){I s0=0,s1=0,s2=0,ab=0;for(int a=0;a<N;a++)for(int b=0;b<c->A;b++){int sg=((z&c->fl[b])&1)^(((z&c->fl[b])>>1)&1);const i64*v=c->V+6*((size_t)a*c->A+b);i64 v0=tw?v[0]-v[3]:v[0]+v[3],v1=tw?v[1]-v[4]:v[1]+v[4],v2=tw?v[2]-v[5]:v[2]+v[5];
        i64 q0=mu(v0,v0),q1=2*mu(v0,v1),q2=2*(mu(v0,v2)+mu(v1,v1));i64 k0=mu(c->K[a],c->K[b]),k1=mu(c->K1[a],c->K[b])+mu(c->K[a],c->K1[b]),k2=mu(K2[a],c->K[b])+2*mu(c->K1[a],c->K1[b])+mu(c->K[a],K2[b]);
-       I t0=(I)k0*q0>>SH,t1=((I)k0*q1+(I)k1*q0)>>SH,t2=((I)k0*q2+2*(I)k1*q1+(I)k2*q0)>>SH;ab+=k2+k1+k0+8;if(sg){s0-=t0;s1-=t1;s2-=t2;}else{s0+=t0;s1+=t1;s2+=t2;}}
+       I t0=(I)k0*q0>>SH,t1=((I)k0*q1+(I)k1*q0)>>SH,t2=((I)k0*q2+2*(I)k1*q1+(I)k2*q0)>>SH;ab+=k2+k1+k0+16384;if(sg){s0-=t0;s1-=t1;s2-=t2;}else{s0+=t0;s1+=t1;s2+=t2;}}
      fprintf(OUT,"Z %d %d",tw,z);pi(" ",s0);pi(" ",s1);pi(" ",s2);pi(" ",ab);fprintf(OUT,"\n");}free(K2);}
   /* ---- fusion rows and x ---- */
   int emaxcol=10; if(T[0].E[T[0].A-1]<10)die("columns");
@@ -97,10 +98,10 @@ int main(int ac,char**av){if(ac!=16)die("arguments");OUT=fopen(av[4],"w");FILE*f
     for(int p=0;p<pl.n;p++){int m=fuse(t,pl.p[p].a,c,pl.p[p].b,fu,200000);I rs=0;memset(acc,0,16*(size_t)N*4);for(int i=0;i<m;i++){i64 w=fu[i].v;rs+=w<0?-w:w;const i64*v=t->V+6*((size_t)fu[i].d*N);for(int a=0;a<N;a++){const i64*y=v+6*a;acc[4*a]+=(I)w*(y[0]+y[3]);acc[4*a+1]+=(I)w*(y[1]+y[4]);acc[4*a+2]+=(I)w*(y[0]-y[3]);acc[4*a+3]+=(I)w*(y[1]-y[4]);}}
       if((i64)rs>RF)RF=(i64)rs;if(m>NF)NF=m;for(int a=0;a<N;a++)for(int i=0;i<4;i++)X.x[i>>1][i&1][(size_t)a*pl.n+p]=(i64)(acc[4*a+i]>>SH);} /* stored column by column */
     free(acc);i64 ex0=xerr(t,0),ex1=xerr(t,1);i64*tau=malloc(8*N),*tau0=malloc(8*N);taus(q,&pl,tau,tau0);
-    I kk=0,kk1=0;i64 xm=0,xm1=0;for(int p=0;p<pl.n;p++){kk+=pl.KK[p]+1;kk1+=pl.K1[p]+4;}
+    I kk=0,kk1=0;i64 xm=0,xm1=0;for(int p=0;p<pl.n;p++){kk+=pl.KK[p]+8;kk1+=pl.K1[p]+300;} /* floors of products: K K' is low by at most 7, K1 by at most 274 units (the note, section 4) */
     fprintf(OUT,"PATTERN %s pairs %d fusion rowsum %lld length %lld xerr %lld %lld",NAME[q],pl.n,(long long)(RF>>20),(long long)NF,(long long)ex0,(long long)ex1);
     /* ---- vacuum column: classes (ex, ey) of t = (a, b), neutral in the layer directions ---- */
-    static I col[2][4][6][6][3];static I er[6][6][3];static long cnt[6][6];memset(col,0,sizeof col);memset(er,0,sizeof er);memset(cnt,0,sizeof cnt);
+    static I col[2][4][6][6][3];static I er[6][6][3];static long cnt[6][6];memset(col,0,sizeof col);memset(er,0,sizeof er);memset(cnt,0,sizeof cnt);i64 wm0=0,wm1=0,wmb=0;
     i64*wa=malloc(8*pl.n),*wa1=malloc(8*pl.n);
     int*ex=malloc(4*N),*ey=malloc(4*N);for(int a=0;a<N;a++){ex[a]=t->S[a].l[0]+t->S[a].l[1]+t->S[a].l[2]+t->S[a].l[3];ey[a]=t->E[a]-ex[a];}
     for(int a=0;a<N;a++){if(t->E[a]+t->ep>emaxcol)continue;int used=0;for(int tw=0;tw<2;tw++){const i64*xa=X.x[tw][0]+(size_t)a*pl.n,*xa1=X.x[tw][1]+(size_t)a*pl.n;for(int p=0;p<pl.n;p++){i64 z=xa[p]<0?-xa[p]:xa[p];if(z>xm)xm=z;z=xa1[p]<0?-xa1[p]:xa1[p];if(z>xm1)xm1=z;wa[p]=mu(pl.KK[p],xa[p]);wa1[p]=mu(pl.K1[p],xa[p])+mu(pl.KK[p],xa1[p]);}
@@ -108,12 +109,13 @@ int main(int ac,char**av){if(ac!=16)die("arguments");OUT=fopen(av[4],"w");FILE*f
          for(int g=0;g<4;g++){I s0=0,s1=0;for(int p=pl.off[g];p<pl.off[g+1];p++){s0+=(I)wa[p]*xb[p];s1+=(I)wa1[p]*xb[p]+(I)wa[p]*xb1[p];}w0[g]=(i64)(s0>>SH);w1[g]=(i64)(s1>>SH);}
          i64 kt=mu(mu(t->K[a],t->K[b]),t->kp);int cx=(ex[a]+ex[b])/2,cy=(ey[a]+ey[b])/2;if((ex[a]+ex[b])&1||(ey[a]+ey[b])&1)die("class");
          for(int z=0;z<4;z++){I y0=0,y1=0;for(int g=0;g<4;g++){int sg=((z&g)&1)^(((z&g)>>1)&1);y0+=sg?-w0[g]:w0[g];y1+=sg?-w1[g]:w1[g];}
+           {i64 q0=(i64)(y0<0?-y0:y0),q1=(i64)(y1<0?-y1:y1);if(q0>wm0)wm0=q0;if(q1>wm1)wm1=q1;}
            col[tw][z][cx][cy][0]+=(I)m*mu(kt,mu((i64)y0,(i64)y0));col[tw][z][cx][cy][1]+=(I)m*mu(kt,mu((i64)y0,(i64)y1));col[tw][z][cx][cy][2]+=(I)m*mu(kt,mu((i64)y1,(i64)y1));}
-         if(!tw){cnt[cx][cy]+=m;er[cx][cy][0]+=(I)m*(mup(kt+1,mup(tau[a],tau[b])+1)+1);er[cx][cy][1]+=(I)m*(mup(kt+1,mup(tau0[a],tau0[b])+1)+1);er[cx][cy][2]+=(I)m*(kt+1);}}}
+         if(!tw){cnt[cx][cy]+=m;er[cx][cy][0]+=(I)m*(mup(kt+8,mup(tau[a],tau[b])+1)+1);er[cx][cy][1]+=(I)m*(mup(kt+8,mup(tau0[a],tau0[b])+1)+1);er[cx][cy][2]+=(I)m*(kt+8);}}}
        (void)used;}
     /* rounding of one overlap (before the factor sqrt(d_p)): sum of KK' (|xa| + |xb| + e) e, plus floors */
-    I xw=((kk*(2*(I)xm+ex0)>>SH)*ex0>>SH)+4*(I)pl.n*((xm>>SH)+2)+8;I xw1=((kk1*(2*(I)xm+ex0)>>SH)*ex0>>SH)+2*(((kk*((I)xm1+ex1)>>SH)*ex0+(kk*(I)xm>>SH)*ex1)>>SH)+8*(I)pl.n*(((xm+xm1)>>SH)+2)+16;
-    fprintf(OUT," xmax %lld %lld wround",(long long)(xm>>44),(long long)(xm1>>44));pi(" ",xw);pi(" ",xw1);fprintf(OUT,"\n");
+    I B0=(xm>>SH)+1,B1=(xm1>>SH)+1;I xw=((kk*(2*(I)xm+ex0)>>SH)*ex0>>SH)+9*(I)pl.n*B0*B0+8;I xw1=((kk1*(2*(I)xm+ex0)>>SH)*ex0>>SH)+2*(((kk*((I)xm1+ex1)>>SH)*ex0+(kk*(I)xm>>SH)*ex1)>>SH)+(I)pl.n*(302*B0*B0+17*B0*B1)+16;
+    fprintf(OUT," xmax %lld %lld largest %lld %lld wround",(long long)(xm>>44),(long long)(xm1>>44),(long long)(wm0>>44)+1,(long long)(wm1>>44)+1);pi(" ",xw);pi(" ",xw1);fprintf(OUT,"\n");
     for(int cx=0;cx<6;cx++)for(int cy=0;cy<6;cy++)if(cnt[cx][cy]){fprintf(OUT,"C %s %d %d %d %ld",NAME[q],2*cx,2*cy,t->ep,cnt[cx][cy]*t->mult);for(int i=0;i<3;i++)pi(" ",er[cx][cy][i]*t->mult*(i<2?t->dp:t->dp));for(int tw=0;tw<2;tw++)for(int z=0;z<4;z++)for(int i=0;i<3;i++)pi(" ",col[tw][z][cx][cy][i]*t->mult*t->dp);fprintf(OUT,"\n");}
     /* ---- blocks: s = (s0, s1) closed, without vertical links, energy 2, 4 or 6; t = (a, b; p) ---- */
     int ns=0;while(ns<c->N&&c->E[ns]<=6)ns++;if(ns>c->A)die("columns");if(ns!=NRHO)die("closed states");
@@ -127,7 +129,7 @@ int main(int ac,char**av){if(ac!=16)die("arguments");OUT=fopen(av[4],"w");FILE*f
       I*ac2=malloc(32*(size_t)pl.n);for(int g=0;g<nal[i];g++){int m=fuse(t,al[i][g],c,i,fu,200000);I rs=0;memset(ac2,0,32*(size_t)pl.n);for(int r=0;r<m;r++){i64 w=fu[r].v;rs+=w<0?-w:w;for(int tw=0;tw<2;tw++){if(fu[r].d>=N)die("column missing");const i64*xx=X.x[tw][0]+(size_t)fu[r].d*pl.n;I*ao=ac2+(size_t)tw*pl.n;for(int p=0;p<pl.n;p++)ao[p]+=(I)w*xx[p];}}
         if((i64)rs>RG)RG=(i64)rs;if(m>NG)NG=m;for(int tw=0;tw<2;tw++)for(int p=0;p<pl.n;p++)Y[tw][i][(size_t)g*pl.n+p]=(i64)(ac2[(size_t)tw*pl.n+p]>>SH);}free(ac2);}
     i64 ym=0;for(int i=0;i<ns;i++)for(int tw=0;tw<2;tw++)if(Y[tw][i])for(size_t r=0;r<(size_t)nal[i]*pl.n;r++){i64 z=Y[tw][i][r];z=z<0?-z:z;if(z>ym)ym=z;}
-    i64 ey0=big((((I)RG*ex0)>>SH)+1+(I)NG*FERR*((xm>>SH)+1)+2);I yw=((kk*(2*(I)ym+ey0)>>SH)*ey0>>SH)+4*(I)pl.n*((ym>>SH)+2)+8;
+    i64 ey0=big((((I)RG*ex0)>>SH)+1+(I)NG*FERR*((xm>>SH)+1)+2);I yw=((kk*(2*(I)ym+ey0)>>SH)*ey0>>SH)+9*(I)pl.n*((ym>>SH)+1)*((ym>>SH)+1)+8;
     fprintf(OUT,"BLOCKS %s rowsum %lld ymax %lld wround",NAME[q],(long long)(RG>>20),(long long)(ym>>44));pi(" ",yw);fprintf(OUT,"\n");
     static I st[2][4][2][4][4];
     for(int i=0;i<ns;i++)for(int j=0;j<ns;j++){int Es=c->E[i]+c->E[j];if(Es<2||Es>6||(Es==6&&!q)||!nal[i]||!nal[j])continue;int Et=etop[Es/2];int fs=c->fl[i]^c->fl[j];int esx=(cx[i]+cx[j])/2,esy=(cy[i]+cy[j])/2;i64 ks=mu(c->K[i],c->K[j]);
@@ -135,10 +137,11 @@ int main(int ac,char**av){if(ac!=16)die("arguments");OUT=fopen(av[4],"w");FILE*f
         for(int h=0;h<nal[j];h++){int b=al[j][h],et=t->E[a]+t->E[b]+t->ep;if(et>Et||et<2||(t->fl[a]^t->fl[b])!=fs)continue;if(!ready){for(int p=0;p<pl.n;p++)wa[p]=mu(pl.KK[p],ya[p]);ready=1;}
           const i64*yb=Y[tw][j]+(size_t)h*pl.n;i64 w0[4];for(int r=0;r<4;r++){I s0=0;for(int p=pl.off[r];p<pl.off[r+1];p++)s0+=(I)wa[p]*yb[p];w0[r]=(i64)(s0>>SH);}
           i64 kt=mu(mu(t->K[a],t->K[b]),t->kp),kk2=mu(ks,kt);int ax=(ex[a]+ex[b])/2,ay=(ey[a]+ey[b])/2;
-          for(int z=0;z<4;z++){I y0=0;for(int r=0;r<4;r++){int sg=((z&r)&1)^(((z&r)>>1)&1);y0+=sg?-w0[r]:w0[r];}blk[tw][z][esx][esy][ax][ay][fs]+=mu(kk2,mu((i64)y0,(i64)y0));
+          for(int z=0;z<4;z++){I y0=0;for(int r=0;r<4;r++){int sg=((z&r)&1)^(((z&r)>>1)&1);y0+=sg?-w0[r]:w0[r];}{i64 q0=(i64)(y0<0?-y0:y0);if(q0>wmb)wmb=q0;}blk[tw][z][esx][esy][ax][ay][fs]+=mu(kk2,mu((i64)y0,(i64)y0));
             if(!q&&Es==2&&et==2&&fs==1){int si=i?(c->S[i].l[0]?0:1):2+(c->S[j].l[0]?0:1),ti=a?(t->S[a].l[0]?0:1):2+(t->S[b].l[0]?0:1);st[tw][z][0][si][ti]=y0;}}
-          if(!tw){bc[esx][esy][ax][ay][fs]++;i64 ta=big(((I)tau0[a]*RHO[i]>>20)+1),tb=big(((I)tau0[b]*RHO[j]>>20)+1);be[esx][esy][ax][ay][fs][0]+=mup(kk2+1,mup(ta,tb)+1)+1;be[esx][esy][ax][ay][fs][1]+=kk2+1;}}}}}
+          if(!tw){bc[esx][esy][ax][ay][fs]++;i64 ta=big(((I)tau0[a]*RHO[i]>>20)+1),tb=big(((I)tau0[b]*RHO[j]>>20)+1);be[esx][esy][ax][ay][fs][0]+=mup(kk2+16,mup(ta,tb)+1)+1;be[esx][esy][ax][ay][fs][1]+=kk2+16;}}}}}
     for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int d=0;d<6;d++)for(int g=0;g<6;g++)for(int h=0;h<4;h++)if(bc[a][b][d][g][h]){fprintf(OUT,"B %s %d %d %d %d %d %d %ld",NAME[q],2*a,2*b,2*d,2*g,t->ep,h,bc[a][b][d][g][h]*t->mult);for(int i=0;i<2;i++)pi(" ",be[a][b][d][g][h][i]*t->mult*t->dp);for(int tw=0;tw<2;tw++)for(int z=0;z<4;z++)pi(" ",blk[tw][z][a][b][d][g][h]*t->mult*t->dp);fprintf(OUT,"\n");}
+    fprintf(OUT,"LARGEST %s %lld\n",NAME[q],(long long)(wmb>>44)+1);
     if(!q){{I zt=0;for(int b=0;b<c->A;b++)zt+=mup(c->K[b]+8,c->nn[b])+1;fprintf(OUT,"T %lld %lld",(long long)tau[0],(long long)tau0[0]);pi(" ",zt);fprintf(OUT," %lld\n",(long long)c->nn[0]);}int la=-1;for(int a=0;a<N;a++)if(t->E[a]==2&&t->S[a].l[0]){la=a;}i64 tl=big(((I)tau0[la]*RHO[la]>>20)+1),t0=big(((I)tau0[0]*RHO[la]>>20)+1);
       for(int tw=0;tw<2;tw++)for(int z=0;z<4;z++){fprintf(OUT,"L %d %d",tw,z);for(int a=0;a<4;a++)for(int b=0;b<4;b++)pi(" ",st[tw][z][0][a][b]);fprintf(OUT," %lld %lld\n",(long long)tl,(long long)t0);}}
     for(int i=0;i<ns;i++){free(Y[0][i]);free(Y[1][i]);}for(int i=0;i<4;i++)free(X.x[i>>1][i&1]);free(fu);free(wa);free(wa1);free(pl.p);free(pl.KK);free(pl.K1);free(tau);free(tau0);fflush(OUT);}

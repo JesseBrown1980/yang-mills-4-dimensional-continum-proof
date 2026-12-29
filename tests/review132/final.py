@@ -10,7 +10,7 @@ from sums import Sums, TW, need, seen
 from weights import ratios
 
 MAXN = 24
-TINY = hull(0, Q(1, 1 << 100))                    # covers the labels above MAXN: they are below u^88
+TINY = hull(0, Q(1, 1 << 100))                    # covers the labels from MAXN on: they enter with a_n^2 or a higher power; tested in C
 ENUM = {}
 ZERO, UNIT = iv(0), iv(1)
 
@@ -37,6 +37,8 @@ class C:
         self.c0 = par.c0(b.n, b.d)
         self.lc = log(self.c0)
         self.u = a[1]
+        # a_(n+1)/a_n decreases, so sum_(n >= MAXN) (n+1)^4 a_n^2 <= 2 (MAXN+1)^4 a_MAXN^2 when that ratio is below 1/4
+        need((4*a[MAXN]).below(a[MAXN-1]) and (2*(MAXN+1)**4*a[MAXN]*a[MAXN]).below(TINY.up()), 'cut of the labels')
 
 
 COUPLING = {}
@@ -186,12 +188,13 @@ def kernel(b):
 
 def square(text, b):
     """upper bound of the integral of W'^2 (cut weights), W = product of the 24 faces of the slice; numbers of square.c"""
-    s, y, d0, sk, et, ed, rows, _ = [int(x) for x in text.split()[1:]]
+    s, y, d0, sk, et, ed, rows, _, big = [int(x) for x in text.split()[1:]]
     need(rows == 2093, 'closed table')
     c, d, f = at(b), at(2*b), at(4*b)
     x1, x2, x4 = [par.cut(m*b.n, b.d, nm) for m, nm in ((1, 9), (2, 9), (4, 10))]
     k, e, z = units(sk, 0), units(et, 0), units(s, 0)
-    z = z+4*(e*k)*z.up().sqrt()+(2*e*k).power(2)+units(0, 3*rows*rows)
+    z = z+units(0, rows*rows*(8*big+4))              # floors of the products: K is low by at most 4 units
+    z = z+4*(e*k)*z.up().sqrt()+(2*e*k).power(2)
     fd = f.c0.over(d.c0*d.c0).power(4)*(1+x2).power(8)*(1+x4).power(4)
     y, d0 = units(y, 0, 48)+k*units(2*ed, 0, 48)+units(4, 0, 48), units(d0+2*ed, 0, 48)
     ut = d.u.power(12)
@@ -217,11 +220,14 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
     t0 = (near+far, near*c1+far+shift*18, near*c2+far+shift*424)          # 18 = 1/eps + 8, 424 = 2/eps^2 + 16/eps + 64
     e0, e1, e2 = [units(2*x, 0) for x in S.eV['c']]
     kk = units(max(v[3] for v in S.Z.values()), 0)                       # sum of |K K'| with its two insertions
-    rnd = (kk*(4*e0+e0*e0), kk*(4*e1+270*e0+2*(e0+e1).power(2)), kk*(3456*(e0+e1+e2)+8*(e0+e1+e2).power(2)))
+    m0, m1, m2 = [iv(Q(x, 1024)) for x in S.M]                           # largest entries of the closed table, plain or twisted
+    d0, d1, d2 = 2*m0*e0+e0*e0, 2*(m0*e1+m1*e0+e0*e1), 2*(m0*e2+m2*e0+e0*e2+2*m1*e1+e1*e1)
+    fl = [units(0, 2093*2093)*x for x in (8*m0*m0+2, 16*m0*m1+300*m0*m0+20, 16*(m0*m2+m1*m1)+1100*m0*m1+9000*m0*m0+400)]
+    rnd = (kk*d0+fl[0], kk*(d1+d0)+fl[1], kk*(d2+2*d1+d0)+fl[2])
 
     def zee(v, o):
         """Z_3 and its insertions with all errors"""
-        x = (t0[o]+rnd[o]+units(8*2093*2093, 0)).up()
+        x = (t0[o]+rnd[o]).up()
         return units(v, 0)+R(-x.hi, x.hi)
 
     def shells(k):
@@ -255,7 +261,13 @@ def upper(sums_text, square_text, b, states, emax, detail=None):
             else:
                 s = units(sum(r[3][0] for r in v), 0)+4*al*units(sum(r[3][1] for r in v), 0)+4*al*al*units(sum(r[3][2] for r in v), 0)
                 x = units(sum(r[2][0] for r in v), 0).sqrt()+2*al*c1*units(sum(r[2][1] for r in v), 0).sqrt()+(wr[name][0]+2*al*wr[name][1])*units(sum(r[2][2] for r in v), 0).sqrt()
-            s = (s+units(0, 16*sum(r[1] for r in v))).positive()
+            count = units(0, 4*sum(r[1] for r in v))                     # floors of the products, d_p <= 4
+            if al is None:
+                s = s+count*(16*iv(Q(S.YB[name], 1024)).power(2)+2)
+            else:
+                y0, y1 = [iv(Q(t, 1024)) for t in S.Y[name]]
+                s = s+count*(8*(y0+2*al*y1).power(2)+2*(1+2*al).power(2))
+            s = s.positive()
             tot = tot+(s.sqrt()+x).power(2).up()
         return tot.up()
     wc = {k: (units(4*w[0], 0), units(4*w[1], 0)) for k, w in S.W.items()}

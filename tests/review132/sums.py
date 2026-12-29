@@ -19,7 +19,7 @@ def need(ok, label):
 
 class Sums:
     def __init__(self, text):
-        self.Z, self.C, self.B, self.L, self.W, self.WB, self.eV = {}, {}, {}, {}, {}, {}, {}
+        self.Z, self.C, self.B, self.L, self.W, self.WB, self.eV, self.Y, self.YB = {}, {}, {}, {}, {}, {}, {}, {}, {}
         lines = text.split('\n')
         need(lines[-2] == 'END', 'file not complete')
         for l in lines[:-2]:
@@ -30,8 +30,13 @@ class Sums:
                 self.Z[int(t[1]), int(t[2])] = tuple(map(int, t[3:7]))
             elif t[0] == 'PATTERN':
                 self.W[t[1]] = tuple(map(int, t[-2:]))
+                self.Y[t[1]] = tuple(int(x) for x in t[t.index('largest')+1:t.index('largest')+3])
             elif t[0] == 'BLOCKS':
                 self.WB[t[1]] = int(t[-1])
+            elif t[0] == 'LARGEST':
+                self.YB[t[1]] = int(t[2])
+            elif t[0] == 'VMAX':
+                self.M = tuple(map(int, t[1:4]))
             elif t[0] == 'T':
                 self.zt = tuple(map(int, t[1:5]))
             elif t[0] == 'C':
