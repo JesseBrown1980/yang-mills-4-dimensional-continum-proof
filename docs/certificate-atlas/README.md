@@ -4,12 +4,12 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**218 nodes · 2665 pinned resources · 337 PR records · 12 camera views.**
+**219 nodes · 2712 pinned resources · 339 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
 | FINITE_PASS | 30 | Exact finite-lattice or Haar result with an accepted checker |
-| DRAFT_CHECKED | 125 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
+| DRAFT_CHECKED | 126 | Exact checker with hosted replay and a written derivation; AI-reviewed at most |
 | CONDITIONAL | 10 | An implication whose hypothesis is open |
 | OPEN | 14 | Missing mathematics, including the gates YM4-Q01–Q10 (Q09 external) |
 | HOLD | 2 | A certificate gate failed by the current envelopes |
@@ -34,7 +34,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | **Special periodic models (separate class, not homogeneous Yang–Mills)** | YM4-PERIODIC-R75, YM4-PERIODIC-R76 | R75: β = 5/2 on 246 of 486 plaquettes per cell and 1/5000 on 240. R76: β = 5/2 on 4,096 (A) or 4,256 (B) of 7,776 per period and 1/1600 or 1/3500 on the rest. m ≥ log(3/2)/3 for those measures only. No node outside the class may depend on it; the atlas test enforces this | DRAFT_CHECKED |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
-| **Uniform floor on the Coulomb slice** | YM4-COULOMB-R128, YM4-FLOOR-R129, YM4-ANGLE-R130 | Reference form: floor 1/106 and exponential locality for every field at fine angles ≤ 1/30 (R128). Full second variation: `H_aug ⪰ (2/5) H_ref` at constrained stationary backgrounds up to 1/100 (R129) and **1/90** (R130). The target is 1/30, so YM4-27S stays OPEN. Written proofs read by a second AI; no human review. Review 131 (floor 1/10 up to 1/40) is a draft and has no node | DRAFT_CHECKED |
+| **Uniform floor on the Coulomb slice** | YM4-COULOMB-R128, YM4-FLOOR-R129, YM4-ANGLE-R130, YM4-FORTIETH-R131 | Reference form: floor 1/106 and exponential locality for every field at fine angles ≤ 1/30 (R128). Full second variation: `H_aug ⪰ (2/5) H_ref` at constrained stationary backgrounds up to 1/100 (R129) and **1/90** (R130). The target is 1/30, so YM4-27S stays OPEN. Written proofs read by a second AI; no human review. `H_aug ⪰ (1/10) H_ref` up to **1/40** (R131), after a reading by a separate AI agent that found one false estimate, repaired | DRAFT_CHECKED |
 | Error of a blocked action | YM4-CERT-R95 – YM4-WHOLE-R127 (33 nodes) | Matrix laws and certificates (R95–R98), the error bound and its computation (R99–R110), and the repairs: side three (R111), coupling convention (R112), controls and blind certificates (R113, R115), budgets (R114, R116, R118–R122), the two routes do not meet (R123, R124), the disk factor and two withdrawn thresholds (R126), the whole blocked weight for β ≤ 1/15 (R127) | DRAFT_CHECKED |
 | Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM, -COUL-LOWER, -COUL-UPPER, -COUL-AVG | **10.310612 ≤ C_h ≤ 11 at every momentum** in the tree slice; **4.5897872 < C_h ≤ 5** (corner 0) and **4.1442992 < C_h ≤ 22/5** (four-corner average) in the block-local Coulomb slice (whether the chain can use that slice is OPEN); format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
 | Physical coupling research | YM4-SLAB-15, YM4-WSHELL-15 | Physical slab and transfer-complement gates; original Wilson shell and Gaussian covariance at β = 9¹² | DRAFT_CHECKED (candidate level) |
@@ -85,6 +85,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 
 | Date | Change |
 |---|---|
+| 29 December (Review 131) | One node: YM4-FORTIETH-R131, the floor 1/10 up to fine angle 1/40 ([targets](TARGETS-YM4-R131-REV2-20261229.md), replayed by `tests/test_ym4_review131.py`; [report of the reader](../../reviews/131-SECOND-READING-OF-PR-350-20261229.md)). 47 resources pinned; PRs #351 and #353 recorded. Atlas test at 219 nodes and 191 negative controls. No status promotion; YM4-27S stays OPEN. |
 | 29 December (Reviews 128 to 130, 132) | Four nodes: YM4-COULOMB-R128, YM4-FLOOR-R129, YM4-ANGLE-R130, and **YM4-BOX-R132, a seventh proof candidate, 0 < β ≤ 93/100** ([targets](TARGETS-YM4-R132-REV2-20261229.md), replayed by `tests/test_ym4_review132.py`). The scope of YM4-27S names the partial results; it stays OPEN. The pictures had stopped at Review 94: Reviews 95 to 132 are drawn now. This guide had stopped at 24 December and is corrected. 88 resources pinned; PRs #344 to #349 and #352 recorded. Atlas test at 218 nodes and 187 negative controls. No status promotion. |
 | 27 December (Reviews 126 and 127) | Two nodes: YM4-DISK-R126 (the disk factor is 1/d^(A−1); two thresholds of Review 110 withdrawn) and YM4-WHOLE-R127 (the whole blocked weight for β ≤ 1/15, a limit on Review 112; the owner reports that he reviewed it). |
 | 26 December (Reviews 115 to 125) | Eleven nodes: blind certificates (R115), the budget of Lemma V1 (R116), stale receipts (R117), the band (R118), the closed chain (R119), the volume in the budget (R120), a recount (R121), the tail (R122), the two routes compared (R123), the window of the second route (R124), the core of Reviews 82 and 85 derived again (R125). |

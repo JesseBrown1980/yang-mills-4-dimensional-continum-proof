@@ -1,0 +1,5 @@
+R131_PINS|programs=2|tables=1|receipts=2|solver_in_the_check=NONE|table_found_by=NUMERICAL_SEARCH|json=0
+R131_REPLAY|outputs=3|programs=2|shared_code=NONE|receipt_byte_identical=YES|json=0
+R131_CONTROLS|mutations=12|tampered_tables=2|rejected=14|json=0
+R131_THEOREM|U40=HAUG_AT_LEAST_1/10_HREF|angles_at_most=1/40|slice=BLOCK_LOCAL_COULOMB|form=FOUR_CORNER_AVERAGE|backgrounds=EVERY_CONSTRAINED_STATIONARY|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|new_bounds_read_by=NOBODY_YET|human_review=NONE|external_review=NONE|json=0
+R131_SCOPE|no_status_change=YES|node_added=NO|YM4-27S=OPEN_AT_1/30|R130_2/5_AT_1/90=UNCHANGED|YM4-27=OPEN|YM4-Q10=OPEN|R94=CONDITIONAL|R89=CONDITIONAL|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN|json=0

@@ -1,3 +1,15 @@
+## December 29 — Review 131: a floor 1/10 up to fine angle 1/40 (219 nodes)
+
+**Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. The checked homogeneous endpoint stays at β ≤ 17/50.
+
+| Node | Statement | Evidence | Status |
+|---|---|---|---|
+| YM4-FORTIETH-R131 | On the block-local Coulomb slice, at every constrained stationary background with fine angles at most 1/40, `H_aug ⪰ (1/10) H_ref` | [written proof](NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md), one integer matrix inequality with 1/50 to spare on every link, two programs; [read by a separate AI agent](../../reviews/131-SECOND-READING-OF-PR-350-20261229.md) | DRAFT_CHECKED; no human or external review |
+
+**What the reading changed.** The first version charged a square across two faces with `δ`. The right value is `δ + 2δ²`, from Theorem W⁺ of Review 130. The mistake was in the note and in both programs, so the agreement of the programs had not shown it. The repaired certificate uses the same table and passes.
+
+**What is still missing for YM4-27S.** The range from 1/40 to 1/30.
+
 ## December 29 — Review 132: a seventh proof candidate up to β = 93/100, and nodes for Reviews 128 to 130 (218 nodes)
 
 **Gate status, unchanged:** YM4-27S, YM4-27, YM4-28 and the critical gates YM4-Q07, YM4-Q08 and YM4-Q10 remain **OPEN**. YM4-LANDING-R94 and YM4-BRIDGE-R89 stay **CONDITIONAL**. The checked homogeneous endpoint stays at β ≤ 17/50.
