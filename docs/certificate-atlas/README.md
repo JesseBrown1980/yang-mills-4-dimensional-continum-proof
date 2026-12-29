@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**219 nodes · 2749 pinned resources · 341 PR records · 12 camera views.**
+**219 nodes · 2775 pinned resources · 343 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -101,7 +101,7 @@ Tap a colored point to scroll directly to its source card. The original 4D notes
 
 ## Updating the atlas
 
-The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (219 nodes, 25 external candidates, 2749 resources, 341 PR records on 29 December 2026), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 45 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
+The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (219 nodes, 25 external candidates, 2775 resources, 343 PR records on 29 December 2026), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 45 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
 
 To add evidence, preserve prior pinned records, add a dated node, update the linked proof obligations and statuses, and keep a distinct machine or theorem acceptance gate. If an external paper addresses an OPEN node, mark **CANDIDATE** until its mathematical object and proof checker are compatible. Continuum existence is an external import (YM4-29, not reviewed here); the full physical mass gap remains **OPEN**.
 

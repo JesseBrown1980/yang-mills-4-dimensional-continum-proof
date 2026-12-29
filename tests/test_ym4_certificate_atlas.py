@@ -183,12 +183,14 @@ DECEMBER_23_INTERNAL = ("YM4-PERIODIC-R75", "YM4-FRAME-L2-R75", "YM4-CURVATURE-R
                         "YM4-BOX-R88", "YM4-BOX-R90", "YM4-BOX-R91", "YM4-BOX-R93")
 # Reviews 82, 85, 88, 90, 91 and 93: a proof candidate has exact numbers and a written proof by an AI.
 # Its scope says PROOF CANDIDATE first, only another proof candidate may depend on it, and
-# it does not move the checked homogeneous endpoint 17/50. A second AI reviewer re-derived
-# Reviews 82 and 85; the owner has read Review 85 and reports a review of Review 93.
+# it does not move the checked homogeneous range by itself. On 29 December 2026 the owner moved
+# that range from 17/50 to 93/100 on his own check of Reviews 82 and 132; the summary line has to
+# say who moved it, on what ground, and that there is no outside review. A second AI reviewer
+# re-derived Reviews 82 and 85; the owner has read Reviews 82, 85, 93 and 132.
 # Reviews 88, 90, 91 and 93 have no second reviewer, and their scope has to say so. No external
 # review exists. Review 132 reaches 93/100, the largest range known to this project on 29 December
 # 2026; its summary line has to say that no record is claimed. A second AI reader found two errors
-# in it, repaired since; the owner read the version before that repair. Both have to be said.
+# in it, repaired since; the owner checked the repaired version. Both have to be said.
 PROOF_CANDIDATES = ("YM4-BOX-R82", "YM4-BOX-R85", "YM4-BOX-R88", "YM4-BOX-R90",
                     "YM4-BOX-R91", "YM4-BOX-R93", "YM4-BOX-R132")
 # Reviews 128 to 131: one blocking step on the block-local Coulomb slice at small angles. Written
@@ -465,17 +467,26 @@ def hbp_nodes(text):
             "seventh_proof_candidate_builds_on_the_others")
     require("by a separate AI agent of the same kind as the author, which found two errors"
             in seventh["scope"]
-            and "he read the version before the repair" in seventh["scope"]
+            and "checked by the repository owner after the repair, as he states" in seventh["scope"]
             and "no external review recorded" in seventh["scope"]
-            and "endpoint stays at beta <= 17/50" in seventh["scope"],
+            and "on the ground of his own check the owner moved the checked homogeneous range"
+                in seventh["scope"],
             "seventh_proof_candidate_review_level")
     require("REVIEW132_BOX|date=2026-12-29|class=PROOF_CANDIDATE|" in text
             and "range=0<beta<=93/100" in text
             and "|corrected=2026-12-29:PRODUCT_ROUNDING,CUT_AFTER_INSERTION,CUT_OF_ALL_24_FACES|" in text
             and "|errors_found_by=SECOND_READER|" in text
-            and "|owner_read=REPORTED_2026-12-29_VERSION_BEFORE_THE_REPAIR|external_review=NONE|" in text
+            and "|owner_read=RECORDED_2026-12-29_REPAIRED_VERSION|external_review=NONE|" in text
             and "|largest_range_known_to_this_project=YES|record_claimed=NO|" in text,
             "review_132_summary_missing")
+    require("CHECKED_RANGE|date=2026-12-29|moved_by=OWNER"
+            "|ground=OWNER_CHECK_OF_YM4-BOX-R82_AND_YM4-BOX-R132|from=17/50|to=93/100"
+            "|volumes=EVEN_CUBIC_SLICES_SIDE_GE_4|spacing=FIXED|outside_review=NONE|" in text,
+            "checked_range_summary_missing")
+    require("REPORTED_READING_R132|date=2026-12-29|reported_by=OWNER|reader=SECOND_PERSON"
+            "|name=TO_BE_CONFIRMED_BY_HER|written_comments=NONE|covers=REVIEW132_REPAIRED_VERSION"
+            "|outcome=GOOD|counts_as_external_review=NO|" in text,
+            "reported_reading_of_review_132")
     for uid in COULOMB_FLOOR:
         require(rows[uid]["status"] == "DRAFT_CHECKED"
                 and "NO HUMAN REVIEW" in rows[uid]["scope"]
@@ -1067,7 +1078,7 @@ def hbp_nodes(text):
             and "status_promotion=NONE" in text,
             "review_97_summary_missing")
     require("REVIEW82_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
-            and "review=AI_ONLY|owner_read=NOT_RECORDED|external_review=NONE" in text
+            and "review=AI|owner_read=RECORDED_20261229|external_review=NONE" in text
             and "checked_endpoint=17/50_UNCHANGED" in text,
             "review_82_summary_missing")
     require("REVIEW85_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
@@ -1262,8 +1273,8 @@ def atlas_provenance():
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
     require('"curated_records": 219' in manifest
-            and '"resource_files": 2749' in manifest
-            and '"pr_events": 341' in manifest,
+            and '"resource_files": 2775' in manifest
+            and '"pr_events": 343' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1862,8 +1873,12 @@ def atlas_provenance():
         hbp.replace("|record_claimed=NO|", "|record_claimed=YES|"),
         hbp.replace("range=0<beta<=93/100", "range=0<beta<=1"),
         hbp.replace("|errors_found_by=SECOND_READER|", "|errors_found_by=NOBODY|"),
-        hbp.replace("|owner_read=REPORTED_2026-12-29_VERSION_BEFORE_THE_REPAIR|external_review=NONE|",
-                    "|owner_read=REPORTED_2026-12-29|external_review=NONE|"),
+        hbp.replace("|owner_read=RECORDED_2026-12-29_REPAIRED_VERSION|external_review=NONE|",
+                    "|owner_read=RECORDED_2026-12-29_REPAIRED_VERSION|external_review=PASSED|"),
+        hbp.replace("|spacing=FIXED|outside_review=NONE|", "|spacing=FIXED|outside_review=PASSED|"),
+        hbp.replace("|from=17/50|to=93/100|", "|from=17/50|to=1|"),
+        hbp.replace("|outcome=GOOD|counts_as_external_review=NO|",
+                    "|outcome=GOOD|counts_as_external_review=YES|"),
         hbp.replace("id=YM4-ANGLE-R130|status=DRAFT_CHECKED",
                     "id=YM4-ANGLE-R130|status=FINITE_PASS"),
         hbp.replace("|floor_2/5_to_angle=1/90|", "|floor_2/5_to_angle=1/30|"),
@@ -1902,13 +1917,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 193, "negative_scope_controls_not_enforced")
+    require(failures == 196, "negative_scope_controls_not_enforced")
     print("ATLAS4D_INDEX|nodes=219|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
           "|script_free=YES|source_cards=219|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=193_REJECTED"
+    print("ATLAS4D_ADVERSARIES|negative_controls=196_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
