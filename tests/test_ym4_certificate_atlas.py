@@ -187,8 +187,8 @@ DECEMBER_23_INTERNAL = ("YM4-PERIODIC-R75", "YM4-FRAME-L2-R75", "YM4-CURVATURE-R
 # that range from 17/50 to 93/100 on his own check of Reviews 82 and 132; the summary line has to
 # say who moved it, on what ground, and that there is no outside review. A second AI reviewer
 # re-derived Reviews 82 and 85; the owner has read Reviews 82, 85, 93 and 132.
-# Reviews 88, 90, 91 and 93 have no second reviewer, and their scope has to say so. No external
-# review exists. Review 132 reaches 93/100, the largest range known to this project on 29 December
+# Reviews 88, 90, 91 and 93 were each read by a separate AI agent on 29 December 2026; one found a
+# false sentence in the proof of Review 88, and the scope has to say so. No external review exists. Review 132 reaches 93/100, the largest range known to this project on 29 December
 # 2026; its summary line has to say that no record is claimed. A second AI reader found two errors
 # in it, repaired since; the owner checked the repaired version. Both have to be said.
 PROOF_CANDIDATES = ("YM4-BOX-R82", "YM4-BOX-R85", "YM4-BOX-R88", "YM4-BOX-R90",
@@ -440,26 +440,30 @@ def hbp_nodes(text):
             "second_proof_candidate_builds_on_first")
     require(rows["YM4-BOX-R88"]["dependencies"] == "YM4-BOX-R82,YM4-BOX-R85",
             "third_proof_candidate_builds_on_both")
-    require("self-checked by its AI author, no second reviewer"
-            in rows["YM4-BOX-R88"]["scope"],
+    require("by a separate AI agent of the same kind as the author, which found "
+            "one false sentence in the proof of Lemma A, never used by the programs, repaired since; no owner read recorded"
+            "; no external review recorded" in rows["YM4-BOX-R88"]["scope"],
             "third_proof_candidate_review_level")
     require(rows["YM4-BOX-R90"]["dependencies"]
             == "YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88",
             "fourth_proof_candidate_builds_on_the_others")
-    require("self-checked by its AI author, no second reviewer"
-            in rows["YM4-BOX-R90"]["scope"],
+    require("by a separate AI agent of the same kind as the author, which found "
+            "no error, reasons added since; no owner read recorded"
+            "; no external review recorded" in rows["YM4-BOX-R90"]["scope"],
             "fourth_proof_candidate_review_level")
     require(rows["YM4-BOX-R91"]["dependencies"]
             == "YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88,YM4-BOX-R90",
             "fifth_proof_candidate_builds_on_the_others")
-    require("self-checked by its AI author, no second reviewer"
-            in rows["YM4-BOX-R91"]["scope"],
+    require("by a separate AI agent of the same kind as the author, which found "
+            "one missing step and wrong figures in the text, repaired since; no owner read recorded"
+            "; no external review recorded" in rows["YM4-BOX-R91"]["scope"],
             "fifth_proof_candidate_review_level")
     require(rows["YM4-BOX-R93"]["dependencies"]
             == "YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88,YM4-BOX-R90,YM4-BOX-R91",
             "sixth_proof_candidate_builds_on_the_others")
-    require("self-checked by its AI author, no second reviewer"
-            in rows["YM4-BOX-R93"]["scope"],
+    require("by a separate AI agent of the same kind as the author, which found "
+            "no error, reasons added since; the repository owner reports that he reviewed it"
+            "; no external review recorded" in rows["YM4-BOX-R93"]["scope"],
             "sixth_proof_candidate_review_level")
     seventh = rows["YM4-BOX-R132"]
     require(seventh["status"] == "DRAFT_CHECKED"
@@ -1086,13 +1090,13 @@ def hbp_nodes(text):
             and "owner_read=RECORDED_20261223|external_review=NONE" in text,
             "review_85_summary_missing")
     require("REVIEW88_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
-            and "review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE"
-                "|owner_read=NOT_RECORDED|external_review=NONE" in text,
+            and text.count("|review=AI|second_reader=AI_AGENT_OF_THE_SAME_KIND_20261229"
+                           "|owner_read=NOT_RECORDED|external_review=NONE") == 3,
             "review_88_summary_missing")
     require("REVIEW90_BOX|date=2026-12-23|class=PROOF_CANDIDATE" in text
             and "builds_on=YM4-BOX-R82,YM4-BOX-R85,YM4-BOX-R88" in text
             and text.count("review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE"
-                           "|owner_read=NOT_RECORDED|external_review=NONE") == 4,
+                           "|owner_read=NOT_RECORDED|external_review=NONE") == 1,
             "review_90_summary_missing")
     require("REVIEW89_BRIDGE|date=2026-12-23|class=CONDITIONAL" in text
             and "node=YM4-BRIDGE-R89|hypothesis=OPEN" in text,
@@ -1104,7 +1108,7 @@ def hbp_nodes(text):
             and "source=READ_NOT_COMPILED|hypothesis=OPEN" in text,
             "review_92_summary_missing")
     require("REVIEW93_BOX|date=2026-12-24|class=PROOF_CANDIDATE" in text
-            and "review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE"
+            and "|review=AI|second_reader=AI_AGENT_OF_THE_SAME_KIND_20261229"
                 "|owner_read=REPORTED_20261224|external_review=NONE" in text,
             "review_93_summary_missing")
     require("REVIEW94_LANDING|date=2026-12-24|class=CONDITIONAL" in text
@@ -1273,8 +1277,8 @@ def atlas_provenance():
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
     require('"curated_records": 219' in manifest
-            and '"resource_files": 2775' in manifest
-            and '"pr_events": 343' in manifest,
+            and '"resource_files": 2798' in manifest
+            and '"pr_events": 344' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1638,8 +1642,8 @@ def atlas_provenance():
         hbp.replace("id=YM4-BOX-R88|status=DRAFT_CHECKED",
                     "id=YM4-BOX-R88|status=FINITE_PASS"),
         hbp.replace("dependencies=YM4-BOX-R82,YM4-BOX-R85|", "dependencies=YM4-04|"),
-        hbp.replace("self-checked by its AI author, no second reviewer",
-                    "independently reviewed"),
+        hbp.replace("by a separate AI agent of the same kind as the author, which found no error",
+                    "by an outside mathematician, who found no error"),
         hbp.replace("review=SELF_CHECK_BY_AI_AUTHOR|second_reviewer=NONE",
                     "review=INDEPENDENT|second_reviewer=PASSED"),
         hbp.replace("id=YM4-BOX-R90|status=DRAFT_CHECKED",
@@ -1876,6 +1880,7 @@ def atlas_provenance():
         hbp.replace("|owner_read=RECORDED_2026-12-29_REPAIRED_VERSION|external_review=NONE|",
                     "|owner_read=RECORDED_2026-12-29_REPAIRED_VERSION|external_review=PASSED|"),
         hbp.replace("|spacing=FIXED|outside_review=NONE|", "|spacing=FIXED|outside_review=PASSED|"),
+        hbp.replace("which found one false sentence in the proof of Lemma A", "which found nothing"),
         hbp.replace("|from=17/50|to=93/100|", "|from=17/50|to=1|"),
         hbp.replace("|outcome=GOOD|counts_as_external_review=NO|",
                     "|outcome=GOOD|counts_as_external_review=YES|"),
@@ -1917,13 +1922,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 196, "negative_scope_controls_not_enforced")
+    require(failures == 197, "negative_scope_controls_not_enforced")
     print("ATLAS4D_INDEX|nodes=219|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
           "|script_free=YES|source_cards=219|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=196_REJECTED"
+    print("ATLAS4D_ADVERSARIES|negative_controls=197_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

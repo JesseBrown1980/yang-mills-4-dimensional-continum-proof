@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**219 nodes · 2775 pinned resources · 343 PR records · 12 camera views.**
+**219 nodes · 2798 pinned resources · 344 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -29,7 +29,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Strong coupling and volume | YM4-VOL01 – VOL07 | Selection rules, cube Haar 1/16, fourth-order coefficient, volume-uniform gap for β < 1/18 (VOL06), conditional physical-block rate (VOL07) | DRAFT_CHECKED; VOL05–07 CONDITIONAL; VOL04-AUDIT and VOL05-GEOM FINITE_PASS |
 | Strong end (imported, CI replay) | YM4-STRONG-R0, -R1, -R2, -R69, -R3, -R72, YM4-TRANSFER-R72, YM4-FRAME-L2 | Wilson mixing for β < 1/9, then β ≤ 23/125, 13/40, 163/500, 1/3 and **17/50** by exact decimations and sharper comparisons; heat-bath gap > 1/1648 at 17/50; lattice transfer bound m_lat ≥ log z (> 2/21 at 17/50, > 2/3 at 13/40), fixed spacing, uniform in spatial volume; strong coupling only | DRAFT_CHECKED |
 | Homogeneous action, Review 75 | YM4-FRAME-L2-R75, YM4-CURVATURE-R75 | Sharper window on one spatial 2³ torus (0.005369 to 0.037444 at β = 17/50); everywhere-positive curvature fails for β > 1/8 | DRAFT_CHECKED |
-| **Proof candidates, homogeneous action** | YM4-BOX-R82, YM4-BOX-R85, YM4-BOX-R88, YM4-BOX-R90, YM4-BOX-R91, YM4-BOX-R93, **YM4-BOX-R132** | **R132: λ₁ ≤ 0.835·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ 0.95·λ₀ up to 93/100, in integers; the largest range known to this project on 29 December 2026, no record claimed.** Before it: on every even cubic slice, from one box number: λ₁ ≤ 0.835·λ₀ for 0 < β ≤ 1/2 (R82), up to 14/25 (R85), 16/25 (R88), 13/20 (R90) and 27/40 (R91), and for 17/25 ≤ β ≤ 73/100 (R93); λ₁ ≤ 0.91·λ₀ up to 57/100 (R85), 13/20 (R88), 33/50 (R90), 17/25 (R91) and **59/80** (R93). R82 and R85 re-derived by a second AI reviewer; R132 read by a second AI, which found two errors, repaired since; R82, R85, R93 and R132 checked by the repository owner, as he states; **R88, R90, R91 and R93 have no second reviewer**; no documented external review. Each builds on the earlier ones; no other node may depend on them, which the atlas test enforces. **On 29 December 2026 the owner moved the checked range to 0 < β ≤ 93/100 on his own check of R82 and R132; no outside review** | DRAFT_CHECKED |
+| **Proof candidates, homogeneous action** | YM4-BOX-R82, YM4-BOX-R85, YM4-BOX-R88, YM4-BOX-R90, YM4-BOX-R91, YM4-BOX-R93, **YM4-BOX-R132** | **R132: λ₁ ≤ 0.835·λ₀ for 0 < β ≤ 23/25 and λ₁ ≤ 0.95·λ₀ up to 93/100, in integers; the largest range known to this project on 29 December 2026, no record claimed.** Before it: on every even cubic slice, from one box number: λ₁ ≤ 0.835·λ₀ for 0 < β ≤ 1/2 (R82), up to 14/25 (R85), 16/25 (R88), 13/20 (R90) and 27/40 (R91), and for 17/25 ≤ β ≤ 73/100 (R93); λ₁ ≤ 0.91·λ₀ up to 57/100 (R85), 13/20 (R88), 33/50 (R90), 17/25 (R91) and **59/80** (R93). R82 and R85 re-derived by a second AI reviewer; R132 read by a second AI, which found two errors, repaired since; R82, R85, R93 and R132 checked by the repository owner, as he states; R88, R90, R91 and R93 each read by a separate AI agent on 29 December 2026 (one false sentence in the proof of R88, never used by the programs, repaired); no documented external review. Each builds on the earlier ones; no other node may depend on them, which the atlas test enforces. **On 29 December 2026 the owner moved the checked range to 0 < β ≤ 93/100 on his own check of R82 and R132; no outside review** | DRAFT_CHECKED |
 | **Conditional bridge** | YM4-BRIDGE-R89 | One box inequality at one fixed physical size, for all small spacings, implies a unique vacuum and a mass gap in every continuum limit. **The hypothesis is OPEN.** No node may depend on it; the atlas test enforces this | CONDITIONAL |
 | **Special periodic models (separate class, not homogeneous Yang–Mills)** | YM4-PERIODIC-R75, YM4-PERIODIC-R76 | R75: β = 5/2 on 246 of 486 plaquettes per cell and 1/5000 on 240. R76: β = 5/2 on 4,096 (A) or 4,256 (B) of 7,776 per period and 1/1600 or 1/3500 on the rest. m ≥ log(3/2)/3 for those measures only. No node outside the class may depend on it; the atlas test enforces this | DRAFT_CHECKED |
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
@@ -75,10 +75,10 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 |---|---|---|---|---|
 | Review 82 | 2 | one AI | yes | none |
 | Review 85 | 2 | one AI | yes | none |
-| Review 88 | 2 | **none** | not recorded | none |
-| Review 90 | 2 | **none** | not recorded | none |
-| Review 91 | 2 | **none** | not recorded | none |
-| Review 93 | 2 | **none** | yes | none |
+| Review 88 | 2 | one AI | not recorded | none |
+| Review 90 | 2 | one AI | not recorded | none |
+| Review 91 | 2 | one AI | not recorded | none |
+| Review 93 | 2 | one AI | yes | none |
 | Review 128 | 2 | one AI | not recorded | none |
 | Review 129 | 3 | one AI | not recorded | none |
 | Review 130 | 2 | one AI | not recorded | none |
@@ -88,7 +88,7 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 "Different" is measured, not claimed: two programs count as two if they share at most 40 percent of their pieces (runs of 15 words, without names, texts and comments). Here the
 largest share is 26 percent. For comparison, the window programs of Reviews 129 and 130, which are one program with one change, share 77 percent. This finds copies. It does not
 find one idea that was written down twice, and most of these programs come from the same AI author.
-A reading by an AI is not a human review, and the owner's check is not an outside review. **Weakest points today:** Reviews 88, 90, 91 and 93 have no second reader, and Review 132 has only one chain of programs.
+A reading by an AI is not a human review, and the owner's check is not an outside review. **Weakest points today:** all second readers are AI agents of the same kind as the author, no certificate has an outside review, and Review 132 has only one chain of programs.
 
 ## Ways to use the atlas
 
@@ -101,7 +101,7 @@ Tap a colored point to scroll directly to its source card. The original 4D notes
 
 ## Updating the atlas
 
-The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (219 nodes, 25 external candidates, 2775 resources, 343 PR records on 29 December 2026), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 45 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
+The source of truth for the atlas is `certificates.json` plus `ATLAS-INDEX.hbp`. Run `python3 -I -B -X utf8 tests/test_ym4_certificate_atlas.py` after editing. The test enforces unique IDs, dependency consistency, immutable external sources, 12 selectable SVG panels, count consistency (219 nodes, 25 external candidates, 2798 resources, 344 PR records on 29 December 2026), visible OPEN nodes, reciprocal finite link, and fail-closed scope rules with 45 negative controls. The workflow produces a byte-identical HBP receipt and checks optimized replay.
 
 To add evidence, preserve prior pinned records, add a dated node, update the linked proof obligations and statuses, and keep a distinct machine or theorem acceptance gate. If an external paper addresses an OPEN node, mark **CANDIDATE** until its mathematical object and proof checker are compatible. Continuum existence is an external import (YM4-29, not reviewed here); the full physical mass gap remains **OPEN**.
 
@@ -109,6 +109,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 
 | Date | Change |
 |---|---|
+| 29 December (second readers) | No new node. Reviews [88](../../reviews/88-SECOND-READING-20261229.md), [90](../../reviews/90-SECOND-READING-20261229.md), [91](../../reviews/91-SECOND-READING-20261229.md) and [93](../../reviews/93-SECOND-READING-20261229.md) each read by a separate AI agent with its own derivations and programs. One false sentence in the proof of Lemma A of Review 88 (two lines that cross in one slice) repaired; the programs never used it. Missing reasons and wrong figures in the texts repaired. No program, certified number, range or status changes. Atlas test at 219 nodes and 197 negative controls. |
 | 29 December (checked range) | No new node. The owner states that he checked the repaired Review 132 and Review 82, and moved the checked homogeneous range from 17/50 to **0 < β ≤ 93/100** on even cubic slices ([what this means](../PROOF_OBLIGATIONS.md)). He also reports a second person's review; name and wording follow when she has confirmed them. No outside review, no status promotion. Sentences in older entries give the endpoint of their own date. Atlas test at 219 nodes and 196 negative controls. |
 | 29 December (who checked what) | New table and list: every check of the proof candidates and of Reviews 128 to 131 with who, method, version and kind of proof ([list](CHECKS-BY-METHOD.hbp), `tests/test_ym4_checks_by_method.py`). No new check was made for it, no status changes. |
 | 29 December (Review 132, third version) | No new node. A [second reader](../../reviews/132-SECOND-READING-OF-PR-353-20261229.md) (an AI of the same kind) and an outside AI found two errors in the cut of the labels above 9; both are repaired ([targets](TARGETS-YM4-R132-REV3-20261229.md)). e(2) ≤ 0.0405023 at β = 93/100; ranges and limits unchanged. The owner reports that he read the version before this repair. Atlas test at 219 nodes and 193 negative controls. No status promotion. |

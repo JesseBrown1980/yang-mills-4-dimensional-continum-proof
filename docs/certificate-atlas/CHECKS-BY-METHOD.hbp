@@ -16,6 +16,14 @@ CHECK|node=YM4-BOX-R85|who=SECOND_AI|method=every_inequality_derived_again|versi
 CHECK|node=YM4-BOX-R82|who=OWNER|method=read|version=note|kind=READING|date=2026-12-29|found=agrees_as_he_states|json=0
 CHECK|node=YM4-BOX-R85|who=OWNER|method=read|version=note|kind=READING|date=2026-12-23|found=agrees|json=0
 CHECK|node=YM4-BOX-R93|who=OWNER|method=read|version=note|kind=READING|date=2026-12-24|found=agrees_as_reported_by_him|json=0
+CHECK|node=YM4-BOX-R88|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=commit_a7fe433c|kind=READING|date=2026-12-29|found=one_false_sentence_not_used_by_the_programs_repaired|json=0
+CHECK|node=YM4-BOX-R90|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=commit_a7fe433c|kind=READING|date=2026-12-29|found=no_error_reasons_added|json=0
+CHECK|node=YM4-BOX-R91|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=commit_a7fe433c|kind=READING|date=2026-12-29|found=one_missing_step_and_figures_repaired|json=0
+CHECK|node=YM4-BOX-R93|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=commit_a7fe433c|kind=READING|date=2026-12-29|found=no_error_reasons_added|json=0
+CHECK|node=YM4-BOX-R88|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_finite_groups|version=e0c94cdf6f712a21|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
+CHECK|node=YM4-BOX-R90|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_finite_groups|version=report|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
+CHECK|node=YM4-BOX-R91|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_finite_groups|version=report|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
+CHECK|node=YM4-BOX-R93|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_finite_groups|version=3e5048d58bd5b431|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
 CHECK|node=YM4-BOX-R132|who=AI_AUTHOR|method=tests/review132/cover.py|version=d161d5cc2bd48a28|kind=PROGRAM|date=2026-12-29|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_derivations_and_replay|version=second_version|kind=READING|date=2026-12-29|found=two_errors_repaired_in_the_third_version|json=0
 CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_Monte_Carlo|version=e4ee785d214a31e3|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
