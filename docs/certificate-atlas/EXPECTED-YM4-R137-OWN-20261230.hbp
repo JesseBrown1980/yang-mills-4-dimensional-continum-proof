@@ -1,0 +1,8 @@
+paths 10473 mean length 365760/46656 mean square 3064896/46656
+multiplier 1.628864 1.671529 allowed 1.686109 change 267.492284
+row sums 0.265016 generator <= 24.2585 X |w|
+gradient <= 304.263 34.511 losses <= 0.0133 norms 12.74 1.55 42.02
+THEOREM 2 holds: radius 1/1100, angles up to 1/43, floors 1/100 and 1/1000
+density: blocks 94.9 faces 86.3 means 56.7 links 0.3 sum 238.1
+THEOREM 3 holds: 239 <= 250 = 10^6/4000
+ACCEPTED

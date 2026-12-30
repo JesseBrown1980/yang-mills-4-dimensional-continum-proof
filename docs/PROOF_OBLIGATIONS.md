@@ -72,6 +72,13 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 30 — Review 137, first step of the nonlinear remainder
+
+- **YM4-SMALL-FIELDS-R137**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-SMALL-FIELDS-R137-20261230.md)): the window inequality of Review 134 at every field with fine angles up to 1/36, stationary or not; strict convexity up to `1/1100` on every link around a background with angles up to `1/43`, uniformly in the volume; the conditional density there, log-concave for `β ≥ 10⁶`. The floor 1/10 on the Coulomb slice is still stated at stationary backgrounds only.
+- **Read on 30 December by a second AI of the same kind** ([report](../reviews/137-SECOND-READING-20261230.md)): correct after repairs. One was an error, a missing factor `|V_f|³` in the density; it changed one constant and no conclusion. The repaired text was not read again.
+- **Its own obligations:** a human reader; the fields outside the set (large fields); a larger radius, since eight typical fluctuations fit only from `β` of order `10¹¹` with the proved covariance, against the target `9⁷`; the same at the angle 1/30.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 30 — Review 136
 
 - **YM4-BOX-R136**, DRAFT_CHECKED, an eighth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R136-20261230.md)): `λ₁ ≤ (95/100) λ₀` for `93/100 ≤ β ≤ 95/100` on every even cubic slice, homogeneous action, fixed spacing, in integers only. It uses the programs of YM4-BOX-R132 and one more lemma. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review136.py`.
