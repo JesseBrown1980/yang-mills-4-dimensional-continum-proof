@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "0d94a691a7576a0938a05ead30ca2f8b427f34c7",
+    "latest_reconciled_main_commit": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -90,7 +90,7 @@
     "special_periodic_models": "Separate class, node ids YM4-PERIODIC-*: inhomogeneous measures with a large coupling on some plaquettes and a tiny one on the rest. Not homogeneous Yang-Mills at any coupling. No node outside the class may depend on them (enforced by tests/test_ym4_certificate_atlas.py). They do not change the homogeneous record beta <= 17/50.",
     "reconciliation_2026_12_23": "Review 75: YM4-PERIODIC-R75 (special periodic model, separate class), YM4-FRAME-L2-R75 and YM4-CURVATURE-R75 (homogeneous action), all DRAFT_CHECKED; 40 pinned resources and 1 PR events added. No status promotion; the homogeneous record stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_23_review76": "Review 76: YM4-PERIODIC-R76 (special periodic models A and B, separate class), DRAFT_CHECKED; the shared-wall calculation of the same source is a local diagnostic without a node; 33 pinned resources and 1 PR events added. No status promotion; the homogeneous record stays 17/50; the continuum mass gap remains OPEN.",
-    "proof_candidates": "Nodes whose scope begins with PROOF CANDIDATE: exact numbers and a written proof by an AI. Only another proof candidate may depend on them, enforced by tests/test_ym4_certificate_atlas.py; the checked homogeneous range was moved to 93/100 by the owner on 29 December 2026, on his own check of YM4-BOX-R82 and YM4-BOX-R132. YM4-BOX-R82 and YM4-BOX-R85 were re-derived by a second AI reviewer, YM4-BOX-R88, YM4-BOX-R90, YM4-BOX-R91 and YM4-BOX-R93 only by their AI author. YM4-BOX-R132 was read by a second AI reader. Owner read recorded for YM4-BOX-R85 (23 December 2026), YM4-BOX-R93 (24 December 2026), YM4-BOX-R82 and YM4-BOX-R132 (29 December 2026). No external review.",
+    "proof_candidates": "Nodes whose scope begins with PROOF CANDIDATE: exact numbers and a written proof by an AI. Only another proof candidate may depend on them, enforced by tests/test_ym4_certificate_atlas.py; the checked homogeneous range was moved to 93/100 by the owner on 29 December 2026, on his own check of YM4-BOX-R82 and YM4-BOX-R132. YM4-BOX-R82 and YM4-BOX-R85 were re-derived by a second AI reviewer, YM4-BOX-R88, YM4-BOX-R90, YM4-BOX-R91, YM4-BOX-R93 and YM4-BOX-R132 were each read by a second AI reader of the same kind as the author (29 December 2026). Owner read recorded for YM4-BOX-R85 (23 December 2026), YM4-BOX-R93 (24 December 2026), YM4-BOX-R82 and YM4-BOX-R132 (29 December 2026). No external review.",
     "reconciliation_2026_12_23_review82": "Review 82: YM4-BOX-R82 (proof candidate, homogeneous action, 0 < beta <= 1/2, even cubic slices), DRAFT_CHECKED; 27 pinned resources and 2 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_23_review85": "Review 85: YM4-BOX-R85 (proof candidate, homogeneous action, 1/2 <= beta <= 57/100, even cubic slices), DRAFT_CHECKED, builds on YM4-BOX-R82; 35 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_23_review88": "Review 88: YM4-BOX-R88 (proof candidate, homogeneous action, 14/25 <= beta <= 13/20, even cubic slices), DRAFT_CHECKED, builds on YM4-BOX-R82 and YM4-BOX-R85; 35 pinned resources and 1 PR events added. No status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
@@ -134,13 +134,14 @@
     "reconciliation_2026_12_29b": "Review 131: YM4-FORTIETH-R131 (DRAFT_CHECKED), floor 1/10 up to fine angle 1/40, after a reading by a separate AI agent that found one false estimate, repaired in the second version. No human review. 47 pinned resources and 2 PR events added. No status promotion; YM4-27S stays OPEN between 1/40 and 1/30; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_29c": "Review 132, third version, after a reading by a separate AI agent (two errors in the cut of the labels, repaired) and messages of an outside AI. The owner reports that he read the version before the repair. No external review. 37 pinned resources and 2 PR events added. No node added, no status promotion; the checked homogeneous endpoint stays 17/50; the continuum mass gap remains OPEN.",
     "reconciliation_2026_12_29d": "The owner states that he checked the repaired Review 132 and Review 82 and moved the checked homogeneous range from 17/50 to 93/100 on even cubic slices, on his own check. He reports a review by a second person, name and wording to be confirmed by her. No external review. 26 pinned resources and 2 PR events added. No node added, no status promotion; the continuum mass gap remains OPEN.",
-    "checked_homogeneous_range": "0 < beta <= 93/100, even cubic slices of side at least 4, fixed spacing; owner check, no external review (29 December 2026). beta <= 17/50 stays the range of the other statements of YM4-STRONG-R72 and YM4-TRANSFER-R72."
+    "checked_homogeneous_range": "0 < beta <= 93/100, even cubic slices of side at least 4, fixed spacing; owner check, no external review (29 December 2026). beta <= 17/50 stays the range of the other statements of YM4-STRONG-R72 and YM4-TRANSFER-R72.",
+    "reconciliation_2026_12_29e": "Reviews 88, 90, 91 and 93, each read by a separate AI agent of the same kind as the author. One false sentence in the proof of Lemma A of Review 88 repaired; the programs never used it. Reasons and figures in the texts repaired. 23 pinned resources and 1 PR events added. No node added, no certified number, range or status changed; the continuum mass gap remains OPEN."
   },
   "summary": {
     "curated_records": 219,
     "physical_gap_claims": 0,
-    "resource_files": 2775,
-    "pr_events": 343,
+    "resource_files": 2798,
+    "pr_events": 344,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
@@ -153,7 +154,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 2775,
+    "linked_resources": 2798,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -4531,11 +4532,11 @@
       "title": "PROOF CANDIDATE, homogeneous action: transfer gap for 14/25 <= beta <= 13/20 on every even cubic slice, with every matrix element between the lowest states bounded on its own",
       "status": "DRAFT_CHECKED",
       "category": "cluster",
-      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 14/25 <= beta <= 13/20, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82 and YM4-BOX-R85; self-checked by its AI author, no second reviewer; the checked homogeneous endpoint stays at beta <= 17/50",
-      "result": "The criterion of YM4-BOX-R82 and the lower bounds of YM4-BOX-R85 with sharper estimates on the 2^3 slice: e(2) <= 359/10000 up to beta = 16/25, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 13/20, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma A bounds every matrix element between the 54 lowest neutral states, and between winding lines and kinked loops, through exact two-dimensional sums; their sum of squares falls from about 7800 to 165. Lemma B restricts the kernel bound to one charge sector. reach88.py evaluates every bound with integers on 17 cells; recon88.py recomputes the numbers with separate code on 18 cells, with states and regions derived; both lemmas are checked exactly in Z2 gauge theory (11796 matrix elements). Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review88.py with ten tamper controls. Written by an AI and re-derived by the same AI only: no second reviewer, no owner read, no external review. The margin at 13/20 is thin and this version stops there. Homogeneous beta = 5/2 and the continuum OPEN.",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e33dffadb411dd9531719230dc40863e4722b058/docs/certificate-atlas/NOTE-YM4-BOX-R88-20261223.md",
+      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 14/25 <= beta <= 13/20, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82 and YM4-BOX-R85; read on 29 December 2026 by a separate AI agent of the same kind as the author, which found one false sentence in the proof of Lemma A, never used by the programs, repaired since; no owner read recorded; no external review recorded; this node does not move the checked homogeneous range by itself",
+      "result": "The criterion of YM4-BOX-R82 and the lower bounds of YM4-BOX-R85 with sharper estimates on the 2^3 slice: e(2) <= 359/10000 up to beta = 16/25, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 13/20, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma A bounds every matrix element between the 54 lowest neutral states, and between winding lines and kinked loops, through exact two-dimensional sums; their sum of squares falls from about 7800 to 165. Lemma B restricts the kernel bound to one charge sector. reach88.py evaluates every bound with integers on 17 cells; recon88.py recomputes the numbers with separate code on 18 cells, with states and regions derived; both lemmas are checked exactly in Z2 gauge theory (11796 matrix elements). Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review88.py with ten tamper controls. Written by an AI; read by a second AI on 29 December 2026: a centre twist can enlarge an insertion when two lines of different directions cross in one slice, against one sentence of the first text; the programs use estimates that hold for every twist, so no number changed. No owner read, no external review. The margin at 13/20 is thin because the last cell is wide; the unchanged program passes up to 1041/1600. Homogeneous beta = 5/2 and the continuum OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R88-20261223.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "e33dffadb411dd9531719230dc40863e4722b058",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
       "dependencies": [
         "YM4-BOX-R82",
         "YM4-BOX-R85"
@@ -4556,11 +4557,11 @@
       "title": "PROOF CANDIDATE, homogeneous action: transfer gap for 16/25 <= beta <= 33/50 on every even cubic slice, with all 256 cubes of one torus kept in its lower bound",
       "status": "DRAFT_CHECKED",
       "category": "cluster",
-      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 16/25 <= beta <= 33/50, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85 and YM4-BOX-R88; self-checked by its AI author, no second reviewer; the checked homogeneous endpoint stays at beta <= 17/50",
-      "result": "The estimates of YM4-BOX-R88 with one better ingredient: e(2) <= 359/10000 up to beta = 13/20, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 33/50, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma C bounds the flux-free weight of the torus (4,4,2,2) from below with all 256 unit cubes to leading order; before, 64 were kept. reach90.py evaluates every bound with integers on 8 cells; recon90.py recomputes the numbers with separate code on 10 cells; the lemma is checked exactly in Z2 gauge theory (288 insertions, eight twists). Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review90.py with ten tamper controls. An outside claim of 0.79 is not supported as it stands: surfaces without a common plaquette do not multiply (exact SU(2) example). Written and checked by the same AI only: no second reviewer, no owner read, no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/1f5884d859e1f0544bf3849fd2296a88181340c1/docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md",
+      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 16/25 <= beta <= 33/50, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85 and YM4-BOX-R88; read on 29 December 2026 by a separate AI agent of the same kind as the author, which found no error, reasons added since; no owner read recorded; no external review recorded; this node does not move the checked homogeneous range by itself",
+      "result": "The estimates of YM4-BOX-R88 with one better ingredient: e(2) <= 359/10000 up to beta = 13/20, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 33/50, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma C bounds the flux-free weight of the torus (4,4,2,2) from below with all 256 unit cubes to leading order; before, 64 were kept. reach90.py evaluates every bound with integers on 8 cells; recon90.py recomputes the numbers with separate code on 10 cells; the lemma is checked exactly in Z2 gauge theory (288 insertions, eight twists). Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review90.py with ten tamper controls. An outside claim of 0.79 is not supported as it stands: surfaces without a common plaquette do not multiply (exact SU(2) example). Written by an AI; read by a second AI on 29 December 2026, which found no error; no owner read, no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "1f5884d859e1f0544bf3849fd2296a88181340c1",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
       "dependencies": [
         "YM4-BOX-R82",
         "YM4-BOX-R85",
@@ -4606,11 +4607,11 @@
       "title": "PROOF CANDIDATE, homogeneous action: transfer gap for 13/20 <= beta <= 17/25 on every even cubic slice, by opening the directions of the small torus one at a time",
       "status": "DRAFT_CHECKED",
       "category": "cluster",
-      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 13/20 <= beta <= 17/25, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85, YM4-BOX-R88 and YM4-BOX-R90; self-checked by its AI author, no second reviewer; the checked homogeneous endpoint stays at beta <= 17/50",
-      "result": "The estimates of YM4-BOX-R90 with a better bound of the flux-free weight of the 2^4 torus: e(2) <= 359/10000 up to beta = 27/40, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 17/25, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma D opens the four periodic directions one after the other; the sums over all high states against the constant cancel, and only pairs of two non-constant states remain. reach91.py evaluates every bound with integers on 15 cells; recon91.py recomputes the numbers with separate code on 15 other cells; the lemma and the bounds of its remainders are checked exactly in Z2 gauge theory at four levels. Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review91.py with eight tamper controls. Written and checked by the same AI only: no second reviewer, no owner read, no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/2ebaf76252d0d5fefbad89f942c94e93f1226421/docs/certificate-atlas/NOTE-YM4-BOX-R91-20261224.md",
+      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 13/20 <= beta <= 17/25, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85, YM4-BOX-R88 and YM4-BOX-R90; read on 29 December 2026 by a separate AI agent of the same kind as the author, which found one missing step and wrong figures in the text, repaired since; no owner read recorded; no external review recorded; this node does not move the checked homogeneous range by itself",
+      "result": "The estimates of YM4-BOX-R90 with a better bound of the flux-free weight of the 2^4 torus: e(2) <= 359/10000 up to beta = 27/40, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 17/25, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: Lemma D opens the four periodic directions one after the other; the sums over all high states against the constant cancel, and only pairs of two non-constant states remain. reach91.py evaluates every bound with integers on 15 cells; recon91.py recomputes the numbers with separate code on 15 other cells; the lemma and the bounds of its remainders are checked exactly in Z2 gauge theory at four levels. Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review91.py with eight tamper controls. Written by an AI; read by a second AI on 29 December 2026: one missing step added, no number of the certificate changed; no owner read, no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R91-20261224.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "2ebaf76252d0d5fefbad89f942c94e93f1226421",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
       "dependencies": [
         "YM4-BOX-R82",
         "YM4-BOX-R85",
@@ -4633,11 +4634,11 @@
       "title": "PROOF CANDIDATE, homogeneous action: transfer gap for 17/25 <= beta <= 59/80 on every even cubic slice, with averages instead of largest values in the remainders",
       "status": "DRAFT_CHECKED",
       "category": "cluster",
-      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 17/25 <= beta <= 59/80, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85, YM4-BOX-R88, YM4-BOX-R90 and YM4-BOX-R91; self-checked by its AI author, no second reviewer; the checked homogeneous endpoint stays at beta <= 17/50",
-      "result": "The estimates of YM4-BOX-R91 with smaller remainders: e(2) <= 359/10000 for 17/25 <= beta <= 73/100, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 59/80, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: pairs of high states enter through squared kernel eigenvalues, and a state of low energy enters through its mean with the squared slice weight instead of its largest value. reach93.py evaluates every bound with integers on 59 cells; recon93.py recomputes the numbers with separate code on 46 other cells and finds the 3364 states of energy 6 in another way; the remainder lemma is checked exactly in Z2 gauge theory. Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review93.py with eight tamper controls. Written and checked by the same AI; the owner reports that he reviewed it himself (24 December 2026); no second reviewer of the lemmas, no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
-      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/e847c4ab02ea63af0c5a9c96dab0b3648b8551f3/docs/certificate-atlas/NOTE-YM4-BOX-R93-20261224.md",
+      "scope": "PROOF CANDIDATE: homogeneous SU(2) Wilson action, 17/25 <= beta <= 59/80, periodic cubic slices of even side at least 4, all winding sectors; uniform in volume; fixed lattice spacing; strong coupling; no other boundary condition; builds on the proof candidates YM4-BOX-R82, YM4-BOX-R85, YM4-BOX-R88, YM4-BOX-R90 and YM4-BOX-R91; read on 29 December 2026 by a separate AI agent of the same kind as the author, which found no error, reasons added since; the repository owner reports that he reviewed it; no external review recorded; this node does not move the checked homogeneous range by itself",
+      "result": "The estimates of YM4-BOX-R91 with smaller remainders: e(2) <= 359/10000 for 17/25 <= beta <= 73/100, hence lambda_1 <= (835/1000) lambda_0, and e(2) <= 408/10000 up to 59/80, hence lambda_1 <= (91/100) lambda_0, on every slice (2n)^3, n >= 2 (WRITTEN PROOF). New: pairs of high states enter through squared kernel eigenvalues, and a state of low energy enters through its mean with the squared slice weight instead of its largest value. reach93.py evaluates every bound with integers on 59 cells; recon93.py recomputes the numbers with separate code on 46 other cells and finds the 3364 states of energy 6 in another way; the remainder lemma is checked exactly in Z2 gauge theory. Expected outputs frozen first (post-exploration); replayed by tests/test_ym4_review93.py with eight tamper controls. Written and checked by the same AI; the owner reports that he reviewed it himself (24 December 2026); read by a second AI on 29 December 2026, which found no error; no external review. Homogeneous beta = 5/2 and the continuum OPEN.",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R93-20261224.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
-      "ref": "e847c4ab02ea63af0c5a9c96dab0b3648b8551f3",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
       "dependencies": [
         "YM4-BOX-R82",
         "YM4-BOX-R85",
@@ -27837,6 +27838,190 @@
       "ref": "8b73e486933b89957dd7eccfceea33fa1141bc07",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/8b73e486933b89957dd7eccfceea33fa1141bc07/tests/test_ym4_checks_by_method.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "68bbfd851ef66fb56fc1d663c5cc836b5935877d",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "08a0f73860abc6261bbee9bc56db7620e3e94d7e",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/README.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "a49d28d0bd4cdeb0b3d08bb578d7198fe92a8f15",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/BRIDGE-LEDGER.md",
+      "blob": "df01341fa18004c58556929f4e1bc15f66449216",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/docs/certificate-atlas/BRIDGE-LEDGER.md"
+    },
+    {
+      "path": "docs/certificate-atlas/CHECKS-BY-METHOD.hbp",
+      "blob": "9de3d751b79206b0e17decca7ffd6ef28937c5df",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/docs/certificate-atlas/CHECKS-BY-METHOD.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md",
+      "blob": "6195145ab4f8ab03e0944317f240233d03aabb85",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R82-20261223.md",
+      "blob": "67189b1fac3073faca4621c1ee0ef143cdca1811",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/docs/certificate-atlas/NOTE-YM4-BOX-R82-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "c34f24c30fbf298a97c98dbc77364c73062dd5f7",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "4e24e66834fe48e2844fb6364a82bcd43fab6088",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_checks_by_method.py",
+      "blob": "acbe255a0fa4c6931b517218e8e0c63a9491b7b4",
+      "origin": "main_2026_12_29_owner_check",
+      "ref": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/a7fe433c8767cd33abaaf6e7ff08a0a569cea796/tests/test_ym4_checks_by_method.py"
+    },
+    {
+      "path": "README.md",
+      "blob": "730a2e8143d40b2443cdde386268c6566d695f8a",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/README.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "22ae160c53c83e8afe6b704a94fbc692b253937d",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/CHECKS-BY-METHOD.hbp",
+      "blob": "4813ba8578ae1757b16cb8a51af54e67b6285248",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/CHECKS-BY-METHOD.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R88-20261223.md",
+      "blob": "7bb04afe6a67b52882376c73f45515d3de17d699",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R88-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md",
+      "blob": "10c755209de4adcaf9fb8bd9b3a4808f1d811b12",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R90-20261223.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R91-20261224.md",
+      "blob": "77a530b42d1824effe371acfba78892f5416137d",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R91-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-BOX-R93-20261224.md",
+      "blob": "2ca7dea24467548ebb0c48a1445db8280dfbab15",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/NOTE-YM4-BOX-R93-20261224.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "3ab643afb98c23db7dd13004d2d6768e794cb4fe",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "reviews/88-SECOND-READING-20261229.md",
+      "blob": "4ab250a7695257a42d39bf79c9514e10f543aed4",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/reviews/88-SECOND-READING-20261229.md"
+    },
+    {
+      "path": "reviews/90-SECOND-READING-20261229.md",
+      "blob": "17f6e9b514f676feecf1f111477c1843b30391a7",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/reviews/90-SECOND-READING-20261229.md"
+    },
+    {
+      "path": "reviews/91-SECOND-READING-20261229.md",
+      "blob": "0b47ddd89ecccfdb39c7bbcce59c124b0c10930b",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/reviews/91-SECOND-READING-20261229.md"
+    },
+    {
+      "path": "reviews/93-SECOND-READING-20261229.md",
+      "blob": "12997d34915d0ca229e53cb194c5e7fe0ce63f24",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/reviews/93-SECOND-READING-20261229.md"
+    },
+    {
+      "path": "tests/test_ym4_checks_by_method.py",
+      "blob": "3231e4bc26e5d305bd7c2ab790029f16fbbeec7a",
+      "origin": "second_readers_2026_12_29",
+      "ref": "cd66840e72623b1bff4f375e9ac82cb06d933f8a",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/cd66840e72623b1bff4f375e9ac82cb06d933f8a/tests/test_ym4_checks_by_method.py"
     }
   ],
   "pr_events": [
@@ -31429,6 +31614,17 @@
       "merged_at": "2026-12-29T18:19:14Z",
       "origin": "live_GitHub_2026_12_29",
       "merge_sha": "0d94a691a7576a0938a05ead30ca2f8b427f34c7"
+    },
+    {
+      "number": 357,
+      "title": "The owner checked Reviews 82 and 132: checked range moves from 17/50 to 93/100",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/357",
+      "base": "main",
+      "head_sha": "a1b21b49df3ef41ce823e864750cd3fe29999849",
+      "merged_at": "2026-12-29T18:48:15Z",
+      "origin": "live_GitHub_2026_12_29",
+      "merge_sha": "a7fe433c8767cd33abaaf6e7ff08a0a569cea796"
     }
   ],
   "cross_repository": [

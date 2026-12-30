@@ -72,6 +72,12 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 29 — second readers for Reviews 88, 90, 91 and 93
+
+- One separate AI agent for each review, asked to break it, with its own derivations and programs ([88](../reviews/88-SECOND-READING-20261229.md), [90](../reviews/90-SECOND-READING-20261229.md), [91](../reviews/91-SECOND-READING-20261229.md), [93](../reviews/93-SECOND-READING-20261229.md)). No certified number and no range changes.
+- **One false sentence** in the proof of Lemma A of Review 88: a centre twist can make an insertion larger when two lines of different directions cross in one slice (coefficient −1/6). The programs use estimates that hold for every twist. The text is repaired. The exact Z₂ test could not show it, because that model is abelian.
+- Still open for these reviews: a documented review by a person outside the project (YM4-08). The readers are of the same kind as the author.
+
 ## December 29 — the owner moves the checked range to 93/100
 
 - The repository owner states that he checked the repaired Review 132 and Review 82, whose steps it uses. By the rule recorded with YM4-BOX-R82 on 23 December ("until an owner read or an external review is recorded") he moved the **checked homogeneous range to 0 < β ≤ 93/100**, on periodic cubic slices of even side at least 4, at fixed lattice spacing.
@@ -81,7 +87,7 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 ## December 29 — Review 132
 
-- **YM4-BOX-R132**, DRAFT_CHECKED, a seventh proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)): a transfer gap for 0 < β ≤ 93/100 on every even cubic slice, homogeneous action, fixed spacing, in integers only. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review132.py`. **Read on 29 December by a second AI**, which derived again the factor `d_p^½`, the missing pairs, the rounding of products, Lemmas P and D and `μ ≥ λ₂`, and found two errors in the cut of the labels above 9, repaired the same day (third version). **Obligations of the candidate itself:** a second program (there is one chain only); the phases of the 6j and 9j symbols on paper (so far checked numerically); then a documented independent review, together with Reviews 88, 90, 91 and 93.
+- **YM4-BOX-R132**, DRAFT_CHECKED, a seventh proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)): a transfer gap for 0 < β ≤ 93/100 on every even cubic slice, homogeneous action, fixed spacing, in integers only. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review132.py`. **Read on 29 December by a second AI**, which derived again the factor `d_p^½`, the missing pairs, the rounding of products, Lemmas P and D and `μ ≥ λ₂`, and found two errors in the cut of the labels above 9, repaired the same day (third version). **Obligations of the candidate itself:** a second program (there is one chain only); the phases of the 6j and 9j symbols on paper (so far checked numerically); then a documented outside review, together with Reviews 82, 85, 88, 90, 91 and 93.
 
 It discharges no obligation in this ledger. The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion. The size-2 box used here cannot work much above β = 1.3 (sampled, not proved), so this line does not reach weak coupling.
 
