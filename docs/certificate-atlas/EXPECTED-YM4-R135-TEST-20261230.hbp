@@ -1,0 +1,7 @@
+R135_PINS|programs=2|tables=1|receipts=2|solver_in_the_check=NONE|table_found_by=NUMERICAL_SEARCH|json=0
+R135_TWO_FACES|angle=2atan(1/66)|charge=35/1089:POSITIVE|angle_alone=1/33:REJECTED|json=0
+R135_RETURN|kappa=113/100:HOLDS_UP_TO_1/33|young=23/100|kappa=101/100:REJECTED|json=0
+R135_REPLAY|outputs=3|programs=2|shared_code=NONE|receipt_byte_identical=YES|json=0
+R135_CONTROLS|mutations=13|tampered_tables=2|rejected=15|json=0
+R135_THEOREM|U33=HAUG_AT_LEAST_1/100_HREF|angles_at_most=1/33|slice=BLOCK_LOCAL_COULOMB|form=FOUR_CORNER_AVERAGE|backgrounds=EVERY_CONSTRAINED_STATIONARY|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|estimates=THOSE_OF_R131_AND_A_SHARPER_MULTIPLIER_BOUND|second_reader=A_SECOND_AI_AGENT_OF_THE_SAME_KIND_20261230|human_review=NONE|external_review=NONE|json=0
+R135_SCOPE|no_status_change=YES|node=YM4-THIRTY-THIRD-R135|YM4-27S=OPEN_AT_1/30|R130_2/5_AT_1/90=UNCHANGED|YM4-27=OPEN|YM4-Q10=OPEN|R94=CONDITIONAL|R89=CONDITIONAL|R131_1/10_AT_1/40=UNCHANGED|checked_range_in_beta=UNCHANGED|continuum_mass_gap=OPEN|json=0

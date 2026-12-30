@@ -1,4 +1,4 @@
-CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131|an_AI_reading_is_not_an_external_review=YES|json=0
+CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131 and 133 to 135|an_AI_reading_is_not_an_external_review=YES|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/half82.py|version=a487957cca42aa8b|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/recon82.py|version=20efc4bfa11f2057|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R85|who=AI_AUTHOR|method=tests/review85/reach85.py|version=f61b9f38043b439d|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
@@ -44,3 +44,12 @@ CHECK|node=YM4-ANGLE-R130|who=SECOND_AI|method=read_and_recomputed|version=note|
 CHECK|node=YM4-FORTIETH-R131|who=AI_AUTHOR|method=tests/review131/window131.py|version=a62d77231a4da97c|kind=PROGRAM|date=2026-12-29|found=the_stated_numbers|json=0
 CHECK|node=YM4-FORTIETH-R131|who=AI_AUTHOR|method=tests/review131/recon131.py|version=9806de11ddcaf83e|kind=PROGRAM|date=2026-12-29|found=the_stated_numbers|json=0
 CHECK|node=YM4-FORTIETH-R131|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=first_version|kind=READING|date=2026-12-29|found=one_false_estimate_repaired_in_the_second_version|json=0
+CHECK|node=YM4-THIRTY-FOURTH-R133|who=AI_AUTHOR|method=tests/review133/window133.py|version=5c538f3e78d559f3|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-THIRTY-FOURTH-R133|who=AI_AUTHOR|method=tests/review133/recon133.py|version=f794e860f6eaed7b|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-THIRTY-FOURTH-R133|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=version_before_the_freeze|kind=READING|date=2026-12-30|found=no_false_estimate_texts_repaired|json=0
+CHECK|node=YM4-THIRTY-SIXTH-R134|who=AI_AUTHOR|method=tests/review134/window134.py|version=46c62c1c95a985ba|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-THIRTY-SIXTH-R134|who=AI_AUTHOR|method=tests/review134/recon134.py|version=cdbd25c2aafccf2d|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-THIRTY-SIXTH-R134|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=version_before_the_freeze|kind=READING|date=2026-12-30|found=no_false_estimate_tests_one_guard_and_texts_repaired|json=0
+CHECK|node=YM4-THIRTY-THIRD-R135|who=AI_AUTHOR|method=tests/review135/window135.py|version=eb06b42ecc080a47|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-THIRTY-THIRD-R135|who=AI_AUTHOR|method=tests/review135/recon135.py|version=9a140ed1210a6f00|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-THIRTY-THIRD-R135|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=version_before_the_freeze|kind=READING|date=2026-12-30|found=the_new_bound_derived_again_no_error|json=0

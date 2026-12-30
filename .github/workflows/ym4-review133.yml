@@ -1,0 +1,55 @@
+name: Review 133 (floor 1/100 for the augmented form at fine angles up to 1/34)
+on:
+  pull_request:
+    paths:
+      - tests/review133/**
+      - tests/test_ym4_review133.py
+      - docs/certificate-atlas/TARGETS-YM4-R133-20261229.md
+      - docs/certificate-atlas/EXPECTED-YM4-R133-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-FOURTH-R133-20261229.md
+      - .github/workflows/ym4-review133.yml
+  push:
+    paths:
+      - tests/review133/**
+      - tests/test_ym4_review133.py
+      - docs/certificate-atlas/TARGETS-YM4-R133-20261229.md
+      - docs/certificate-atlas/EXPECTED-YM4-R133-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-FOURTH-R133-20261229.md
+      - .github/workflows/ym4-review133.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ym4-review133:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the programs
+        run: |
+          set -euo pipefail
+          PIN=6aec17f6a95b79b12f399d7aeb1211af53f614d5
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R133-20261229.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R133-WINDOW-20261229.hbp" "$A/EXPECTED-YM4-R133-RECON-20261229.hbp" "$A/EXPECTED-YM4-R133-TEST-20261229.hbp"
+          for f in tests/review133/window133.py tests/review133/recon133.py tests/review133/table133.txt tests/test_ym4_review133.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then echo "$f already present at the freeze" >&2; exit 1; fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+      - name: Repository gates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py .
+          python3 scripts/check_docs_integrity.py
+      - name: Replay, frozen targets and controls
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_ym4_review133.py > /tmp/r133.out
+          diff -u docs/certificate-atlas/EXPECTED-YM4-R133-TEST-20261229.hbp /tmp/r133.out
