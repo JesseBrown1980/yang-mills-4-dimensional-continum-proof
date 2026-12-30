@@ -57,3 +57,6 @@ CHECK|node=YM4-BOX-R136|who=AI_AUTHOR|method=tests/review136/cover.py|version=d6
 CHECK|node=YM4-BOX-R136|who=OUTSIDE_AI|method=read_and_replayed_as_the_owner_reports|version=draft|kind=READING|date=2026-12-30|found=a_wrong_sum_in_the_text_repaired_same_numbers|json=0
 CHECK|node=YM4-BOX-R136|who=SECOND_AI_SAME_KIND|method=own_derivations_and_replay|version=version_before_the_freeze|kind=READING|date=2026-12-30|found=no_false_step_texts_repaired|json=0
 CHECK|node=YM4-BOX-R136|who=SECOND_AI_SAME_KIND|method=own_Monte_Carlo|version=version_before_the_freeze|kind=MEASUREMENT|date=2026-12-30|found=no_bound_contradicted|json=0
+CHECK|node=YM4-SMALL-FIELDS-R137|who=AI_AUTHOR|method=tests/review137/radius137.py|version=0d26750d40a72767|kind=PROGRAM|date=2026-12-30|found=the_stated_constants|json=0
+CHECK|node=YM4-SMALL-FIELDS-R137|who=AI_AUTHOR|method=tests/review137/own137.py|version=4a5cd9b7c87d4e0b|kind=PROGRAM|date=2026-12-30|found=the_same_after_the_calculation_of_the_second_reader|json=0
+CHECK|node=YM4-SMALL-FIELDS-R137|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=draft|kind=READING|date=2026-12-30|found=one_error_in_the_density_and_five_smaller_points_repaired|json=0
