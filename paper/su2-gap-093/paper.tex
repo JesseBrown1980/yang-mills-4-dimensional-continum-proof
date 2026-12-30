@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,amssymb,enumitem}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\repo}{https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof}
+\title[A volume-uniform gap for SU(2) at $0<\beta\le 0.93$]{A volume-uniform transfer-matrix gap for four-dimensional SU(2) lattice gauge theory at $0<\beta\le 0.93$}
+\author{Written by Claude (Anthropic)\\ at the direction of Jesse Daniel Brown}
+\date{30 December 2026}
+\emergencystretch=3em
+\begin{document}
+\begin{abstract}
+We consider SU(2) lattice gauge theory in four dimensions with the Wilson weight $\exp(\beta\cdot\half\Tr U)$ per plaquette on periodic lattices. For every $0<\beta\le 93/100$ and every even $L\ge4$ we bound the second eigenvalue of the one-step transfer matrix on the slice $L^3$ by $95/100$ of the first, and by $835/1000$ of it for $\beta\le 23/25$. All gauge-invariant functions are admitted, winding sectors included. The proof is computer-assisted: one number belonging to a box of side two is bounded with exact integer arithmetic, and an elementary argument carries it to all volumes. This is a result at strong coupling and fixed lattice spacing. It is not a mass gap of the continuum theory and says nothing about $\beta>0.93$.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Who wrote this.} Jesse Daniel Brown directed this work and told the AI to write this paper. The proofs, the programs and the text were written by Claude, an AI model made by Anthropic. J.~D.~Brown states that he checked the proof. \emph{No mathematician outside the project has refereed it.} Section~\ref{sec:made} says how it was made and checked, and Section~\ref{sec:weak} where a referee should push.
+
+\section{Result}
+Let $\Lambda=(\mathbb Z/T)\times(\mathbb Z/L)^3$, with a variable $U_\ell\in SU(2)$ on each link and the probability measure proportional to $\prod_p\exp(\beta\,\half\Tr U_p)\prod_\ell dU_\ell$, $dU$ the Haar measure. In the convention $\exp\bigl(-\beta'\sum_p(1-\half\Tr U_p)\bigr)$ one has $\beta'=\beta$. Let $\lambda_0>\lambda_1\ge\lambda_2\ge\dots\ge0$ be the eigenvalues, with multiplicity, of the one-step transfer matrix on all gauge-invariant functions of the slice $L^3$.
+
+\begin{theorem}\label{thm:main}
+For every even $L\ge4$,
+\[
+\lambda_1\le\tfrac{835}{1000}\,\lambda_0\quad(0<\beta\le\tfrac{23}{25}),\qquad
+\lambda_1\le\tfrac{95}{100}\,\lambda_0\quad(\tfrac{23}{25}\le\beta\le\tfrac{93}{100}).
+\]
+So the gap $-\log(\lambda_1/\lambda_0)$ is at least $0.18$ and $0.051$ per lattice step, uniformly in $L$.
+\end{theorem}
+
+\textbf{Not claimed:} odd sides, other shapes or boundary conditions, uniqueness of the infinite-volume state, any $\beta>93/100$, or anything about the continuum limit, where $\beta\to\infty$. That a gap exists for small $\beta$ is classical \cite{OS}. What is new is an explicit range and an explicit constant.
+
+\smallskip
+The proof has three parts. Section~\ref{sec:box} derives the gap on all even slices from one \emph{box number},
+\[
+ e(2)=2\log Z(2;4,4,4)-\log Z(4;4,4,4),
+\]
+where $Z(t;\Sigma)$ is the partition function with time extent $t$ and periodic slice $\Sigma$. Sections~\ref{sec:flux}--\ref{sec:rem} bound $Z(2;4,4,4)$ from above by quantities on the $2^3$ slice. Section~\ref{sec:low} bounds $Z(4;4,4,4)$ from below by open boxes. Section~\ref{sec:num} gives the numbers:
+\begin{equation}\label{eq:box}
+ e(2)\le\tfrac{359}{10000}\ (0<\beta\le\tfrac{23}{25}),\qquad e(2)\le\tfrac{425}{10000}\ (\tfrac{23}{25}\le\beta\le\tfrac{93}{100}).
+\end{equation}
+
+\section{From one box to all volumes}\label{sec:box}
+The idea that one finite box can control all larger ones goes back to the Haldane-gap proof attributed to OpenAI; T.~Grover states it in any number of dimensions \cite{Grover}, and it has been used for lattice gauge theory by others (Section~\ref{sec:prior}). Lemmas~\ref{l1}--\ref{l3} are the version used here.
+
+$Z(t;\Sigma)=\sum_i\lambda_i(\Sigma)^t$ is symmetric in the four sides. Put $D(t;\Sigma)=2\log Z(t;\Sigma)-\log Z(2t;\Sigma)$ and $G(r)=(1+r)^2/(1+r^2)$, which increases on $[0,1]$. For given $t,\Sigma$ let $x_i=(\lambda_i/\lambda_0)^t$ $(i\ge1)$, $R=\sum x_i$, $S=\sum x_i^2$; then $e^{D}=(1+R)^2/(1+S)$.
+
+\begin{lemma}\label{l1} If $e^{D}\le G(r)$ with $r\le\frac14$, then $R\le r$.\end{lemma}
+\begin{proof} The numbers $p_i=\lambda_i^t/Z$ satisfy $\sum p_i^2=e^{-D}\ge1/G(\frac14)=\frac{17}{25}>\frac12$, so $p_0>\frac12$ and $R<1$. As $S\le R^2$, $G(R)\le e^D\le G(r)$.\end{proof}
+
+\begin{lemma}[longer transverse side]\label{l2} Let $e^{D(t;2t,v)}\le G(r)$, $r\le\frac14$, $1\le q\le2$, $v$ the other two sides. Then $e^{D(t;2tq,v)}\le(1+r)^{2q}/(1+r^{2q})$.\end{lemma}
+\begin{proof} Read the changing side as time. Then $Z(t;2tq,v)\le Z(t;2t,v)^q$, and $Z(2t;2tq,v)=\sum\lambda_i^{2tq}$ with the $\lambda_i$ of the slice $(2t,v)$. So the left side is at most $(1+R)^{2q}/(1+P)$, $P=\sum x_i^{2q}\ge S^{2q-1}/R^{2q-2}$ by H\"older. The right side of the claim increases in $r$, so $r$ may be lowered until $(1+R)^2=G(r)(1+S)$; by Lemma~\ref{l1} still $R\le r$ and $S\le r^2\le\frac1{16}$. For $s\in[S,r^2]$ define $R(s)$ by $(1+R(s))^2=G(r)(1+s)$; then $R(s)^2\ge s$, because $G(r)\ge G(\sqrt s)$. Put $h(s)=(1+s)^q/(1+w(s))$, $w=s^{2q-1}R(s)^{2-2q}$. At $s=S$ this is the bound divided by $G(r)^q$; at $s=r^2$ one has $R(s)=r$ and $h$ gives the claim. Finally $h$ increases: $w\le s^q$ and $w'\le(2q-1)w/s$, so it suffices that $q\ge s^{q-1}[(2q-1)+(q-1)s]$, which for $s\le\frac1{16}$ follows from $q\,16^{q-1}\ge1+3.77(q-1)\ge1+(2+\frac1{16})(q-1)$.\end{proof}
+
+\begin{lemma}[longer time]\label{l3} If $e^{D(t;\Sigma)}\le G(r)$, $r\le\frac14$, $1\le q\le2$, then $e^{D(tq;\Sigma)}\le G(r^q)$.\end{lemma}
+\begin{proof} Put $m=R^2/S\ge1$, $y=S/R$. By H\"older $\sum x_i^q\le my^q$ and $\sum x_i^{2q}\ge my^{2q}$, so it is enough to treat $m$ equal values $y$, $m\ge1$ real. Let $\varrho(y)$ solve $G(\varrho)=(1+my)^2/(1+my^2)$; then $\varrho\ge my$. The logarithmic derivative of $\varrho/y$ has the sign of $\frac{(m-1)y/2}{1+(m-1)y/2}+\frac{2\varrho^2}{1+\varrho^2}-\frac{2my^2}{1+my^2}\ge0$, since $\varrho^2\ge m^2y^2\ge my^2$. So $\varrho(y^q)/y^q\le\varrho(y)/y$, and with $y\le\varrho(y)\le r$ this gives $\varrho(y^q)\le r^q$.\end{proof}
+
+\textbf{Rounds.} With $q=(n+1)/n$, Lemma~\ref{l2} three times and Lemma~\ref{l3} once take a radius $r_n$ for the box $(n;(2n)^3)$ to a radius $r_{n+1}$. Start with the least $r_2$ such that $G(r_2)\ge\exp e(2)$. Integer arithmetic gives $r_n\le\theta^n$ for all $n$ up to $n_0$, and $121\,r_{n_0}\le\theta^{n_0}$, with $(\theta,n_0)=(\frac{835}{1000},63)$ for $e(2)\le\frac{359}{10000}$ and $(\frac{95}{100},97)$ for $e(2)\le\frac{425}{10000}$. For radii below $\frac1{24}$ a transverse step multiplies the radius by at most $\frac{11}5$, because $(1+r)^4(1+s^2)\le(1+s)^2$ for $s=\frac{11}5r$; three steps give less than $11$. So a round with $q\le2$ gives $r_{qn}\le(11r_n)^q\le\theta^{qn}$ for $n\ge n_0$, and $121\,r_{2n}\le(121\,r_n)^2$ carries the condition to $2n$. By induction $(\lambda_1/\lambda_0)^n\le r_n\le\theta^n$ on every slice $(2n)^3$, $n\ge2$. So \eqref{eq:box} implies Theorem~\ref{thm:main}.
+
+\section{Normalisation, twists and one doubling}\label{sec:flux}
+Normalise the plaquette weight:
+\[
+ w(U)=e^{\beta\half\Tr U}/c_0=\sum_{n\ge0}(n+1)a_n\chi_n(U),\qquad a_n=\frac{I_{n+1}(\beta)}{I_1(\beta)},\quad c_0=\frac{2I_1(\beta)}\beta,\quad u:=a_1 .
+\]
+Labels are doubled spins, $0<a_n\le u^n$. The factors $c_0$ cancel in $e(2)$. A \emph{centre twist} in a coordinate plane replaces $U$ by $-U$ on one stack of plaquettes in that plane.
+
+For a slice $\Sigma$ the transfer matrix is $T=K^{1/2}WK^{1/2}$: $W$ is the product of the weights in the slice, and $K$ is diagonal on spin networks $s$ with eigenvalue $K_s=\prod_\ell a_{n_\ell}\le u^{E(s)}$, $E(s)=\sum n_\ell$. All $a_n>0$, so $T\ge0$. Twists in planes that contain the time direction insert symmetries that commute with $T$; their joint eigenvalues are charges $e$. So $\Tr_eT^n\ge0$ for each charge.
+
+\begin{lemma}\label{l4} Let $z(i,j,k)$ bound $Z(4;2,2,2)$ with twists $i,j,k\in\{0,1\}$ in the three planes of the slice. Then
+\[ Z(2;4,4,4)\le\tfrac12\sum_{k}\Bigl(\tfrac14\sum_{i,j}z(i,j,k)^2\Bigr)^2. \]\end{lemma}
+\begin{proof} Number the directions $0,1,2,3$, sides $(4,2,2,2)$ at the start. If a side is doubled, $\Tr_eT^{4}\le(\Tr_eT^2)^2$ in each charge. Summing over the eight charges and using Parseval, $\sum_e(\Tr_eT^2)^2=\frac18\sum_tZ[t]^2$ over the twists $t$ in planes that contain this direction; a twist in such a plane on the doubled torus only changes signs of terms $\Tr_eT^4\ge0$ and may be dropped. Double direction $1$, then $2$. The twists that remain are $(12),(13),(23)$, in planes of the original slice, and $(01),(02)$, which contain direction $0$ and are dropped for the same reason. This gives the formula, with $k$ the twist in the plane $(23)$.\end{proof}
+
+\section{The slice \texorpdfstring{$2^3$}{2x2x2}: upper bound of \texorpdfstring{$Z(4;2,2,2)$}{Z(4;2,2,2)}}\label{sec:slice}
+Fix the twists. Write $W_{st}=\int W\bar st$ and split each charge sector.
+
+\textbf{No charge.} Let $a=W_{00}$ belong to the constant function, $c_s=K_s^{1/2}W_{0s}$, and $J$ the block on the complement of the constant. Then $|J|^2:=\|J\|_{HS}^2$ and
+\begin{equation}\label{eq:four}
+ \Tr T^4\le\lambda_1^4+\Bigl(|J|^2+\frac{|c|^4}{a^2}\Bigr)^2 .
+\end{equation}
+Here $\lambda_1$ denotes the top eigenvalue on $2^3$. Indeed $\sum_{i\ge2}\lambda_i^2=a^2+2|c|^2+|J|^2-\lambda_1^2$, and the vector $T1$ gives $\lambda_1^2\ge\|T^21\|^2/\|T1\|^2\ge a^2+2|c|^2-|c|^4/a^2$, where $J\ge0$ is used.
+
+\textbf{Top eigenvalue.} Take $v=1+\alpha\sum_p\chi_1(p)$ and $\xi=K^{-1/2}v$, so $|\xi|^2=1+24\alpha^2/u^4$, $r|\xi|^2:=\langle\xi,T\xi\rangle=\int Wv^2$, $\|T\xi\|^2=\sum_tK_t(\int Wvt)^2$. If $r>\mu\ge\lambda_2$, Temple's inequality gives
+\[ \lambda_1\le\frac{\|T\xi\|^2/|\xi|^2-\mu r}{r-\mu}. \]
+We take $\mu=|J|$, which is allowed because $\lambda_2$ is at most the norm of $T$ on the complement of the constant. The parameter $\alpha$ is chosen from a finite list.
+
+\textbf{Charges.} With one charge there are four states of energy $2$, the winding lines. Let $A$ be their block, $B$ the block between them and the rest, $D$ the rest. Then $\Tr_eT^4=\|T_e^2\|_{HS}^2\le(\|A^2\|+|B|^2)^2+2|B|^2(\|A\|+|D|)^2+(|D|^2+|B|^2)^2$. With two or three charges, $\Tr_eT^4\le(\|T_e\|_{HS}^2)^2$.
+
+\textbf{What has to be computed.} (i) $\int W$, $\int WS$, $\int WS^2$, $S=\sum_p\half\Tr U_p$; (ii) $\int Wt$ and $\int WSt$ for all states with $E(t)\le10$; (iii) $W_{st}$ for pairs with $E(s),E(t)$ up to $(4,4)$, $(4,6)$, $(2,8)$; (iv) $\int W^2$, needed for everything that is left out. This is done for the eight twists.
+
+\subsection{Exact overlaps, layer by layer}\label{ss:layers}
+The slice is two $2\times2$ layers with link fields $U,U'$, joined by two bonds of four vertical links each. Let $V$ be the product of the four weights of a layer. Let $t$ have vertical links in one bond only, with outer spins $p_x$ at the four sites: $t=d_p^{-1/2}\sum a_m(U)D^p(A)b_{m'}(U')$, $d_p=\prod(p_x+1)$, with layer states $a,b$ of unit norm. Then
+\begin{equation}\label{eq:overlap}
+ \int Wt=d_p^{1/2}\sum_{I,I'}\varepsilon(I')K_IK_{I'}\,x_{II'}[a]\,x_{II'}[b],\qquad x_{II'}[a]=\int V\,a_m\,\bar\phi_{I,m}\,\phi_{I'},
+\end{equation}
+$I$ over the layer states with outer spins $p$, $I'$ over the closed ones, $\varepsilon=\pm1$ the twist in the planes that contain the vertical direction.
+
+\begin{proof} The functions $\phi_{I,m}$ are an orthonormal basis for given labels, so $\prod(n+1)\chi_n(U_\ell A_yU_\ell'^{-1}A_x^{-1})$ over the links of a layer is $\sum_I\sum_{m,m'}\phi_{I,m}(U)\overline{D^q_{mm'}(A)}\,\bar\phi_{I,m'}(U')$. In the bond without labels the integral over the vertical links keeps $q=0$; in the other it keeps $q=p$ with the factor $1/d_p$. Each layer integral is $d_p\,x$, because by invariance only equal $m$ contribute and all contribute the same. Total: $d_p^{-1/2}d_p^{-1}d_p^{2}$.\end{proof}
+
+The four faces of a layer form a chessboard. Couple the four legs of each site so that the two even faces do not change the couplings, and use the other coupling for the two odd faces. Then $V=(\text{even})(\text{recoupling})(\text{odd})(\text{recoupling})$ is a finite sum. One face with character $\chi_n$ has the matrix element
+\[
+ (-1)^n\prod_{\text{links}}\bigl((k+1)(k'+1)\bigr)^{1/2}\prod_{\text{corners}}(-1)^{(k_b+n+j+k_a')/2}\begin{Bmatrix}k_a&k_b&j\\k_b'&k_a'&n\end{Bmatrix},
+\]
+all labels doubled spins. The two sides of $\langle c|V|a\rangle=\langle a|V|c\rangle$ are different sums, and the program compares them.
+
+Every neutral state with $E\le10$ has a direction with at most two units of label, in one bond. After renaming the axes the outer spins are none, $1$ at two sites, or $2$ at one site. The program has to find $54$, $368$, $6423$ and $74712$ neutral states at $E=4$, $6$, $8$ and $10$. It refuses other numbers.
+
+\section{States of higher energy}\label{sec:rem}
+\begin{lemma}\label{l5} In a charge sector, without the constant and without the winding lines, let $\mathcal L$ be the states with $E=4$ and $\mathcal H$ those with $E\ge6$. Then
+\[ |J|^2\le\sum_{\mathcal L\times\mathcal L}K_sK_t|W_{st}|^2+2\!\!\sum_{s\in\mathcal L,E(t)=6}\!\!K_sK_t|W_{st}|^2+2u^8\sum_{s\in\mathcal L}K_s\!\int\! W^2|s|^2+\int\! W^2\cdot\sum_{\mathcal H}K_s^2\sup\varrho , \]
+where $\varrho=\sum|s|^2$ over an orthonormal basis for one label set.\end{lemma}
+\begin{proof} Bessel's inequality gives $\sum_t|W_{st}|^2\le\int W^2|s|^2$. For $s\in\mathcal L$, $E(t)\ge8$ use $K_t\le u^8$. For $s,t\in\mathcal H$ use $K_sK_t\le\half(K_s^2+K_t^2)$ and the symmetry of $|W_{st}|$.\end{proof}
+
+\begin{lemma}[pairings]\label{l6} Replace a link of label $n$ by $n$ strands and join links at a site that only two of them touch. A closed chain of label $n$ has $\varrho\le(n+1)^2$. Otherwise
+\[ \varrho\le\prod\frac{n+1}{2^n}\ \prod_{\text{sites}}\frac{C_k}{(2k-1)!!}\ \sum_{\text{pairings}}\bigl\langle4^{\text{loops}}\bigr\rangle , \]
+$2k$ strands at a site, $C_k$ the Catalan number, the bracket the average over permutations inside the links.\end{lemma}
+\begin{proof} Spin $n/2$ is the symmetric part of $n$ spins $\half$, so $|s|^2=\prod\frac{n+1}{2^n}|\tilde s|^2$ with $\tilde s$ a unit invariant of the strands. The invariants of $2k$ spins $\half$ form an irreducible representation of $S_{2k}$ of dimension $C_k$, and the $(2k-1)!!$ normalised pairings are one orbit up to sign. By Schur's lemma the projector is $\frac{C_k}{(2k-1)!!}$ times the sum over the pairings. A product of pairings is a product of closed loops $\chi_1$, $|\chi_1|\le2$. Symmetrising is an average over permutations, and $|\text{average}|^2\le\text{average of }|\cdot|^2$.\end{proof}
+
+\begin{lemma}[colours]\label{l7} $\varrho\le\prod(n+1)\cdot\min\bigl(\prod_{\text{even sites}}\dim,\prod_{\text{odd sites}}\dim\bigr)$, with one more factor $(n+1)$ for a chain of even length.\end{lemma}
+\begin{proof} Every link joins an even and an odd site, so $\varrho/\prod(n+1)$ is the squared Hilbert--Schmidt norm of a part of a unitary matrix with that many rows and columns. For a chain of even length put a site in its middle.\end{proof}
+
+The label sets of the slice are listed in all eight charge sectors up to $E=12$, one for each orbit of the $384$ symmetries: $3364$, $47127$, $605772$ and $6946688$ states at $E=6,8,10,12$. The smaller of the two bounds is summed. From $E=14$ on, Lemma~\ref{l7} with $\min\le(\text{product})^{1/2}$ and H\"older's inequality at the sites give a convergent series. Level $12$ is what makes $\beta=0.93$ possible.
+
+\section{Lower bound of \texorpdfstring{$Z(4;4,4,4)$}{Z(4;4,4,4)}}\label{sec:low}
+Let $I$ be a side of two sites with free ends. $Z(4;\Sigma)=\Tr T_\Sigma^4\ge\lambda_0^4$, and a trial vector $W_B W^{-1/2}$, with $W_B$ the slice weight at a shifted coupling $B=\beta+\delta$, gives
+\[ Z(4\times\Sigma;\beta)\ge\Bigl[\frac{Z(I\times\Sigma;\,B\text{ on the slice})}{Z(\Sigma;2B-\beta)}\Bigr]^4 . \]
+Apply this to the four directions in turn. With $\mathcal L=\log$ of the unnormalised partition function,
+\begin{align*}
+ \mathcal L(4^4;\beta)\ge{}&256\,\mathcal L(I^4;\beta+2\delta)-256\,\mathcal L(I^3;\beta+3\delta)-64\,\mathcal L(I^2\times4)\\&-16\,\mathcal L(I\times4^2)-4\,\mathcal L(4^3;\beta+2\delta),
+\end{align*}
+where in $I^2\times4$ the short plane is at $\beta+2\delta$ and the others at $\beta+3\delta$, and in $I\times4^2$ the long plane is at $\beta+3\delta$ and the others at $\beta+2\delta$. The open boxes $I^3$, $I^2\times4$ and the lower bound of $I^4$ are exact sums. For $I\times4^2$ and $4^3$ upper bounds are needed; they follow from \eqref{eq:four}, Lemma~\ref{l5} and Lemma~\ref{l7} on a ring of four plaquettes and on the $4\times4$ torus. We use $\delta\approx4u^5$.
+
+\section{Numbers}\label{sec:num}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccc@{\quad}cccc@{}}\toprule
+$\beta$&$\log Z(2;4,4,4)\le$&$\log Z(4;4,4,4)\ge$&$e(2)\le$&$\beta$&$\log Z(2;4,4,4)\le$&$\log Z(4;4,4,4)\ge$&$e(2)\le$\\\midrule
+0.500&0.0074617&0.0147164&0.0002070&0.840&0.1556250&0.2993747&0.0118752\\
+0.560&0.0145493&0.0286290&0.0004696&0.860&0.1785086&0.3422321&0.0147850\\
+0.610&0.0240478&0.0472012&0.0008944&0.875&0.1975424&0.3774799&0.0176048\\
+0.650&0.0348932&0.0683289&0.0014573&0.890&0.2184102&0.4155475&0.0212729\\
+0.690&0.0494765&0.0966315&0.0023214&0.900&0.2334921&0.4425605&0.0244235\\
+0.720&0.0634256&0.1236030&0.0032482&0.910&0.2496659&0.4709259&0.0284058\\
+0.750&0.0804564&0.1564111&0.0045016&0.915&0.2582212&0.4856266&0.0308156\\
+0.775&0.0974480&0.1888649&0.0060310&0.920&0.2671298&0.5006779&0.0335816\\
+0.800&0.1171940&0.2265746&0.0078133&0.925&0.2764315&0.5160833&0.0367797\\
+0.820&0.1352755&0.2609347&0.0096162&0.930&0.2861740&0.5318456&0.0405023\\\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Between the couplings.} $\log Z(2;4,4,4)+768\log c_0$ is convex in $\beta$ and lies below its chord. The normalised $Z$ increases with $\beta$: raising the couplings of the planes that contain one direction raises every eigenvalue of $K$ and leaves $W$ alone; do this for one direction after the other. The program takes the better of the two bounds on each cell, and the lower bound of $\log Z(4;4,4,4)$ at the left end of the cell. For $\beta\le\frac12$ the bound $Z(4;4,4,4)\ge1$ is enough. The result is \eqref{eq:box}: $91$ cells for $0<\beta\le\frac{23}{25}$ with $e(2)\le0.0357507$, and $14$ cells for $\frac{23}{25}\le\beta\le\frac{93}{100}$ with $e(2)\le0.0421676$, without a gap between cells.
+
+\textbf{What is left out, and how it is paid for.} Pairs $(I,I')$ above an energy limit are bounded by Cauchy's inequality, with $\int V^2|a|^2$ from the same table at coupling $2\beta$. Labels above $9$ in a face are cut in all $24$ faces of the slice, so that one operator is used throughout; $|w-w'|\le xw'$ with $x<10^{-8}$. The insertions of $S$ are cut after the multiplication, and this difference has its own allowance. Numbers are integers over $2^{54}$ with products in $128$ bits; every table entry carries an error bound, and products are charged with the largest measured factors. No floating-point number is used. The full list, with proofs, is in Sections 4 to 6 of the technical note \cite{note}.
+
+%SECOND%
+
+\section{Where a referee should push}\label{sec:weak}
+\begin{itemize}[leftmargin=*]
+\item the factor $d_p^{1/2}$ in \eqref{eq:overlap} and the phases of the recoupling coefficients, which have been checked numerically but not proved on paper in full;
+\item the pairs that are left out, and the allowance for insertions; two errors were found there on 29 December 2026 and repaired, without a change of range;
+\item the symmetrisation in Lemma~\ref{l6}, and the use of $J\ge0$ in \eqref{eq:four};
+\item the claim $\mu\ge\lambda_2$ in Temple's inequality.
+\end{itemize}
+The programs test arithmetic. They do not test the inequalities. The C compiler and $64/128$-bit integer arithmetic are trusted. There is no formal proof in Lean or a similar system.
+
+\section{Earlier work}\label{sec:prior}
+Strong-coupling expansions give a gap for small $\beta$ without a competitive explicit range \cite{OS}. The one-box criterion is due to others, as said in Section~\ref{sec:box}. A.~Francescato \cite{Fr} uses exact overlaps on the slice, layer by layer, with a cut in the energy, for the three-dimensional theory. The repository \cite{ar} uses the same box in four dimensions, with Temple's inequality, sums over twists and open boxes with a shifted coupling, and claims a gap for $\beta\le0.91$ with floating-point tables and proved rounding errors. We re-derived the formulas; no code was taken. H.~T.~Rajabu \cite{Ra} claims $\beta\le0.81$ on large periodic boxes and with free boundaries; we know this from descriptions only, since we could not open the papers. New here are the exact suprema by pairings (Lemma~\ref{l6}), the smaller of the two colour dimensions in all tails (Lemma~\ref{l7}), and integer arithmetic throughout. As far as we know none of these claims, ours included, has been refereed, so we claim no record.
+
+The existence of a continuum theory in four dimensions, as assessed by the Yang--Mills working group \cite{YM}, and the question of a mass gap there are not touched by this paper.
+
+\section{How this was made and checked}\label{sec:made}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Direction.} Jesse Daniel Brown set the goals and the rules (integers only; expected outputs committed before the programs; every claim labelled by its evidence), decided what to pursue, and told the AI to write this paper.
+\item \textbf{Writing.} Claude, an AI model made by Anthropic, wrote the proofs, the programs and this text.
+\item \textbf{Checks by AI.} A separate agent of the same kind derived the argument again with its own programs and found two errors, repaired since. Another AI system, run by J.~D.~Brown, found one of them independently. AI systems of one kind may share blind spots.
+\item \textbf{Check by a person.} J.~D.~Brown states that he checked the repaired proof and the box criterion. He is not an outside referee.
+\item \textbf{Outside review.} None. We would be grateful for one.
+\end{itemize}
+
+\section{Reproducing the numbers}
+\noindent The repository is \url{\repo}, under the Apache License 2.0. The program \path{tests/review132/cover.py} computes the table and the cover with a C compiler and Python, without other packages; \path{tests/test_ym4_review132.py} replays it against the frozen output and runs the controls that must fail.
+
+\begin{thebibliography}{9}\small
+\bibitem{OS} K.~Osterwalder, E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Physics 110 (1978), 440--471.
+\bibitem{Grover} T.~Grover, \emph{Extensions of the Haldane gap proof: higher dimensions, near degeneracy, fermions and tensor-network states}, arXiv:2611.07400 (2026).
+\bibitem{Fr} A.~Francescato, \emph{su2-3d-gap-area-law}, repository and preprint, \url{https://github.com/altair-veyr/su2-3d-gap-area-law} (2026).
+\bibitem{ar} arhancanli, \emph{yang-mills-mass-gap}, repository, commit f81981c, \url{https://github.com/arhancanli/yang-mills-mass-gap} (23 December 2026).
+\bibitem{Ra} H.~T.~Rajabu, preprints on four-dimensional SU(2) at strong coupling, Zenodo records 25434121 and 25503120 (December 2026).
+\bibitem{YM} Yang--Mills group, \emph{YM: pure Yang--Mills results and verification}, \url{https://github.com/yang-mills-group/YM} (2026).
+\bibitem{note} \emph{YM4-BOX-R132}, technical note with all allowances, in the repository above: \path{docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md}.
+\end{thebibliography}
+\end{document}

@@ -189,6 +189,10 @@ python3 -B tests/test_exact_su2_4d.py               # one check, about 0.1 s
 
 The full run has 106 runs: 79 test files, 11 VOL checkers and 16 VOL14 receipt replays. The hosted run on `main` of 28 December 2026, then 104 runs, took 81 minutes, with no failure. CI runs the same suite unfiltered on every push to `main` and nightly (`.github/workflows/ym4-run-all-nightly.yml`). The other workflows are path-filtered per track.
 
+## Licence
+
+[Apache License 2.0](LICENSE), copyright 2026 Jesse Daniel Brown; see [NOTICE](NOTICE) for how the work was made and what is not covered.
+
 ## Repository map
 
 | Path | Contents |

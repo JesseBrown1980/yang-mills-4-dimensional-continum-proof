@@ -1,0 +1,17 @@
+yang-mills-4-dimensional-continum-proof
+Copyright 2026 Jesse Daniel Brown
+
+Licensed under the Apache License, Version 2.0; see LICENSE. The licence covers the
+programs, notes, reviews, receipts and pictures of this repository, unless a file
+says otherwise.
+
+How it was made. The work was directed by Jesse Daniel Brown. Most of the text and
+the programs were written by AI systems on his instruction, mainly Claude (Anthropic).
+Three PDF files in docs/certificate-atlas (YM4-COMPARISON72-CORRECTED-20261222,
+YM4-TERNARY75-20261222, YM4-WALLS76-20261223) were produced for him with OpenAI Codex.
+
+Not covered. Works of others are cited and linked, not included. Their own terms apply
+to them. No code was taken from arhancanli/yang-mills-mass-gap, which has no licence.
+
+No claim of external review is made by this notice. The status of every result is
+stated in README.md and docs/PROOF_OBLIGATIONS.md.
