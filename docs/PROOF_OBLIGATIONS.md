@@ -72,6 +72,13 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 30 — Review 136
+
+- **YM4-BOX-R136**, DRAFT_CHECKED, an eighth proof candidate ([note with full proof](certificate-atlas/NOTE-YM4-BOX-R136-20261230.md)): `λ₁ ≤ (95/100) λ₀` for `93/100 ≤ β ≤ 95/100` on every even cubic slice, homogeneous action, fixed spacing, in integers only. It uses the programs of YM4-BOX-R132 and one more lemma. Expected outputs frozen first, replayed in CI by `tests/test_ym4_review136.py`.
+- **Read on 30 December by a second AI of the same kind** ([report](../reviews/136-SECOND-READING-20261230.md)), which derived the lemma and its use again and found no false step in them or in the programs; its repairs are in the text. **Obligations of the candidate itself:** those of YM4-BOX-R132, on which it rests (a second chain of programs; the phases of the 6j and 9j symbols on paper), and a human reader.
+- **The checked homogeneous range stays `0 < β ≤ 93/100`** until the owner decides otherwise.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion. This version ends just below `β = 0.955`; the line does not reach weak coupling.
+
 ## December 30 — Reviews 133, 134 and 135, and the working milestone of the single step
 
 - **YM4-THIRTY-SIXTH-R134**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-SIXTH-R134-20261230.md)): `H_aug ⪰ (1/10) H_ref` up to fine angle `1/36` on the block-local Coulomb slice. **YM4-THIRTY-THIRD-R135**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-THIRD-R135-20261230.md)): `H_aug ⪰ (1/100) H_ref` up to `1/33`, with a sharper bound of the multiplier. **YM4-THIRTY-FOURTH-R133**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-FOURTH-R133-20261229.md)): `1/100` up to `1/34` without that bound.
@@ -319,7 +326,8 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 |---|---|---|
 | `β ≤ 17/50` | volume-uniform mixing, heat-bath gap and transfer gap, homogeneous Wilson action | checked; owner read of the last step, no outside review |
 | `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | `YM4-BOX-R132`: checked by the owner on 29 December 2026, even cubic slices only, no outside review; one chain of programs; read by a second AI |
-| `93/100 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
+| `93/100 < β ≤ 95/100` | the box argument, `YM4-BOX-R136` ([note](certificate-atlas/NOTE-YM4-BOX-R136-20261230.md)) | proof candidate, even cubic slices only; read by a second AI of the same kind; no human review recorded; not part of the checked range |
+| `95/100 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
 | fine angles `≤ 1/30`, tree slice, two chosen fields | exact charged-sector checks at `1/36` and `1/30` ([D3I](certificate-atlas/NOTE-YM4-VOL14D3I-CHARGED-INERTIA-20261205.md)) | certified, not uniform |
 | fine angles `≤ 1/30`, Coulomb slice, reference form | floor and locality for every field ([Review 128](certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md)) | written proof, AI-read |
