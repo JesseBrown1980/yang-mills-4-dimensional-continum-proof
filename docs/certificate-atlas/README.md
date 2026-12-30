@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**223 nodes · 2912 pinned resources · 346 PR records · 12 camera views.**
+**224 nodes · 2955 pinned resources · 347 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -35,6 +35,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 | Large field, one scale | YM4-VOL08 – VOL12 | Good and bad stars, plaquette defects, unconditional chessboard bad-star bound (VOL12) | DRAFT_CHECKED, one CONDITIONAL |
 | Blocking, single step | YM4-VOL14-A … D3Q, YM4-CIPC-STAT | Flat floors 1/105 and 1/40, covariant locality, conditional transfer D3N, fixture floors D3I/K/O/P, corrected D3Q census, stationarity checkpoints | DRAFT_CHECKED, D3N CONDITIONAL |
 | **Uniform floor on the Coulomb slice** | YM4-COULOMB-R128, YM4-FLOOR-R129, YM4-ANGLE-R130, YM4-FORTIETH-R131, YM4-THIRTY-FOURTH-R133, YM4-THIRTY-SIXTH-R134, YM4-THIRTY-THIRD-R135 | Reference form: floor 1/106 and exponential locality for every field at fine angles ≤ 1/30 (R128). Full second variation: `H_aug ⪰ (2/5) H_ref` at constrained stationary backgrounds up to 1/100 (R129) and **1/90** (R130). The target is 1/30, so YM4-27S stays OPEN. Written proofs read by a second AI; no human review. `H_aug ⪰ (1/10) H_ref` up to **1/40** (R131), after a reading by a separate AI agent that found one false estimate, repaired. **The floor 1/10 up to 1/36 (R134), the working milestone of the owner, and 1/100 up to 1/33 (R135)**; 1/100 up to 1/34 with the older bounds (R133) | DRAFT_CHECKED |
+| **Away from the background** | YM4-SMALL-FIELDS-R137 | The inequality of R134 on its own slice at **every** field with fine angles ≤ 1/36, stationary or not; the action convex up to a distance of **1/1100** on every link around a background with angles ≤ 1/43; the density there. First step of the nonlinear remainder. Written proof read by a second AI of the same kind, one error repaired; no human review. Large fields are not treated and YM4-27S stays OPEN | DRAFT_CHECKED |
 | Error of a blocked action | YM4-CERT-R95 – YM4-WHOLE-R127 (33 nodes) | Matrix laws and certificates (R95–R98), the error bound and its computation (R99–R110), and the repairs: side three (R111), coupling convention (R112), controls and blind certificates (R113, R115), budgets (R114, R116, R118–R122), the two routes do not meet (R123, R124), the disk factor and two withdrawn thresholds (R126), the whole blocked weight for β ≤ 1/15 (R127) | DRAFT_CHECKED |
 | Harmonic coefficient | YM4-HARM-LOWER, -UPPER, -FAMILY-NOGO, -PLANE-BRACKET, -EXTRA-AXIS, -CURL-MIN, -SYM-SPECTRUM, -REGIONS, -GRAM, -COUL-LOWER, -COUL-UPPER, -COUL-AVG | **10.310612 ≤ C_h ≤ 11 at every momentum** in the tree slice; **4.5897872 < C_h ≤ 5** (corner 0) and **4.1442992 < C_h ≤ 22/5** (four-corner average) in the block-local Coulomb slice (whether the chain can use that slice is OPEN); format walls 11.0054 (all-anchor), 10.826 (plane-local, 4096 momenta), 10.389–10.51 (one extra axis); curl minimum 0.0544718005 | DRAFT_CHECKED |
 | Physical coupling research | YM4-SLAB-15, YM4-WSHELL-15 | Physical slab and transfer-complement gates; original Wilson shell and Gaussian covariance at β = 9¹² | DRAFT_CHECKED (candidate level) |
@@ -88,6 +89,7 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 | Review 134 | 2 | one AI | not recorded | none |
 | Review 135 | 2 | one AI | not recorded | none |
 | Review 136 | 1 | two AIs | not recorded | none |
+| Review 137 | 2 | one AI | not recorded | none |
 
 "Different" is measured, not claimed: two programs count as two if they share at most 40 percent of their pieces (runs of 15 words, without names, texts and comments). Here the
 largest share is 26 percent. For comparison, the window programs of Reviews 129 and 130, which are one program with one change, share 77 percent. This finds copies. It does not
@@ -113,6 +115,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 
 | Date | Change |
 |---|---|
+| 30 December (Review 137) | One node: **YM4-SMALL-FIELDS-R137**, the inequality of Review 134 at every small field, a radius of convexity 1/1100 around a background, and the density there ([targets](TARGETS-YM4-R137-20261230.md), replayed by `tests/test_ym4_review137.py`; [report of the reader](../../reviews/137-SECOND-READING-20261230.md)). First step of the nonlinear remainder. Atlas test at 224 nodes and 214 negative controls. No status promotion; no human review recorded; YM4-27S stays OPEN. |
 | 30 December (Review 136) | One node: **YM4-BOX-R136, an eighth proof candidate, 93/100 ≤ β ≤ 95/100** ([targets](TARGETS-YM4-R136-20261230.md), replayed by `tests/test_ym4_review136.py`; [report of the reader](../../reviews/136-SECOND-READING-20261230.md)). The checked range stays 0 < β ≤ 93/100. Atlas test at 223 nodes and 209 negative controls. No status promotion; no human review recorded. |
 | 30 December (Reviews 133 to 135) | Three nodes: YM4-THIRTY-SIXTH-R134 (floor 1/10 up to fine angle 1/36), YM4-THIRTY-THIRD-R135 (1/100 up to 1/33, sharper bound of the multiplier) and YM4-THIRTY-FOURTH-R133 (1/100 up to 1/34), replayed by `tests/test_ym4_review133.py`, `134` and `135`; [report of the reader](../../reviews/134-SECOND-READING-20261230.md). The owner takes 1/36 with floor 1/10 as the working milestone; 1/30 stays the target. A new row of points in every picture. Atlas test at 222 nodes and 204 negative controls. No status promotion; YM4-27S stays OPEN. |
 | 29 December (second readers) | No new node. Reviews [88](../../reviews/88-SECOND-READING-20261229.md), [90](../../reviews/90-SECOND-READING-20261229.md), [91](../../reviews/91-SECOND-READING-20261229.md) and [93](../../reviews/93-SECOND-READING-20261229.md) each read by a separate AI agent with its own derivations and programs. One false sentence in the proof of Lemma A of Review 88 (two lines that cross in one slice) repaired; the programs never used it. Missing reasons and wrong figures in the texts repaired. No program, certified number, range or status changes. Atlas test at 219 nodes and 197 negative controls. |
