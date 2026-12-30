@@ -1,0 +1,125 @@
+# The window inequality at every small field, and convexity up to 1/1100 around a background (Review 137, 30 December 2026)
+
+**Status.** Written proof. It uses the integer certificate of [Review 134](NOTE-YM4-ANGLE-ONE-THIRTY-SIXTH-R134-20261230.md) and constants computed in integers by two programs without shared code.
+Written by an AI. Read on 30 December 2026 by a separate AI agent of the same kind ([report](../../reviews/137-SECOND-READING-20261230.md)): *correct after listed repairs*. One repair was an error: the density of Theorem 3 lacked a factor. All repairs are carried out here (section 8); the repaired text was not read again. **No human review and no external review.**
+`YM4-27S` asks for a floor at the angle 1/30 and stays **OPEN**; so do `YM4-27` and the continuum. The checked range in `β` does not change.
+
+Notation of Reviews [128](NOTE-YM4-COULOMB-LOCALITY-20261227.md), [131](NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md) and 134. `δ = 1/36`, `Δ = (101/100)δ`, coarse side even and at least four. Norms of link vectors are Euclidean; `|·|_∞` is the largest link norm.
+"Internal" links lie inside a block, "crossing" links between two blocks. `β` multiplies `S = Σ_p (1 − Re U_p)`.
+
+## 1. Statements
+
+**The multiplier of any field.** Let `W` be a field with fine angles at most `δ`, `C_f = V_f/|V_f|`, `g_f = Im(C_f⁻¹V_f(·))` with `C_f` held fixed at its value at `W`. For `y ∈ R³` and a face `f` let `τ_W y` be the variation of the 27 crossing links of `f` with one common midpoint velocity `y` in the window frame.
+Paths of other faces do not use these links. Put `A_f y = Dg_f[τ_W y]`. Step 2 of the [sharper multiplier bound](NOTE-YM4-ANGLE-ONE-THIRTY-THIRD-R135-20261230.md) (Review 135, section 3), which does not use stationarity, gives a unit quaternion `κ_f` with
+
+    ⟨Y, A_f(κ_f Y κ_f⁻¹)⟩ ≥ (1−Λ)|Y|²,   Λ < 0.031425,
+
+so `A_f` is invertible and `‖A_f⁻¹‖ ≤ 1/(1−Λ)`. (`Y` and the values of `g_f` are read at the source centre.) So `μ_f(W)` is **defined** by
+
+    DS(W)[τ_W y] = ⟨μ_f(W), A_f y⟩   for all y.
+
+At a constrained stationary field it is the usual multiplier.
+
+**Theorem 1 (every small field).** Let `W` have fine angles at most `1/36`; **stationary or not**. Let `μ = (μ_f)` be any vectors with `|μ_f| ≤ μ̄ = (54δ+72δ²)/(1−7225δ²/72) = 1.6861…`. For every `a` with `Dg(W)[a] = 0` and `B*b = 0` in the block frames of `W` (the slice of Review 131),
+
+    D²(S − μ·g)(W)[a,a] ≥ (1/8) F_W(a)² + s₁‖a_int‖² + s₂‖a_cr‖²,   s₁ = 12769/1080000 + 8/400 > 0.0318,   s₂ = 1/400.
+
+The multipliers `μ(W)` defined above satisfy `|μ_f(W)| ≤ 1.6289`. For them the left side is the second derivative of the Wilson action along a curve that keeps all block averages and has velocity `a`, whose acceleration lies in the directions `τ_W y`.
+
+**Theorem 2 (radius).** Let `U` be a constrained stationary background with fine angles at most `1/43`. In the coordinates `z ∈ Z` of section 3 put `Ω = {z ∈ Z : |z|_∞ ≤ 1/1100}` and let `F(z)` be the Wilson action. For all `z ∈ Ω` and all `w ∈ Z`
+
+    D²F(z)[w,w] ≥ (1/100)‖w_int‖² + (1/1000)‖w_cr‖².
+
+So `F` is strictly convex on the convex set `Ω`, with `z = 0` as its only stationary point there, uniformly in the volume.
+
+**Theorem 3 (measure).** `Ω` is mapped injectively, with nonzero Jacobian, onto a set of fields with the block averages `V_f/|V_f|` of `U`, modulo gauge transformations equal to 1 at the block centres. The Haar measure with these averages fixed has a density `𝒥` there that is a product of local factors, and `D² log 𝒥(z)[w,w] ≤ 239‖w‖²` (an upper bound only; that is what log-concavity needs).
+For `β ≥ 10⁶` the density of `e^{−βS}` on `Ω` is log-concave with constant at least `(3/4)β/1000` on crossing and `(9/10)β/100` on internal links. By Brascamp–Lieb the covariance on `Ω` is at most `(4000/3β)` and `(1000/9β)` on them.
+
+**What this is not.** It is not shown that every field of some given size lies in the image of `Ω`. Fields outside are not treated, so there is no statement about the full measure, about a second step, or about the continuum. `YM4-27S` (angle 1/30) and `YM4-27` stay OPEN. For `Ω` to hold eight typical fluctuations `β` has to be of order `10¹¹` with the proved covariance, or of order `10⁸` with the measured lowest curvature 0.58. The target coupling `9⁷ ≈ 4.8·10⁶` is not reached.
+
+## 2. Proof of Theorem 1
+
+Review 131, sections 3 to 5, proves its inequality (1) from: angles at most `δ`; the mean condition `Dg[a] = 0`; the block condition; `C_f` the direction of the path mean; and `|μ_f| ≤ μ̄ = (54δ+72δ²)/(1−7225δ²/72)`. Stationarity enters there only through the bound of `μ_f`, and in section 2 (change of slice), which is not used here. The reader went through every input and lists them.
+With the definition above, take `Y = μ_f/|μ_f|` and `y = κ_f Y κ_f⁻¹`: `(1−Λ)|μ_f| ≤ DS(W)[τ_W y] ≤ 54δ + 99δΔ + 24δΔ²`, step 3 of the sharper bound, again without stationarity. So `|μ_f(W)| ≤ 1.6289 < μ̄`. The integer certificate of Review 134 (reference share `1/8`, charge `m = 12769/1080000`, `1/400` to spare on every window link) covers every vector `μ_f` of length at most `μ̄`.
+An internal link lies in eight windows, a crossing link in one. ∎
+
+The last sentence of the theorem: along a curve `c` with velocity `a` and acceleration `ν`, `(S∘c)'' = D²S[a,a] + DS[ν]` and `0 = (g∘c)'' = D²g[a,a] + Dg[ν]`; for `ν = τ_W y`, `DS[ν] = μ·Dg[ν] = −μ·D²g[a,a]`.
+
+## 3. Coordinates and the identity
+
+At `U` let `Z = {a : B*T_U a_int = 0, Dg(U)[a] = 0}`, `T_U` the block frames, and `τ = τ_U`. Put `a(z) = z + τy(z)` and `W = U exp a(z)`, with `y(z)` the solution of `g(U exp(z+τy)) = 0`. Internal components of `a(z)` are those of `z`.
+Let `J(a) = (1−e^{−ad a})/ad a`, link by link: `U exp a` moves with right velocity `J(a)a'`. Define `μ(W)` in this section by `D(S∘exp_U)(a)[τy] = ⟨μ, A(a)y⟩`, `A(a)y = D(g∘exp_U)(a)[τy]`, that is, with the directions `J(a)τ_U y` in place of `τ_W y`. This is another multiplier than that of section 1; Theorem 1 covers it by step 2 of section 4. For `a' = w + τy'`, `ξ = J(a)a'`, `𝓛 = S − μ(W)·g` with `μ(W)` held fixed,
+
+    D²F(z)[w,w] = D²𝓛(W)[ξ,ξ] + D𝓛(W)[R],   R = (∂J(a)[a'])a'.                                   (1)
+
+*Proof.* The acceleration is `ξ' = J(a)τy'' + R`, and `D𝓛(W)` vanishes on `J(a)τy''` by the choice of `μ`. ∎ In the series of `J` the first-order term of `R` is `−½[a',a'] = 0`, so `|R_ℓ| ≤ (7/10)|a_ℓ||a'_ℓ|²`.
+
+## 4. Estimates, `X = sup|a|_∞ ≤ 1/1000`
+
+Mixed `k`-th derivatives of a product of exponentials are at most the product of the sums over its letters. `m_ℓ`, `n_ℓ` are the means over the paths `P` of all faces of `1[ℓ∈P]` and `|P|·1[ℓ∈P]`; `E|P| = 635/81`. `α = 1 − Λ − (635/81)X`.
+
+1. *Lift.* `|A(a)−A(0)| ≤ E|P|·X`, so `⟨Y, A(a)κYκ⁻¹⟩ ≥ α|Y|²` with the `κ_f` of `U`, and `‖A(a)⁻¹‖ ≤ 1/α`. For the same reason `Y ↦ g_f(U exp(z+τκYκ⁻¹))` is strongly monotone, so the solution `y(z)` is unique. Along `tz`, `|ẏ| ≤ α⁻¹E|P|²·X|z|_∞`, `E|P|² < 65.7`. So `|z|_∞ ≤ 1/1100` keeps `X ≤ 1/1000`, and the angles of `W` are at most `1/43 + 4X ≤ 1/36`. Also `|y'_f| ≤ α⁻¹X Σ_ℓ n^f_ℓ|w_ℓ|`.
+2. *Multiplier.* 54 squares contain one crossing link of the face: change at most `4X` each. 54 contain two, `A` and `C`: `DS_p[τy] = Φ·D` with `Φ` the loop and `D` the difference of the two velocities at one corner, `|D(0)| ≤ (d_A+d_C+2min(d_B,d_B'))Δ`; the change is at most `4X|D(0)| + δ·4X`.
+   Since `Σ(d_A+d_C) = Σ(d_B+d_B') = 99`, the sum is `D₁X`, `D₁ = 4(198Δ+54δ)`. Hence `|μ(W)| ≤ (54δ+99δΔ+24δΔ²+D₁X)/α < 1.6716 < μ̄`, and `|μ(W)−μ(U)| ≤ M₁X`, `M₁ = (216+D₁+1.6289·E|P|)/α < 268`.
+   So **the certificate of Review 134 applies at `W` as it stands**, and no larger allowance for the multiplier is needed.
+3. *Gradient.* `D𝓛(U) = 0`. Each of the six squares of a link changes by at most `4X`, so in the coordinate `a_ℓ` the gradient of `𝓛` at `W` is at most `G_ℓX`, `G_ℓ = 24 + 1.6289 n_ℓ + M₁m_ℓ`; in the velocity, `γ_ℓ = G_ℓX(1+X²)`.
+4. *Back to the slice of `W`.* `ξ` satisfies the mean condition at `W` but not the block condition. Let `ξ̂ = ξ + D_Wω` satisfy it, `ω = 0` at the centres. With `K = (B*B)⁻¹B*`, `ω = −K(T_Wξ − T_Uw) − K(G_W − B)ω`.
+   The frame of a link is the normalised sum of `Q_xW` and `Q_y`, so `|T_Wξ − T_Uw|_e ≤ C_eX|w_e|`, `C_e = 2((250/249)(2j−1)+1)/√3.998 + 1`, `j` the shell of the far end; and `|G_W − B|_e ≤ (250/249)δ(j−1)/2` on each end (Reading of 28 December, section 2).
+   Entry by entry `|ω| ≤ XΩ|w|` with one explicit nonnegative `80 × 216` matrix, `‖Ω‖ < 24.3`.
+5. *Cost of the change.* `D_Wω` generates a symmetry of `𝓛` for every field. Differentiating `D𝓛[D_Wω] = 0` in a direction `b` gives `D²𝓛(W)[b,D_Wω] = ½D𝓛(W)[[b, Ad(W⁻¹)ω_x + ω_y]]`. So
+
+       |D²𝓛[ξ,ξ] − D²𝓛[ξ̂,ξ̂]| ≤ Σ_ℓ γ_ℓ(2|ξ_ℓ|σ_ℓ + 3σ_ℓ²),   σ_ℓ = |ω_x| + |ω_y|.
+
+   **Both factors are of order `X`, so this loss is of order `X²`.** This is why the radius is not tiny.
+6. *Sum.* Theorem 1 at `W` for `ξ̂`, without its `F²`, and `|ξ̂_ℓ|² ≥ |ξ_ℓ|² − 2|ξ_ℓ|σ_ℓ`; this last loss is of first order in `X`, and it is small because it carries the factor `s₁` or `s₂`. The losses on internal links form a nonnegative symmetric `216 × 216` matrix per block, with norm below `0.0133` against `s₁ > 0.0318`. Crossing links are joined to the blocks by Cauchy–Schwarz. The remaining `2 × 2` form is positive after subtracting the right side of Theorem 2. ∎
+
+Every number is computed from the lattice in whole numbers by [radius137.py](../../tests/review137/radius137.py), which bounds norms of nonnegative matrices with a positive test vector. [own137.py](../../tests/review137/own137.py) computes them again: other code, the block operator inverted without fractions, and every matrix inequality tested by a factor `LLᵀ` with its remainder. Its formulas follow the separate calculation of the second reader. The [replay test](../../tests/test_ym4_review137.py) also compares the inputs with the receipt and the program of Review 134.
+
+## 5. Proof of Theorem 3
+
+*Injective.* If `U exp ã` is the gauge transform of `U exp a` by `h`, then `|h_y − 1| ≤ |h_x − 1| + 2X` along a path from the centre, so `h = e^η`, `|η| ≤ 8.1X`. Along `e^{sη}` the coordinate moves by `J⁻¹D_Wη`, and `B*T_U(ã − a) = 0`. The mean over `s` of the operator differs from `B*B` by the frame error above plus at most `18X` per link; the contraction, computed for the sum of the two errors, is below `0.350`, so `η = 0`.
+
+*Density.* `𝒥 = Π_ℓ det J(a_ℓ) · Π_blocks det(B*T_U J(a)⁻¹D_W) · Π_f |V_f|³ det A_f(a)⁻¹`: Haar measure, gauge orbit, and the averages. The averages are `V_f/|V_f|`; on the fibre `V_f = |V_f|C_f`, so their variation is `Dg_f/|V_f|`, which gives `|V_f|³`. Each factor sees one link, one block or two blocks. `−log det J` is convex in `a`. For the determinants `|D² log det M| ≤ ‖M⁻¹M'‖²_HS + |tr M⁻¹M''|`; inside a block `a' = w` and `a'' = 0`. For `r = |V_f| = ⟨C_f,V_f⟩ ≥ 1 − 2e`, `D² log r ≤ r''/r` and `|r''| ≤ (1+1/α)E(Σ_P|a'|)²`. The bounds are `95` for the blocks, `87` for `det A_f`, `57` for `|V_f|³` and `1` for the links, together below `239`. (Measured, the two terms of a face nearly cancel.) ∎
+
+## 6. What was tested
+
+Floating point, outside this repository, not evidence. Side-6 torus, that is coarse side **two**, where the algebra is the same but the theorem is not claimed. Two constrained stationary backgrounds with largest angle 1/43.1, residual below `10⁻¹¹`.
+
+| Item | Outcome |
+|---|---|
+| Identity (1) against a numerical second derivative of `F` | equal to 9 digits at eight points |
+| Largest quotients found against the bounds, with fields pushed by the reader | gradient 0.94, change of the multiplier 0.82, `ω` 0.34, change of slice (step 5) 0.09, `R` 0.95 |
+| Density, full Jacobian in dimensions 2 and 3 (reader) | agrees to all printed digits |
+| Theorem 1 at fields that are not stationary, angle 1/36, pushed (reader) | lowest eigenvalue after subtracting `F²/8`: 0.400; smallest quotient against the right side 41.8 |
+| Theorem 2 at `\|z\|_∞ = 1/1100`, pushed (reader) | smallest quotient against the right side 177 |
+| Lowest eigenvalue of `D²F` at the background | 0.582 and 0.582 |
+| The same at `\|z\|_∞ = 1/1000`, worst direction found | 0.580 and 0.579 |
+| at `1/100` | 0.561 and 0.551 |
+| at `1/20` (first field) | 0.471 |
+
+So the proved floor and radius are far from the measured ones: by a factor of more than 100 in the floor, and by more than 50 in the radius at the points tried.
+The gradient bound on crossing links and the bound for the change of the multiplier are nearly sharp, so little can be gained there.
+
+## 7. What limits the radius now
+
+| Limit | Allows |
+|---|---|
+| multiplier allowance `1.6861` | `X` to about 1/750 |
+| losses on internal links against `s₁` | `X` to about 1/700 |
+
+A clearly larger radius needs a better estimate of the change of slice.
+
+## 8. The second reading, 30 December 2026
+
+A separate AI agent of the same kind read the draft of this note ([report](../../reviews/137-SECOND-READING-20261230.md)). What it found, and what was done:
+
+| Finding | Repair |
+|---|---|
+| The density of Theorem 3 lacked `Π_f \|V_f\|³`: **false as written** | factor added, 182 became 239; `β ≥ 10⁶`, 3/4, 9/10 and both covariance bounds stay |
+| Injectivity: two spectral radii were added, which is not allowed | computed for the sum, 0.3494 |
+| `⟨y,A_f y⟩ ≥ (1−Λ)\|y\|²` is not what the sharper bound proves | stated with `κ_f`; no number changes |
+| Theorem 1 was used for a multiplier it did not cover | stated for every `\|μ_f\| ≤ μ̄`, which the certificate covers |
+| the program of the draft accepted 16 of 23 damaged copies | the outputs are frozen; the replay test notices all 28 of its damaged copies |
+| quotients, factors and orders of magnitude in the text | corrected in sections 1, 4 and 6 |
+
+Not checked by it: the second-order allowances of Review 131 as a whole, the second program of Review 134, VOL14-C, D3M and Review 128 beyond reading. Its searches are on coarse side two, with one run on side four.
