@@ -1,0 +1,9 @@
+PINS|programs=15|identical_to_review_132=11|receipt=1|PASS
+RECEIPT|couplings=5|range=[93/100,95/100]|cells=21|e(2)*10^7<=424720|limit=425/10000|ratio=950/1000|PASS
+FACES|slice=24|four_faces_at_95/100_above_28_below_30=1|exponents=96,96,48|PASS
+RECOUPLING|relations=2261|largest_error_2^-60<2000|PASS
+WEIGHTS|couplings=5|tables=15|own_series|difference<=2_units|PASS
+INSERTION|couplings=5|fields=81|largest_used_part_of_the_allowance=999,889 /1000|PASS
+LEMMA_M|orbits=45|classes_with_the_suprema_of_states.c=13|sets_of_averaged_links_listed=708|least_bound_found_again=45|constant_weight=45|sums_with_own_Bessel_series=40|PASS
+REJECTED|neighbours,index,label_set,suprema,four,beta,rate|7/7|PASS
+STATUS|class=PROOF_CANDIDATE|YM4-27S=OPEN|YM4-Q10=OPEN|external_review=NONE
