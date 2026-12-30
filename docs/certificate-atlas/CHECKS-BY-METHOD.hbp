@@ -53,3 +53,7 @@ CHECK|node=YM4-THIRTY-SIXTH-R134|who=SECOND_AI_SAME_KIND|method=own_derivations_
 CHECK|node=YM4-THIRTY-THIRD-R135|who=AI_AUTHOR|method=tests/review135/window135.py|version=eb06b42ecc080a47|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
 CHECK|node=YM4-THIRTY-THIRD-R135|who=AI_AUTHOR|method=tests/review135/recon135.py|version=9a140ed1210a6f00|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
 CHECK|node=YM4-THIRTY-THIRD-R135|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=version_before_the_freeze|kind=READING|date=2026-12-30|found=the_new_bound_derived_again_no_error|json=0
+CHECK|node=YM4-BOX-R136|who=AI_AUTHOR|method=tests/review136/cover.py|version=d656e45e8a2f0385|kind=PROGRAM|date=2026-12-30|found=the_stated_numbers|json=0
+CHECK|node=YM4-BOX-R136|who=OUTSIDE_AI|method=read_and_replayed_as_the_owner_reports|version=draft|kind=READING|date=2026-12-30|found=a_wrong_sum_in_the_text_repaired_same_numbers|json=0
+CHECK|node=YM4-BOX-R136|who=SECOND_AI_SAME_KIND|method=own_derivations_and_replay|version=version_before_the_freeze|kind=READING|date=2026-12-30|found=no_false_step_texts_repaired|json=0
+CHECK|node=YM4-BOX-R136|who=SECOND_AI_SAME_KIND|method=own_Monte_Carlo|version=version_before_the_freeze|kind=MEASUREMENT|date=2026-12-30|found=no_bound_contradicted|json=0
