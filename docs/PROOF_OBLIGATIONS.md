@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 30 — Reviews 133, 134 and 135, and the working milestone of the single step
+
+- **YM4-THIRTY-SIXTH-R134**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-SIXTH-R134-20261230.md)): `H_aug ⪰ (1/10) H_ref` up to fine angle `1/36` on the block-local Coulomb slice. **YM4-THIRTY-THIRD-R135**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-THIRD-R135-20261230.md)): `H_aug ⪰ (1/100) H_ref` up to `1/33`, with a sharper bound of the multiplier. **YM4-THIRTY-FOURTH-R133**, DRAFT_CHECKED ([note](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-FOURTH-R133-20261229.md)): `1/100` up to `1/34` without that bound.
+- One separate AI agent read all three ([report](../reviews/134-SECOND-READING-20261230.md)). It derived `3.06δ` and `E_ℓ` across the middle face, the two points that were open after Review 131. **Obligations:** a human reader; the D3M face estimate and VOL14-C, which it only read; a numerical test on an actual constrained stationary background, which nobody has computed.
+- **Decision of the owner:** `1/36` with floor `1/10` is the **working milestone** of the single step. `1/33` with floor `1/100` is kept as the result at the wider angle. `1/30` stays the open target of YM4-27S. The next work is the nonlinear remainder.
+- **Why this is possible.** `1/30` came from a sufficient condition for the chart ([VOL14-C](certificate-atlas/NOTE-YM4-VOL14C-SYMMETRIC-PATH-BLOCKING-20261124.md)). [VOL14-D3D](certificate-atlas/NOTE-YM4-VOL14D3D-EXACT-FACE-CHART-20261126.md) names `1/36` as the tighter fallback, with tolerance `ε = 1/700` at the same coupling `β = 9⁷`. The price of a smaller angle is a larger `β` at which small-field methods can start.
+- **What it does not do.** It is a change of plan, not of status. A repaired field that starts at `1/36` can reach `1/30` (D3D), so a chain that repairs fields has to start lower, for a domain of `1/36` at about `1/45`. The nonlinear remainder, large fields, the constrained minimiser and all later scales stay open. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 29 — second readers for Reviews 88, 90, 91 and 93
 
 - One separate AI agent for each review, asked to break it, with its own derivations and programs ([88](../reviews/88-SECOND-READING-20261229.md), [90](../reviews/90-SECOND-READING-20261229.md), [91](../reviews/91-SECOND-READING-20261229.md), [93](../reviews/93-SECOND-READING-20261229.md)). No certified number and no range changes.
@@ -298,7 +306,7 @@ A floor at one angle also gives every smaller floor and every smaller angle, so 
 
 **Estimated only.** A floating-point search outside this repository, with the charges of the first version of Review 131 (the charge across two faces was `δ` there and is `δ + 2δ²` now, a small change), left these margins; a certificate cost about `0.01` of margin
 last time. No receipt is kept, and nothing may cite them as evidence. At angle `1/36`: `0.0097` for `ρ = 1/10`, `0.0124` for `1/12`, `0.0187` for `1/30`, `0.0232` for `1/100`. At `1/34` and `ρ = 1/100`:
-`0.0106`. At `1/32` and `ρ = 1/100`: negative. So a smaller floor alone does not reach `1/30` with this method.
+`0.0106`. At `1/32` and `ρ = 1/100`: negative. **On 30 December** `1/36` with `ρ = 1/10` and `1/33` with `ρ = 1/100` became certificates (Reviews 134 and 135). So a smaller floor alone does not reach `1/30` with this method.
 
 ## Coverage map between the two ends, 27 December 2026
 
@@ -318,7 +326,9 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | fine angles `≤ 1/100`, Coulomb slice, augmented form | `H_aug ⪰ (2/5) H_ref` at every constrained stationary field, so exponential locality ([Review 129](certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md)) | written proof with integer certificate, read by a second AI, no human review |
 | fine angles `≤ 1/90`, Coulomb slice, augmented form | the same with `(1/9000) T*T` to spare ([Review 130](certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md)) | written proof with integer certificate, proposed by one AI and read by another, no human review |
 | fine angles `≤ 1/40`, Coulomb slice, augmented form | `H_aug ⪰ (1/10) H_ref` ([Review 131](certificate-atlas/NOTE-YM4-ANGLE-ONE-FORTIETH-R131-20261228.md)) | written proof with integer certificate; read by a second AI of the same kind, which found one false estimate, repaired; no human review |
-| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S` beyond the angle `1/40` |
+| fine angles `≤ 1/36`, Coulomb slice, augmented form | `H_aug ⪰ (1/10) H_ref` ([Review 134](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-SIXTH-R134-20261230.md)); working milestone | written proof with integer certificate; read by a second AI of the same kind; no human review |
+| fine angles `≤ 1/33`, Coulomb slice, augmented form | `H_aug ⪰ (1/100) H_ref` ([Review 135](certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-THIRD-R135-20261230.md)) | written proof with integer certificate; read by a second AI of the same kind; no human review |
+| fine angles `≤ 1/30`, augmented form, every field | `H_aug ⪰ ρ H_ref` with `ρ > 0`; primary target `ρ = 1/10` | **OPEN**, this is `YM4-27S` beyond the angle `1/33` |
 
 The weak-coupling rows bound every plaquette angle. A value of `β` instead fixes a probability law, under which any angle
 can occur. Passing from one to the other needs a separate estimate for large fields at every scale, which is not here.

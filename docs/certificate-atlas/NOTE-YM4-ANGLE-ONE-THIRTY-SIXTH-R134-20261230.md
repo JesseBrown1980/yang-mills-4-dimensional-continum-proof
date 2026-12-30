@@ -72,7 +72,7 @@ Both programs take the second-order allowances from the text of Review 131. A fa
 ## 6. The angle 1/36 in the earlier notes
 
 The angle 1/30 comes from [VOL14-C](NOTE-YM4-VOL14C-SYMMETRIC-PATH-BLOCKING-20261124.md), which calls it a sufficient condition, not an optimal domain. [VOL14-D3D](NOTE-YM4-VOL14D3D-EXACT-FACE-CHART-20261126.md) names 1/36 as the tighter fallback, with tolerance `ε = 1/700`, that is, plaquette defect threshold `ε/4 = 1/2800`, at the same coupling `β = 9⁷`.
-This note does not change the target of `YM4-27S`. Whether 1/36 is enough for the single step is a decision of the owner.
+On 30 December 2026 the owner took 1/36 with floor 1/10 as the working milestone of the single step ([ledger](../PROOF_OBLIGATIONS.md)). The target of `YM4-27S` stays 1/30.
 
 ## 7. Replay
 
