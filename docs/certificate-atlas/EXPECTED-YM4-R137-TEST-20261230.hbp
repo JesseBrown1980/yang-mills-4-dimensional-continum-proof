@@ -1,0 +1,6 @@
+R137_PINS|programs=2|receipts=2|json=0
+R137_CERTIFICATE|of=REVIEW_134|angle=1/36|reference_share=1/8|charge=12769/1080000|surplus=1/400|multiplier_bound=(54d+72dd)/(1-7225dd/72)|same_inputs=YES|json=0
+R137_REPLAY|outputs=4|programs=2|shared_code=NONE|receipt_byte_identical=YES|json=0
+R137_CONTROLS|mutations=28|refused=11|output_differs=17|unnoticed=0|json=0
+R137_THEOREMS|T1=WINDOW_INEQUALITY_AT_EVERY_FIELD_ANGLES_LE_1/36_STATIONARY_OR_NOT|T2=STRICT_CONVEXITY_RADIUS_1/1100_BACKGROUND_LE_1/43|floors=1/100,1/1000|T3=DENSITY_239,LOG_CONCAVE_FROM_BETA_1000000|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE_OF_R134|second_reader=A_SECOND_AI_AGENT_OF_THE_SAME_KIND_20261230_REPAIRS_CARRIED_OUT|human_review=NONE|external_review=NONE|json=0
+R137_SCOPE|no_status_change=YES|node=YM4-SMALL-FIELDS-R137|YM4-27S=OPEN_AT_1/30|YM4-27=OPEN|YM4-Q10=OPEN|fields_outside_the_radius=NOT_TREATED|coupling_9^7=NOT_REACHED|checked_range_in_beta=UNCHANGED|continuum_mass_gap=OPEN|json=0
