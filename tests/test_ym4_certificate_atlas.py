@@ -266,7 +266,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 225, "atlas_expected_nodes")
+    require(len(rows) == 226, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -557,6 +557,21 @@ def hbp_nodes(text):
             and "|radius_1/315_background_angle_le=1/150|radius_1/307_background_angle_le=1/480|floors=1/20,1/40_AND_1/10,1/20|" in text
             and "|earlier_results_that_fall=NONE|large_fields=NOT_TREATED|target_coupling_9^7=NOT_REACHED|YM4_27S=OPEN|human_review=NONE|" in text,
             "review_139_summary_missing")
+    # Review 140 meets the yardstick at 9^7 for a measure that is cut off.  Everything that this does not say has to be said.
+    held = rows["YM4-LINKS-AND-SQUARES-R140"]
+    require(held["status"] == "DRAFT_CHECKED"
+            and held["dependencies"] == "YM4-LARGER-RADIUS-R139,YM4-SMALL-FIELDS-R137,YM4-THIRTY-THIRD-R135,YM4-FORTIETH-R131",
+            "review_140_dependencies")
+    require("NO HUMAN REVIEW" in held["scope"]
+            and "whose existence is assumed" in held["scope"]
+            and "The measure is cut off at the set: its mean, the fields outside and all links at once are not treated; no second step" in held["scope"]
+            and "YM4-27S asks for angles up to 1/30 and stays OPEN" in held["scope"],
+            "review_140_scope")
+    require("REVIEW140_LINKS_AND_SQUARES|date=2026-12-31|" in text
+            and "|beta_at_least=9^7|background_angle_le=1/360|links_le=1/173|squares_le=1/205|" in text
+            and "|measure=CUT_OFF_AT_THE_SET|mean=NOT_BOUNDED|existence_of_the_background=ASSUMED|" in text
+            and "|false_estimates_found=NONE|large_fields=NOT_TREATED|YM4_27S=OPEN|human_review=NONE|" in text,
+            "review_140_summary_missing")
     bridge = rows[CONDITIONAL_BRIDGE]
     require(bridge["status"] == "CONDITIONAL"
             and bridge["scope"].startswith("CONDITIONAL: if ")
@@ -1288,7 +1303,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 225,
+    require(page.count('<article class="entry" id="') == 226,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1328,9 +1343,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 225' in manifest
-            and '"resource_files": 3024' in manifest
-            and '"pr_events": 351' in manifest,
+    require('"curated_records": 226' in manifest
+            and '"resource_files": 3073' in manifest
+            and '"pr_events": 352' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1957,6 +1972,12 @@ def atlas_provenance():
         hbp.replace("the packaged programs and the final text were not read again", "all of it was read"),
         hbp.replace("dependencies=YM4-SMALL-FIELDS-R137,YM4-THIRTY-SIXTH-R134,YM4-THIRTY-THIRD-R135,YM4-FORTIETH-R131|",
                     "dependencies=YM4-04|"),
+        hbp.replace("id=YM4-LINKS-AND-SQUARES-R140|status=DRAFT_CHECKED",
+                    "id=YM4-LINKS-AND-SQUARES-R140|status=FINITE_PASS"),
+        hbp.replace("|measure=CUT_OFF_AT_THE_SET|", "|measure=FULL|"),
+        hbp.replace("|mean=NOT_BOUNDED|", "|mean=BOUNDED|"),
+        hbp.replace("with angles <= 1/360 whose existence is assumed", "with angles <= 1/360"),
+        hbp.replace("|beta_at_least=9^7|", "|beta_at_least=9^6|"),
         hbp.replace("|earlier_results_that_fall=NONE|large_fields=NOT_TREATED|target_coupling_9^7=NOT_REACHED|",
                     "|earlier_results_that_fall=NONE|large_fields=NOT_TREATED|target_coupling_9^7=REACHED|"),
         hbp.replace("id=YM4-ANGLE-R130|status=DRAFT_CHECKED",
@@ -2008,13 +2029,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 219, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=225|subgates=11|critical_open=3"
+    require(failures == 224, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=226|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=225|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=219_REJECTED"
+          "|script_free=YES|source_cards=226|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=224_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
