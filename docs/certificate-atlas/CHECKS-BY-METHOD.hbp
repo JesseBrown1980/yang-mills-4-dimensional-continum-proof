@@ -1,4 +1,4 @@
-CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131, 133 to 135, 137 and 139|an_AI_reading_is_not_an_external_review=YES|json=0
+CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131, 133 to 135, 137, 139 and 140|an_AI_reading_is_not_an_external_review=YES|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/half82.py|version=a487957cca42aa8b|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/recon82.py|version=20efc4bfa11f2057|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R85|who=AI_AUTHOR|method=tests/review85/reach85.py|version=f61b9f38043b439d|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
@@ -67,3 +67,8 @@ CHECK|node=YM4-LARGER-RADIUS-R139|who=AI_AUTHOR|method=tests/review139/recon139.
 CHECK|node=YM4-LARGER-RADIUS-R139|who=AI_AUTHOR|method=tests/review139/radius139.py|version=cc24627cea83a68f|kind=PROGRAM|date=2026-12-31|found=the_stated_constants|json=0
 CHECK|node=YM4-LARGER-RADIUS-R139|who=AI_AUTHOR|method=tests/review139/own139.py|version=d56788aab460a390|kind=PROGRAM|date=2026-12-31|found=the_same_constants|json=0
 CHECK|node=YM4-LARGER-RADIUS-R139|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=draft|kind=READING|date=2026-12-31|found=statements_correct_a_missing_sign_test_in_the_second_window_program_repaired|json=0
+CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/window140.py|version=5ddc9e6dd0f043ec|kind=PROGRAM|date=2026-12-31|found=the_table_and_945_constants|json=0
+CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/recon140.py|version=12f755cdf121b8b8|kind=PROGRAM|date=2026-12-31|found=the_table_and_the_same_constants|json=0
+CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/set140.py|version=87e8dc96bd8bdff1|kind=PROGRAM|date=2026-12-31|found=the_stated_constants|json=0
+CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/own140.py|version=647eb5d092989cbf|kind=PROGRAM|date=2026-12-31|found=the_same_constants|json=0
+CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=draft_and_this_version|kind=READING|date=2026-12-31|found=no_false_estimate_small_repairs_and_a_sharper_corner_constant|json=0

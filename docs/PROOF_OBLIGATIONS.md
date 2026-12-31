@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 31 — Review 140, eight standard deviations at the coupling 9⁷
+
+- **YM4-LINKS-AND-SQUARES-R140**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-LINKS-AND-SQUARES-R140-20261231.md)): a convex set around a small background, cut out by single links and by squares, on which the measure at `β ≥ 9⁷` is log-concave and every component of every link and square has a standard deviation of at most one eighth of its bound, uniformly in the volume.
+- **Of the obligations of Review 137, "a larger radius" is met** in the sense of its yardstick, for the measure cut off at the set.
+- **Its own obligations, all open:** a bound of the mean; the fields outside the set, that is the mass that the full conditional measure gives to them; all links at once; the existence of the background for the coarse fields that matter; the second step; a human reader.
+- The draft was read by a second AI of the same kind ([report](../reviews/140-SECOND-READING-20261231.md)): correct after small repairs, no false estimate.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 31 — Review 139, larger radii around a background
 
 - **YM4-LARGER-RADIUS-R139**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-LARGER-RADIUS-R139-20261231.md)): Theorems 2 and 3 of Review 137 with two new window certificates, at 1/48 and 1/60, and a sharper bound of the correction that restores the block averages. Radius `1/315` for backgrounds with angles up to `1/150`, `1/307` for angles up to `1/480`, and three more settings.
