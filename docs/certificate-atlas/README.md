@@ -84,7 +84,7 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 | Review 129 | 3 | one AI | not recorded | none |
 | Review 130 | 2 | one AI | not recorded | none |
 | Review 131 | 2 | one AI | not recorded | none |
-| Review 132 | 1 | two AIs | yes | none; a second person's review is reported by the owner |
+| Review 132 | 2 | two AIs | yes | none; a second person's review is reported by the owner |
 | Review 133 | 2 | one AI | not recorded | none |
 | Review 134 | 2 | one AI | not recorded | none |
 | Review 135 | 2 | one AI | not recorded | none |
@@ -94,7 +94,7 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 "Different" is measured, not claimed: two programs count as two if they share at most 40 percent of their pieces (runs of 15 words, without names, texts and comments). Here the
 largest share is 26 percent. For comparison, the window programs of Reviews 129 and 130, which are one program with one change, share 77 percent. This finds copies. It does not
 find one idea that was written down twice, and most of these programs come from the same AI author.
-A reading by an AI is not a human review, and the owner's check is not an outside review. **Weakest points today:** all second readers are AI agents of the same kind as the author, no certificate has an outside review, and Reviews 132 and 136 have only one chain of programs.
+A reading by an AI is not a human review, and the owner's check is not an outside review. **Weakest points today:** all second readers are AI agents of the same kind as the author, no certificate has an outside review, both programs of Review 132 have the same AI author ([Review 138](NOTE-YM4-SECOND-PROGRAM-R138-20261230.md) is the second), and Review 136 has only one chain of programs.
 
 ## Ways to use the atlas
 
@@ -115,6 +115,7 @@ To add evidence, preserve prior pinned records, add a dated node, update the lin
 
 | Date | Change |
 |---|---|
+| 30 December (Review 138) | No new node. A second program for YM4-BOX-R132, 0 < β ≤ 93/100, written anew by the same author: same ranges, limits and rounds; at β = 93/100 e(2) ≤ 0.0404283 against 0.0405023 ([note](NOTE-YM4-SECOND-PROGRAM-R138-20261230.md), [targets](TARGETS-YM4-R138-REV2-20261230.md), replayed by `tests/test_ym4_review138.py`). It compares the same sums along different axes, 11,568 times per coupling. Nobody else has read it yet. No status promotion; no outside review. |
 | 30 December (Review 137) | One node: **YM4-SMALL-FIELDS-R137**, the inequality of Review 134 at every small field, a radius of convexity 1/1100 around a background, and the density there ([targets](TARGETS-YM4-R137-20261230.md), replayed by `tests/test_ym4_review137.py`; [report of the reader](../../reviews/137-SECOND-READING-20261230.md)). First step of the nonlinear remainder. Atlas test at 224 nodes and 214 negative controls. No status promotion; no human review recorded; YM4-27S stays OPEN. |
 | 30 December (Review 136) | One node: **YM4-BOX-R136, an eighth proof candidate, 93/100 ≤ β ≤ 95/100** ([targets](TARGETS-YM4-R136-20261230.md), replayed by `tests/test_ym4_review136.py`; [report of the reader](../../reviews/136-SECOND-READING-20261230.md)). The checked range stays 0 < β ≤ 93/100. Atlas test at 223 nodes and 209 negative controls. No status promotion; no human review recorded. |
 | 30 December (Reviews 133 to 135) | Three nodes: YM4-THIRTY-SIXTH-R134 (floor 1/10 up to fine angle 1/36), YM4-THIRTY-THIRD-R135 (1/100 up to 1/33, sharper bound of the multiplier) and YM4-THIRTY-FOURTH-R133 (1/100 up to 1/34), replayed by `tests/test_ym4_review133.py`, `134` and `135`; [report of the reader](../../reviews/134-SECOND-READING-20261230.md). The owner takes 1/36 with floor 1/10 as the working milestone; 1/30 stays the target. A new row of points in every picture. Atlas test at 222 nodes and 204 negative controls. No status promotion; YM4-27S stays OPEN. |

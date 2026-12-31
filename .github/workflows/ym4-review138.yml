@@ -1,0 +1,72 @@
+name: Review 138 (second program for the box number, 0 < beta <= 93/100)
+on:
+  pull_request:
+    paths:
+      - tests/review138/**
+      - tests/test_ym4_review138.py
+      - tests/review132/**
+      - docs/certificate-atlas/TARGETS-YM4-R138-*.md
+      - docs/certificate-atlas/EXPECTED-YM4-R138-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md
+      - .github/workflows/ym4-review138.yml
+  push:
+    paths:
+      - tests/review138/**
+      - tests/test_ym4_review138.py
+      - tests/review132/**
+      - docs/certificate-atlas/TARGETS-YM4-R138-*.md
+      - docs/certificate-atlas/EXPECTED-YM4-R138-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md
+      - .github/workflows/ym4-review138.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ym4-review138:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the programs
+        run: |
+          set -euo pipefail
+          PIN=8f7f84d45b91bd282ebe7401105ae5ac0d69012b
+          FIRST=da0b391360b4139e93c6563c45bee1d311d9529f
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R138-REV2-20261230.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git merge-base --is-ancestor "$FIRST" "$PIN"
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T"
+          # the receipts and the first targets are the ones of the first freeze, which had none of the programs
+          git diff --quiet "$FIRST" HEAD -- "$A/TARGETS-YM4-R138-20261230.md" "$A/EXPECTED-YM4-R138-SECOND-20261230.hbp" "$A/EXPECTED-YM4-R138-TEST-20261230.hbp"
+          for f in tests/review138/* tests/test_ym4_review138.py; do
+            if git cat-file -e "$FIRST:$f" 2>/dev/null; then echo "$f already present at the first freeze" >&2; exit 1; fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/review138/sums2.c tests/test_ym4_review138.py; do
+            if git diff --quiet "$PIN" HEAD -- "$f"; then echo "$f already in its new form at the second freeze" >&2; exit 1; fi
+          done
+      - name: Repository gates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py .
+          python3 scripts/check_docs_integrity.py
+          python3 -I -B tests/test_ym4_checks_by_method.py
+      - name: Comparison with the first program, one coupling, damaged copies
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_ym4_review138.py > /tmp/r138.out
+          diff -u docs/certificate-atlas/EXPECTED-YM4-R138-TEST-20261230.hbp /tmp/r138.out
+          cat /tmp/r138.out
+      - name: Replay of all couplings, the cover and the rounds against the frozen receipt
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_ym4_review138.py --full > /tmp/r138full.out
+          grep -Fq 'REPLAY|chain2.py|20 couplings and all cells|byte-identical|PASS' /tmp/r138full.out
+          cat /tmp/r138full.out

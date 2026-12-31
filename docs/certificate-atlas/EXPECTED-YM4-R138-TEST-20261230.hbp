@@ -1,0 +1,22 @@
+PINS|programs=9|receipts=2|PASS
+RECEIPTS|couplings=20|largest_difference_in_units_of_10^-7|log_Z(2;4,4,4)=861|log_Z(4;4,4,4)=5|e(2)=1721|same_ranges_limits_and_rounds|PASS
+SEPARATE|lines_of_30_characters_or_more|first=722|second=580|common=9, all listed in the test|no_import_across|PASS
+SUPREMA|slice=2^3|energies=4,6,8|classes=34|same_numbers_of_states|second_bound_never_larger|PASS
+NODE|beta=93/100|run_again|byte-identical|PASS
+CONTROL|beta=47/50|e(2)<=0.0499429 above the limit 0.0425000
+CONTROL|one entry of the 6j table with the wrong sign|REJECTED
+CONTROL|all 6j symbols with the labels 1,1,1,2,2,2 with the wrong sign|REJECTED
+CONTROL|factor of the vertical links 2 instead of 4|REJECTED
+CONTROL|number of places of a pair of vertical links|REJECTED
+CONTROL|sign of the recoupling at a site|REJECTED
+CONTROL|coupling of the outer spin in a product|REJECTED
+CONTROL|no allowance for the intermediate states|REJECTED
+CONTROL|twist in one vertical plane only|REJECTED
+CONTROL|first derivative of the vertical weights 1 % too large|REJECTED
+CONTROL|a class of states missing in the first column|REJECTED
+CONTROL|a class of pairs missing in the blocks|REJECTED
+CONTROL|intermediate states only up to energy 12|REJECTED
+CONTROL|a class of states missing in the count of the slice|REJECTED
+ROUNDS|box_number*10^4,rate*10^3:rounds|359,835:63|425,950:97|425,940:225|359,825:109|425,930:REJECTED|460,950:REJECTED|480,950:REJECTED|both_programs_equal|PASS
+CONTROLS|damaged_copies_and_wrong_limits=16|noticed=16|PASS
+REVIEW138|second program for 0<beta<=93/100|class=PROOF_CANDIDATE|external_review=NONE|PASS
