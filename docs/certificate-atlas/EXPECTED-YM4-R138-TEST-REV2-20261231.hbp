@@ -1,0 +1,31 @@
+PINS|programs=9|receipts=2|PASS
+RECEIPTS|couplings=20|largest_difference_in_units_of_10^-7|log_Z(2;4,4,4)=861|log_Z(4;4,4,4)=5|e(2)=1721|same_ranges_limits_and_rounds|PASS
+SEPARATE|lines_of_30_characters_or_more|first=722|second=585|common=9, all listed in the test|no_import_across|PASS
+SUPREMA|slice=2^3|energies=4..8|classes=34|same_numbers_of_states|equal=34|smaller_by_Lemma_P=0, all listed|PASS
+NODE|beta=93/100|run_again|byte-identical|PASS
+CONTROL|beta=47/50|e(2)<=0.0499429 above the limit 0.0425000
+CONTROL|one entry of the 6j table with the wrong sign|REJECTED: 6j table contradicts itself
+CONTROL|all 6j symbols with the labels 1,1,1,2,2,2 with the wrong sign|REJECTED: recoupling not orthogonal
+CONTROL|factor of the vertical links 2 instead of 4|REJECTED: axes disagree on a sum
+CONTROL|number of places of a pair of vertical links|REJECTED: axes disagree on the number of states
+CONTROL|sign of the recoupling at a site|REJECTED: axes disagree on a sum
+CONTROL|coupling of the outer spin in a product|REJECTED: axes disagree on a sum
+CONTROL|no allowance for the intermediate states|REJECTED: closed table not symmetric
+CONTROL|twist in one vertical plane only|REJECTED: axes disagree on a sum
+CONTROL|first derivative of the vertical weights 1 % too large|REJECTED: first element
+CONTROL|a class of states missing in the first column|REJECTED: axes disagree on the number of states
+CONTROL|a class of pairs missing in the blocks|REJECTED: number of pairs in a block
+CONTROL|intermediate states only up to energy 18|e(2)<=0.0425628 above the limit 0.0425000
+CONTROL|a class of states missing in the count of the slice|REJECTED: number of states
+CONTROL|lower half: 14 instead of 12 loops round two faces|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0396597
+CONTROL|lower half: open cube at the wrong coupling|REJECTED: box number negative
+CONTROL|a closed chain counted with n+1 instead of its square|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0330100
+CONTROL|Lemma P without the factors n+1|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0325288
+CONTROL|no tails in the sums over label sets|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0394287
+CONTROL|nothing charged for the pairs that are left out|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0399589
+CONTROL|Temple with the square of the norm|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0382645
+CONTROL|lines against the states of energy 6 left out|DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.0401395
+CONTROL|sign in the sum of the 9j symbol|REJECTED: lost norm negative
+ROUNDS|box_number*10^4,rate*10^3:rounds|359,835:63|425,950:97|425,940:225|359,825:109|425,930:REJECTED|460,950:REJECTED|480,950:REJECTED|both_programs_equal|PASS
+CONTROLS|damaged_copies_and_wrong_limits=25|noticed=25|PASS
+REVIEW138|second program for 0<beta<=93/100|class=PROOF_CANDIDATE|external_review=NONE|PASS
