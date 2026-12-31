@@ -1,0 +1,55 @@
+name: Review 140 (a set that holds eight standard deviations of every link and square at 9^7)
+on:
+  pull_request:
+    paths:
+      - tests/review140/**
+      - tests/test_ym4_review140.py
+      - docs/certificate-atlas/TARGETS-YM4-R140-20261231.md
+      - docs/certificate-atlas/EXPECTED-YM4-R140-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-LINKS-AND-SQUARES-R140-20261231.md
+      - .github/workflows/ym4-review140.yml
+  push:
+    paths:
+      - tests/review140/**
+      - tests/test_ym4_review140.py
+      - docs/certificate-atlas/TARGETS-YM4-R140-20261231.md
+      - docs/certificate-atlas/EXPECTED-YM4-R140-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-LINKS-AND-SQUARES-R140-20261231.md
+      - .github/workflows/ym4-review140.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ym4-review140:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the programs
+        run: |
+          set -euo pipefail
+          PIN=e33e68dc567801bff3c2568a42d755c4413f939f
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R140-20261231.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R140-WINDOW-20261231.hbp" "$A/EXPECTED-YM4-R140-RECON-20261231.hbp" "$A/EXPECTED-YM4-R140-SET-20261231.hbp" "$A/EXPECTED-YM4-R140-OWN-20261231.hbp" "$A/EXPECTED-YM4-R140-TEST-20261231.hbp"
+          for f in tests/review140/window140.py tests/review140/recon140.py tests/review140/set140.py tests/review140/own140.py tests/review140/table140.txt tests/test_ym4_review140.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then echo "$f already present at the freeze" >&2; exit 1; fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+      - name: Repository gates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py .
+          python3 scripts/check_docs_integrity.py
+      - name: Replay, frozen targets and controls
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_ym4_review140.py > /tmp/r140.out
+          diff -u docs/certificate-atlas/EXPECTED-YM4-R140-TEST-20261231.hbp /tmp/r140.out
