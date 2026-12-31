@@ -56,7 +56,7 @@ class Sums:
                 self.put(self.B, tuple(v[:6]), v[6], w)
                 if t[1] == 'px':
                     self.put(self.B, (v[1], v[0], v[3], v[2], v[4], flip(v[5])), v[6], [[w[a][flip(z)] for z in range(4)] for a in range(2)])
-        self.tests, self.near = 0, 0
+        self.mixed, self.other, self.near = 0, 0, {True: 0, False: 0}
 
     @staticmethod
     def put(d, k, n, w):
@@ -67,20 +67,27 @@ class Sums:
             d[k] = (n, w)
 
     def pick(self, found):
-        """All admissible axes must give the same number of states, and intervals (sum - allowance, sum + allowance) that meet.
+        """found: [(vertical axis, open, (number, sums), entry of the table)].  All admissible axes must give the same number of states, and intervals (sum - allowance, sum + allowance)
+           that meet.  A comparison is counted only if the vertical axes and the entries differ: `mixed` if one of the two has vertical links and the other has none, `other` if not.
            This tests the factor of the vertical links, the products and the signs.  Returns the smallest upper bounds."""
-        n = {x[0] for x in found}
-        need(len(n) == 1, 'axes disagree on the number of states')
-        h = len(found[0][1]) >> 1                        # h upper bounds, then the h sums themselves
-        for i, x in enumerate(found):
-            for y in found[:i]:
+        need(len({x[2][0] for x in found}) == 1, 'axes disagree on the number of states')
+        h = len(found[0][2][1]) >> 1                     # h upper bounds, then the h sums themselves
+        for i, (ax, op, (_, x), e1) in enumerate(found):
+            for ax2, op2, (_, y), e2 in found[:i]:
+                if ax == ax2 or e1 == e2:
+                    continue
                 for j in range(h):
-                    (a, r), (b, s) = (x[1][j], x[1][h+j]), (y[1][j], y[1][h+j])
+                    (a, r), (b, s) = (x[j], x[h+j]), (y[j], y[h+j])
                     need(abs(r-s) <= a-r+b-s, 'axes disagree on a sum')
-                    self.tests += 1
-                    if r > 1 << 34:
-                        self.near = max(self.near, (abs(r-s) << 30)//r)
-        return n.pop(), [min(x[1][i] for x in found) for i in range(h)]
+                    if op != op2:
+                        self.mixed += 1
+                    else:
+                        self.other += 1
+                    big = r > 1 << 34                    # 2^-20
+                    if r > 0:
+                        d = -(-abs(r-s)*10000000//r)
+                        self.near[big] = max(self.near[big], d)
+        return found[0][2][0], [min(x[2][1][i] for x in found) for i in range(h)]
 
     def column(self, m, e):
         n, s = 0, [0, 0]
@@ -93,7 +100,7 @@ class Sums:
                     k = (c[o[0]], c[o[1]], c[o[2]])
                     if k in self.C:
                         a, z = seen(m, o)
-                        found.append((self.C[k][0], self.C[k][1][a][z]))
+                        found.append((o[2], c[o[2]] > 0, (self.C[k][0], self.C[k][1][a][z]), (k, a, z)))
             if found:
                 k, lo = self.pick(found)
                 n, s = n+k, [x+y for x, y in zip(s, lo)]
@@ -117,7 +124,7 @@ class Sums:
                             k = (x[o[0]], x[o[1]], y[o[0]], y[o[1]], y[o[2]], f)
                             if k in self.B:
                                 t, z = seen(m, o)
-                                found.append((self.B[k][0], self.B[k][1][t][z]))
+                                found.append((o[2], y[o[2]] > 0, (self.B[k][0], self.B[k][1][t][z]), (k, t, z)))
                 need(open_, 'a class of pairs is not covered')
                 if found:
                     k, lo = self.pick(found)
@@ -255,6 +262,6 @@ def upper(p, q, S, states, layer, show=None):
         out[m] = (tr+H[3].sq()).top()
     y = [total(out[a, b, k].sq() for a in (0, 1) for b in (0, 1)).by(4) for k in (0, 1)]
     if show is not None:
-        show.update(G=G, H=H, z=[max((out[m] for m in TWISTS if sum(m) == k), key=lambda x: x.hi) for k in range(4)], tests=S.tests, near=S.near)
+        show.update(G=G, H=H, z=[max((out[m] for m in TWISTS if sum(m) == k), key=lambda x: x.hi) for k in range(4)], mixed=S.mixed, other=S.other, near=S.near)
     return ln((y[0].sq()+y[1].sq()).by(2).top()).top()
 

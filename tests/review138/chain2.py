@@ -57,8 +57,9 @@ class Chain:
         text, d = f('sums.txt').read_text(encoding='utf-8'), {}
         up = upper(k, 1000, Sums(text), self.states, self.layer, d)
         lo = self.bottom(k, 1000)
-        print('NODE2|beta=%d/1000|log_Z(2;4,4,4)<=%s|log_Z(4;4,4,4)>=%s|e(2)<=%s|Z(4;2,2,2)_by_number_of_twists<=%s|int_W^2<=%s|axis_tests=%d|sums=%s'
-              % (k, up.dec(7), lo.dec(7, False), (up*2-lo).dec(7), ','.join(x.dec(6) for x in d['z']), d['G'].dec(3), d['tests'], hashlib.sha256(text.encode()).hexdigest()), flush=True)
+        need((up*2-lo).hi >= 0, 'box number negative')        # exp(-e(2)) is a sum of squares of probabilities
+        print('NODE2|beta=%d/1000|log_Z(2;4,4,4)<=%s|log_Z(4;4,4,4)>=%s|e(2)<=%s|Z(4;2,2,2)_by_number_of_twists<=%s|int_W^2<=%s|other_axis_tests=%d_with_against_without_vertical_links,%d_others|differ_by<=%d/10^7,below_2^-20:%d/10^7|sums=%s'
+              % (k, up.dec(7), lo.dec(7, False), (up*2-lo).dec(7), ','.join(x.dec(6) for x in d['z']), d['G'].dec(3), d['mixed'], d['other'], d['near'][True], d['near'][False], hashlib.sha256(text.encode()).hexdigest()), flush=True)
         return up
 
 
