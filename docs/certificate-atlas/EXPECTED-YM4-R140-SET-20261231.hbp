@@ -1,0 +1,30 @@
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+table dbec1c0559150d14c87da90a2c00cebe5cc7f87c015160cb04f482ca1e7d7ee2 angle 1/72 allowance 960/1000 background 1/360
+multiplier of the background <= 0.150819 ; covered by the certificate 0.744341 ; difference of two crossing velocities <= 5/1 D
+frame equation contracts by 0.105710 ; |omega| <= X |w| times 21.378352
+lift <= 0.006942 ; angles <= 0.007769 0.012397 of 0.013888 ; alpha >= 0.945275
+multiplier <= 0.725032 ; its change <= 0.578951 ; gradient <= 0.617710 inside, 0.080123 on crossing links
+condition |R| 7/10 0.678254891 of 0.700000000
+condition 1/J 1.000008031 of 1.000048182
+condition J 0.000016061 of 0.000096364
+condition frame of a link 3.998000000 of 3.999562479
+condition mean over a block 0.001077032 of 0.007984000
+condition turn 81/10 0.055537821 of 0.056224813
+condition frame along the path 0.003991734 of 0.004070160
+condition frame 11/10 0.000048183 of 0.000058300
+condition block, first derivative 1.018596124 of 1.100000000
+condition block, second derivative 1.000057819 of 1.100000000
+condition gradient of log det J 0.666698789 of 1.000000000
+conditions of the text 11 hold
+injective: contraction 0.381982 ; D^2 log J <= 369.05
+losses inside a block <= 0.141776 and 0.061958 of 0.440000 ; test 0.112894 0.017743 against 0.041471
+one component on a link: internal <= 0.223694 crossing <= 2.257987
+one component on a square: at a corner <= 1.447903 at a face <= 1.624676 inside <= 1.262617
+eight standard deviations at beta 4782969: links 0.005497 of 0.005780, squares 0.004663 of 0.004878
+PASS

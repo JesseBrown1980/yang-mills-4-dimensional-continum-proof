@@ -1,0 +1,10 @@
+R140_PINS|programs=4|tables=1|receipts=4|table_found_by=NUMERICAL_SEARCH_OUTSIDE_THIS_REPOSITORY|json=0
+R140_INPUTS|constants_of_one_window=945|programs=2|agree_to=1/1000|largest_on_a_crossing_link=2174136,2173916_OVER_10^6|surplus=9948058179/10^11|allowance_for_the_multiplier=960/1000,READ_FROM_THE_OUTPUT_OF_THE_WINDOW_PROGRAMS|json=0
+R140_CONSTANTS|programs=2|shared_code=NONE|receipts_byte_identical=YES|json=0
+R140_CONTROLS|mutations_of_the_constants=31|refused=0|output_differs=31|unnoticed=0|json=0
+R140_GUARDS|cases_in_which_a_guard_has_to_refuse=21|all_refused=YES|outputs_of_the_window_programs_with_a_change=11_REFUSED|json=0
+R140_TABLE|angle=1/72|reference_share=1/500|surplus=9948058179/10^11|programs=2|shared_code=NONE|receipts_byte_identical=YES|json=0
+R140_TABLE_CONTROLS|damages=9|refused=9|json=0
+R140_THEOREM|coupling_at_least=9^7|background_angles_at_most=1/360|set=LINKS_1/173_AND_FIRST_VARIATION_OF_SQUARES_1/205|on_the_set=STRICTLY_CONVEX,LOG_CONCAVE,INJECTIVE|every_component_of_every_link_and_square:standard_deviation_at_most_1/8_OF_THE_BOUND|measure=CUT_OFF_AT_THE_SET|coarse_side=EVEN_AT_LEAST_4|json=0
+R140_ORIGIN|author=AI|second_reader=A_SECOND_AI_AGENT_OF_THE_SAME_KIND_20261231:DRAFT_CORRECT_AFTER_SMALL_REPAIRS,CORNER_CONSTANT_SHARPENED_BY_THAT_READER|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATE|human_review=NONE|external_review=NONE|json=0
+R140_SCOPE|no_status_change=YES|node=YM4-LINKS-AND-SQUARES-R140|YM4-27S=OPEN_AT_1/30|YM4-27=OPEN|YM4-Q10=OPEN|mean=NOT_BOUNDED|fields_outside_the_set=NOT_TREATED|all_links_at_once=NOT_TREATED|existence_of_the_background=ASSUMED|checked_range_in_beta=UNCHANGED|continuum_mass_gap=OPEN|json=0

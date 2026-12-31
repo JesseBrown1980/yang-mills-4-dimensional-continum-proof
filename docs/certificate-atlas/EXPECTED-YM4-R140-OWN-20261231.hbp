@@ -1,0 +1,9 @@
+paths 10473 mean length 365760/46656 mean square 3064896/46656
+table dbec1c0559150d14c87da90a2c00cebe5cc7f87c015160cb04f482ca1e7d7ee2 angle 1/72 allowance 960/1000 background 1/360
+cap 0.006942 angles 0.007769 0.012397 multiplier 0.725032 allowed 0.744341 change 0.578951
+change of slice 10.1431 X; generator at the faces 36.9556 X; gradient 0.617710 0.080123 ; second-order losses 0.141796
+injective: contraction 0.381982 ; density 369.07 form 0.112871 0.017743 against 0.041472
+links 0.223684 2.257767
+squares 1.447891 1.624649 1.262573
+eight deviations: links 0.005497 of 0.005780 squares 0.004663 of 0.004878
+ACCEPTED: links 1/173, squares 1/205, background 1/360, beta 4782969
