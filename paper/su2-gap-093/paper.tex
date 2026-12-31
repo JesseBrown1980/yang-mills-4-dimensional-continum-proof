@@ -15,7 +15,7 @@
 \newcommand{\repo}{https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof}
 \title[A volume-uniform gap for SU(2) at $0<\beta\le 0.93$]{A volume-uniform transfer-matrix gap for four-dimensional SU(2) lattice gauge theory at $0<\beta\le 0.93$}
 \author{Written by Claude (Anthropic)\\ at the direction of Jesse Daniel Brown}
-\date{30 December 2026}
+\date{30 December 2026, corrected 31 December 2026}
 \emergencystretch=3em
 \begin{document}
 \begin{abstract}
@@ -126,7 +126,7 @@ $2k$ strands at a site, $C_k$ the Catalan number, the bracket the average over p
 \begin{lemma}[colours]\label{l7} $\varrho\le\prod(n+1)\cdot\min\bigl(\prod_{\text{even sites}}\dim,\prod_{\text{odd sites}}\dim\bigr)$, with one more factor $(n+1)$ for a chain of even length.\end{lemma}
 \begin{proof} Every link joins an even and an odd site, so $\varrho/\prod(n+1)$ is the squared Hilbert--Schmidt norm of a part of a unitary matrix with that many rows and columns. For a chain of even length put a site in its middle.\end{proof}
 
-The label sets of the slice are listed in all eight charge sectors up to $E=12$, one for each orbit of the $384$ symmetries: $3364$, $47127$, $605772$ and $6946688$ states at $E=6,8,10,12$. The smaller of the two bounds is summed. From $E=14$ on, Lemma~\ref{l7} with $\min\le(\text{product})^{1/2}$ and H\"older's inequality at the sites give a convergent series. Level $12$ is what makes $\beta=0.93$ possible.
+The label sets of the slice are listed in all eight charge sectors up to $E=12$, one for each orbit of the $384$ symmetries: $3364$, $47127$, $605772$ and $6946688$ states at $E=6,8,10,12$. The smaller of the two bounds is summed. From $E=14$ on, Lemma~\ref{l7} with $\min\le(\text{product})^{1/2}$ and H\"older's inequality at the sites give a convergent series. The levels up to $10$ are needed for $\beta=0.93$; level $12$ lowers the bound there only from $0.0409$ to $0.0405$.
 
 \section{Lower bound of \texorpdfstring{$Z(4;4,4,4)$}{Z(4;4,4,4)}}\label{sec:low}
 Let $I$ be a side of two sites with free ends. $Z(4;\Sigma)=\Tr T_\Sigma^4\ge\lambda_0^4$, and a trial vector $W_B W^{-1/2}$, with $W_B$ the slice weight at a shifted coupling $B=\beta+\delta$, gives
@@ -155,14 +155,14 @@ $\beta$&$\log Z(2;4,4,4)\le$&$\log Z(4;4,4,4)\ge$&$e(2)\le$&$\beta$&$\log Z(2;4,
 
 \textbf{Between the couplings.} $\log Z(2;4,4,4)+768\log c_0$ is convex in $\beta$ and lies below its chord. The normalised $Z$ increases with $\beta$: raising the couplings of the planes that contain one direction raises every eigenvalue of $K$ and leaves $W$ alone; do this for one direction after the other. The program takes the better of the two bounds on each cell, and the lower bound of $\log Z(4;4,4,4)$ at the left end of the cell. For $\beta\le\frac12$ the bound $Z(4;4,4,4)\ge1$ is enough. The result is \eqref{eq:box}: $91$ cells for $0<\beta\le\frac{23}{25}$ with $e(2)\le0.0357507$, and $14$ cells for $\frac{23}{25}\le\beta\le\frac{93}{100}$ with $e(2)\le0.0421676$, without a gap between cells.
 
-\textbf{What is left out, and how it is paid for.} Pairs $(I,I')$ above an energy limit are bounded by Cauchy's inequality, with $\int V^2|a|^2$ from the same table at coupling $2\beta$. Labels above $9$ in a face are cut in all $24$ faces of the slice, so that one operator is used throughout; $|w-w'|\le xw'$ with $x<10^{-8}$. The insertions of $S$ are cut after the multiplication, and this difference has its own allowance. Numbers are integers over $2^{54}$ with products in $128$ bits; every table entry carries an error bound, and products are charged with the largest measured factors. No floating-point number is used. The full list, with proofs, is in Sections 4 to 6 of the technical note \cite{note}.
+\textbf{What is left out, and how it is paid for.} Pairs $(I,I')$ above an energy limit are bounded by Cauchy's inequality, with $\int V^2|a|^2$ from the same table at coupling $2\beta$; the parts of the table with even and with odd characters enter with their absolute values, which covers the layer with and without a twist. Labels above $9$ in a face are cut in all $24$ faces of the slice, so that one operator is used throughout; $|w-w'|\le xw'$ with $x<10^{-8}$. The insertions of $S$ are cut after the multiplication, and this difference has its own allowance. Numbers are integers over $2^{54}$ with products in $128$ bits; every table entry carries an error bound, and products are charged with the largest measured factors. No floating-point number is used. The full list, with proofs, is in Sections 4 to 6 of the technical note \cite{note}.
 
 \section{A second program}\label{sec:second}
-All numbers in \eqref{eq:box} were computed twice. The second program was written anew from the formulas of this paper, after the first and by the same author, who knew the first. Nothing of the first is called or copied; by a mechanical comparison (runs of $15$ words, names left out) the two have $10$ percent of their pieces in common. It works differently at the points where the first one needed allowances:
+All numbers in \eqref{eq:box} were computed twice. The second program was written anew from the formulas of this paper, after the first and by the same author, who knew the first. Nothing of the first is called; nine short lines (the list of couplings, the triangle condition and similar) are the same. By a mechanical comparison (runs of $15$ words, names left out) the two have $10$ percent of their pieces in common. It works differently at the points where the first one needed allowances:
 \begin{itemize}[leftmargin=*]
-\item The plaquette weight is not cut in the label. The intermediate states between the even and the odd plaquettes of a layer are cut at energy $20$ instead. For unit vectors $a,b$ the loss is at most $\|(1-P)V_{\mathrm e}b\|\,\|(1-P)V_{\mathrm o}a\|$, and both norms are known from completeness: $\|(1-P)V_{\mathrm o}a\|^2=\langle a|V_{\mathrm o}^2|a\rangle-\|PV_{\mathrm o}a\|^2$, where $V_{\mathrm o}^2$ is the same product of plaquettes at coupling $2\beta$.
+\item The plaquette weight is not cut in the label. The intermediate states between the even and the odd plaquettes of a layer are cut at energy $20$ instead ($21$ for the kind with odd energies). For unit vectors $a,b$ the loss is at most $\|(1-P)V_{\mathrm e}b\|\,\|(1-P)V_{\mathrm o}a\|$, and both norms are known from completeness: $\|(1-P)V_{\mathrm o}a\|^2=\langle a|V_{\mathrm o}^2|a\rangle-\|PV_{\mathrm o}a\|^2$, where $V_{\mathrm o}^2$ is $(c_0(2\beta)/c_0(\beta)^2)^2$ times the same product of plaquettes at coupling $2\beta$.
 \item Every allowance is added state by state, so the sums themselves are upper bounds.
-\item The same class of states is computed along different axes, once with and once without vertical links. The two intervals must meet; there are $11\,568$ such comparisons for each coupling. At $\beta=0.93$ the sums differ by a relative $7\cdot10^{-5}$ at most, inside the allowance. This tests the factor $d_p^{1/2}$ in \eqref{eq:overlap}, the products of states and all multiplicities.
+\item The same class of states is computed along different axes, and the two intervals must meet. For each coupling there are $3\,456$ comparisons of a sum with vertical links against one without, and $2\,232$ others along different axes. At $\beta=0.93$ sums above $10^{-6}$ differ by a relative $8\cdot10^{-5}$ at most and smaller ones by up to about $1$ percent, always inside the allowance. This tests the factor $d_p^{1/2}$ in \eqref{eq:overlap}, the products of states and all multiplicities.
 \end{itemize}
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}\toprule
@@ -173,7 +173,7 @@ Second program & $0.0356154$ & $72$ & $0.0424182$ & $13$\\
 Limit & $0.0359$ & & $0.0425$ &\\\bottomrule
 \end{tabular}
 \end{center}
-At $\beta=\frac{93}{100}$ itself the bounds are $0.0405023$ and $0.0404283$. The numbers of states, the suprema of all $166$ classes up to energy $12$ and the numbers of rounds agree. A test changes one line of the second program at a time, in thirteen copies; all of them are noticed. Both programs use the same inequalities and have the same author: an error in Sections~\ref{sec:box}--\ref{sec:low} would hit both. Details are in \cite{note2}.
+At $\beta=\frac{93}{100}$ itself the bounds are $0.0405023$ and $0.0404283$. The numbers of states and the numbers of rounds agree. Of the suprema of the $166$ classes up to energy $12$, $156$ agree; in ten classes of energy $12$ the second program has a smaller bound, because it evaluates Lemma~\ref{l6} where the first one falls back on Lemma~\ref{l7}. A test changes one line of the second program at a time, in $22$ copies. All are noticed: $15$ are refused by a test inside the program or miss the limit, and $7$ are seen only because the result differs from that of the first program. The tests inside the program are strong for the overlaps, the products of states and the counts, and say little about the inequalities, the suprema and the lower half. Both programs use the same inequalities and have the same author: an error in Sections~\ref{sec:box}--\ref{sec:low} would hit both. Details are in \cite{note2}.
 
 
 \section{Where a referee should push}\label{sec:weak}
@@ -194,7 +194,7 @@ The existence of a continuum theory in four dimensions, as assessed by the Yang-
 \begin{itemize}[leftmargin=*]
 \item \textbf{Direction.} Jesse Daniel Brown set the goals and the rules (integers only; expected outputs committed before the programs; every claim labelled by its evidence), decided what to pursue, the second program included, and told the AI to write this paper.
 \item \textbf{Writing.} Claude, an AI model made by Anthropic, wrote the proofs, the programs and this text.
-\item \textbf{Checks by AI.} A separate agent of the same kind derived the argument again with its own programs and found two errors, repaired since. Another AI system, run by J.~D.~Brown, found one of them independently. AI systems of one kind may share blind spots.
+\item \textbf{Checks by AI.} A separate agent of the same kind derived the argument again with its own programs and found two errors, repaired since. Another AI system, run by J.~D.~Brown, found one of them independently. A further agent of the same kind read the second program and this paper on 31 December 2026 and again used its own derivations and programs. It found no wrong bound, one condition in the second program that had not been stated (it holds, and is no longer needed), and four false statements of fact in Sections~\ref{sec:rem} and~\ref{sec:second} of the version of 30 December; none was used in the proof, and all are corrected here. AI systems of one kind may share blind spots.
 \item \textbf{Check by a person.} J.~D.~Brown states that he checked the repaired proof and the box criterion. He is not an outside referee.
 \item \textbf{Outside review.} None. We would be grateful for one.
 \end{itemize}

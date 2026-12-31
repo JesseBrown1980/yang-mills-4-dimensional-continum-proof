@@ -5,10 +5,11 @@ Note: docs/certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md.  This tes
   1. pins the programs and the receipt and, with --full, replays all couplings, the cover and the rounds against the receipt;
   2. reads the receipts of both programs back and compares them, coupling by coupling;
   3. compares the lines of the two programs: nine short ones are the same (listed below), any other is refused; no import across;
-  4. compares the suprema of the states of the slice, class by class, for the energies 4 to 8;
+  4. compares the suprema of the states of the slice, class by class, in both directions, for the energies 4 to 8 (with --full: 4 to 12);
   5. runs the coupling 93/100 and compares it with the receipt;
   6. compares the rounds of both programs, also for limits that are too good;
-  7. damages the programs on purpose: every copy must be refused, or miss the limit.
+  7. damages the programs on purpose: every copy must be refused by a test of the program, miss the limit, or differ from the first program by more than the
+     allowances.  A copy that stops for another reason counts as an error of this test.  Nine of the damages are those of the second reader.
 usage: test_ym4_review138.py [--full]"""
 import hashlib
 import subprocess
@@ -20,20 +21,20 @@ ROOT = Path(__file__).resolve().parent.parent
 SECOND = ROOT.joinpath("tests", "review138")
 FIRST = ROOT.joinpath("tests", "review132")
 ATLAS = ROOT.joinpath("docs", "certificate-atlas")
-RECEIPT = ATLAS.joinpath("EXPECTED-YM4-R138-SECOND-20261230.hbp")
+RECEIPT = ATLAS.joinpath("EXPECTED-YM4-R138-SECOND-REV2-20261231.hbp")
 OLD = ATLAS.joinpath("EXPECTED-YM4-R132-COVER-REV3-20261229.hbp")
 PINS = {
-    "box2.py": "cd4eea28e87c7b2093e3d720cd1f4e1bd9c56e10297957f1f750eac2e5a3e2ac",
-    "chain2.py": "f5641378a8d2427ca398cab7e6a6b90589df766e963c01754361e1fc3723aab4",
+    "box2.py": "8f61b57887b0c573cee01acd2537d1a3cde5a2e8029ff9853332c9684c2772c5",
+    "chain2.py": "3291fdc5485209f5f5bed7876fe7aa6c12aa97f94247f1626877f7644bc42a14",
     "coef.py": "ac71dccbb217091c4170153e60da1dce8079d7e0ae0601f80b1fc74a8b3d9120",
     "graph2.py": "b2f104d6b41d066957919051c6e2f8b6f70b3a9d4ffdcfd810b52ca1d09ef1cb",
     "low2.py": "c685ceb17c8e5a6ab93dbab0d2b9b10a3b310dac104c19fb8f7a8c3c9c92cd7e",
     "num.py": "209c27211c91c1e8a557a27199b8c6500da76c4c1f1275e740f04d131582b08e",
     "six.py": "881d4b3c5c49b09088a48845aef50733a8cdf13bd83ce2578d66df1efce1995b",
-    "sums2.c": "df0c3afeb346b080be5b60c7766e3bf27b114b2b5864dd65676fd4bcd0573abf",
+    "sums2.c": "fac98fa20d57e20f7033fcade4d698b3945664e6e14c7d1a6ffa3b6477d2c2ed",
     "sup2.c": "fe6b9d1b0d4dd4d591c16ffd12d86627c39be098662727c04e58526acd084954",
 }
-RECEIPT_PIN = "f1039f6b20f00e8bb9e9f01fffeff5e04d9c932b3f7094650791e8b9b2999ec2"
+RECEIPT_PIN = "8d79d3454a6f7fcd3c7eb1f2a83190200b76618791965702ff2f9f7bdda8593c"
 OLD_PIN = "7c0ed99fc4387a3be12eb8cde28a379b484c5690b07b9f87b25c2976de26713f"
 
 
@@ -82,6 +83,11 @@ def nodes(text, name):
     return out
 
 
+def far(x, y):
+    """two results that differ by more than the allowances of the two programs explain"""
+    return abs(x[0]-y[0]) > 1000 or abs(x[1]-y[1]) > 10 or abs(x[2]-y[2]) > 2000
+
+
 def receipts():
     new, old = RECEIPT.read_text(encoding="utf-8"), OLD.read_text(encoding="utf-8")
     a, b = nodes(old, "NODE"), nodes(new, "NODE2")
@@ -90,7 +96,7 @@ def receipts():
     for k in a:
         need(b[k][2] >= 2*b[k][0]-b[k][1]-2, "arithmetic of a line")
         upper, lower, box = max(upper, abs(a[k][0]-b[k][0])), max(lower, abs(a[k][1]-b[k][1])), max(box, abs(a[k][2]-b[k][2]))
-    need(upper <= 1000 and lower <= 10 and box <= 2000, "the two programs differ by more than their allowances")
+    need(not any(far(a[k], b[k]) for k in a), "the two programs differ by more than their allowances")
     limits = [line.split("|") for line in new.split("\n") if line.startswith("BOX2|")]
     need([x[1] for x in limits] == ["0/1000<=beta<=920/1000", "920/1000<=beta<=930/1000"], "ranges")
     need([x[5] for x in limits] == ["limit=359/10000", "limit=425/10000"], "limits")
@@ -130,11 +136,16 @@ def build(folder, work):
         need(c == 0, "compiler: "+e[:200])
 
 
-def suprema(work):
+# classes (energy, number of fluxes, labels) in which the second program has a smaller bound: it evaluates Lemma P where the first one falls back on Lemma D
+SMALLER = {(12, 0, "1^2,2^2,3^2,"), (12, 0, "1^3,2^1,3^1,4^1,"), (12, 0, "1^4,4^2,"), (12, 1, "1^2,2^2,3^2,"), (12, 1, "1^3,2^1,3^1,4^1,"),
+           (12, 1, "1^4,3^1,5^1,"), (12, 2, "1^2,2^2,3^2,"), (12, 2, "1^3,2^1,3^1,4^1,"), (12, 2, "1^4,4^2,"), (12, 3, "1^4,3^1,5^1,")}
+
+
+def suprema(work, top):
     c, _, e = run(["gcc", "-O2", "-w", "-o", work.joinpath("states"), FIRST.joinpath("states.c")])
     need(c == 0, "compiler: "+e[:200])
-    classes = 0
-    for energy in (4, 6, 8):
+    classes, smaller = 0, set()
+    for energy in range(4, top+1, 2):
         a, b = {}, {}
         for line in run([work.joinpath("states"), energy])[1].split("\n"):
             t = line.split()
@@ -148,17 +159,21 @@ def suprema(work):
         for k, (n, p, q) in a.items():
             m, s = b[k]
             need(n == m, "number of states in a class")
-            need(s*q <= (p << 20)+(p << 20 >> 20)+q*n and s >= n << 20, "supremum of a class")
+            need(s*q <= (p << 20)+(p << 20 >> 20)+q*n and s >= n << 20, "supremum of a class too large, or below the mean")
+            if s*q*100000 < (p << 20)*99999:
+                smaller.add((energy, int(k[0]), k[1]))
             classes += 1
-    print("SUPREMA|slice=2^3|energies=4,6,8|classes=%d|same_numbers_of_states|second_bound_never_larger|PASS" % classes)
+    need(smaller == {x for x in SMALLER if x[0] <= top}, "supremum of a class smaller than in the first program")
+    print("SUPREMA|slice=2^3|energies=4..%d|classes=%d|same_numbers_of_states|equal=%d|smaller_by_Lemma_P=%d, all listed|PASS" % (top, classes, classes-len(smaller), len(smaller)))
 
 
 def attempt(folder, work, beta="930"):
-    """one coupling with the programs of a folder: (error text or None, e(2) in units of 10^-7)"""
+    """one coupling with the programs of a folder: (text of the refusal or None, the three numbers in units of 10^-7)"""
     c, out, err = run([sys.executable, "-I", "-B", folder.joinpath("chain2.py"), work, beta])
     if c:
-        return (err.strip().split("\n") or ["?"])[-1], None
-    return None, nodes(out, "NODE2")[int(beta)][2]
+        need("REJECTED" in err, "a copy stopped without a refusal: "+err[-300:])
+        return err.strip().split("\n")[-1], None
+    return None, nodes(out, "NODE2")[int(beta)]
 
 
 CONTROLS = [
@@ -168,17 +183,27 @@ CONTROLS = [
     ("number of places of a pair of vertical links", "sums2.c", "mult[4]={1,4,4,8}", "mult[4]={1,2,4,8}"),
     ("sign of the recoupling at a site", "sums2.c", "int e=(L_+D-q)/2+(D+R-Q)/2+(J+Q-p)/2;", "int e=(L_+D-q)/2+(D+R-Q)/2;"),
     ("coupling of the outer spin in a product", "sums2.c", "u9(m[0],m[1],p->P[v],r[0],r[1],0,w[0],w[1],p->P[v])", "u9(m[1],m[0],p->P[v],r[1],r[0],0,w[1],w[0],p->P[v])*(m[0]>m[1]?-1:1)"),
-    ("no allowance for the intermediate states", "sums2.c", "lost[b][3*(size_t)a+o]=q<0?0:q;", "lost[b][3*(size_t)a+o]=0;"),
+    ("no allowance for the intermediate states", "sums2.c", "lost[b][3*(size_t)a+o]=q;}", "lost[b][3*(size_t)a+o]=0;}"),
     ("twist in one vertical plane only", "sums2.c", "return((z&f)&1)^(((z&f)>>1)&1);", "return(z&f)&1;"),
-    ("first derivative of the vertical weights 1 % too large", "coef.py", "for a in (w.a, w.a1, w.a2, d.a):\n        lines.append(ints(a[:NC]))", "for a in (w.a, [x*101 .by(100) for x in w.a1], w.a2, d.a):\n        lines.append(ints(a[:NC]))"),
+    ("first derivative of the vertical weights 1 % too large", "coef.py", "for a in (w.a, w.a1, w.a2, d.a):\n        lines.append(ints(a[:NC]))", "for a in (w.a, [(x*101).by(100) for x in w.a1], w.a2, d.a):\n        lines.append(ints(a[:NC]))"),
     ("a class of states missing in the first column", "box2.py", "            if t[0] == 'Z':", "            if t[:2] == ['C', 'p2'] and t[2:5] == ['2', '4', '2']:\n                continue\n            if t[0] == 'Z':"),
     ("a class of pairs missing in the blocks", "box2.py", "            if t[0] == 'Z':", "            if t[:2] == ['B', 'c'] and t[2:4] == ['2', '2']:\n                continue\n            if t[0] == 'Z':"),
-    ("intermediate states only up to energy 12", "chain2.py", "CUT = 20 ", "CUT = 12 "),
+    ("intermediate states only up to energy 18", "chain2.py", "CUT = 20 ", "CUT = 18 "),
     ("a class of states missing in the count of the slice", "box2.py", "if x and x[0] == 'R':", "if x and x[0] == 'R' and x[3] != '1^6,':"),
+    ("lower half: 14 instead of 12 loops round two faces", "low2.py", "u.pw(6)*cut(4, 1).sq()*12", "u.pw(6)*cut(4, 1).sq()*14"),
+    ("lower half: open cube at the wrong coupling", "low2.py", "(ln(cube(y)+TINY)+y.lc*6)", "(ln(cube(x)+TINY)+x.lc*6)"),
+    ("a closed chain counted with n+1 instead of its square", "sup2.c", "cl*=(H)(n[i]+1)*(n[i]+1);", "cl*=(H)(n[i]+1);"),
+    ("Lemma P without the factors n+1", "sup2.c", "num*=n[i]+1;", ""),
+    ("no tails in the sums over label sets", "graph2.py", "    return s.top()", "    return V(0)"),
+    ("nothing charged for the pairs that are left out", "coef.py", "lines.append([up54(x), up54(y)])", "lines.append([0, 0])"),
+    ("Temple with the square of the norm", "box2.py", "mu = j2.rt().top()", "mu = j2"),
+    ("lines against the states of energy 6 left out", "box2.py", "b = (blk(e1, 2, 4)+blk(e1, 2, 6)+blk(e1, 2, 8)+far2).top()", "b = (blk(e1, 2, 4)+blk(e1, 2, 8)+far2).top()"),
+    ("sign in the sum of the 9j symbol", "sums2.c", "s+=(y&1?-1:1)*(y+1)*t;", "s+=(y+1)*t;"),
 ]
 
 
 def controls(work):
+    first = nodes(OLD.read_text(encoding="utf-8"), "NODE")[930]
     texts = {p.name: p.read_text(encoding="utf-8") for p in sorted(SECOND.iterdir()) if p.suffix in (".py", ".c")}
     seen = 0
     for i, (what, name, old, new) in enumerate(CONTROLS):
@@ -187,9 +212,15 @@ def controls(work):
         folder.mkdir()
         for n, t in texts.items():
             folder.joinpath(n).write_text(t.replace(old, new) if n == name else t, encoding="utf-8")
-        error, box = attempt(folder, folder.joinpath("work"))
-        need(error is not None or box > 425000, "NOT NOTICED: "+what)
-        print("CONTROL|%s|%s" % (what, "REJECTED" if error is not None else "e(2)<=0.%07d above the limit 0.0425000" % box), flush=True)
+        error, got = attempt(folder, folder.joinpath("work"))
+        if error is not None:
+            how = "REJECTED: "+error.split("REJECTED: ")[-1]
+        elif got[2] > 425000:
+            how = "e(2)<=0.%07d above the limit 0.0425000" % got[2]
+        else:
+            need(far(got, first), "NOT NOTICED: "+what)
+            how = "DIFFERS FROM THE FIRST PROGRAM: e(2)<=0.%07d" % got[2]
+        print("CONTROL|%s|%s" % (what, how), flush=True)
         seen += 1
     # the rounds: both programs stop at the same number, and both refuse a rate or a box number that is too good
     same = []
@@ -218,8 +249,9 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         build(SECOND, work)
-        suprema(work)
-        if "--full" in sys.argv[1:]:
+        full = "--full" in sys.argv[1:]
+        suprema(work, 12 if full else 8)
+        if full:
             c, out, err = run([sys.executable, "-I", "-B", SECOND.joinpath("chain2.py"), work.joinpath("full")])
             need(c == 0, "chain2.py: "+err[-300:])
             need(out == RECEIPT.read_text(encoding="utf-8"), "the replay differs from the receipt")
@@ -230,9 +262,9 @@ def main():
         line = [x for x in out.split("\n") if x.startswith("NODE2|")]
         need(len(line) == 1 and line[0] in RECEIPT.read_text(encoding="utf-8").split("\n"), "the coupling 93/100 differs from the receipt")
         print("NODE|beta=93/100|run_again|byte-identical|PASS")
-        error, box = attempt(SECOND, work.joinpath("far"), "940")
-        need(error is None and box > 425000, "beta = 47/50")
-        print("CONTROL|beta=47/50|e(2)<=0.%07d above the limit 0.0425000" % box, flush=True)
+        error, got = attempt(SECOND, work.joinpath("far"), "940")
+        need(error is None and got[2] > 425000, "beta = 47/50")
+        print("CONTROL|beta=47/50|e(2)<=0.%07d above the limit 0.0425000" % got[2], flush=True)
         controls(work)
     print("REVIEW138|second program for 0<beta<=93/100|class=PROOF_CANDIDATE|external_review=NONE|PASS")
 

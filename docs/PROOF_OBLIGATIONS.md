@@ -75,7 +75,7 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 ## December 30 — Review 138, a second program for 0 < β ≤ 93/100
 
 - **YM4-BOX-R132** has a second program ([note](certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md)). It is written anew, in integers only, with the true weight, another cut of the intermediate states and its own 6j symbols, suprema, assembly, lower half, cover and rounds. It gives the same two ranges with the same limits. The obligation "one chain of programs" is met as far as the arithmetic goes.
-- **What stays open for the node:** both programs have the same AI author and use the same inequalities; nobody else has read the second one; there is no outside review.
+- **What stays open for the node:** both programs have the same AI author and use the same inequalities; the second was read on 31 December by another AI of the same kind ([report](../reviews/138-SECOND-READING-20261231.md)), which found no wrong bound, and one unstated condition, repaired since; there is no outside review.
 - It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
 ## December 30 — Review 137, first step of the nonlinear remainder

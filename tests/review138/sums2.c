@@ -115,7 +115,7 @@ static Tab table(Pat*p,int EA,int c,int top){Tab T;memset(&T,0,sizeof T);int A=0
             int s2=S->off+e0+d[0]*(e1+d[1]*(e2+d[2]*e3));int gg=p->grp[0][s2];if(!on[gg]){on[gg]=1;tg[nt++]=gg;}int me=p->G[0][gg].rs[p->i0[0][s2]]+p->i1[0][s2];for(int o=0;o<O;o++){y[o][me]=mu(x[o],zf);if(ab(y[o][me])>m0)m0=ab(y[o][me]);}{L z3=0;for(int o=0;o<O;o++)if(ab(y[o][me])>z3)z3=ab(y[o][me]);l1+=z3;}}}}}
     /* lost norm: <a|(product of the two faces, order o)^2|a> - |part kept|^2, both with their errors */
     for(int o=0;o<O;o++){static const int B4[5]={1,4,6,4,1};H xo=0;for(int m=0;m<=2*o;m++){L q0=f0->Q[c][m][i0],q1=f1->Q[c][2*o-m][i1],r0=f0->R[c][m][i0],r1=f1->R[c][2*o-m][i1];xo+=(o==2?B4[m]:o==1?(m==1?2:1):1)*((H)q0*q1+(H)ab(q0)*r1+(H)ab(q1)*r0+(H)r0*r1);}
-      L q=fit((xo>>SH)+8)-fit(nn[o]>>SH)+2*mU(fit(lo[o]),eo)+8;lost[b][3*(size_t)a+o]=q<0?0:q;}
+      L q=fit((xo>>SH)+8)-fit(nn[o]>>SH)+2*mU(fit(lo[o]),eo)+8;if(q<0)stop("lost norm negative");lost[b][3*(size_t)a+o]=q;}
     if(!b)continue;if(l1>m1)m1=fit(l1);
     for(int t=0;t<nt;t++){Grp*G=&p->G[0][tg[t]];Face*h0=G->f[0],*h1=G->f[1];int n0=0,n1=0;while(n0<h0->nl&&n0<G->nr&&h0->e[n0]+h1->e[0]<=p->EM)n0++;while(n1<h1->nl&&h0->e[0]+h1->e[n1]<=p->EM)n1++;int nc=G->rs[1]-G->rs[0];
       /* order o of the product: k0 on the first face, k1 on the second, k in y, multinomial factor o!/(k0! k1! k!) */
@@ -139,7 +139,7 @@ static Tab table(Pat*p,int EA,int c,int top){Tab T;memset(&T,0,sizeof T);int A=0
   for(int b=0;b<2;b++){int n=b?A:p->NM;for(int o=0;o<3;o++){L*q=calloc(n,8);(b?T.tO:T.tE)[o]=q;if(o>top)continue;for(int i=0;i<p->na&&p->S[i].off<n;i++){L m=0;for(int r=0;r<p->S[i].dim;r++)if(lost[b][3*(size_t)(p->S[i].off+r)+o]>m)m=lost[b][3*(size_t)(p->S[i].off+r)+o];for(int r=0;r<p->S[i].dim;r++)q[p->S[i].off+r]=rU(m);}}free(lost[b]);}
   for(size_t i=0;i<(size_t)T.N*A;i++)for(int o=0;o<O;o++){L z=ab(T.v[i*2*O+2*o])+ab(T.v[i*2*O+2*o+1]);if(z>T.vm[o])T.vm[o]=z;}
   /* rounding: y after the recoupling is wrong by eo + 4 max|face|^2 (4 E9 + 8); an entry is a sum of at most 9 terms (orders), each wrong by (column sums)^2 err(y) + |y|_1 err(two faces) + floors;
-     the last recoupling has at most 64 components, a unit vector, so a factor 8 */
+     the last recoupling has at most 64 components: a unit vector, so a factor 8 for the errors; the entries it acts on are a row of the table restricted to one label set, of norm at most (int V^2 |d|^2)^(1/2) with at most 24 components in use, so their sum stays below 8 (v+1) */
   {H w2=mU(WM[c],WM[c]),ey=eo+4*((w2*(4*E9+8))>>SH)+4,q=(((H)mU(RS[c],RS[c])*ey)>>SH)+((yl*ef)>>SH)+4*(H)(RS[c]>>SH)+64;L vm=0;for(int o=0;o<O;o++)if(T.vm[o]>vm)vm=T.vm[o];T.rho=fit(8*9*q+(((H)8*(vm+ONE)*(4*E9+8))>>SH)+64);}
   printf("table %d%d%d%d coupling %d: rows %d columns %d intermediate %d; largest %lld/1024, rounding %lld, lost norm vacuum %lld, worst %lld\n",p->P[0],p->P[1],p->P[2],p->P[3],c,T.N,A,p->N,(long long)(ym>>44),(long long)T.rho,(long long)T.tO[0][0],(long long)T.tO[0][A-1]);fflush(stdout);
   return T;}
@@ -201,13 +201,13 @@ int main(int ac,char**av){if(ac!=5)stop("arguments: six.bin coef.txt out.txt EC"
       e[0]+=(((H)(k0+20)*r0)>>SH)+20*((a0*(H)a0>>(2*SH))+1)+8;e[1]+=(((H)(k0+20)*r1+(H)(k1+200)*r0)>>SH)+500*(((H)a0*(a0+a1)>>(2*SH))+1)+8;e[2]+=(((H)(k0+20)*r2+2*(H)(k1+200)*r1+(H)(k2+6000)*r0)>>SH)+8000*(((H)(a0+a1+a2)*(a0+a1+a2)>>(2*SH))+1)+8;}
     fprintf(O,"Z %d %d",tw,z);for(int o=0;o<3;o++){ps(s[o]);ps(e[o]);}fputc('\n',O);}
   Tab T2=table(c,10,1,0),T4=table(c,10,2,0);
-  L*nc=malloc(8*Tc.N);H zt=0,zt2=0,w2=0;for(int a=0;a<Tc.N;a++){L y=T2.v[((size_t)a*T2.A+a)*2]+T2.v[((size_t)a*T2.A+a)*2+1]+mU(T2.tE[0][a],T2.tO[0][a])+T2.rho;nc[a]=mU(y,F4[0]);zt+=mU(K[3*a]+4,nc[a]);y=T4.v[((size_t)a*T4.A+a)*2]+T4.v[((size_t)a*T4.A+a)*2+1]+mU(T4.tE[0][a],T4.tO[0][a])+T4.rho;L g[3];kay(&c->S[c->set[a]],KD,0,0,g);zt2+=mU(g[0]+4,mU(y,F4[1]));if(!a){fprintf(O,"N %lld %lld\n",(long long)nc[0],(long long)mU(y,F4[1]));}}
+  L*nc=malloc(8*Tc.N);H zt=0,zt2=0,w2=0;for(int a=0;a<Tc.N;a++){L y=ab(T2.v[((size_t)a*T2.A+a)*2])+ab(T2.v[((size_t)a*T2.A+a)*2+1])+mU(T2.tE[0][a],T2.tO[0][a])+T2.rho; /* parts with even and odd characters: |even| + |odd| covers the layer with and without the twist */ nc[a]=mU(y,F4[0]);zt+=mU(K[3*a]+4,nc[a]);y=ab(T4.v[((size_t)a*T4.A+a)*2])+ab(T4.v[((size_t)a*T4.A+a)*2+1])+mU(T4.tE[0][a],T4.tO[0][a])+T4.rho;L g[3];kay(&c->S[c->set[a]],KD,0,0,g);zt2+=mU(g[0]+4,mU(y,F4[1]));if(!a){fprintf(O,"N %lld %lld\n",(long long)nc[0],(long long)mU(y,F4[1]));}}
   for(int a=0;a<Tc.N;a++){L g[3],h[3];kay(&c->S[c->set[a]],KD,0,0,g);for(int b=0;b<T2.A;b++){kay(&c->S[c->set[b]],KD,0,0,h);const L*y=T2.v+((size_t)a*T2.A+b)*2;L z=ab(y[0]+y[1])+fit((H)T2.tE[0][a]*T2.tO[0][b]>>SH)+T2.rho+2;w2+=(H)(mu(g[0],h[0])+20)*(mU(z,z))>>SH;w2+=1;}}
   fprintf(O,"T");ps(zt);ps(zt2);ps(w2);fputc('\n',O);free(T2.v);free(T4.v);
   int ns=0;while(ns<c->NM&&c->S[c->set[ns]].e<=6)ns++;{int m=0;while(m<c->ns&&c->S[m].e<=6)m++;if(m!=NR)stop("number of label sets of the layer");}
   /* ---- the four kinds of vertical links ---- */
   for(int q=0;q<4;q++){Pat*p=q?pattern(PP[q],em[q],EC+(em[q]&1)):c;Tab T=q?table(p,ea[q],0,1):Tc;Prs P=pairs(p,c,em[q],&T);int N=T.A,W=2*(T.top+1);L*sn=malloc(8*N);
-    if(q){Tab D=table(p,ea[q],1,0);for(int a=0;a<N;a++){L y=D.v[((size_t)a*D.A+a)*2]+D.v[((size_t)a*D.A+a)*2+1]+mU(D.tE[0][a],D.tO[0][a])+D.rho;sn[a]=rU(mU(y,F4[0]));}free(D.v);}else for(int a=0;a<N;a++)sn[a]=rU(nc[a]);
+    if(q){Tab D=table(p,ea[q],1,0);for(int a=0;a<N;a++){L y=ab(D.v[((size_t)a*D.A+a)*2])+ab(D.v[((size_t)a*D.A+a)*2+1])+mU(D.tE[0][a],D.tO[0][a])+D.rho;sn[a]=rU(mU(y,F4[0]));}free(D.v);}else for(int a=0;a<N;a++)sn[a]=rU(nc[a]);
     L kp=q==0?ONE:q==3?KA[0][2]:mu(KA[0][1],KA[0][1]);int np=P.n;L*X[2][2];for(int i=0;i<4;i++){X[i>>1][i&1]=malloc(8*(size_t)np*N);if(!X[i>>1][i&1])stop("memory");}
     #pragma omp parallel for schedule(static)
     for(int a=0;a<N;a++)for(int i=0;i<np;i++){H s[4]={0};for(int j=P.fs[i];j<P.fs[i+1];j++){const L*y=T.v+((size_t)P.f[j].d*N+a)*W;H g=P.f[j].v;s[0]+=g*(y[0]+y[1]);s[1]+=g*(y[0]-y[1]);s[2]+=g*(y[2]+y[3]);s[3]+=g*(y[2]-y[3]);}for(int h=0;h<4;h++)X[h&1][h>>1][(size_t)a*np+i]=fit(s[h]>>SH);}

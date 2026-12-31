@@ -25,9 +25,10 @@ CHECK|node=YM4-BOX-R90|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_fin
 CHECK|node=YM4-BOX-R91|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_finite_groups|version=report|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
 CHECK|node=YM4-BOX-R93|who=SECOND_AI_SAME_KIND|method=own_sampling_and_exact_finite_groups|version=3e5048d58bd5b431|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
 CHECK|node=YM4-BOX-R132|who=AI_AUTHOR|method=tests/review132/cover.py|version=d161d5cc2bd48a28|kind=PROGRAM|date=2026-12-29|found=the_stated_numbers|json=0
-CHECK|node=YM4-BOX-R132|who=AI_AUTHOR|method=tests/review138/chain2.py|version=f5641378a8d2427c|kind=PROGRAM|date=2026-12-30|found=the_same_ranges_and_limits|json=0
+CHECK|node=YM4-BOX-R132|who=AI_AUTHOR|method=tests/review138/chain2.py|version=3291fdc5485209f5|kind=PROGRAM|date=2026-12-30|found=the_same_ranges_and_limits|json=0
 CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_derivations_and_replay|version=second_version|kind=READING|date=2026-12-29|found=two_errors_repaired_in_the_third_version|json=0
 CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_Monte_Carlo|version=e4ee785d214a31e3|kind=MEASUREMENT|date=2026-12-29|found=no_bound_contradicted|json=0
+CHECK|node=YM4-BOX-R132|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=second_program_commit_f76f965d|kind=READING|date=2026-12-31|found=no_wrong_bound_one_unstated_condition_repaired|json=0
 CHECK|node=YM4-BOX-R132|who=OUTSIDE_AI|method=read|version=messages_only|kind=READING|date=2026-12-29|found=the_cut_after_an_insertion|json=0
 CHECK|node=YM4-BOX-R132|who=OWNER|method=read|version=second_version|kind=READING|date=2026-12-29|found=agrees_the_repair_was_not_in_the_text_he_read|json=0
 CHECK|node=YM4-BOX-R132|who=OWNER|method=read|version=note|kind=READING|date=2026-12-29|found=agrees_as_he_states_the_repaired_version|json=0
