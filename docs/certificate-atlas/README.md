@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**224 nodes · 2955 pinned resources · 347 PR records · 12 camera views.**
+**225 nodes · 3024 pinned resources · 351 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
