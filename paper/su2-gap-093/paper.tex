@@ -19,7 +19,7 @@
 \emergencystretch=3em
 \begin{document}
 \begin{abstract}
-We consider SU(2) lattice gauge theory in four dimensions with the Wilson weight $\exp(\beta\cdot\half\Tr U)$ per plaquette on periodic lattices. For every $0<\beta\le 93/100$ and every even $L\ge4$ we bound the second eigenvalue of the one-step transfer matrix on the slice $L^3$ by $95/100$ of the first, and by $835/1000$ of it for $\beta\le 23/25$. All gauge-invariant functions are admitted, winding sectors included. The proof is computer-assisted: one number belonging to a box of side two is bounded with exact integer arithmetic, and an elementary argument carries it to all volumes. This is a result at strong coupling and fixed lattice spacing. It is not a mass gap of the continuum theory and says nothing about $\beta>0.93$.
+We consider SU(2) lattice gauge theory in four dimensions with the Wilson weight $\exp(\beta\cdot\half\Tr U)$ per plaquette on periodic lattices. For every $0<\beta\le 93/100$ and every even $L\ge4$ we bound the second eigenvalue of the one-step transfer matrix on the slice $L^3$ by $95/100$ of the first, and by $835/1000$ of it for $\beta\le 23/25$. All gauge-invariant functions are admitted, winding sectors included. The proof is computer-assisted: one number belonging to a box of side two is bounded with exact integer arithmetic, by two separate programs, and an elementary argument carries it to all volumes. This is a result at strong coupling and fixed lattice spacing. It is not a mass gap of the continuum theory and says nothing about $\beta>0.93$.
 \end{abstract}
 \maketitle
 
@@ -138,7 +138,7 @@ Apply this to the four directions in turn. With $\mathcal L=\log$ of the unnorma
 where in $I^2\times4$ the short plane is at $\beta+2\delta$ and the others at $\beta+3\delta$, and in $I\times4^2$ the long plane is at $\beta+3\delta$ and the others at $\beta+2\delta$. The open boxes $I^3$, $I^2\times4$ and the lower bound of $I^4$ are exact sums. For $I\times4^2$ and $4^3$ upper bounds are needed; they follow from \eqref{eq:four}, Lemma~\ref{l5} and Lemma~\ref{l7} on a ring of four plaquettes and on the $4\times4$ torus. We use $\delta\approx4u^5$.
 
 \section{Numbers}\label{sec:num}
-\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}cccc@{\quad}cccc@{}}\toprule
 $\beta$&$\log Z(2;4,4,4)\le$&$\log Z(4;4,4,4)\ge$&$e(2)\le$&$\beta$&$\log Z(2;4,4,4)\le$&$\log Z(4;4,4,4)\ge$&$e(2)\le$\\\midrule
 0.500&0.0074617&0.0147164&0.0002070&0.840&0.1556250&0.2993747&0.0118752\\
@@ -157,11 +157,28 @@ $\beta$&$\log Z(2;4,4,4)\le$&$\log Z(4;4,4,4)\ge$&$e(2)\le$&$\beta$&$\log Z(2;4,
 
 \textbf{What is left out, and how it is paid for.} Pairs $(I,I')$ above an energy limit are bounded by Cauchy's inequality, with $\int V^2|a|^2$ from the same table at coupling $2\beta$. Labels above $9$ in a face are cut in all $24$ faces of the slice, so that one operator is used throughout; $|w-w'|\le xw'$ with $x<10^{-8}$. The insertions of $S$ are cut after the multiplication, and this difference has its own allowance. Numbers are integers over $2^{54}$ with products in $128$ bits; every table entry carries an error bound, and products are charged with the largest measured factors. No floating-point number is used. The full list, with proofs, is in Sections 4 to 6 of the technical note \cite{note}.
 
-%SECOND%
+\section{A second program}\label{sec:second}
+All numbers in \eqref{eq:box} were computed twice. The second program was written anew from the formulas of this paper, after the first and by the same author, who knew the first. Nothing of the first is called or copied; by a mechanical comparison (runs of $15$ words, names left out) the two have $10$ percent of their pieces in common. It works differently at the points where the first one needed allowances:
+\begin{itemize}[leftmargin=*]
+\item The plaquette weight is not cut in the label. The intermediate states between the even and the odd plaquettes of a layer are cut at energy $20$ instead. For unit vectors $a,b$ the loss is at most $\|(1-P)V_{\mathrm e}b\|\,\|(1-P)V_{\mathrm o}a\|$, and both norms are known from completeness: $\|(1-P)V_{\mathrm o}a\|^2=\langle a|V_{\mathrm o}^2|a\rangle-\|PV_{\mathrm o}a\|^2$, where $V_{\mathrm o}^2$ is the same product of plaquettes at coupling $2\beta$.
+\item Every allowance is added state by state, so the sums themselves are upper bounds.
+\item The same class of states is computed along different axes, once with and once without vertical links. The two intervals must meet; there are $11\,568$ such comparisons for each coupling. At $\beta=0.93$ the sums differ by a relative $7\cdot10^{-5}$ at most, inside the allowance. This tests the factor $d_p^{1/2}$ in \eqref{eq:overlap}, the products of states and all multiplicities.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{$e(2)\le$, $0<\beta\le\frac{23}{25}$} & \multicolumn{2}{c}{$e(2)\le$, $\frac{23}{25}\le\beta\le\frac{93}{100}$}\\
+ & bound & cells & bound & cells\\\midrule
+First program & $0.0357507$ & $91$ & $0.0421676$ & $14$\\
+Second program & $0.0356154$ & $72$ & $0.0424182$ & $13$\\
+Limit & $0.0359$ & & $0.0425$ &\\\bottomrule
+\end{tabular}
+\end{center}
+At $\beta=\frac{93}{100}$ itself the bounds are $0.0405023$ and $0.0404283$. The numbers of states, the suprema of all $166$ classes up to energy $12$ and the numbers of rounds agree. A test changes one line of the second program at a time, in thirteen copies; all of them are noticed. Both programs use the same inequalities and have the same author: an error in Sections~\ref{sec:box}--\ref{sec:low} would hit both. Details are in \cite{note2}.
+
 
 \section{Where a referee should push}\label{sec:weak}
 \begin{itemize}[leftmargin=*]
-\item the factor $d_p^{1/2}$ in \eqref{eq:overlap} and the phases of the recoupling coefficients, which have been checked numerically but not proved on paper in full;
+\item the factor $d_p^{1/2}$ in \eqref{eq:overlap} and the phases of the recoupling coefficients, which are tested by both programs (Section~\ref{sec:second}) but not proved on paper in full;
 \item the pairs that are left out, and the allowance for insertions; two errors were found there on 29 December 2026 and repaired, without a change of range;
 \item the symmetrisation in Lemma~\ref{l6}, and the use of $J\ge0$ in \eqref{eq:four};
 \item the claim $\mu\ge\lambda_2$ in Temple's inequality.
@@ -175,7 +192,7 @@ The existence of a continuum theory in four dimensions, as assessed by the Yang-
 
 \section{How this was made and checked}\label{sec:made}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Direction.} Jesse Daniel Brown set the goals and the rules (integers only; expected outputs committed before the programs; every claim labelled by its evidence), decided what to pursue, and told the AI to write this paper.
+\item \textbf{Direction.} Jesse Daniel Brown set the goals and the rules (integers only; expected outputs committed before the programs; every claim labelled by its evidence), decided what to pursue, the second program included, and told the AI to write this paper.
 \item \textbf{Writing.} Claude, an AI model made by Anthropic, wrote the proofs, the programs and this text.
 \item \textbf{Checks by AI.} A separate agent of the same kind derived the argument again with its own programs and found two errors, repaired since. Another AI system, run by J.~D.~Brown, found one of them independently. AI systems of one kind may share blind spots.
 \item \textbf{Check by a person.} J.~D.~Brown states that he checked the repaired proof and the box criterion. He is not an outside referee.
@@ -183,7 +200,7 @@ The existence of a continuum theory in four dimensions, as assessed by the Yang-
 \end{itemize}
 
 \section{Reproducing the numbers}
-\noindent The repository is \url{\repo}, under the Apache License 2.0. The program \path{tests/review132/cover.py} computes the table and the cover with a C compiler and Python, without other packages; \path{tests/test_ym4_review132.py} replays it against the frozen output and runs the controls that must fail.
+\noindent The repository is \url{\repo}, under the Apache License 2.0. The program \path{tests/review132/cover.py} computes the table and the cover with a C compiler and Python, without other packages; \path{tests/test_ym4_review132.py} replays it against the frozen output and runs the controls that must fail. The second program is \path{tests/review138/chain2.py}, its test \path{tests/test_ym4_review138.py}. The first program needs about twenty minutes on two processors, the second about eight.
 
 \begin{thebibliography}{9}\small
 \bibitem{OS} K.~Osterwalder, E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Physics 110 (1978), 440--471.
@@ -193,5 +210,6 @@ The existence of a continuum theory in four dimensions, as assessed by the Yang-
 \bibitem{Ra} H.~T.~Rajabu, preprints on four-dimensional SU(2) at strong coupling, Zenodo records 25434121 and 25503120 (December 2026).
 \bibitem{YM} Yang--Mills group, \emph{YM: pure Yang--Mills results and verification}, \url{https://github.com/yang-mills-group/YM} (2026).
 \bibitem{note} \emph{YM4-BOX-R132}, technical note with all allowances, in the repository above: \path{docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md}.
+\bibitem{note2} \emph{YM4-BOX-R138}, technical note on the second program, same place: \path{NOTE-YM4-SECOND-PROGRAM-R138-20261230.md}.
 \end{thebibliography}
 \end{document}

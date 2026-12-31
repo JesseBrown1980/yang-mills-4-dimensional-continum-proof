@@ -72,6 +72,12 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 30 — Review 138, a second program for 0 < β ≤ 93/100
+
+- **YM4-BOX-R132** has a second program ([note](certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md)). It is written anew, in integers only, with the true weight, another cut of the intermediate states and its own 6j symbols, suprema, assembly, lower half, cover and rounds. It gives the same two ranges with the same limits. The obligation "one chain of programs" is met as far as the arithmetic goes.
+- **What stays open for the node:** both programs have the same AI author and use the same inequalities; nobody else has read the second one; there is no outside review.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 30 — Review 137, first step of the nonlinear remainder
 
 - **YM4-SMALL-FIELDS-R137**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-SMALL-FIELDS-R137-20261230.md)): the window inequality of Review 134 at every field with fine angles up to 1/36, stationary or not; strict convexity up to `1/1100` on every link around a background with angles up to `1/43`, uniformly in the volume; the conditional density there, log-concave for `β ≥ 10⁶`. The floor 1/10 on the Coulomb slice is still stated at stationary backgrounds only.
@@ -332,7 +338,7 @@ What is proved, claimed or only estimated along the way from weak to strong coup
 | Region | What there is | Standing |
 |---|---|---|
 | `β ≤ 17/50` | volume-uniform mixing, heat-bath gap and transfer gap, homogeneous Wilson action | checked; owner read of the last step, no outside review |
-| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | `YM4-BOX-R132`: checked by the owner on 29 December 2026, even cubic slices only, no outside review; one chain of programs; read by a second AI |
+| `17/50 < β ≤ 93/100` | the box arguments, `YM4-BOX-R82` to `YM4-BOX-R93` ([five scope questions answered](NOTE-BOX-AUDIT-ANSWERS-20261228.md)) up to `59/80`, and `YM4-BOX-R132` ([note](certificate-atlas/NOTE-YM4-BOX-R132-20261228.md)) for the whole range | `YM4-BOX-R132`: checked by the owner on 29 December 2026, even cubic slices only, no outside review; two programs of the same AI author ([Review 138](certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md)); read by a second AI |
 | `93/100 < β ≤ 95/100` | the box argument, `YM4-BOX-R136` ([note](certificate-atlas/NOTE-YM4-BOX-R136-20261230.md)) | proof candidate, even cubic slices only; read by a second AI of the same kind; no human review recorded; not part of the checked range |
 | `95/100 < β`, up to where weak-coupling methods start | **nothing** | uncovered |
 | fine angles `≤ 1/150000`, tree slice | `H_aug ⪰ 0.50979 H_ref` ([Review 52](../reviews/52-SIGNED-PATH-REVIEW-AND-CONSTANT-FIELD-SLOPE-2026-12-15.md)) | written proof, under its hypotheses |
