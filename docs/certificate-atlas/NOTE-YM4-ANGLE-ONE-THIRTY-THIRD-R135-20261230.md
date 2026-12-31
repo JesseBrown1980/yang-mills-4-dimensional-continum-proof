@@ -66,3 +66,8 @@ The same search fails at 1/32. So this window ends here, and 1/30 needs another 
     python3 -I -B tests/test_ym4_review135.py
 
 It checks the digests, the charge across two faces and the return constant, runs both programs and rejects thirteen damaged programs and two damaged tables.
+
+## Remark of 31 December 2026: a missing test in the second program
+
+`recon135.py` does not test that the free parameters `mean amplitude`, `curls` and `reference` of the table are positive, as `2|x||y| ≤ t|x|² + |y|²/t` needs. A forged table with negative values can pass it. The first program tests this and refuses such tables, and the stored table has positive values only, so **the result stands**. "Two programs" was a weaker safeguard here than stated.
+Found by a second AI agent; shown, tested and repaired in [Review 139](NOTE-YM4-LARGER-RADIUS-R139-20261231.md), section 5. The frozen program is not changed.
