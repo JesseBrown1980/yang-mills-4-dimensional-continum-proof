@@ -116,7 +116,7 @@ All numbers: [`EXPECTED-YM4-R138-SECOND-20261230.hbp`](EXPECTED-YM4-R138-SECOND-
 ## 8. Checks from outside the program
 
 - **Against the first program:** every coupling, the numbers of states, the suprema class by class (166 classes to energy 12; the second bound is never larger, up to its rounding, and in some classes smaller because fewer pairings have to be listed), the ranges, and the rounds for seven pairs of box number and rate, three of them impossible.
-- **Damaged copies:** `tests/test_ym4_review138.py` changes one line at a time, in thirteen copies, and asks for β = 47/50 and for three rates or box numbers that are too good. All are refused or miss the limit. In its first runs one damage was not noticed, a single wrong entry of the 6j table, because the table lists symbols more than once and the next entry repaired it; repeated entries now have to agree. The [targets](TARGETS-YM4-R138-20261230.md) were frozen before the programs were imported.
+- **Damaged copies:** `tests/test_ym4_review138.py` changes one line at a time, in thirteen copies, and asks for β = 47/50 and for three rates or box numbers that are too good. All are refused or miss the limit. In its first runs one damage was not noticed, a single wrong entry of the 6j table, because the table lists symbols more than once and the next entry repaired it; repeated entries now have to agree. The [targets](TARGETS-YM4-R138-REV2-20261230.md) were frozen before the programs were imported.
 - **The measured values of 29 December** (Monte Carlo, floating point, support only): log Z(2;4,4,4) = 0.2695(5) at β = 0.93, below this bound as it must be.
 
 ## 9. Review

@@ -5,7 +5,7 @@ on:
       - tests/review138/**
       - tests/test_ym4_review138.py
       - tests/review132/**
-      - docs/certificate-atlas/TARGETS-YM4-R138-20261230.md
+      - docs/certificate-atlas/TARGETS-YM4-R138-*.md
       - docs/certificate-atlas/EXPECTED-YM4-R138-*.hbp
       - docs/certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md
       - .github/workflows/ym4-review138.yml
@@ -14,7 +14,7 @@ on:
       - tests/review138/**
       - tests/test_ym4_review138.py
       - tests/review132/**
-      - docs/certificate-atlas/TARGETS-YM4-R138-20261230.md
+      - docs/certificate-atlas/TARGETS-YM4-R138-*.md
       - docs/certificate-atlas/EXPECTED-YM4-R138-*.hbp
       - docs/certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md
       - .github/workflows/ym4-review138.yml
@@ -35,15 +35,22 @@ jobs:
       - name: Expected outputs committed before the programs
         run: |
           set -euo pipefail
-          PIN=da0b391360b4139e93c6563c45bee1d311d9529f
+          PIN=8f7f84d45b91bd282ebe7401105ae5ac0d69012b
+          FIRST=da0b391360b4139e93c6563c45bee1d311d9529f
           A=docs/certificate-atlas
-          T="$A/TARGETS-YM4-R138-20261230.md"
+          T="$A/TARGETS-YM4-R138-REV2-20261230.md"
           git merge-base --is-ancestor "$PIN" HEAD
+          git merge-base --is-ancestor "$FIRST" "$PIN"
           git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
-          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R138-SECOND-20261230.hbp" "$A/EXPECTED-YM4-R138-TEST-20261230.hbp"
+          git diff --quiet "$PIN" HEAD -- "$T"
+          # the receipts and the first targets are the ones of the first freeze, which had none of the programs
+          git diff --quiet "$FIRST" HEAD -- "$A/TARGETS-YM4-R138-20261230.md" "$A/EXPECTED-YM4-R138-SECOND-20261230.hbp" "$A/EXPECTED-YM4-R138-TEST-20261230.hbp"
           for f in tests/review138/* tests/test_ym4_review138.py; do
-            if git cat-file -e "$PIN:$f" 2>/dev/null; then echo "$f already present at the freeze" >&2; exit 1; fi
+            if git cat-file -e "$FIRST:$f" 2>/dev/null; then echo "$f already present at the first freeze" >&2; exit 1; fi
             git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/review138/sums2.c tests/test_ym4_review138.py; do
+            if git diff --quiet "$PIN" HEAD -- "$f"; then echo "$f already in its new form at the second freeze" >&2; exit 1; fi
           done
       - name: Repository gates
         run: |

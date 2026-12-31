@@ -65,7 +65,7 @@ static void elem(const Face*f,int i,int j,const L*const*cf,int m,L*out,L*err){H 
   for(int o=0;o<m;o++){out[o]=fit(s[o]>>SH);err[o]=fit((e[o]>>SH)+2);}}
 static void weights(Face*f,int c,int top){if(f->Q[c][2*top])return;const L*cf[3]={CC[c].cf[0],CC[c].cf[1],CC[c].cf[2]},*sq[5];for(int m=0;m<5;m++)sq[m]=CC[c].sq[m];L ew=0,wm=0,rs=0;
   for(int o=0;o<=top;o++)f->W[c][o]=malloc(8*((size_t)f->n*f->nl+1));for(int m=0;m<=2*top;m++){f->Q[c][m]=malloc(8*(f->nl+1));f->R[c][m]=malloc(8*(f->nl+1));}
-  for(int i=0;i<f->nl;i++){H sum[3]={0};for(int j=0;j<f->n;j++){L v[3]={0},e[3]={0};elem(f,i,j,cf,top+1,v,e);for(int o=0;o<=top;o++){f->W[c][o][(size_t)j*f->nl+i]=v[o];if(e[o]>ew)ew=e[o];if(ab(v[o])>wm)wm=ab(v[o]);sum[o]+=ab(v[o]);}}
+  for(int i=0;i<f->nl;i++){H sum[3]={0};for(int j=0;j<f->n;j++){L v[3],e[3];for(int o=0;o<3;o++)v[o]=e[o]=0;elem(f,i,j,cf,top+1,v,e);for(int o=0;o<=top;o++){f->W[c][o][(size_t)j*f->nl+i]=v[o];if(e[o]>ew)ew=e[o];if(ab(v[o])>wm)wm=ab(v[o]);sum[o]+=ab(v[o]);}}
     for(int o=0;o<=top;o++)if(fit(sum[o])>rs)rs=(L)sum[o];
     L v[5],e[5];elem(f,i,i,sq,2*top+1,v,e);for(int m=0;m<=2*top;m++){f->Q[c][m][i]=v[m];f->R[c][m][i]=e[m];}}
   for(int i=0;i<f->nl;i++)for(int j=0;j<i;j++)for(int o=0;o<=top;o++)if(ab(f->W[c][o][(size_t)j*f->nl+i]-f->W[c][o][(size_t)i*f->nl+j])>2*ew+4)stop("face not symmetric");
