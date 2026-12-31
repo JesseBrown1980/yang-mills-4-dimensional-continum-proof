@@ -90,3 +90,8 @@ It checks the digests, the charge across two faces and the return constant, runs
 
 Outside the repository, in floating point and not as evidence: the separate code of the reader of 29 December compared every allowance with exact fields again, now at largest angle `1/34` (random, constant, sign-changing and mixed fields). None is exceeded. The closest are 1.000 (opposite links),
 0.970 (rotation between the frames), 0.957 (`|Z₀|`) and 0.952 (`d_ℓΔ`). The author ran it, so this is not a second reading.
+
+## Remark of 31 December 2026: a missing test in the second program
+
+`recon133.py` does not test that the free parameters `mean amplitude`, `curls` and `reference` of the table are positive, as `2|x||y| ≤ t|x|² + |y|²/t` needs. A forged table with negative values can pass it. The first program tests this and refuses such tables, and the stored table has positive values only, so **the result stands**. "Two programs" was a weaker safeguard here than stated.
+Found by a second AI agent; shown, tested and repaired in [Review 139](NOTE-YM4-LARGER-RADIUS-R139-20261231.md), section 5. The frozen program is not changed.

@@ -90,3 +90,8 @@ Before the freeze a separate AI agent, the same kind of model as the author, rea
 * two sentences of this note, in sections 1 and 6.
 
 It rebuilt the window matrix from the notes with its own code: the entries agree to `3·10⁻⁹`. It compared every allowance with exact fields; none is exceeded. It did not check VOL14-C and the D3M note as a whole, and it computed no constrained stationary background.
+
+## Remark of 31 December 2026: a missing test in the second program
+
+`recon134.py` does not test that the free parameters `mean amplitude`, `curls` and `reference` of the table are positive, as `2|x||y| ≤ t|x|² + |y|²/t` needs. A forged table with negative values can pass it. The first program tests this and refuses such tables, and the stored table has positive values only, so **the result stands**. "Two programs" was a weaker safeguard here than stated.
+Found by a second AI agent; shown, tested and repaired in [Review 139](NOTE-YM4-LARGER-RADIUS-R139-20261231.md), section 5. The frozen program is not changed.

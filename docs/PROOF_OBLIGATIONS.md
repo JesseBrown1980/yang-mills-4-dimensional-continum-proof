@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## December 31 — Review 139, larger radii around a background
+
+- **YM4-LARGER-RADIUS-R139**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-LARGER-RADIUS-R139-20261231.md)): Theorems 2 and 3 of Review 137 with two new window certificates, at 1/48 and 1/60, and a sharper bound of the correction that restores the block averages. Radius `1/315` for backgrounds with angles up to `1/150`, `1/307` for angles up to `1/480`, and three more settings.
+- **Of the obligations of Review 137, "a larger radius" is met in part:** eight typical fluctuations fit from `β ≈ 1.6·10⁸` with the proved covariance, instead of `10¹¹`. The target `9⁷ ≈ 4.8·10⁶` is not reached. The fields outside the set, the angle 1/30 and a human reader stay open.
+- **Two gaps in check programs closed:** the second window programs of Reviews 131, 133, 134 and 135 accepted forged tables with negative parameters, and the second program of Review 137 tested the background angle too weakly. No result rests on either; see section 5 of the note.
+- The draft was read by a second AI of the same kind ([report](../reviews/139-SECOND-READING-20261231.md)); the packaged programs and the final text were not.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 30 — Review 138, a second program for 0 < β ≤ 93/100
 
 - **YM4-BOX-R132** has a second program ([note](certificate-atlas/NOTE-YM4-SECOND-PROGRAM-R138-20261230.md)). It is written anew, in integers only, with the true weight, another cut of the intermediate states and its own 6j symbols, suprema, assembly, lower half, cover and rounds. It gives the same two ranges with the same limits. The obligation "one chain of programs" is met as far as the arithmetic goes.

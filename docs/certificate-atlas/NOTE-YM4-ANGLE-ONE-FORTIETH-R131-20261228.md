@@ -209,3 +209,8 @@ Both programs used it. It was found by the reader of 29 December and confirmed b
 
 **What it changes.** The charge is `δ + 2δ²` now. The table is the same, and the window matrix still passes with `1/50` to spare on every link. Theorem U40 is unchanged. Reviews 129 and 130 are not affected:
 they use `δ + 3δ²` for a square, and Theorem W⁺ was right. The first receipts, frozen on 28 December, stay in the repository and are **superseded**.
+
+## Remark of 31 December 2026: a missing test in the second program
+
+`recon131.py` does not test that the free parameters `mean amplitude`, `curls` and `reference` of the table are positive, as `2|x||y| ≤ t|x|² + |y|²/t` needs. A forged table with negative values can pass it. The first program tests this and refuses such tables, and the stored table has positive values only, so **the result stands**. "Two programs" was a weaker safeguard here than stated.
+Found by a second AI agent; shown, tested and repaired in [Review 139](NOTE-YM4-LARGER-RADIUS-R139-20261231.md), section 5. The frozen program is not changed.

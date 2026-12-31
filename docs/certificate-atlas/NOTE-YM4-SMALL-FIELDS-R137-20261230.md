@@ -123,3 +123,8 @@ A separate AI agent of the same kind read the draft of this note ([report](../..
 | quotients, factors and orders of magnitude in the text | corrected in sections 1, 4 and 6 |
 
 Not checked by it: the second-order allowances of Review 131 as a whole, the second program of Review 134, VOL14-C, D3M and Review 128 beyond reading. Its searches are on coarse side two, with one run on side four.
+
+## 9. Remark of 31 December 2026
+
+**A wrong test in the second program.** `own137.py` tests the angle budget `1/43 + 4X ≤ 1/36` as `1000·36·43 ≥ 36·(1000 + 4·43)`. The left side has a factor 36 too many, so that program would accept background angles that are too large. The right test is `1000·43 ≥ 36·(1000 + 4·43)`, that is 43000 ≥ 42192, and `radius137.py` has it. **Theorem 2 stands.** Found by another AI system that the owner runs.
+[Review 139](NOTE-YM4-LARGER-RADIUS-R139-20261231.md) shows and repairs it, tests eleven numerical conditions that this note states without a program, and gives larger radii: 1/1034 for the setting above and up to 1/307 with new tables. The frozen programs are not changed.

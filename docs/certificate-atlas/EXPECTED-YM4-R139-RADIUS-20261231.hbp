@@ -1,0 +1,90 @@
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+lambda 0.031425 multiplier of a small field <= 1.628864 covered by the certificate 1.686108
+frame equation contracts by 0.211419 ; |omega| <= X |w| times 24.258051
+multiplier at distance X <= 1.671529 ; its change <= 267.492284 X; gradient <= 304.262074 X inside, 34.510439 X on crossing links
+losses inside a block <= 0.013294 of 0.031823 ; norms 12.735560 1.548699 42.015524 ; lift 0.001000 0.068881 0.008377
+what is left >= 0.018163585 0.002475837 mixed <= 0.004398241 ; test 0.008158760 0.001458872 against 0.002269170
+sums 379242338112 16567639040 2953491470216 2538717104 160841073 1516662555752 12879004608
+CONVEX radius 1/1034 background 1/43 table angle 1/36 floors 1/100 1/1000
+conditions of the text 11 hold at the cap 1/1000 and the angle 1/36
+injective: contraction 0.349358 ; second derivative of the logarithm of the density: blocks 94.86 faces 86.28 means 56.64 links 0.26 sum 238.02
+DENSITY second derivative of the logarithm <= 239; log-concave for beta >= 1000000 with 3/4 and 9/10 of the floors
+PASS
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+lambda 0.017524 multiplier of a small field <= 1.189464 covered by the certificate 1.308409
+frame equation contracts by 0.158565 ; |omega| <= X |w| times 22.727495
+multiplier at distance X <= 1.268627 ; its change <= 255.992882 X; gradient <= 289.319498 X inside, 33.921972 X on crossing links
+losses inside a block <= 0.213692 of 0.470400 ; norms 12.735560 1.548699 39.325285 ; lift 0.002498 0.171819 0.020894
+what is left >= 0.251784479 0.058650856 mixed <= 0.039932475 ; test 0.201014608 0.032572488 against 0.024446973
+sums 379242338112 12425735072 2769049233152 42480982632 2142729531 1516662555752 31156970552
+CONVEX radius 1/432 background 1/93 table angle 1/48 floors 1/20 1/40
+conditions of the text 11 hold at the cap 1/400 and the angle 1/48
+injective: contraction 0.509034 ; second derivative of the logarithm of the density: blocks 86.71 faces 103.43 means 67.15 links 0.76 sum 258.04
+DENSITY second derivative of the logarithm <= 270; log-concave for beta >= 100000 with 3/4 and 9/10 of the floors
+PASS
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+lambda 0.017524 multiplier of a small field <= 1.189464 covered by the certificate 1.308409
+frame equation contracts by 0.158565 ; |omega| <= X |w| times 22.727495
+multiplier at distance X <= 1.302305 ; its change <= 258.165359 X; gradient <= 291.493805 X inside, 34.002647 X on crossing links
+losses inside a block <= 0.343973 of 0.470400 ; norms 12.735560 1.548699 39.325285 ; lift 0.003522 0.244914 0.029783
+what is left >= 0.112495762 0.058501339 mixed <= 0.070333758 ; test 0.060902722 0.031942945 against 0.041671385
+sums 379242338112 12425735072 2769049233152 65356956888 6073900106 1516662555752 44248414448
+CONVEX radius 1/315 background 1/150 table angle 1/48 floors 1/20 1/40
+conditions of the text 11 hold at the cap 1/283 and the angle 1/48
+injective: contraction 0.655866 ; second derivative of the logarithm of the density: blocks 88.96 faces 118.49 means 76.17 links 1.22 sum 284.82
+DENSITY second derivative of the logarithm <= 290; log-concave for beta >= 100000 with 3/4 and 9/10 of the floors
+PASS
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+lambda 0.011171 multiplier of a small field <= 0.938371 covered by the certificate 1.032207
+frame equation contracts by 0.126852 ; |omega| <= X |w| times 21.898349
+multiplier at distance X <= 1.008137 ; its change <= 248.474904 X; gradient <= 279.833426 X inside, 33.550578 X on crossing links
+losses inside a block <= 0.300224 of 0.650400 ; norms 12.735560 1.548699 37.868213 ; lift 0.002773 0.190085 0.023116
+what is left >= 0.343979542 0.081117530 mixed <= 0.051916200 ; test 0.242086424 0.028723330 against 0.035917438
+sums 379242338112 9940589888 2669094558632 60132358720 2685415052 1516662555752 33886173920
+CONVEX radius 1/392 background 1/180 table angle 1/60 floors 1/10 1/20
+conditions of the text 11 hold at the cap 1/360 and the angle 1/60
+injective: contraction 0.517715 ; second derivative of the logarithm of the density: blocks 81.13 faces 105.93 means 68.68 links 0.87 sum 256.59
+DENSITY second derivative of the logarithm <= 270; log-concave for beta >= 100000 with 3/4 and 9/10 of the floors
+PASS
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+lambda 0.011171 multiplier of a small field <= 0.938371 covered by the certificate 1.032207
+frame equation contracts by 0.126852 ; |omega| <= X |w| times 21.898349
+multiplier at distance X <= 1.029999 ; its change <= 250.189553 X; gradient <= 281.549612 X inside, 33.614266 X on crossing links
+losses inside a block <= 0.425028 of 0.650400 ; norms 12.735560 1.548699 37.868213 ; lift 0.003621 0.249648 0.030359
+what is left >= 0.211599406 0.080988975 mixed <= 0.078813571 ; test 0.108285029 0.027809096 against 0.052683011
+sums 379242338112 9940589888 2669094558632 82652838088 5977939288 1516662555752 44369560352
+CONVEX radius 1/307 background 1/480 table angle 1/60 floors 1/10 1/20
+conditions of the text 11 hold at the cap 1/276 and the angle 1/60
+injective: contraction 0.638000 ; second derivative of the logarithm of the density: blocks 82.78 faces 118.22 means 76.04 links 1.26 sum 278.28
+DENSITY second derivative of the logarithm <= 290; log-concave for beta >= 100000 with 3/4 and 9/10 of the floors
+PASS

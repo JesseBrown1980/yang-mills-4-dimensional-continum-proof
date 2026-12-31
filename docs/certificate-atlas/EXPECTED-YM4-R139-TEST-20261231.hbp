@@ -1,0 +1,13 @@
+R139_PINS|programs=4|tables=2|receipts=6|earlier_files=6|tables_found_by=NUMERICAL_SEARCH_OUTSIDE_THIS_REPOSITORY|json=0
+R139_PARAMETERS|tables=6|numbers=486|all_positive=YES|results_that_fall=NONE|json=0
+R139_INPUTS|settings=5|surplus_used_at_most_certified=YES|angle_budget=EXACT|room_for_the_multiplier=11/10_IN_FOUR_PROGRAMS|json=0
+R139_CONSTANTS|programs=2|shared_code=NONE|settings=5|receipts_byte_identical=YES|json=0
+R139_CONTROLS|mutations_of_the_constants=22|refused=19|output_differs=3|unnoticed=0|json=0
+R139_GAP_1|program=own137.py|angle_test=FACTOR_36_TOO_WEAK|background_1/10:OLD_TEST_ACCEPTS,NEW_TEST_REFUSES|background_1/43:PASSES_THE_RIGHT_TEST|json=0
+R139_GAP_2|programs=recon131,recon133,recon134,recon135|sign_of_the_free_parameters=NOT_TESTED|table_with_negative_parameters:recon134_ACCEPTS|forged_surplus_1/2_at_1/48:recon139_REFUSES,window139_REFUSES,recon139_WITHOUT_ITS_GUARD_ACCEPTS|json=0
+R139_TABLE|angle=1/48|reference_share=1/50|surplus=5886774509/10^11|programs=2|shared_code=NONE|receipts_byte_identical=YES|json=0
+R139_TABLE|angle=1/60|reference_share=1/50|surplus=8136652953/10^11|programs=2|shared_code=NONE|receipts_byte_identical=YES|json=0
+R139_TABLE_CONTROLS|damages=7|refused=7|json=0
+R139_THEOREM|T2=STRICT_CONVEXITY|table_1/36:background_1/43,radius_1/1034,floors_1/100,1/1000|table_1/48:background_1/93,radius_1/432_AND_background_1/150,radius_1/315,floors_1/20,1/40|table_1/60:background_1/180,radius_1/392_AND_background_1/480,radius_1/307,floors_1/10,1/20|T3=LOG_CONCAVE_FROM_BETA_1000000_AT_1/36_AND_100000_AT_1/48,1/60|json=0
+R139_ORIGIN|sharper_lift=FOUND_BY_ANOTHER_AI_SYSTEM_OF_THE_OWNER,DERIVED_AGAIN_BY_A_SECOND_AI_AGENT|evidence=WRITTEN_PROOF_WITH_INTEGER_CERTIFICATES|second_reader=READ_THE_DRAFT_20261231,NOT_THESE_PROGRAMS|human_review=NONE|external_review=NONE|json=0
+R139_SCOPE|no_status_change=YES|node=YM4-LARGER-RADIUS-R139|YM4-27S=OPEN_AT_1/30|YM4-27=OPEN|YM4-Q10=OPEN|fields_outside_the_radius=NOT_TREATED|coupling_9^7=NOT_REACHED|checked_range_in_beta=UNCHANGED|continuum_mass_gap=OPEN|json=0
