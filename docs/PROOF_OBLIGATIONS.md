@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 1, 2027 — Review 143, nearly flat fields lie in the set of Review 140
+
+- **YM4-NEARLY-FLAT-R143**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-NEARLY-FLAT-FIELDS-R143-20270101.md), Theorem E): a field with angles up to 1/1300 and the block averages of a background with angles up to 1/20000 lies, up to gauge, in the set of Review 140; up to 1/7400 in a product set of Review 142, Theorem C; both up to 1/22000 in the set of its Theorem D.
+- **Of the obligation "the fields outside the set" it meets a first part:** it says what such fields look like, for these averages. It does not bound their weight.
+- **Its own obligations, all open:** the weight of the fields with a strongly bent square in the full conditional measure; nearly flat fields whose averages belong to no such flat background; the existence of the background; the second step; a human reader.
+- The first version was read by a second AI of the same kind ([report](../reviews/143-SECOND-READING-20270101.md)): lemmas, theorem and corollary correct as stated, one clause of the table not proved, the plan for the next step wrong at two places. The repairs were carried out after that reading.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## January 1, 2027 — Review 142, all links at once and decay of correlations
 
 - **YM4-ALL-LINKS-R142**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-ALL-LINKS-AND-DECAY-R142-20270101.md), Theorems A and B): for `β ≥ 9⁷` and backgrounds with angles up to 1/3000, on the set of Review 140, the averages keep their bounds when walls are moved inwards to 4/5; every set of links and squares stays below 4/5 of its bounds with at least the product probability; separated members are all beyond with at most the product probability; moving the cut changes the free energy by at most `7·10⁻⁵` per block.
