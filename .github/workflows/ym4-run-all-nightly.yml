@@ -1,6 +1,7 @@
 name: YM4 run-all (unfiltered, nightly)
 # Every other YM4 workflow is path-filtered, so a change to one file can break a
-# test that never runs. This job runs the whole suite with no path filter.
+# test that never runs. This job runs the whole suite with no path filter,
+# in four parts at the same time: one part alone would need more than three hours.
 on:
   push:
     branches: [main]
@@ -15,6 +16,10 @@ jobs:
   run-all:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,11 +29,11 @@ jobs:
       - name: No-float gate
         run: python3 -I -B scripts/no_float_gate.py .
       - name: Every tests/test_*.py and every VOL checker against its receipt
-        run: bash scripts/run_all_tests.sh build/run-all
+        run: bash scripts/run_all_tests.sh build/run-all ${{ matrix.part }} 4
       - name: Keep the logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ym4-run-all-logs
+          name: ym4-run-all-logs-${{ matrix.part }}
           path: build/run-all/
           retention-days: 30
