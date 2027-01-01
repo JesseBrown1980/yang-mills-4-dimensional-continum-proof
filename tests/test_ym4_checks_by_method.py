@@ -108,7 +108,9 @@ def main():
     need(known > LIMIT, "calibration")
     print("CALIBRATION|window129.py_and_window130.py_are_one_program_with_one_change|common_share=%d_percent|recognised=YES|PASS" % known)
     guide, page = [ATLAS.joinpath(f).read_text(encoding="utf-8") for f in ("README.md", "index.html")]
-    rows = table(out, {n: "Review "+n.rsplit("-R", 1)[1] for n in out})
+    number = {n: n.rsplit("-R", 1)[1] for n in out}
+    several = [n for n in out if list(number.values()).count(number[n]) > 1]                   # two nodes of one review are named
+    rows = table(out, {n: "Review "+number[n]+(" ("+n[4:].rsplit("-R", 1)[0].lower().replace("-", " ")+")" if n in several else "") for n in out})
     need(all(guide.count(x+"\n") == 1 for x in rows), "table in the atlas guide")
     alone = [n.rsplit("-R", 1)[1] for n in sorted(out, key=lambda n: int(n.rsplit("-R", 1)[1])) if not out[n][1]]
     said = "Every one of them has a second AI reader" if not alone else "Review %s has no second reviewer" % alone[0] if len(alone) == 1 else "Reviews %s and %s have no second reviewer" % (", ".join(alone[:-1]), alone[-1])

@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**227 nodes · 3115 pinned resources · 353 PR records · 12 camera views.**
+**229 nodes · 3158 pinned resources · 354 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -98,7 +98,8 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 | Review 139 | 4 | one AI | not recorded | none |
 | Review 140 | 4 | one AI | not recorded | none |
 | Review 141 | 4 | one AI | not recorded | none |
-| Review 142 | 4 | one AI | not recorded | none |
+| Review 142 (all links) | 2 | one AI | not recorded | none |
+| Review 142 (decay) | 2 | one AI | not recorded | none |
 
 Reviews 139 and 140 have two programs for their tables and two for their constants, so every number there is checked twice, not four times. Review 141 has two programs for its sums and two for its closing inequality. The reader read the draft of Review 139, both the draft and the final programs of Review 140, the draft and the programs of Review 141 before their last repairs, and the first version of Review 142 with its programs.
 

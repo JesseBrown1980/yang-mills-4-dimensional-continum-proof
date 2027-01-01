@@ -266,7 +266,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 227, "atlas_expected_nodes")
+    require(len(rows) == 229, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -557,6 +557,22 @@ def hbp_nodes(text):
             and "|radius_1/315_background_angle_le=1/150|radius_1/307_background_angle_le=1/480|floors=1/20,1/40_AND_1/10,1/20|" in text
             and "|earlier_results_that_fall=NONE|large_fields=NOT_TREATED|target_coupling_9^7=NOT_REACHED|YM4_27S=OPEN|human_review=NONE|" in text,
             "review_139_summary_missing")
+    # Review 142 treats all links at once on that set, and the decay of correlations on other sets.  Everything that this does not say has to be said.
+    every, decay = rows["YM4-ALL-LINKS-R142"], rows["YM4-DECAY-R142"]
+    below = "YM4-AVERAGE-FIELD-R141,YM4-LINKS-AND-SQUARES-R140,YM4-LARGER-RADIUS-R139,YM4-SMALL-FIELDS-R137,YM4-THIRTY-THIRD-R135,YM4-FORTIETH-R131"
+    require(every["status"] == decay["status"] == "DRAFT_CHECKED"
+            and every["dependencies"] == below and decay["dependencies"] == "YM4-ALL-LINKS-R142," + below,
+            "review_142_dependencies")
+    require(all("NO HUMAN REVIEW" in t["scope"] and "whose existence is assumed" in t["scope"] and "the fields outside are not treated" in t["scope"]
+                and "YM4-27S asks for angles up to 1/30 and stays OPEN" in t["scope"] for t in (every, decay))
+            and "with angles <= 1/3000" in every["scope"] and "with angles <= 1/360" in decay["scope"]
+            and "decay is not shown on the set of YM4-LINKS-AND-SQUARES-R140 itself" in decay["scope"]
+            and "between 9^7 and 9^10 nothing is said about the mass of such sets" in decay["scope"] and "not the mass gap" in decay["scope"],
+            "review_142_scope")
+    require("REVIEW142_ALL_LINKS_AND_DECAY|date=2027-01-01|" in text
+            and "|all_at_once=beta_ge_9^7_AND_angle_le_1/3000|one_link_beyond_4/5_le=11e-7|one_square_beyond_4/5_le=4e-7|" in text
+            and "|decay_length_in_blocks=100|decay_on_the_set_of_Review_140=NOT_SHOWN|such_a_set_holds_almost_everything=beta_ge_9^10|measures=CUT_OFF|" in text,
+            "review_142_summary_missing")
     # Review 141 bounds the averages on the set of Review 140, for smaller backgrounds.  Everything that this does not say has to be said.
     mean = rows["YM4-AVERAGE-FIELD-R141"]
     require(mean["status"] == "DRAFT_CHECKED"
@@ -1318,7 +1334,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 227,
+    require(page.count('<article class="entry" id="') == 229,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1358,9 +1374,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 227' in manifest
-            and '"resource_files": 3115' in manifest
-            and '"pr_events": 353' in manifest,
+    require('"curated_records": 229' in manifest
+            and '"resource_files": 3158' in manifest
+            and '"pr_events": 354' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -1987,6 +2003,16 @@ def atlas_provenance():
         hbp.replace("the packaged programs and the final text were not read again", "all of it was read"),
         hbp.replace("dependencies=YM4-SMALL-FIELDS-R137,YM4-THIRTY-SIXTH-R134,YM4-THIRTY-THIRD-R135,YM4-FORTIETH-R131|",
                     "dependencies=YM4-04|"),
+        hbp.replace("id=YM4-ALL-LINKS-R142|status=DRAFT_CHECKED",
+                    "id=YM4-ALL-LINKS-R142|status=FINITE_PASS"),
+        hbp.replace("id=YM4-DECAY-R142|status=DRAFT_CHECKED",
+                    "id=YM4-DECAY-R142|status=FINITE_PASS"),
+        hbp.replace("|one_link_beyond_4/5_le=11e-7|", "|one_link_beyond_4/5_le=11e-8|"),
+        hbp.replace("|decay_length_in_blocks=100|", "|decay_length_in_blocks=1|"),
+        hbp.replace("|decay_on_the_set_of_Review_140=NOT_SHOWN|", "|decay_on_the_set_of_Review_140=SHOWN|"),
+        hbp.replace("|such_a_set_holds_almost_everything=beta_ge_9^10|", "|such_a_set_holds_almost_everything=beta_ge_9^7|"),
+        hbp.replace("decay is not shown on the set of YM4-LINKS-AND-SQUARES-R140 itself; ", ""),
+        hbp.replace("; not the mass gap; ", "; the mass gap; "),
         hbp.replace("id=YM4-AVERAGE-FIELD-R141|status=DRAFT_CHECKED",
                     "id=YM4-AVERAGE-FIELD-R141|status=FINITE_PASS"),
         hbp.replace("|one_link_or_square_at_a_time=YES|", "|one_link_or_square_at_a_time=NO|"),
@@ -2050,13 +2076,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 229, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=227|subgates=11|critical_open=3"
+    require(failures == 237, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=229|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=227|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=229_REJECTED"
+          "|script_free=YES|source_cards=229|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=237_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 
