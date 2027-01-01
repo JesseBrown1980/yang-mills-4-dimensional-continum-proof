@@ -1,0 +1,4 @@
+REVIEW143|files=2|receipts=2|digests=as_frozen
+REVIEW143|certificates=8|common_numbers=19|first=PASS|second=ACCEPTED|equal_to_one_part_in_1000_or_three_units_of_the_last_digit=1
+REVIEW143|damaged_programs=21|refused=10|moved_a_number_away_from_the_other_program=11
+REVIEW143_DONE|background_angle_le=1/20000|field_angle_le_1/1300=INSIDE_THE_SET_OF_REVIEW_140|field_angle_le_1/7400=INSIDE_A_PRODUCT_SET_OF_REVIEW_142|weight_of_the_fields_outside=NOT_TREATED|YM4_27S=OPEN|json=0
