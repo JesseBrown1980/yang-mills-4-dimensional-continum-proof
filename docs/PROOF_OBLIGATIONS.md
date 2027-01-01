@@ -72,6 +72,15 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 1, 2027 — Review 145, the background exists over nearly flat coarse fields
+
+- **YM4-BACKGROUND-R145**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-BACKGROUND-R145-20270101.md), Theorems G, G' and H): over every coarse field with angles up to `δ ≤ 1/2500` a constrained stationary background exists, with angles up to `3.66 δ`; for `δ ≤ 1/60000` it is unique among the fields with angles up to 1/1300 and has the least action there; for `δ ≤ 3·10⁻⁹` the least action of all.
+- **The obligation "the existence of the background" of Reviews 141 and 143 is met for these coarse fields**, and with it the assumption in Reviews 137, 140 and 142. Those reviews speak of every background with small angles; this gives one over every coarse field up to the stated angle.
+- **The obligation of Review 144, "the connection with the cut-off measures", is met for its `β` and coarse fields**, with a distance in total variation of at most `(1+q)^N − 1`; not uniformly in the volume.
+- **Its own obligations, all open:** coarse fields with a square above 1/2500; least action among all fields for coarse angles between `3·10⁻⁹` and `1/60000`; decay of correlations of the full measure; the second step; a human reader.
+- The first version was read by a second AI of the same kind ([report](../reviews/145-SECOND-READING-20270101.md)): one gap in the proof of the printed numbers (mirror images, left out in the text and in both chains), closed with the calculation of the reader in both chains; existence and the angles unchanged. The repairs were not read again.
+- It discharges no obligation of the numbered list in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## January 1, 2027 — Review 144, the full measure over a nearly flat coarse field
 
 - **YM4-FULL-MEASURE-R144**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-FULL-MEASURE-R144-20270101.md), Theorem F): for `β ≥ 9¹⁹`, coarse squares with angles up to `3·10⁻⁹` and averages fixed up to `η`, the full measure of one blocking step and the measure of the fields with angles up to 1/1300 have the same free energy per block up to `q = exp(−β/(3·10⁷))`; the expected fraction of blocks with a square above 1/2800 is at most `e·q`, uniformly in the volume.
