@@ -1,4 +1,4 @@
-CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131, 133 to 135, 137, 139 and 140|an_AI_reading_is_not_an_external_review=YES|json=0
+CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131, 133 to 135, 137 and 139 to 141|an_AI_reading_is_not_an_external_review=YES|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/half82.py|version=a487957cca42aa8b|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/recon82.py|version=20efc4bfa11f2057|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R85|who=AI_AUTHOR|method=tests/review85/reach85.py|version=f61b9f38043b439d|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
@@ -72,3 +72,8 @@ CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/recon
 CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/set140.py|version=87e8dc96bd8bdff1|kind=PROGRAM|date=2026-12-31|found=the_stated_constants|json=0
 CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=AI_AUTHOR|method=tests/review140/own140.py|version=647eb5d092989cbf|kind=PROGRAM|date=2026-12-31|found=the_same_constants|json=0
 CHECK|node=YM4-LINKS-AND-SQUARES-R140|who=SECOND_AI_SAME_KIND|method=own_derivations_and_program|version=draft_and_this_version|kind=READING|date=2026-12-31|found=no_false_estimate_small_repairs_and_a_sharper_corner_constant|json=0
+CHECK|node=YM4-AVERAGE-FIELD-R141|who=AI_AUTHOR|method=tests/review141/response141.c|version=43e05559d671aa64|kind=PROGRAM|date=2027-01-01|found=the_witnesses_and_the_sums|json=0
+CHECK|node=YM4-AVERAGE-FIELD-R141|who=AI_AUTHOR|method=tests/review141/sums141.c|version=7a96903a153f1630|kind=PROGRAM|date=2027-01-01|found=the_sums_again_from_the_same_witnesses|json=0
+CHECK|node=YM4-AVERAGE-FIELD-R141|who=AI_AUTHOR|method=tests/review141/average141.py|version=9a863b88c517b858|kind=PROGRAM|date=2027-01-01|found=the_stated_numbers|json=0
+CHECK|node=YM4-AVERAGE-FIELD-R141|who=AI_AUTHOR|method=tests/review141/own141.py|version=77bc1b48105a4c43|kind=PROGRAM|date=2027-01-01|found=the_same_within_two_per_cent|json=0
+CHECK|node=YM4-AVERAGE-FIELD-R141|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=draft_and_the_programs_before_the_last_repairs|kind=READING|date=2027-01-01|found=theorem_correct_as_stated_no_false_estimate_small_repairs|json=0
