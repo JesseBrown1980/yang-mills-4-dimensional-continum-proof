@@ -1,0 +1,5 @@
+REVIEW142|files=4|receipts=4|digests=as_frozen
+REVIEW142|walls=ANYWHERE_BETWEEN_4/5_AND_1|averages=17_kinds|probabilities=12|densities=2|first=PASS|second=ACCEPTED|the_two_agree_to_one_part_in_20=1
+REVIEW142|links_at_most=1/820|floors=0.38_AND_0.023|weights=1/100_PER_BLOCK|loss_at_most=0.4834|first=PASS|second=ACCEPTED|gradients_equal=1
+REVIEW142|damaged_programs=29|refused=20|changed_a_number_that_the_other_program_computes=9
+REVIEW142_DONE|all_at_once=beta_ge_9^7_angle_le_1/3000|decay=beta_ge_9^7_angle_le_1/360_ON_PRODUCT_SETS|such_a_set_holds_almost_everything=beta_ge_9^10|measures=CUT_OFF|fields_outside=NOT_TREATED|YM4_27S=OPEN|json=0

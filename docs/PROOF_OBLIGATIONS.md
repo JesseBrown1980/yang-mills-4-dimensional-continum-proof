@@ -72,6 +72,15 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 1, 2027 — Review 142, all links at once and decay of correlations
+
+- **YM4-ALL-LINKS-R142**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-ALL-LINKS-AND-DECAY-R142-20270101.md), Theorems A and B): for `β ≥ 9⁷` and backgrounds with angles up to 1/3000, on the set of Review 140, the averages keep their bounds when walls are moved inwards to 4/5; every set of links and squares stays below 4/5 of its bounds with at least the product probability; separated members are all beyond with at most the product probability; moving the cut changes the free energy by at most `7·10⁻⁵` per block.
+- **YM4-DECAY-R142**, DRAFT_CHECKED (same note, Theorems C and D): on product sets with links at most 1/820, for `β ≥ 9⁷` and angles up to 1/360, covariances fall at least like `e^{−d/100}`, uniformly in the volume; for `β ≥ 9¹⁰` and angles up to 1/3000 such a set holds at least `e^{−10⁻²⁷N}` of the measure on `N` blocks.
+- **Of the obligations of Review 141, "all links at once" is met**, for the measure cut off at the set.
+- **Its own obligations, all open:** the fields outside the set; decay on the set of Review 140 itself; a product set that holds most of the measure between `9⁷` and `9¹⁰`; the existence of the background; the second step; a human reader.
+- The first version was read by a second AI of the same kind ([report](../reviews/142-SECOND-READING-20270101.md)): four theorems correct as stated, no false estimate, eleven repairs, carried out after that reading.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## January 1, 2027 — Review 141, the average field on the set of Review 140
 
 - **YM4-AVERAGE-FIELD-R141**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-AVERAGE-FIELD-R141-20270101.md)): for `β ≥ 9⁷` and backgrounds with angles up to 1/3000 the average of every link is at most `R/15` and of every square at most `r/20`, uniformly in the volume.

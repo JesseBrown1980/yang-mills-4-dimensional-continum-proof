@@ -1,12 +1,27 @@
 #!/usr/bin/env bash
 # Run every tests/test_*.py file and every VOL checker, unfiltered.
 # The VOL checker outputs are compared byte for byte with their frozen receipts.
-# Usage: bash scripts/run_all_tests.sh [OUTDIR]
+# Usage: bash scripts/run_all_tests.sh [OUTDIR [PART PARTS]]
+# With PART and PARTS only every PARTS-th run is done, beginning with PART
+# (0 to PARTS-1); all parts together are the full suite.
 set -uo pipefail
 out="${1:-build/run-all}"
+part="${2:-0}"
+parts_total="${3:-1}"
+if ! [[ "$part" =~ ^[0-9]+$ && "$parts_total" =~ ^[1-9][0-9]*$ ]] || [ "$part" -ge "$parts_total" ]; then
+  echo "usage: $0 [OUTDIR [PART PARTS]], 0 <= PART < PARTS" >&2
+  exit 2
+fi
+index=-1
 mkdir -p "$out"
 fail=0
 total=0
+
+# the next run of the suite: does it belong to this part?
+mine() {
+  index=$((index + 1))
+  [ $((index % parts_total)) -eq "$part" ]
+}
 
 run() {
   local file="$1" log="$2"
@@ -25,6 +40,7 @@ run() {
 }
 
 for t in tests/test_*.py; do
+  mine || continue
   run "$t" "$out/$(basename "$t" .py).log"
 done
 
@@ -43,6 +59,7 @@ ym4_su2_vol11_separated_defects:YM4-VOL11-SEPARATED-DEFECTS-20261122
 ym4_su2_vol12_chessboard_clusters:YM4-VOL12-CHESSBOARD-CLUSTERS-20261124
 "
 for pair in $pairs; do
+  mine || continue
   checker="tests/${pair%%:*}.py"
   receipt="docs/certificate-atlas/${pair##*:}.hbp"
   log="$out/${pair%%:*}.hbp"
@@ -60,6 +77,7 @@ done
 # D3H's 20-cell GitRAM replay stays in its own workflow, which runs weekly.
 while IFS='|' read -r name cmds; do
   [ -n "$name" ] || continue
+  mine || continue
   receipt="docs/certificate-atlas/$name.hbp"
   log="$out/$name.hbp"
   : > "$log"
@@ -102,5 +120,5 @@ YM4-VOL14D3N-RELATIVE-FLOOR-TRANSFER-20261203|tests/ym4_vol14d3n_relative_floor_
 YM4-VOL14D2S-SIGNED-SQUARE-CERTIFICATES-20261203|tests/ym4_vol14d2s_signed_square_floor.py docs/certificate-atlas/DATA-YM4-VOL14D2S-FLAT-FLOOR-20261203.txt.gz docs/certificate-atlas/DATA-YM4-VOL14D2S-TORUS-T11-10-20261203.txt.gz
 REPLAYS
 
-echo "RUN_ALL_VERDICT|runs=$total|failures=$fail|json=0"
+echo "RUN_ALL_VERDICT|part=$part|parts=$parts_total|suite=$((index + 1))|runs=$total|failures=$fail|json=0"
 [ "$fail" -eq 0 ]
