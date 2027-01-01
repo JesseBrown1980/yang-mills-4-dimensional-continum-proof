@@ -1,0 +1,4 @@
+REVIEW144|files=2|receipts=2|digests=as_frozen
+REVIEW144|inequalities=3|common_numbers=12|first=PASS|second=ACCEPTED|equal_to_one_part_in=100|densities=10|exponent=1000
+REVIEW144|damaged_programs=35|refused=20|moved_a_number_away_from_the_other_program=15
+REVIEW144_DONE|beta_ge=9^19|coarse_angle_le=3e-9|bad_block=SQUARE_ABOVE_1/2800|price_of_a_bad_block=EXP_MINUS_BETA_OVER_3e7|averages=UP_TO_ETA|steps=ONE|decay=NOT_SHOWN|YM4_27S=OPEN|json=0
