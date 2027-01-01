@@ -90,7 +90,6 @@ CHECK|node=YM4-FULL-MEASURE-R144|who=AI_AUTHOR|method=tests/review144/full144.py
 CHECK|node=YM4-FULL-MEASURE-R144|who=AI_AUTHOR|method=tests/review144/own144.py|version=00c4655dd835dfa3|kind=PROGRAM|date=2027-01-01|found=the_same_numbers|json=0
 CHECK|node=YM4-FULL-MEASURE-R144|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=first_version_before_the_repairs|kind=READING|date=2027-01-01|found=theorem_correct_as_stated_text_one_program_and_the_test_repaired|json=0
 CHECK|node=YM4-FULL-MEASURE-R144|who=OUTSIDE_AI|method=read_section_6|version=first_version_before_the_repairs|kind=READING|date=2027-01-01|found=one_sentence_false_in_large_volumes_repaired_numbers_unchanged|json=0
-CHECK|node=YM4-BACKGROUND-R145|who=AI_AUTHOR|method=tests/review145/witness145.c|version=cb428fca70d6db13|kind=PROGRAM|date=2027-01-01|found=the_witnesses|json=0
 CHECK|node=YM4-BACKGROUND-R145|who=AI_AUTHOR|method=tests/review145/sums145.c|version=de6e7091487e86ef|kind=PROGRAM|date=2027-01-01|found=the_sums|json=0
 CHECK|node=YM4-BACKGROUND-R145|who=AI_AUTHOR|method=tests/review145/own145.c|version=0dd5fd36af1d760a|kind=PROGRAM|date=2027-01-01|found=the_same_sums_from_the_same_witnesses|json=0
 CHECK|node=YM4-BACKGROUND-R145|who=AI_AUTHOR|method=tests/review145/close145.py|version=f0b1fe16cebe6a15|kind=PROGRAM|date=2027-01-01|found=the_stated_numbers|json=0
