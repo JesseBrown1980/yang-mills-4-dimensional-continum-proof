@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 1, 2027 — Review 144, the full measure over a nearly flat coarse field
+
+- **YM4-FULL-MEASURE-R144**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-FULL-MEASURE-R144-20270101.md), Theorem F): for `β ≥ 9¹⁹`, coarse squares with angles up to `3·10⁻⁹` and averages fixed up to `η`, the full measure of one blocking step and the measure of the fields with angles up to 1/1300 have the same free energy per block up to `q = exp(−β/(3·10⁷))`; the expected fraction of blocks with a square above 1/2800 is at most `e·q`, uniformly in the volume.
+- **Of the obligation of Review 143, "the weight of the fields with a strongly bent square", this is met for these `β` and coarse fields**, with smeared averages.
+- **Its own obligations, all open:** coarse fields with a larger square; smaller `β`; exact averages (`η → 0`); a bound for a prescribed block without symmetry of the coarse field, uniformly in the volume; the connection with the cut-off measures of Reviews 140 to 142; decay of correlations of the full measure; the second step; a human reader.
+- The first version was read by a second AI of the same kind ([report](../reviews/144-SECOND-READING-20270101.md)): theorem and corollary correct as stated; the text, the rounding bound of one program and the test were repaired after that reading.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## January 1, 2027 — Review 143, nearly flat fields lie in the set of Review 140
 
 - **YM4-NEARLY-FLAT-R143**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-NEARLY-FLAT-FIELDS-R143-20270101.md), Theorem E): a field with angles up to 1/1300 and the block averages of a background with angles up to 1/20000 lies, up to gauge, in the set of Review 140; up to 1/7400 in a product set of Review 142, Theorem C; both up to 1/22000 in the set of its Theorem D.
