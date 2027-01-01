@@ -266,7 +266,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 230, "atlas_expected_nodes")
+    require(len(rows) == 231, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -557,6 +557,17 @@ def hbp_nodes(text):
             and "|radius_1/315_background_angle_le=1/150|radius_1/307_background_angle_le=1/480|floors=1/20,1/40_AND_1/10,1/20|" in text
             and "|earlier_results_that_fall=NONE|large_fields=NOT_TREATED|target_coupling_9^7=NOT_REACHED|YM4_27S=OPEN|human_review=NONE|" in text,
             "review_139_summary_missing")
+    # Review 144 treats the full measure of one step, for enormous beta, over nearly flat coarse fields, with smeared averages.  It shows no decay.
+    whole = rows["YM4-FULL-MEASURE-R144"]
+    require(whole["status"] == "DRAFT_CHECKED" and whole["dependencies"] == "YM4-NEARLY-FLAT-R143,YM4-AVERAGE-FIELD-R141,YM4-SMALL-FIELDS-R137", "review_144_dependencies")
+    require("NO HUMAN REVIEW" in whole["scope"] and "beta >= 9^19" in whole["scope"] and "every square of the coarse field with an angle <= 3e-9" in whole["scope"]
+            and "no connection with the cut-off measures of YM4-LINKS-AND-SQUARES-R140 to YM4-DECAY-R142" in whole["scope"] and "no decay of correlations; not the mass gap" in whole["scope"]
+            and "YM4-27S asks for angles up to 1/30 and stays OPEN" in whole["scope"],
+            "review_144_scope")
+    require("REVIEW144_FULL_MEASURE|date=2027-01-01|" in text
+            and "|beta_ge=9^19|coarse_angle_le=3e-9|averages=UP_TO_ETA|" in text
+            and "|decay=NOT_SHOWN|connection_with_the_cut_off_measures=NONE|steps=ONE|" in text,
+            "review_144_summary_missing")
     # Review 143 says which nearly flat fields lie in the set of Review 140.  It bounds no weight, and only fields with the averages of a much flatter background are treated.
     flat = rows["YM4-NEARLY-FLAT-R143"]
     require(flat["status"] == "DRAFT_CHECKED"
@@ -1347,7 +1358,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 230,
+    require(page.count('<article class="entry" id="') == 231,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1387,9 +1398,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 230' in manifest
-            and '"resource_files": 3195' in manifest
-            and '"pr_events": 355' in manifest,
+    require('"curated_records": 231' in manifest
+            and '"resource_files": 3225' in manifest
+            and '"pr_events": 356' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -2016,6 +2027,13 @@ def atlas_provenance():
         hbp.replace("the packaged programs and the final text were not read again", "all of it was read"),
         hbp.replace("dependencies=YM4-SMALL-FIELDS-R137,YM4-THIRTY-SIXTH-R134,YM4-THIRTY-THIRD-R135,YM4-FORTIETH-R131|",
                     "dependencies=YM4-04|"),
+        hbp.replace("id=YM4-FULL-MEASURE-R144|status=DRAFT_CHECKED",
+                    "id=YM4-FULL-MEASURE-R144|status=FINITE_PASS"),
+        hbp.replace("|beta_ge=9^19|coarse_angle_le=3e-9|", "|beta_ge=9^9|coarse_angle_le=3e-9|"),
+        hbp.replace("|averages=UP_TO_ETA|", "|averages=EXACT|"),
+        hbp.replace("|decay=NOT_SHOWN|connection_with_the_cut_off_measures=NONE|", "|decay=SHOWN|connection_with_the_cut_off_measures=NONE|"),
+        hbp.replace("no decay of correlations; not the mass gap; ", "the mass gap; "),
+        hbp.replace("every square of the coarse field with an angle <= 3e-9", "any coarse field"),
         hbp.replace("id=YM4-NEARLY-FLAT-R143|status=DRAFT_CHECKED",
                     "id=YM4-NEARLY-FLAT-R143|status=FINITE_PASS"),
         hbp.replace("|background_angle_le=1/20000|field_angle_le_1/1300=", "|background_angle_le=1/1300|field_angle_le_1/1300="),
@@ -2096,13 +2114,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 243, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=230|subgates=11|critical_open=3"
+    require(failures == 249, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=231|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=230|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=243_REJECTED"
+          "|script_free=YES|source_cards=231|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=249_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

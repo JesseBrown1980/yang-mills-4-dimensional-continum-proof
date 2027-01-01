@@ -20,7 +20,7 @@
     "verified_external_repository_count": 10,
     "second_search_date": "2026-11-21",
     "spectral_window_dual": "YM4-SW01: exact polynomial conditional on real moment input",
-    "latest_reconciled_main_commit": "098b8a6178bc98be14fc0a0c916efdc482230bef",
+    "latest_reconciled_main_commit": "487bcc2c9687d84326ab865238d0af3697f6ca76",
     "WG09_fixed_L2_first_neutral": "INTERNAL_FINITE_PASS_beta_le_1e-12",
     "volume_uniform_gap": "OPEN",
     "next_volume_proof": "VOL13_geometric_crossings_and_joint_coarse_events",
@@ -143,18 +143,19 @@
     "reconciliation_2026_12_31_review_140": "Review 140: YM4-LINKS-AND-SQUARES-R140 (DRAFT_CHECKED), a convex set that holds eight standard deviations of every link and square at the coupling 9^7, for the measure cut off there; draft derived again by a separate AI agent; no human review. 49 pinned resources and 1 PR events added. No status promotion; YM4-27S stays OPEN; the checked homogeneous range is not touched; the continuum mass gap remains OPEN.",
     "reconciliation_2027_01_01_review_141": "Review 141: YM4-AVERAGE-FIELD-R141 (DRAFT_CHECKED), the average of every link and square on the set of Review 140 for backgrounds with angles up to 1/3000; draft derived again by a separate AI agent; no human review. 42 pinned resources and 1 PR events added. No status promotion; YM4-27S stays OPEN; the checked homogeneous range is not touched; the continuum mass gap remains OPEN.",
     "reconciliation_2027_01_01_review_142": "Review 142: YM4-ALL-LINKS-R142 and YM4-DECAY-R142 (DRAFT_CHECKED), all links and squares at once on the set of Review 140 and decay of correlations on product sets, for cut-off measures; first version derived again by a separate AI agent; no human review. 43 pinned resources and 1 PR events added. No status promotion; YM4-27S stays OPEN; the checked homogeneous range is not touched; the continuum mass gap remains OPEN.",
-    "reconciliation_2027_01_01_review_143": "Review 143: YM4-NEARLY-FLAT-R143 (DRAFT_CHECKED), nearly flat fields with the averages of a much flatter background lie in the set of Review 140; first version derived again by a separate AI agent; no human review. 37 pinned resources and 1 PR events added. No status promotion; YM4-27S stays OPEN; the checked homogeneous range is not touched; the continuum mass gap remains OPEN."
+    "reconciliation_2027_01_01_review_143": "Review 143: YM4-NEARLY-FLAT-R143 (DRAFT_CHECKED), nearly flat fields with the averages of a much flatter background lie in the set of Review 140; first version derived again by a separate AI agent; no human review. 37 pinned resources and 1 PR events added. No status promotion; YM4-27S stays OPEN; the checked homogeneous range is not touched; the continuum mass gap remains OPEN.",
+    "reconciliation_2027_01_01_review_144": "Review 144: YM4-FULL-MEASURE-R144 (DRAFT_CHECKED), the full measure of one step over a nearly flat coarse field for beta >= 9^19; first version derived again by a separate AI agent; no human review. 30 pinned resources and 1 PR events added. No status promotion; YM4-27S stays OPEN; the checked homogeneous range is not touched; the continuum mass gap remains OPEN."
   },
   "summary": {
-    "curated_records": 230,
+    "curated_records": 231,
     "physical_gap_claims": 0,
-    "resource_files": 3195,
-    "pr_events": 355,
+    "resource_files": 3225,
+    "pr_events": 356,
     "review_receipts": 310,
     "status_counts": {
       "CANDIDATE": 25,
       "CONDITIONAL": 10,
-      "DRAFT_CHECKED": 137,
+      "DRAFT_CHECKED": 138,
       "EXTERNAL": 9,
       "FINITE_PASS": 30,
       "FINITE_S3": 2,
@@ -162,7 +163,7 @@
       "OPEN": 14,
       "RETIRED": 1
     },
-    "linked_resources": 3195,
+    "linked_resources": 3225,
     "fixed_L2_first_neutral_Wilson_claims": 1,
     "VOL03_local_cube_Haar_claims": 1,
     "ai_research_reviews_indexed": 39,
@@ -208,7 +209,7 @@
     "december_29_nodes": 2,
     "december_30_nodes": 5,
     "december_31_nodes": 2,
-    "january_1_2027_nodes": 4
+    "january_1_2027_nodes": 5
   },
   "records": [
     {
@@ -3610,7 +3611,7 @@
       "title": "Single-step background-uniform RG contraction",
       "status": "OPEN",
       "category": "continuum",
-      "scope": "One b = 3 blocking step at weak coupling; every admissible background (fine plaquette angle <= 1/30); split from YM4-27 on 2026-12-05. PARTIAL RESULTS NOTED ON 29 DECEMBER 2026: YM4-FLOOR-R129 and YM4-ANGLE-R130 prove H_aug >= (2/5) H_ref at constrained stationary backgrounds on the block-local Coulomb slice for fine angles <= 1/90, written proofs read by a second AI, no human review; a uniform positive floor from 1/90 to 1/30 is still missing, so this node stays OPEN; YM4-FORTIETH-R131 gives the lower floor 1/10 up to angle 1/40, so what is missing is a uniform positive floor from 1/40 to 1/30; YM4-THIRTY-SIXTH-R134 carries the floor 1/10 to angle 1/36 and YM4-THIRTY-THIRD-R135 a floor 1/100 to 1/33, so what is missing is a uniform positive floor from 1/33 to 1/30; on 30 December 2026 the owner took 1/36 with floor 1/10 as the working milestone, and the target of this node stays 1/30; YM4-SMALL-FIELDS-R137 takes the inequality of YM4-THIRTY-SIXTH-R134 to fields that are not stationary and gives a first radius, 1/1100, for the nonlinear remainder at background angles up to 1/43; YM4-LARGER-RADIUS-R139 raises that radius to 1/315 at background angles up to 1/150 and to 1/307 at angles up to 1/480; YM4-LINKS-AND-SQUARES-R140 gives a convex set around backgrounds with angles up to 1/360 that holds eight standard deviations of every link and square at the coupling 9^7, for the measure cut off there; YM4-AVERAGE-FIELD-R141 bounds the averages there for backgrounds with angles up to 1/3000; YM4-ALL-LINKS-R142 and YM4-DECAY-R142 treat all links at once and the decay of correlations for cut-off measures; YM4-NEARLY-FLAT-R143 shows that nearly flat fields with the averages of a much flatter background lie in the cut-off set",
+      "scope": "One b = 3 blocking step at weak coupling; every admissible background (fine plaquette angle <= 1/30); split from YM4-27 on 2026-12-05. PARTIAL RESULTS NOTED ON 29 DECEMBER 2026: YM4-FLOOR-R129 and YM4-ANGLE-R130 prove H_aug >= (2/5) H_ref at constrained stationary backgrounds on the block-local Coulomb slice for fine angles <= 1/90, written proofs read by a second AI, no human review; a uniform positive floor from 1/90 to 1/30 is still missing, so this node stays OPEN; YM4-FORTIETH-R131 gives the lower floor 1/10 up to angle 1/40, so what is missing is a uniform positive floor from 1/40 to 1/30; YM4-THIRTY-SIXTH-R134 carries the floor 1/10 to angle 1/36 and YM4-THIRTY-THIRD-R135 a floor 1/100 to 1/33, so what is missing is a uniform positive floor from 1/33 to 1/30; on 30 December 2026 the owner took 1/36 with floor 1/10 as the working milestone, and the target of this node stays 1/30; YM4-SMALL-FIELDS-R137 takes the inequality of YM4-THIRTY-SIXTH-R134 to fields that are not stationary and gives a first radius, 1/1100, for the nonlinear remainder at background angles up to 1/43; YM4-LARGER-RADIUS-R139 raises that radius to 1/315 at background angles up to 1/150 and to 1/307 at angles up to 1/480; YM4-LINKS-AND-SQUARES-R140 gives a convex set around backgrounds with angles up to 1/360 that holds eight standard deviations of every link and square at the coupling 9^7, for the measure cut off there; YM4-AVERAGE-FIELD-R141 bounds the averages there for backgrounds with angles up to 1/3000; YM4-ALL-LINKS-R142 and YM4-DECAY-R142 treat all links at once and the decay of correlations for cut-off measures; YM4-NEARLY-FLAT-R143 shows that nearly flat fields with the averages of a much flatter background lie in the cut-off set; YM4-FULL-MEASURE-R144 treats the full measure of one step for beta >= 9^19 over nearly flat coarse fields",
       "result": "A relative floor H_aug >= rho H_ref with explicit rho > 0, or directly a weighted floor of H_aug, uniform over admissible backgrounds; hence background-uniform signed locality and the one-step effective-action bound. The VOL14 line supplies the flat floors (D1, D2S), covariant locality of H_ref (D3L + D3M), the conditional transfer D3N, fixture-level charged inertia (D3I) and fixture-level weighted floors of H_ref and H_aug at t = 11/10 (D3K, D3O), and a weighted floor of H_aug at one non-Abelian background at t = 21/20 (D3P, corrections fitted to that field); the uniform statement is OPEN and, by review 44, needs corrections whose odd part follows the flux. (In this graph the VOL14 nodes point toward the gates they serve, so they are not listed as inputs here.) Floating-point reviews 23-48 are exploratory and not part of this node. December 19: the harmonic (constant-field) part is bracketed at every momentum, 10.310612 <= C_h <= 12 (YM4-HARM-LOWER, YM4-HARM-UPPER, both DRAFT_CHECKED); the non-harmonic part, the nonlinear remainder, the decomposition preserving the angle budget and the uniform floor remain OPEN. December 20: in the block-local Coulomb slice the harmonic coefficient is bracketed 4.46813 <= C_h <= 5 (YM4-HARM-COUL-LOWER, YM4-HARM-COUL-UPPER, both DRAFT_CHECKED); whether the single-step chain can be run in that slice is OPEN. December 21: with the four-corner averaged form in that slice the bracket is 4.1442992 < C_h <= 22/5 (YM4-HARM-COUL-AVG, DRAFT_CHECKED); the chain in the slice remains OPEN.",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/75d83edf275de52b64a1a6b39d9370b58df4c1f8/docs/PROOF_OBLIGATIONS.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -5932,7 +5933,7 @@
       "title": "Nearly flat fields with the block averages of a much flatter background lie, up to gauge, in the set of Review 140",
       "status": "DRAFT_CHECKED",
       "category": "blocking",
-      "scope": "One b = 3 blocking step, around a background with angles <= 1/20000 whose existence is assumed; for fields with exactly its block averages. The weight of the fields outside the set of YM4-LINKS-AND-SQUARES-R140 is not bounded; nearly flat fields whose averages belong to no such background are not treated; no second step; no continuum statement. Written proof with two whole-number programs without shared code; the nonlinear estimates are the same formulas in both; the first version was derived again on 1 January 2027 by a separate AI agent of the same kind as the author, which found the lemmas and the theorem correct as stated, one clause of its table not proved and the plan for the next step wrong; the repairs are carried out and were not read again; NO HUMAN REVIEW and no external review; YM4-27S asks for angles up to 1/30 and stays OPEN; no status promotion; the checked homogeneous range is not touched",
+      "scope": "One b = 3 blocking step, around a background with angles <= 1/20000 whose existence is assumed; for fields with exactly its block averages. The weight of the fields outside the set of YM4-LINKS-AND-SQUARES-R140 is not bounded; nearly flat fields whose averages belong to no such background are not treated; no second step; no continuum statement. Written proof with two whole-number programs without shared code; the nonlinear estimates are the same formulas in both; the first version was derived again on 1 January 2027 by a separate AI agent of the same kind as the author, which found the lemmas and the theorem correct as stated, one clause of its table not proved and the plan for the next step wrong; the repairs are carried out and were not read again; NO HUMAN REVIEW and no external review; YM4-27S asks for angles up to 1/30 and stays OPEN; no status promotion; the checked homogeneous range is not touched; the weight of fields with a strongly bent square is treated in YM4-FULL-MEASURE-R144 for beta >= 9^19",
       "result": "If all squares of such a field have angles <= 1/1300, a gauge transformation equal to 1 at the block centres brings it into that set: links at most 0.00570 < 1/173, squares at most 0.0014 < 1/205. With angles <= 1/7400 it lies in a product set on which YM4-DECAY-R142 shows decay. Links are at most 3/2 (inside a block) and 3 to 6 (between blocks) times the largest curl; these constants are attained (WRITTEN PROOF, numbers in integers).",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/873e5a27adcb446c05954f60d1444f351afddf1f/docs/certificate-atlas/NOTE-YM4-NEARLY-FLAT-FIELDS-R143-20270101.md",
       "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
@@ -5948,6 +5949,32 @@
       ],
       "point": [
         24,
+        18,
+        12
+      ],
+      "views": [
+        "proof",
+        "wilson",
+        "bridges"
+      ]
+    },
+    {
+      "id": "YM4-FULL-MEASURE-R144",
+      "title": "Over a nearly flat coarse field the full measure of one blocking step has the free energy of the nearly flat fields, for very large beta",
+      "status": "DRAFT_CHECKED",
+      "category": "blocking",
+      "scope": "One b = 3 blocking step with the Wilson action, beta >= 9^19, every square of the coarse field with an angle <= 3e-9, averages fixed up to eta with exp(-1000000) <= eta <= 1e-11. No background is assumed. Coarse fields with a larger square, smaller beta and exact averages are not treated; no connection with the cut-off measures of YM4-LINKS-AND-SQUARES-R140 to YM4-DECAY-R142; no decay of correlations; not the mass gap; no second step; no continuum statement. Written proof with two whole-number programs; the estimates of the repair are the same formulas in both; the first version was derived again on 1 January 2027 by a separate AI agent of the same kind as the author, which found the theorem correct as stated and no false estimate that enters it; the text, one rounding bound and the test were repaired and were not read again; NO HUMAN REVIEW and no external review; YM4-27S asks for angles up to 1/30 and stays OPEN; no status promotion; the checked homogeneous range is not touched",
+      "result": "The partition function of all fields is at most (1+q)^N times that of the fields with all angles <= 1/1300 on N blocks, q = exp(-beta/3e7) < exp(-4e10). A given set of Y blocks that own a square above 1/2800 has at most the weight q^Y; the expected fraction of such blocks is at most e q, uniformly in the volume (WRITTEN PROOF, numbers in integers).",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/NOTE-YM4-FULL-MEASURE-R144-20270101.md",
+      "repository": "JesseBrown1980/yang-mills-4-dimensional-continum-proof",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "dependencies": [
+        "YM4-NEARLY-FLAT-R143",
+        "YM4-AVERAGE-FIELD-R141",
+        "YM4-SMALL-FIELDS-R137"
+      ],
+      "point": [
+        25,
         18,
         12
       ],
@@ -31518,6 +31545,246 @@
       "ref": "873e5a27adcb446c05954f60d1444f351afddf1f",
       "kind": "verifier",
       "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/873e5a27adcb446c05954f60d1444f351afddf1f/tests/test_ym4_review143.py"
+    },
+    {
+      "path": ".github/workflows/ym4-certificate-atlas.yml",
+      "blob": "61a5da35517f29808ba531022d7afa3bcb91d15f",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/.github/workflows/ym4-certificate-atlas.yml"
+    },
+    {
+      "path": ".github/workflows/ym4-review143.yml",
+      "blob": "cb45456d63dc458792981aca4283a4d908b14d83",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/.github/workflows/ym4-review143.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "a1b23a5a0100978240852778381a0d697b759605",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/README.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "3393ceb84348a715cea2d8d9d5dc15bf4eba39d1",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/CHECKS-BY-METHOD.hbp",
+      "blob": "49c2fe50d1fcea7fd02c4c4cf9a2a94085ee492b",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/CHECKS-BY-METHOD.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R143-COVER-20270101.hbp",
+      "blob": "c47ffc0e697ff19f3aa80c2f0bd384bbb67afcb7",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/EXPECTED-YM4-R143-COVER-20270101.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R143-OWN-20270101.hbp",
+      "blob": "2e0b3a43ce9ecd605e8df408220f919b9083c688",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/EXPECTED-YM4-R143-OWN-20270101.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R143-TEST-20270101.hbp",
+      "blob": "415be8f5682be1684b88a52f487d16183c9a5f92",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/EXPECTED-YM4-R143-TEST-20270101.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-NEARLY-FLAT-FIELDS-R143-20270101.md",
+      "blob": "21a57b7a27173604070b7abdb06065af04ed2bd7",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/NOTE-YM4-NEARLY-FLAT-FIELDS-R143-20270101.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "6d30b71e25c030083f0900a25164ad8a3c07a510",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R143-20270101.md",
+      "blob": "459ab5eb58af01d36c50247d24375966af14587d",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/docs/certificate-atlas/TARGETS-YM4-R143-20270101.md"
+    },
+    {
+      "path": "reviews/143-SECOND-READING-20270101.md",
+      "blob": "499cd72c006a23ae80a16d5508562a74bd658a01",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/reviews/143-SECOND-READING-20270101.md"
+    },
+    {
+      "path": "tests/review143/cover143.py",
+      "blob": "fec633f82fc0d3598f417b638b3851f3bfc4ce1d",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/tests/review143/cover143.py"
+    },
+    {
+      "path": "tests/review143/own143.py",
+      "blob": "b24b46be1bd7413d5b76ef1f87ef4bececf6096a",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/tests/review143/own143.py"
+    },
+    {
+      "path": "tests/test_ym4_certificate_atlas.py",
+      "blob": "c696c4d326d79a7ebd90d3c5d5b2aa9389c42bad",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/tests/test_ym4_certificate_atlas.py"
+    },
+    {
+      "path": "tests/test_ym4_review143.py",
+      "blob": "00bad6ea56f9cc7c52663288982b723e728a3bc4",
+      "origin": "main_2027_01_01_review143",
+      "ref": "487bcc2c9687d84326ab865238d0af3697f6ca76",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/487bcc2c9687d84326ab865238d0af3697f6ca76/tests/test_ym4_review143.py"
+    },
+    {
+      "path": ".github/workflows/ym4-review144.yml",
+      "blob": "747b4c6dd2d75ed8d41295bed0f5c200fd13267b",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "workflow",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/.github/workflows/ym4-review144.yml"
+    },
+    {
+      "path": "README.md",
+      "blob": "994adadd8d9ce8054eba8dfe11ee19c74552ae4d",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/README.md"
+    },
+    {
+      "path": "docs/PROOF_OBLIGATIONS.md",
+      "blob": "a69d6bf9aef2fad334452768b83e6d077951f914",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/PROOF_OBLIGATIONS.md"
+    },
+    {
+      "path": "docs/certificate-atlas/CHECKS-BY-METHOD.hbp",
+      "blob": "93c2b9731697acfc4302c7fab61dc2dcbb104a3a",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/CHECKS-BY-METHOD.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R144-FULL-20270101.hbp",
+      "blob": "f74b4ce747063bccef62d3d549601b710acca0e7",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/EXPECTED-YM4-R144-FULL-20270101.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R144-OWN-20270101.hbp",
+      "blob": "5ddf6efea2a754814f16b92d12b3ebcabc960a21",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/EXPECTED-YM4-R144-OWN-20270101.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/EXPECTED-YM4-R144-TEST-20270101.hbp",
+      "blob": "ab3efa650e0d57701b2b000d55215ef253702d58",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "receipt",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/EXPECTED-YM4-R144-TEST-20270101.hbp"
+    },
+    {
+      "path": "docs/certificate-atlas/NOTE-YM4-FULL-MEASURE-R144-20270101.md",
+      "blob": "f7b50aa5a96cb4f928262cd19f339d16d748baee",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "note",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/NOTE-YM4-FULL-MEASURE-R144-20270101.md"
+    },
+    {
+      "path": "docs/certificate-atlas/README.md",
+      "blob": "efc46a351aa3e7f234f3e1e4f82d8bf512c5e83f",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/README.md"
+    },
+    {
+      "path": "docs/certificate-atlas/TARGETS-YM4-R144-20270101.md",
+      "blob": "7d57bc42aa2788232f351a76534870bda9001cb4",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/docs/certificate-atlas/TARGETS-YM4-R144-20270101.md"
+    },
+    {
+      "path": "reviews/144-SECOND-READING-20270101.md",
+      "blob": "c3834987681f982d3dcc02d1f900a1468288ce55",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "document",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/reviews/144-SECOND-READING-20270101.md"
+    },
+    {
+      "path": "tests/review144/full144.py",
+      "blob": "81b0a894a74443a056c3debeb68a5b7ced2d17e0",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/tests/review144/full144.py"
+    },
+    {
+      "path": "tests/review144/own144.py",
+      "blob": "fbe345fcfd773710b115a157e93d623b5d529897",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/tests/review144/own144.py"
+    },
+    {
+      "path": "tests/test_ym4_review144.py",
+      "blob": "c08dc8dd1df75330eb0058119b0551be54552136",
+      "origin": "review144_2027_01_01",
+      "ref": "94755d8651f4638034823c07cd5f5c1de2e15986",
+      "kind": "verifier",
+      "source": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/94755d8651f4638034823c07cd5f5c1de2e15986/tests/test_ym4_review144.py"
     }
   ],
   "pr_events": [
@@ -35242,6 +35509,17 @@
       "merged_at": "2027-01-01T16:09:09Z",
       "origin": "live_GitHub_2027_01_01c",
       "merge_sha": "098b8a6178bc98be14fc0a0c916efdc482230bef"
+    },
+    {
+      "number": 369,
+      "title": "Review 143: nearly flat fields with the averages of a much flatter background lie in the set of Review 140",
+      "state": "merged",
+      "url": "https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/369",
+      "base": "main",
+      "head_sha": "01538b3be7c3658ea92c3b052c0ba25409680be8",
+      "merged_at": "2027-01-01T17:28:45Z",
+      "origin": "live_GitHub_2027_01_01d",
+      "merge_sha": "487bcc2c9687d84326ab865238d0af3697f6ca76"
     }
   ],
   "cross_repository": [

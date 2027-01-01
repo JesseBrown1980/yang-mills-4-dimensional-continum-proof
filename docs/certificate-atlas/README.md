@@ -4,7 +4,7 @@ A source-pinned index of every certificate, receipt and open obligation in the f
 
 ## Current inventory (29 December 2026)
 
-**230 nodes · 3195 pinned resources · 355 PR records · 12 camera views.**
+**231 nodes · 3225 pinned resources · 356 PR records · 12 camera views.**
 
 | Status | Nodes | Meaning |
 |---|---|---|
@@ -103,9 +103,9 @@ Every check has four slots: **who**, **method**, **version** and **kind of proof
 | Review 142 (all links) | 2 | one AI | not recorded | none |
 | Review 142 (decay) | 2 | one AI | not recorded | none |
 | Review 143 | 2 | one AI | not recorded | none |
-| Review 144 | 2 | one AI | not recorded | none |
+| Review 144 | 2 | two AIs | not recorded | none |
 
-Reviews 139 and 140 have two programs for their tables and two for their constants, so every number there is checked twice, not four times. Review 141 has two programs for its sums and two for its closing inequality. The reader read the draft of Review 139, both the draft and the final programs of Review 140, the draft and the programs of Review 141 before their last repairs, and the first versions of Reviews 142 to 144 with their programs.
+Reviews 139 and 140 have two programs for their tables and two for their constants, so every number there is checked twice, not four times. Review 141 has two programs for its sums and two for its closing inequality. The reader read the draft of Review 139, both the draft and the final programs of Review 140, the draft and the programs of Review 141 before their last repairs, and the first versions of Reviews 142 to 144 with their programs. One of the two AIs of Review 144 read only its section 6.
 
 "Different" is measured, not claimed: two programs count as two if they share at most 40 percent of their pieces (runs of 15 words, without names, texts and comments). Here the
 largest share is 26 percent. For comparison, the window programs of Reviews 129 and 130, which are one program with one change, share 77 percent. This finds copies. It does not
