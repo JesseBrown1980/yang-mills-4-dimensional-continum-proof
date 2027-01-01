@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 1, 2027 — Review 141, the average field on the set of Review 140
+
+- **YM4-AVERAGE-FIELD-R141**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-AVERAGE-FIELD-R141-20270101.md)): for `β ≥ 9⁷` and backgrounds with angles up to 1/3000 the average of every link is at most `R/15` and of every square at most `r/20`, uniformly in the volume.
+- **Of the obligations of Review 140, "a bound of the mean" is met** for backgrounds with angles up to 1/3000, for the measure cut off at the set. Between 1/3000 and 1/360 it is open.
+- **Its own obligations, all open:** the fields outside the set; all links at once; larger background angles; the existence of the background; the second step; a human reader.
+- The draft was read by a second AI of the same kind ([report](../reviews/141-SECOND-READING-20270101.md)): theorem and corollary correct as stated, no false estimate, small repairs. The last repairs, among them one more test inside both programs for the sums, were made after that reading.
+- It discharges no obligation in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## December 31 — Review 140, eight standard deviations at the coupling 9⁷
 
 - **YM4-LINKS-AND-SQUARES-R140**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-LINKS-AND-SQUARES-R140-20261231.md)): a convex set around a small background, cut out by single links and by squares, on which the measure at `β ≥ 9⁷` is log-concave and every component of every link and square has a standard deviation of at most one eighth of its bound, uniformly in the volume.
