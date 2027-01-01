@@ -1,0 +1,7 @@
+REVIEW141|files=6|receipts=5|digests=as_frozen
+REVIEW141|constants=from_both_programs_of_Review_140|as_frozen=1|the_two_agree_to_one_part_in_2000=1
+REVIEW141|kinds=17|box=4|background=1/3000|sums_of_both_programs=as_frozen|every_row_of_the_two_compared=1
+REVIEW141|averages=links_at_most_R/15_squares_at_most_r/20|first=PASS|second=ACCEPTED
+REVIEW141|damaged_data_and_closing_programs_refused=27
+REVIEW141|damaged_programs_for_the_sums=19|refused_by_the_program_itself=7|others_seen_by_the_other_program=11|damaged_witness_refused=2
+REVIEW141_DONE|background_angle_le=1/3000|beta_at_least=9^7|average_of_a_link_le=R/15|average_of_a_square_le=r/20|measure=CUT_OFF_AT_THE_SET|fields_outside=NOT_TREATED|YM4_27S=OPEN|json=0
