@@ -1,4 +1,4 @@
-CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131, 133 to 135, 137 and 139 to 145|an_AI_reading_is_not_an_external_review=YES|json=0
+CHECKS4D|schema=who,method,version,kind|slots=D1,D2,D29,D11_of_BEHCS-256|scope=the seven proof candidates and Reviews 128 to 131, 133 to 135, 137 and 139 to 146|an_AI_reading_is_not_an_external_review=YES|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/half82.py|version=a487957cca42aa8b|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R82|who=AI_AUTHOR|method=tests/review82/recon82.py|version=20efc4bfa11f2057|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
 CHECK|node=YM4-BOX-R85|who=AI_AUTHOR|method=tests/review85/reach85.py|version=f61b9f38043b439d|kind=PROGRAM|date=2026-12-23|found=the_stated_numbers|json=0
@@ -96,3 +96,7 @@ CHECK|node=YM4-BACKGROUND-R145|who=AI_AUTHOR|method=tests/review145/close145.py|
 CHECK|node=YM4-BACKGROUND-R145|who=AI_AUTHOR|method=tests/review145/own145.py|version=1b877fc603eb25a7|kind=PROGRAM|date=2027-01-01|found=the_same_numbers|json=0
 CHECK|node=YM4-BACKGROUND-R145|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=first_version_before_the_repairs|kind=READING|date=2027-01-01|found=mirror_images_left_out_in_both_chains_closed_existence_and_angles_unchanged|json=0
 CHECK|node=YM4-BACKGROUND-R145|who=SECOND_AI_SAME_KIND|method=own_true_backgrounds|version=first_version_before_the_repairs|kind=MEASUREMENT|date=2027-01-01|found=no_bound_contradicted|json=0
+CHECK|node=YM4-FULL-DECAY-R146|who=AI_AUTHOR|method=tests/review146/decay146.py|version=82fdf3f814340d3a|kind=PROGRAM|date=2027-01-02|found=the_stated_numbers|json=0
+CHECK|node=YM4-FULL-DECAY-R146|who=AI_AUTHOR|method=tests/review146/own146.py|version=548455676f2a5483|kind=PROGRAM|date=2027-01-02|found=the_same_numbers|json=0
+CHECK|node=YM4-FULL-DECAY-R146|who=SECOND_AI_SAME_KIND|method=own_derivations_and_programs|version=first_version_before_the_repairs|kind=READING|date=2027-01-01|found=both_theorems_correct_as_stated_text_and_test_repaired|json=0
+CHECK|node=YM4-FULL-DECAY-R146|who=OUTSIDE_AI|method=targeted_reading_and_replay|version=version_repaired_after_the_first_reading|kind=READING|date=2027-01-02|found=no_counterexample_two_layers_at_the_boundary_and_a_bound_of_the_densities|json=0
