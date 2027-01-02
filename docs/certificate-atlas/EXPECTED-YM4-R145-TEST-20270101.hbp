@@ -1,0 +1,5 @@
+REVIEW145|files=5|receipts=3|digests=as_frozen
+REVIEW145|kinds=17|ways_to_read=16|rows=3301|sums_of_both_chains=as_frozen|every_row_of_the_two_compared=1
+REVIEW145|coarse_angles=5|first=PASS|second=ACCEPTED|closing_numbers=90|equal_to=1/100
+REVIEW145|damaged_copies=33|refused=9|moved_a_number_away_from_the_other_chain=24|changed_witness_seen_by_both=1
+REVIEW145_DONE|coarse_angle_le=1/2500|background=EXISTS|fine_angle_le=1/680|factor_le=3.66|coarse_1/60000_gives=1/20000|uniqueness_from=1/60000|steps=ONE|YM4_27S=OPEN|json=0
