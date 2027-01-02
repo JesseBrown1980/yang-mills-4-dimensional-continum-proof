@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 2, 2027 — Review 146, decay of correlations of the full measure, down to a small level
+
+- **YM4-FULL-DECAY-R146**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-FULL-DECAY-R146-20270102.md), Theorems I and J): one blocking step, no cut in the fields, `β ≥ 9²²`, coarse angles `≤ 10⁻¹⁰`. Bad blocks have probability `≤ 2e^{−β/(3·10¹⁰)}` uniformly in the volume; correlations of bounded functions fall by a factor `e` every 25 blocks, from about 1100 blocks on, until the level `e^{−β/(6·10¹⁰)}`.
+- **The obligation "decay of correlations of the full measure" of Reviews 144 and 145 is met in part:** the bound does not go to zero.
+- **Its own obligations, all open:** decay at all distances; smaller `β`; coarse fields with larger squares; locality of the blocked action; the second step; a human reader.
+- The first version was read by a second AI of the same kind ([report](../reviews/146-SECOND-READING-20270101.md)): both theorems correct as stated; one sentence about the next step did not follow. Another AI, used by the owner, read the repaired version ([reading](../reviews/146-OUTSIDE-AI-READING-20270102.md)): no counterexample; the condition at the boundary has to name two layers of blocks; its estimate of the densities is now in the note. These last repairs were not read again.
+- It discharges no obligation of the numbered list in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## January 1, 2027 — Review 145, the background exists over nearly flat coarse fields
 
 - **YM4-BACKGROUND-R145**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-BACKGROUND-R145-20270101.md), Theorems G, G' and H): over every coarse field with angles up to `δ ≤ 1/2500` a constrained stationary background exists, with angles up to `3.66 δ`; for `δ ≤ 1/60000` it is unique among the fields with angles up to 1/1300 and has the least action there; for `δ ≤ 3·10⁻⁹` the least action of all.

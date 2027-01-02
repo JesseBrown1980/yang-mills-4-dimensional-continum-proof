@@ -1,0 +1,59 @@
+name: Review 146 (decay of correlations of the full measure)
+on:
+  pull_request:
+    paths:
+      - tests/review146/**
+      - tests/review143/cover143.py
+      - tests/review144/*.py
+      - tests/test_ym4_review146.py
+      - docs/certificate-atlas/TARGETS-YM4-R146-20270102.md
+      - docs/certificate-atlas/EXPECTED-YM4-R146-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-FULL-DECAY-R146-20270102.md
+      - .github/workflows/ym4-review146.yml
+  push:
+    paths:
+      - tests/review146/**
+      - tests/review143/cover143.py
+      - tests/review144/*.py
+      - tests/test_ym4_review146.py
+      - docs/certificate-atlas/TARGETS-YM4-R146-20270102.md
+      - docs/certificate-atlas/EXPECTED-YM4-R146-*.hbp
+      - docs/certificate-atlas/NOTE-YM4-FULL-DECAY-R146-20270102.md
+      - .github/workflows/ym4-review146.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ym4-review146:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the programs
+        run: |
+          set -euo pipefail
+          PIN=4eb0779e9a58365f9af8e7cef84dd3302963cb20
+          A=docs/certificate-atlas
+          T="$A/TARGETS-YM4-R146-20270102.md"
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" "$A/EXPECTED-YM4-R146-DECAY-20270102.hbp" "$A/EXPECTED-YM4-R146-OWN-20270102.hbp" "$A/EXPECTED-YM4-R146-TEST-20270102.hbp"
+          for f in tests/review146/decay146.py tests/review146/own146.py tests/test_ym4_review146.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then echo "$f already present at the freeze" >&2; exit 1; fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+      - name: Repository gates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 scripts/no_float_gate.py .
+          python3 scripts/check_docs_integrity.py
+      - name: Replay, frozen targets and controls
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_ym4_review146.py > /tmp/r146.out
+          diff -u docs/certificate-atlas/EXPECTED-YM4-R146-TEST-20270102.hbp /tmp/r146.out
