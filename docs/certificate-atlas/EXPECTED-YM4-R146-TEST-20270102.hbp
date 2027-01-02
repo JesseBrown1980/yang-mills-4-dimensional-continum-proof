@@ -1,0 +1,4 @@
+REVIEW146|files=2|receipts=2|digests=as_frozen
+REVIEW146|common_numbers=18|first=PASS|second=ACCEPTED|equal_to=3/100
+REVIEW146|damaged_programs=31|refused=15|moved_a_number_away_from_the_other_program=16
+REVIEW146_DONE|beta_ge=9^22|coarse_angle_le=1e-10|bad_block=SQUARE_ABOVE_1e-5|bad_block_probability=2_EXP_MINUS_BETA_OVER_3e10|decay_length_blocks=25|says_something_from_about=1100_blocks|floor=EXP_MINUS_BETA_OVER_6e10|decay_to_zero=NOT_SHOWN|steps=ONE|YM4_27S=OPEN|json=0
