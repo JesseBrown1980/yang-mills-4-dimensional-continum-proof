@@ -1,0 +1,4 @@
+REVIEW147|files=2|receipts=2|digests=as_frozen
+REVIEW147|common_numbers=16|first=PASS|second=ACCEPTED|equal_to=3/100
+REVIEW147|damaged_programs=35|refused=22|moved_a_number_away_from_the_other_program=13
+REVIEW147_DONE|beta_ge=9^23|coarse_angle_le=4e-11_EVERYWHERE|decay_length_blocks=25|says_something_from_about=291_blocks|decay=AT_EVERY_DISTANCE|mixed_difference_of_the_blocked_action_le=2500_BETA^2_EXP_MINUS_D_OVER_25|steps=ONE|mass_gap=NOT_SHOWN|YM4_27S=OPEN|json=0

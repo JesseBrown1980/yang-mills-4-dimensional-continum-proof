@@ -2,6 +2,8 @@
 > **Only its parts on Draft 9 belong to Review 146:** the decision table, part II ("Draft 9, §§4–5"), part IV and part V. They are about the version of `DRAFT-9.md` at commit `a2d931c` of the search repository; the changes it asks for are in the note.
 > The other parts are about Draft 10, which is **not** in this repository and not registered. Part I is a counterexample to one proof in that draft; that proof is withdrawn. Part III is a proposal which nobody has verified. The check program it names is in the search repository, folder `search/nonlinear/outside_20270102`.
 
+> *Added on 2 January 2027 with Review 147:* the second version of that draft is now in this repository as [Review 147](../docs/certificate-atlas/NOTE-YM4-ALL-DISTANCES-R147-20270102.md). Part III has been checked by a second AI reader and is, slightly changed, the proof in its section 6.
+
 # Yang–Mills · Independent reading of Drafts 9 and 10
 
 **2 January 2027 · AI mathematical review for Jesse Brown.** I checked the two uploaded texts against Gitram-3 commit [a2d931c](https://github.com/JesseBrown1980/Gitram-3/tree/a2d931c9de837b5c42312a7c1c7cecd8bf7878d7/search/nonlinear), reproduced both test suites and examined the arguments. This is a targeted reading. It does not certify the full chain of earlier reviews or supply external human review.

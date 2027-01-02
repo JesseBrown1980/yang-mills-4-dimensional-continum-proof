@@ -266,7 +266,7 @@ def hbp_nodes(text):
             "HOLD", "FINITE_S3", "EXTERNAL", "CANDIDATE", "RETIRED"),
             "invalid_proof_status")
         rows[uid] = fields
-    require(len(rows) == 233, "atlas_expected_nodes")
+    require(len(rows) == 234, "atlas_expected_nodes")
     for uid, row in rows.items():
         dependencies = row.get("dependencies", "NONE")
         for dep in dependencies.split(","):
@@ -557,6 +557,17 @@ def hbp_nodes(text):
             and "|radius_1/315_background_angle_le=1/150|radius_1/307_background_angle_le=1/480|floors=1/20,1/40_AND_1/10,1/20|" in text
             and "|earlier_results_that_fall=NONE|large_fields=NOT_TREATED|target_coupling_9^7=NOT_REACHED|YM4_27S=OPEN|human_review=NONE|" in text,
             "review_139_summary_missing")
+    # Review 147: decay at every distance and a weak coupling of far coarse links, still one step, enormous beta, flat coarse fields.
+    every = rows["YM4-ALL-DISTANCES-R147"]
+    require(every["status"] == "DRAFT_CHECKED" and every["dependencies"] == "YM4-FULL-DECAY-R146,YM4-FULL-MEASURE-R144", "review_147_dependencies")
+    require("NO HUMAN REVIEW" in every["scope"] and "beta >= 9^23" in every["scope"] and "with an angle <= 4e-11, everywhere" in every["scope"] and "Coarse fields with a larger square are not treated" in every["scope"]
+            and "not the mass gap" in every["scope"] and "gives no form of this action that a next step could use; no second step" in every["scope"]
+            and "the first proof of Corollary L was wrong" in every["scope"] and "YM4-27S asks for angles up to 1/30 and stays OPEN" in every["scope"],
+            "review_147_scope")
+    require("REVIEW147_ALL_DISTANCES|date=2027-01-02|" in text
+            and "|beta_ge=9^23|coarse_angle_le=4e-11|" in text
+            and "|form_of_the_blocked_action_for_a_next_step=NOT_SHOWN|steps=ONE|mass_gap=NOT_SHOWN|" in text,
+            "review_147_summary_missing")
     # Review 146: decay of the full measure of one step, down to a small level only, for enormous beta.
     level = rows["YM4-FULL-DECAY-R146"]
     require(level["status"] == "DRAFT_CHECKED" and level["dependencies"] == "YM4-FULL-MEASURE-R144,YM4-NEARLY-FLAT-R143,YM4-DECAY-R142", "review_146_dependencies")
@@ -1379,7 +1390,7 @@ def atlas_provenance():
     verify_no_runtime_code(page)
     require(page.count('<svg class="pane ') == 12,
             "four_views_times_three_cameras")
-    require(page.count('<article class="entry" id="') == 233,
+    require(page.count('<article class="entry" id="') == 234,
             "rendered_source_cards_mismatch")
     for view in ("proof", "wilson", "cutoff", "bridges"):
         for angle in ("0", "1", "2"):
@@ -1419,9 +1430,9 @@ def atlas_provenance():
         "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md",
     ):
         require(artifact in manifest, "missing_atlas_source_" + artifact)
-    require('"curated_records": 233' in manifest
-            and '"resource_files": 3294' in manifest
-            and '"pr_events": 358' in manifest,
+    require('"curated_records": 234' in manifest
+            and '"resource_files": 3326' in manifest
+            and '"pr_events": 359' in manifest,
             "machine_manifest_totals_mismatch")
     volume_note = (folder / "NOTE-YM4-VOL01-VOLUME-SLOPE-OBSTRUCTION-20261122.md").read_text(encoding="utf-8")
     require("volume_L_ge3_first_two_plaquette_coefficients=SCALAR" in hbp,
@@ -2048,6 +2059,13 @@ def atlas_provenance():
         hbp.replace("the packaged programs and the final text were not read again", "all of it was read"),
         hbp.replace("dependencies=YM4-SMALL-FIELDS-R137,YM4-THIRTY-SIXTH-R134,YM4-THIRTY-THIRD-R135,YM4-FORTIETH-R131|",
                     "dependencies=YM4-04|"),
+        hbp.replace("id=YM4-ALL-DISTANCES-R147|status=DRAFT_CHECKED",
+                    "id=YM4-ALL-DISTANCES-R147|status=FINITE_PASS"),
+        hbp.replace("|beta_ge=9^23|coarse_angle_le=4e-11|", "|beta_ge=9^23|coarse_angle_le=1/30|"),
+        hbp.replace("|steps=ONE|mass_gap=NOT_SHOWN|", "|steps=ONE|mass_gap=SHOWN|"),
+        hbp.replace("|form_of_the_blocked_action_for_a_next_step=NOT_SHOWN|", "|form_of_the_blocked_action_for_a_next_step=SHOWN|"),
+        hbp.replace("the first proof of Corollary L was wrong", "the first proof of Corollary L was right"),
+        hbp.replace("with an angle <= 4e-11, everywhere. ", "with an angle <= 4e-11, somewhere. "),
         hbp.replace("id=YM4-FULL-DECAY-R146|status=DRAFT_CHECKED",
                     "id=YM4-FULL-DECAY-R146|status=FINITE_PASS"),
         hbp.replace("|beta_ge=9^22|coarse_angle_le=1e-10|", "|beta_ge=6|coarse_angle_le=1e-10|"),
@@ -2149,13 +2167,13 @@ def atlas_provenance():
             "</svg>", "<title>ratio <=9/500</title></svg>"))
     except ValueError:
         failures += 1
-    require(failures == 261, "negative_scope_controls_not_enforced")
-    print("ATLAS4D_INDEX|nodes=233|subgates=11|critical_open=3"
+    require(failures == 267, "negative_scope_controls_not_enforced")
+    print("ATLAS4D_INDEX|nodes=234|subgates=11|critical_open=3"
           "|optional_open=6|external_import=1|retired=1|external_leads=25"
           "|crossrepo=3|json=0")
     print("ATLAS4D_VIEW|graph_modes=4|camera_positions=3"
-          "|script_free=YES|source_cards=233|json=0")
-    print("ATLAS4D_ADVERSARIES|negative_controls=261_REJECTED"
+          "|script_free=YES|source_cards=234|json=0")
+    print("ATLAS4D_ADVERSARIES|negative_controls=267_REJECTED"
           "|physics_from_plot=NONE|json=0")
 
 

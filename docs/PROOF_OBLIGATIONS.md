@@ -72,6 +72,14 @@ The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28,
 
 The checked homogeneous endpoint stays at β ≤ 17/50. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
 
+## January 2, 2027 — Review 147, decay at every distance, and a weak coupling in the blocked action
+
+- **YM4-ALL-DISTANCES-R147**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-ALL-DISTANCES-R147-20270102.md), Theorem K and Corollary L): one blocking step, no cut in the fields, `β ≥ 9²³`, coarse angles `≤ 4·10⁻¹¹` everywhere. Correlations of the full measure decay with a length of 25 blocks at every distance, uniformly in the volume; the mixed difference of the blocked action in two coarse links at the distance `d` is at most `2500 β² e^{−d/25}` times the two turns.
+- **The obligations "decay at all distances" and "locality of the blocked action" of Review 146 are met** for its own hypotheses; the second one only as a bound of mixed differences, over nearly flat coarse fields.
+- **Its own obligations, all open:** smaller `β`; coarse fields with larger squares; a form of the blocked action that a next step can use; the second step; a human reader.
+- Read by a second AI of the same kind ([report](../reviews/147-SECOND-READING-20270102.md)): Theorem K correct as stated. The first proof of Corollary L was wrong; another AI, used by the owner, found a counterexample and another proof ([reading](../reviews/146-OUTSIDE-AI-READING-20270102.md), parts I and III); the second reader checked it and read the final version. **Both programs had passed while that proof was wrong: they check arithmetic only.**
+- It discharges no obligation of the numbered list in this ledger. YM4-27S, YM4-27, YM4-28, Q07, Q08 and Q10 remain OPEN. No status promotion.
+
 ## January 2, 2027 — Review 146, decay of correlations of the full measure, down to a small level
 
 - **YM4-FULL-DECAY-R146**, DRAFT_CHECKED ([note with full proof](certificate-atlas/NOTE-YM4-FULL-DECAY-R146-20270102.md), Theorems I and J): one blocking step, no cut in the fields, `β ≥ 9²²`, coarse angles `≤ 10⁻¹⁰`. Bad blocks have probability `≤ 2e^{−β/(3·10¹⁰)}` uniformly in the volume; correlations of bounded functions fall by a factor `e` every 25 blocks, from about 1100 blocks on, until the level `e^{−β/(6·10¹⁰)}`.
