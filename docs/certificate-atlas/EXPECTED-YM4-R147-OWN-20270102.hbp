@@ -1,0 +1,16 @@
+curvature on K, rate 1/24:
+  lost: bending 0.1946 0.0471; weights 0.2302 0.1493; left 0.5649 0.7934; turning 4.112*10^-4 2.438*10^-4
+  floor 0.1232
+  upper bound 25.7219
+  frozen block 4.840*10^-8 beta + 10^4
+price of a defect block:
+  share of the action that the weights cost                  4.418*10^-1
+  action of one bad square, at least                         5.555*10^-12
+  action added by the coarse field and the averages          8.014*10^-13
+  Jacobian                                                   7.406*10^9
+  exponent of one bad block, at least                        3.457*10^10
+cut: 17513546559552 squares, below a hundred-thousandth of the price
+interaction 3428/1000, influence^2 364370757/1000
+gas: -ln q >= 29522653657; needed 159, 278, 207, 218; left 7365308357
+blocked action: force 732/10000 beta, constant 2362
+ACCEPTED
